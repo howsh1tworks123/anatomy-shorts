@@ -1,0 +1,488 @@
+// Inline-4 gasoline engine, blueprint palette. Runs in the browser (window.Engine) or Node.
+// World units are millimetres: x along the crankshaft (front at x = 0, flywheel at the back),
+// y across the engine (intake side +y), z up from the crank axis.
+// Model: bore 86, stroke 86 (crank radius 43), rod 145, compression height 30, ~10:1 compression,
+// DOHC with two valves of each kind per cylinder, firing order 1-3-4-2, cams at half crank speed.
+// Two views: A = the whole engine cut in half along the crank (plane y = 0);
+//            B = a section across cylinder 1 (plane x = 60), drawn as a schematic with the valves in the plane.
+(function (root) {
+const PAL = { ground: '#1c4286', line: '#f5ecc2', dim: '#a7d4e4', lit: '#f3a257' };
+const deg = Math.PI / 180;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = v => { const n = Math.hypot(...v); return v.map(c => c / n); };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+function camera(a, e) {
+  a *= deg; e *= deg;
+  const d = [Math.sin(a) * Math.cos(e), -Math.cos(a) * Math.cos(e), Math.sin(e)], r = [Math.cos(a), Math.sin(a), 0], u = cross(d, r);
+  return { d, r, u, P: p => [dot(p, r), -dot(p, u)], D: p => dot(p, d) };
+}
+const CAM = { A: camera(-28, 22), B: camera(-76, 14) };
+const LV = norm([-0.45, -0.55, 0.8]);
+const f = n => (Math.round(n * 100) / 100).toString();
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, '0')).join(''); };
+const TONE = { deep: [PAL.dim, 0.03], lo: [PAL.dim, 0.07], mid: [PAL.line, 0.10], hi: [PAL.line, 0.15], lit: [PAL.lit, 0.30] };
+const SC = { deep: [PAL.dim, 0.45], lo: [PAL.dim, 0.75], mid: [PAL.line, 0.75], hi: [PAL.line, 1], lit: [PAL.lit, 1] };
+const fillFor = (tone, light) => { const [c, w] = TONE[tone]; return mix(PAL.ground, c, w * (0.3 + 0.7 * light)); };
+const ST = (tone, sw = 1.3, op = 1) => { const [c, o] = SC[tone]; return `stroke="${c}" stroke-opacity="${f(o * op)}" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"`; };
+const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+const circ = (cx, cy, r, n = 40, a0 = 0, a1 = 2 * Math.PI) => range(a0, a1, n).map(a => [cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+function hull(P) {
+  const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+const lam = n => Math.max(0, dot(n, LV));
+
+// ---- drawing primitives, bound to a camera ------------------------------------------------
+function kit(C) {
+  const pts = a => a.map(p => { const q = C.P(p); return f(q[0]) + ',' + f(q[1]); }).join(' ');
+  const poly = (q3, fill, st = '') => `<polygon points="${pts(q3)}" fill="${fill}" ${st}/>`;
+  const line = (q3, st) => `<polyline points="${pts(q3)}" fill="none" ${st}/>`;
+  const faceN = q => norm(cross(sub(q[1], q[0]), sub(q[2], q[0])));
+  // a flat face, shaded by its facing; drawn only when it faces the camera
+  const face = (q, tone, { sw = 1.1, op = 1, stroke = true, both = false } = {}) => {
+    let n = faceN(q); if (dot(n, C.d) < 0) { if (!both) return ''; n = n.map(c => -c); }
+    const fl = fillFor(tone, lam(n)); return poly(q, fl, stroke ? ST(tone, sw, op) : `stroke="${fl}" stroke-width="0.5" vector-effect="non-scaling-stroke"`);
+  };
+  // a cut face: ground, hatch and a strong outline
+  const cut = (q, tone = 'hi', sw = 1.5) => poly(q, PAL.ground) + poly(q, 'url(#hatch)') + poly(q, 'none', ST(tone, sw));
+  // extrude a 2D profile: M(u, v, w) gives world points; w0 is the face nearest the camera
+  function prism(prof, M, w0, w1, tone, { cutFace = false, sw = 1.2, frontTone } = {}) {
+    let n = prof.length, s = 0; for (let i = 0; i < n; i++) { const a = prof[i], b = prof[(i + 1) % n]; s += a[0] * b[1] - b[0] * a[1]; }
+    const P = s < 0 ? prof.slice().reverse() : prof, sides = [];
+    for (let i = 0; i < P.length; i++) {
+      const a = P[i], b = P[(i + 1) % P.length];
+      const q = [M(a[0], a[1], w0), M(b[0], b[1], w0), M(b[0], b[1], w1), M(a[0], a[1], w1)];
+      const nn = faceN(q), cen = M((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (w0 + w1) / 2), mid = M(0, 0, (w0 + w1) / 2);
+      sides.push({ q, d: C.D(cen) });
+    }
+    sides.sort((x, y) => x.d - y.d);
+    let out = '';
+    for (const sd of sides) out += face(sd.q, tone, { sw: sw * 0.8 }) || face(sd.q.slice().reverse(), tone, { sw: sw * 0.8 });
+    const front = P.map(p => M(p[0], p[1], w0));
+    out += cutFace ? cut(front, frontTone || 'hi', sw + 0.3) : (face(front, frontTone || tone, { sw, both: true }));
+    return out;
+  }
+  // a solid cylinder between two centres, any axis: hull band then the cap that faces the camera
+  function cyl(c0, c1, r, tone, { n = 40, sw = 1.2, ribs = 0, capTone } = {}) {
+    const ax = norm(sub(c1, c0)), t1 = norm(Math.abs(ax[2]) < 0.9 ? cross(ax, [0, 0, 1]) : cross(ax, [1, 0, 0])), t2 = cross(ax, t1);
+    const ring = c => range(0, 2 * Math.PI, n).slice(0, n).map(a => [c[0] + r * (Math.cos(a) * t1[0] + Math.sin(a) * t2[0]), c[1] + r * (Math.cos(a) * t1[1] + Math.sin(a) * t2[1]), c[2] + r * (Math.cos(a) * t1[2] + Math.sin(a) * t2[2])]);
+    const R0 = ring(c0), R1 = ring(c1);
+    const all = R0.concat(R1), sp = all.map(p => C.P(p)), h = hull(sp.map((p, i) => [p[0], p[1], i]));
+    // band shading: lit by the side that faces the light
+    const sideN = norm(sub(C.d, ax.map(c => c * dot(C.d, ax))));
+    const band = `<polygon points="${h.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${fillFor(tone, 0.35 + 0.65 * lam(sideN))}" ${ST(tone, sw)}/>`;
+    const capFront = dot(ax, C.d) < 0 ? R0 : R1, capN = dot(ax, C.d) < 0 ? ax.map(c => -c) : ax;
+    let ribsSvg = '';
+    if (ribs) for (let k = 1; k < ribs; k++) { const c = c0.map((v, i) => v + (c1[i] - v) * k / ribs); ribsSvg += line(ring(c).filter(p => dot(sub(p, c), C.d) > -0.2 * r).concat([]), ST(tone, 0.8, 0.5)); }
+    return band + ribsSvg + poly(capFront, fillFor(capTone || tone, lam(capN)), ST(capTone || tone, sw));
+  }
+  // helix (coil spring) along an axis, front turns drawn stronger
+  function coil(c0, c1, r, turns, tone) {
+    const ax = norm(sub(c1, c0)), t1 = norm(Math.abs(ax[2]) < 0.9 ? cross(ax, [0, 0, 1]) : cross(ax, [1, 0, 0])), t2 = cross(ax, t1), L = Math.hypot(...sub(c1, c0));
+    const N = Math.round(turns * 24), P = [];
+    for (let i = 0; i <= N; i++) { const a = i / 24 * 2 * Math.PI, s = i / N * L; P.push([0, 1, 2].map(k => c0[k] + ax[k] * s + r * (Math.cos(a) * t1[k] + Math.sin(a) * t2[k]))); }
+    let back = '', front = '';
+    for (let i = 0; i < N; i++) { const m = P[i].map((v, k) => (v + P[i + 1][k]) / 2), c = c0.map((v, k) => v + ax[k] * (i + 0.5) / N * L); const seg = line([P[i], P[i + 1]], ST(tone, dot(sub(m, c), C.d) > 0 ? 2.2 : 1.1, dot(sub(m, c), C.d) > 0 ? 1 : 0.5)); if (dot(sub(m, c), C.d) > 0) front += seg; else back += seg; }
+    return { back, front };
+  }
+  return { pts, poly, line, face, cut, prism, cyl, coil, P: C.P, D: C.D };
+}
+const KA = kit(CAM.A), KB = kit(CAM.B);
+
+// ---- the model -------------------------------------------------------------------------------
+const M = { r: 43, l: 145, ch: 31, bore: 43, deck: 219, cx: [60, 156, 252, 348], len: 408, gasket: 221, headTop: 300, cover: 368 };
+const OFF = [0, 540, 180, 360];                     // cycle offset per cylinder (1-3-4-2)
+const crankAng = (th, i) => (i === 0 || i === 3) ? th : th + 180;   // pin angle from top dead centre
+const pinPos = a => [M.r * Math.sin(a * deg), M.r * Math.cos(a * deg)];
+const pistonZ = a => { const [y, z] = pinPos(a); return z + Math.sqrt(M.l * M.l - y * y); };
+const phase = (th, i) => (((th - OFF[i]) % 720) + 720) % 720;     // 0 = top, firing
+const strokeOf = ph => ph < 180 ? 'POWER' : ph < 360 ? 'EXHAUST' : ph < 540 ? 'INTAKE' : 'COMPRESSION';
+// valve lift 0..1 from cycle phase: intake 350..580, exhaust 140..370 (overlap around 360)
+const bump = (ph, a, b) => { let x = ph; if (x < a - 360) x += 720; if (x < a || x > b) return 0; const s = Math.sin(Math.PI * (x - a) / (b - a)); return s * s; };
+const liftIn = ph => bump(ph, 350, 580) + bump(ph + 720, 350, 580), liftEx = ph => bump(ph, 140, 370) + bump(ph - 720 + 720, 860, 1090) ;
+const VL = 11;                                       // max valve lift, mm
+
+// ---- view A: the whole engine, cut along y = 0 --------------------------------------------------
+const XA = (u, v, w) => [u, w, v];                    // profile in (x, z), extruded in y
+const XB = (u, v, w) => [w, u, v];                    // profile in (y, z), extruded in x
+const XZ = (u, v, w) => [u, v, w];
+function rect(x0, z0, x1, z1) { return [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]; }
+function staticBackA(o = {}) {
+  const K = KA; let s = '';
+  // crankcase back wall, cam valley back wall, bore back walls (concave, shaded in strips)
+  s += K.face([[0, 90, -60], [M.len, 90, -60], [M.len, 90, 100], [0, 90, 100]].reverse(), 'deep', { both: true });
+  s += K.face([[0, 70, M.headTop - 25], [M.len, 70, M.headTop - 25], [M.len, 70, M.cover - 8], [0, 70, M.cover - 8]], 'deep', { both: true });
+  for (const c of M.cx) {
+    const n = 14; for (let k = 0; k < n; k++) {
+      const a0 = k / n * Math.PI, a1 = (k + 1) / n * Math.PI, xa = c - M.bore * Math.cos(a0), xb = c - M.bore * Math.cos(a1), ya = M.bore * Math.sin(a0), yb = M.bore * Math.sin(a1);
+      const nrm = [Math.cos((a0 + a1) / 2), -Math.sin((a0 + a1) / 2), 0];
+      const fl = fillFor('lo', 0.15 + 0.85 * lam(nrm));
+      s += K.poly([[xa, ya, 100], [xb, yb, 100], [xb, yb, M.deck], [xa, ya, M.deck]], fl, `stroke="${fl}" stroke-width="0.6" vector-effect="non-scaling-stroke"`);
+    }
+    s += K.line(circ(c, 0, M.bore, 30, Math.PI, 2 * Math.PI).map(([x, y]) => [x, -y, M.deck]), ST('lo', 1));
+    // combustion chamber roof seen through the cut (pent roof, back half)
+    s += K.face([[c - 40, 0, M.gasket], [c + 40, 0, M.gasket], [c + 40, 40, M.gasket], [c - 40, 40, M.gasket]], 'deep', { both: true, stroke: false });
+    s += K.face([[c - 40, 0, 243], [c + 40, 0, 243], [c + 40, 40, M.gasket + 2], [c - 40, 40, M.gasket + 2]], 'lo', { both: true, sw: 0.8 });
+  }
+  // cam bearing towers behind the cut (between cylinders and at the ends)
+  for (const x of [8, 108, 204, 300, 400]) s += K.prism(rect(-14, 300, 14, 334), (u, v, w) => [x + w, 48 + u, v], -5, 5, 'lo');
+  return s;
+}
+function staticCutA(o = {}) {
+  const K = KA, cx = M.cx; let s = '';
+  const block = [], add = p => block.push(p);
+  // bore walls (webs between bores, front and rear walls) down to the bulkheads, bulkheads with main bearing slots
+  const webs = [[0, 17], [103, 113], [199, 209], [295, 305], [391, 408]];
+  webs.forEach(([a, b], i) => {
+    add([[a, 30], [b, 30], [b, M.deck], [a, M.deck]]);           // web and bulkhead above the main bearing
+    add([[a - (i === 0 ? 0 : 4), -60], [b + (i === 4 ? 0 : 4), -60], [b, -30], [a, -30]]);  // main bearing cap
+  });
+  // deck strip and the crankcase skirt under the rear and front walls
+  for (const p of block) s += K.prism(p, XA, 0, 90, 'mid', { cutFace: true, frontTone: o.block ? 'lit' : 'hi' });
+  // head: pieces between the chambers and plug wells; gasket strip
+  s += K.prism([[0, M.deck], [M.len, M.deck], [M.len, M.gasket], [0, M.gasket]], XA, 0, 90, o.gasket ? 'lit' : 'mid', { cutFace: true, frontTone: o.gasket ? 'lit' : 'hi' });
+  const H = [[[0, M.gasket], [cx[0] - 40, M.gasket], [cx[0] - 40, 243], [cx[0] - 10, 243], [cx[0] - 10, 275], [0, 275]]];
+  for (let i = 0; i < 3; i++) { const a = cx[i], b = cx[i + 1];
+    H.push([[a + 10, 275], [a + 10, 243], [a + 40, 243], [a + 40, M.gasket], [b - 40, M.gasket], [b - 40, 243], [b - 10, 243], [b - 10, 275]]); }
+  H.push([[cx[3] + 10, 275], [cx[3] + 10, 243], [cx[3] + 40, 243], [cx[3] + 40, M.gasket], [M.len, M.gasket], [M.len, 275]]);
+  for (const p of H) s += K.prism(p, XA, 0, 70, 'mid', { cutFace: true, frontTone: o.head ? 'lit' : 'hi' });
+  // head walls up to the cam cover, cover
+  s += K.prism([[0, 275], [12, 275], [12, M.cover], [0, M.cover]], XA, 0, 70, 'mid', { cutFace: true });
+  s += K.prism([[M.len - 12, 275], [M.len, 275], [M.len, M.cover], [M.len - 12, M.cover]], XA, 0, 70, 'mid', { cutFace: true });
+  s += K.prism([[0, M.cover - 8], [M.len, M.cover - 8], [M.len, M.cover], [0, M.cover]], XA, 0, 70, 'mid', { cutFace: true });
+  // oil pan: walls and the oil itself
+  const pan = [[6, -60], [12, -60], [20, -150], [M.len - 20, -150], [M.len - 12, -60], [M.len - 6, -60], [M.len - 14, -156], [14, -156]];
+  s += K.face([[18, 85, -60], [M.len - 18, 85, -60], [M.len - 18, 85, -150], [18, 85, -150]].reverse(), 'deep', { both: true });
+  const oilTone = o.oil ? 'lit' : 'lo';
+  s += K.prism([[16, -118], [M.len - 16, -118], [M.len - 20, -150], [20, -150]], XA, 0.5, 85, oilTone, { frontTone: oilTone });
+  s += K.prism(pan, XA, 0, 90, 'mid', { cutFace: true });
+  return s;
+}
+// moving parts behind the cut: intake camshaft and intake valves
+function backMovingA(th, o = {}) {
+  const K = KA; let s = '';
+  const cy = 48, cz = 322;
+  s += K.cyl([-28, cy, cz], [M.len - 4, cy, cz], 11, o.cams ? 'lit' : 'mid', { n: 28 });
+  M.cx.forEach((c, i) => {
+    const ph = phase(th, i), L = liftIn(ph) * VL;
+    for (const dx of [-17, 17]) {
+      // valve axis from the seat (y 16, z 236) towards the cam, tilted 22 degrees
+      const ax = norm([0, 24, 60]), seat = [c + dx, 16, 236];
+      const at = k => seat.map((v, j) => v + ax[j] * k - ax[j] * L);
+      const tone = o.valves ? 'lit' : 'mid';
+      const sp = K.coil(at(28), at(52), 10, 5, tone);
+      s += K.cyl(at(4), at(66), 3, tone, { n: 12 }) + sp.back + sp.front;
+      s += K.cyl(at(54), at(70), 14, tone, { n: 24 });           // bucket tappet
+      // cam lobe above this valve
+      const lobe = 360 * 0 + (th / 2) - OFF[i] / 2;               // lobe turns at half speed
+      const ang = (lobe + 180 - 115) * deg;
+      const prof = hull(circ(0, 0, 14, 24).concat([[Math.cos(ang) * 23, Math.sin(ang) * 23]]).concat(circ(Math.cos(ang) * 17, Math.sin(ang) * 17, 6, 12)));
+      s += K.prism(prof, (u, v, w) => [c + dx + w, cy + u, cz + v], -7, 7, o.cams ? 'lit' : 'hi');
+    }
+  });
+  return s;
+}
+function frontMovingA(th, o = {}) {
+  const K = KA; let s = '';
+  // crankshaft: main journals, webs with counterweights, pins
+  const lit = o.crank ? 'lit' : 'hi';
+  const mains = [[-46, 17], [103, 113], [199, 209], [295, 305], [391, 408]];
+  for (let i = 0; i < 4; i++) {
+    const c = M.cx[i], a = crankAng(th, i), [py, pz] = pinPos(a);
+    const prof = hull(circ(0, 0, 32, 24).concat(circ(py, pz, 28, 24)).concat(range(-55, 55, 8).map(t => { const b = (a + 180 + t) * deg; return [62 * Math.sin(b), 62 * Math.cos(b)]; })));
+    const web = x0 => K.prism(prof, (u, v, w) => [x0 + w, u, v], 0, 14, lit);
+    const mainJ = i === 0 ? [-30, c - 25] : [M.cx[i - 1] + 25, c - 25];
+    s += K.cyl([mainJ[0], 0, 0], [mainJ[1], 0, 0], 26, lit, { n: 28 });
+    s += web(c - 25);
+  }
+  return s;
+}
+// each cylinder: rear web, pin, rod, piston (drawn from the back so nearer parts land on top)
+function cylinderA(th, i, o = {}) {
+  const K = KA; let s = '';
+  const c = M.cx[i], a = crankAng(th, i), [py, pz] = pinPos(a), zp = pistonZ(a), crown = zp + M.ch;
+  const ph = phase(th, i), lit = o.crank ? 'lit' : 'hi', rl = o.rods ? 'lit' : 'hi', pl = (o.pistons || (o.power && ph < 180) || (o.pair && (i === 0 || i === 3))) ? 'lit' : 'hi';
+  const prof = hull(circ(0, 0, 32, 24).concat(circ(py, pz, 28, 24)).concat(range(-55, 55, 8).map(t => { const b = (a + 180 + t) * deg; return [62 * Math.sin(b), 62 * Math.cos(b)]; })));
+  s += K.prism(prof, (u, v, w) => [c + 11 + w, u, v], 0, 14, lit);
+  s += K.cyl([c - 11, py, pz], [c + 11, py, pz], 24, lit, { n: 24 });
+  // rod: big end round the pin, small end round the wrist pin, as a plate 20 thick
+  const rp = hull(circ(py, pz, 31, 28).concat(circ(0, zp, 16, 20)));
+  s += K.prism(rp, (u, v, w) => [c + w, u, v], -10, 10, rl);
+  s += KA.cyl([c - 11, py, pz], [c - 10.5, py, pz], 13, rl, { n: 20 });
+  // piston with ring grooves
+  s += K.cyl([c, 0, crown - 56], [c, 0, crown], 42.4, pl, { n: 44 });
+  for (const dz of [-7, -12, -17]) s += K.line(circ(c, 0, 42.4, 22, 0.15 * Math.PI, 1.0 * Math.PI).map(([x, y]) => [x, -y, crown + dz]), ST(pl, 1, 0.7));
+  return s;
+}
+function plugsA(th, o = {}) {
+  const K = KA; let s = '';
+  M.cx.forEach((c, i) => {
+    const t = o.plugs ? 'lit' : 'hi';
+    s += K.cyl([c, 0, 240], [c, 0, 258], 6, t, { n: 16 }) + K.cyl([c, 0, 258], [c, 0, 272], 10, t, { n: 6 }) + K.cyl([c, 0, 272], [c, 0, 300], 6, 'hi', { n: 16 }) + K.cyl([c, 0, 300], [c, 0, 330], 9, 'mid', { n: 20 });
+  });
+  return s;
+}
+// timing belt and pulleys at the front (plane x = -38), flywheel at the back
+function frontEndA(th, o = {}) {
+  const K = KA; let s = '';
+  const X = -38, P = [[0, 0, 26], [-62, 150, 17], [48, 322, 52], [-48, 322, 52], [76, 120, 14]];
+  const tb = o.belt ? 'lit' : 'mid';
+  // belt as the hull round the pulleys, with teeth ticks that travel with the crank
+  const hp = hull(P.flatMap(([y, z, r]) => circ(y, z, r + 4, 60)));
+  const toW = ([y, z]) => [X, y, z];
+  s += K.prism(hp, (u, v, w) => [X + w, u, v], -12, 12, tb);
+  // hide the inside of the belt loop with the timing cover's back face
+  const inner = hull(P.flatMap(([y, z, r]) => circ(y, z, r, 60)));
+  s += K.face(inner.map(([y, z]) => [X - 12, y, z]), 'deep', { both: true });
+  let per = 0; const segs = []; for (let k = 0; k < hp.length; k++) { const a = hp[k], b = hp[(k + 1) % hp.length]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); segs.push([a, b, per, L]); per += L; }
+  const step = 9.5, shift = ((th * deg * 26) % step + step) % step;
+  let teeth = '';
+  for (let d = shift; d < per; d += step) { const sg = segs.find(g => d >= g[2] && d < g[2] + g[3]); if (!sg) continue; const t = (d - sg[2]) / sg[3]; const p = [sg[0][0] + (sg[1][0] - sg[0][0]) * t, sg[0][1] + (sg[1][1] - sg[0][1]) * t]; teeth += K.line([toW(p).map((v, j) => j === 0 ? X - 12 : v), toW(p).map((v, j) => j === 0 ? X + 4 : v)], ST(tb, 0.8, 0.6)); }
+  s += teeth;
+  P.forEach(([y, z, r], k) => {
+    const rot = k === 0 ? th : k >= 2 && k <= 3 ? th / 2 : th * 26 / r;
+    const t = (k >= 2 && k <= 3 && o.cams) ? 'lit' : (k === 0 && o.crank) ? 'lit' : 'hi';
+    s += K.cyl([X - 14, y, z], [X + 10, y, z], r, t, { n: 36 });
+    // spokes on the visible face turn with the pulley
+    for (let j = 0; j < (k >= 2 && k <= 3 ? 5 : 3); j++) { const b = (rot + j * 360 / (k >= 2 && k <= 3 ? 5 : 3)) * deg; s += K.line([[X - 14.2, y, z], [X - 14.2, y + r * 0.8 * Math.sin(b), z + r * 0.8 * Math.cos(b)]], ST(t, 1.4, 0.8)); }
+    s += K.cyl([X - 16, y, z], [X - 14, y, z], r * 0.25, t, { n: 16 });
+  });
+  return s;
+}
+function flywheelA(th, o = {}) {
+  const K = KA, t = o.flywheel ? 'lit' : 'hi', X0 = M.len + 4, X1 = M.len + 26; let s = '';
+  s += K.cyl([X0, 0, 0], [X1, 0, 0], 140, t, { n: 72 });
+  s += K.line(circ(0, 0, 132, 72).map(([y, z]) => [X0 - 0.2, y, z]), ST(t, 0.9, 0.5));
+  for (let j = 0; j < 6; j++) { const b = (th + j * 60) * deg; s += K.line(circ(70 * Math.sin(b), 70 * Math.cos(b), 9, 16).map(([y, z]) => [X0 - 0.3, y, z]), ST(t, 1, 0.8)); }
+  return s;
+}
+// gas inside each bore (back wall tint) and the spark
+function gasA(th, o = {}) {
+  const K = KA; let s = '';
+  M.cx.forEach((c, i) => {
+    const ph = phase(th, i), crown = pistonZ(crankAng(th, i)) + M.ch, g = gasState(ph);
+    if (g.a <= 0.01) return;
+    const q = [[c - 42, 0, crown], [c + 42, 0, crown], [c + 42, 0, M.deck], [c - 42, 0, M.deck]].map(p => [p[0], 30, p[2]]);
+    s += K.poly(q, g.col, `fill-opacity="${f(g.a)}"`);
+    if (g.flame > 0.02) { const p = K.P([c, 0, M.deck - 4]), r = 20 + 60 * g.flame; s += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(r)}" fill="url(#flameG)" opacity="${f(Math.min(1, g.flame * 1.6))}"/>`; }
+    if (g.spark > 0) { const p = K.P([c, 0, 238]); s += spark(p, g.spark); }
+  });
+  return s;
+}
+function spark(p, a) {
+  let s = ''; for (let k = 0; k < 8; k++) { const b = k * Math.PI / 4 + 0.3, r = k % 2 ? 9 : 16; s += `<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(p[0] + r * Math.cos(b))}" y2="${f(p[1] + r * Math.sin(b))}" stroke="#fff3d6" stroke-width="2.2" stroke-opacity="${f(a)}" vector-effect="non-scaling-stroke"/>`; }
+  return s + `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="4" fill="#fff3d6" opacity="${f(a)}"/>`;
+}
+// colour of the charge through the cycle
+function gasState(ph) {
+  const blue = '#a7d4e4', orange = '#f3a257', grey = '#8c96a8';
+  const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  if (ph >= 360 && ph < 540) return { col: blue, a: 0.10 + 0.08 * sm((ph - 360) / 120), flame: 0, spark: 0 };
+  if (ph >= 540 && ph < 700) return { col: blue, a: 0.18 + 0.17 * sm((ph - 540) / 160), flame: 0, spark: 0 };
+  if (ph >= 700) { const k = (ph - 700) / 20; return { col: mix(blue, orange, k), a: 0.35, flame: 0.6 * k, spark: ph < 712 ? 1 : 0 }; }
+  if (ph < 180) { const k = ph / 180; return { col: mix(orange, grey, sm(k * 1.2)), a: 0.45 - 0.2 * k, flame: Math.max(0, 0.9 - 1.6 * k), spark: 0 }; }
+  return { col: grey, a: 0.22 - 0.12 * sm((ph - 180) / 180), flame: 0, spark: 0 };
+}
+
+let cacheA = {}, cacheB = {};
+function viewA(th, o = {}) {
+  const key = JSON.stringify([!!o.gasket, !!o.oil, !!o.block, !!o.head]);
+  if (!cacheA.back) cacheA.back = staticBackA();
+  if (!cacheA[key]) cacheA[key] = staticCutA(o);
+  let s = flywheelA(th, o) + cacheA.back + backMovingA(th, o) + gasA(th, o) + cacheA[key];
+  s += frontMovingA(th, o);
+  for (let i = 3; i >= 0; i--) s += cylinderA(th, i, o);
+  s += plugsA(th, o) + frontEndA(th, o);
+  if (o.oil) s += oilFlowA(th, o.oil);
+  return s;
+}
+// oil: pickup in the sump, pump at the front, gallery along the back, feeds to each main bearing
+const OILPATH = [[200, 30, -140], [200, 30, -100], [40, 30, -100], [40, 30, -40], [40, 60, 60], [400, 60, 60]];
+function oilFlowA(th, a) {
+  const K = KA; let s = K.line(OILPATH, ST('lit', 2.4, 0.9 * a));
+  for (const x of [8, 108, 204, 300, 400]) s += K.line([[x, 60, 60], [x, 20, 30]], ST('lit', 2, 0.9 * a));
+  // moving dashes along the path
+  return s + `<polyline points="${K.pts(OILPATH)}" fill="none" stroke="#fff3d6" stroke-width="3" stroke-dasharray="4 18" stroke-dashoffset="${f(-th * 0.3)}" stroke-opacity="${f(a)}" vector-effect="non-scaling-stroke"/>`;
+}
+
+// ---- view B: a slice across cylinder 1 ------------------------------------------------------------
+// The slice is SL thick, cut at x = X1. Cut faces are hatched; the hollows (bore, crankcase, chamber,
+// ports, jackets, guides, valley) are painted over them as dark openings, and the parts behind the
+// plane are clipped to those openings. The valves are drawn in the plane, as in a textbook section.
+const X1 = 60, SL = 64;
+const YZ = (u, v, w) => [X1 + w, u, v];
+const VAX = { in: norm([24, 60]), ex: norm([-24, 60]) };
+const SEAT = { in: [17, 236], ex: [-17, 236] };
+const ROOF = [[43, 221], [42, 226], [0, 243], [-42, 226], [-43, 221]];
+const mirror = p => p.map(([y, z]) => [-y, z]).reverse();
+const tubeOf = (pth, w) => { // a 2D band round a polyline
+  const L = [], R = [];
+  for (let i = 0; i < pth.length; i++) { const a = pth[Math.max(0, i - 1)], b = pth[Math.min(pth.length - 1, i + 1)]; const t = norm([b[0] - a[0], b[1] - a[1], 0]); const n = [-t[1], t[0]]; L.push([pth[i][0] + n[0] * w, pth[i][1] + n[1] * w]); R.push([pth[i][0] - n[0] * w, pth[i][1] - n[1] * w]); }
+  return L.concat(R.reverse());
+};
+const PORT_IN = [[16, 238], [30, 252], [52, 264], [78, 270], [104, 272], [150, 282], [180, 312], [196, 352]];
+const PORT_EX = [[-16, 238], [-30, 252], [-52, 262], [-78, 266], [-104, 266], [-150, 262], [-182, 236], [-196, 196]];
+const vAt = (kind, k) => [SEAT[kind][0] + VAX[kind][0] * k, SEAT[kind][1] + VAX[kind][1] * k];
+const vOff = (kind, p, d) => { const a = VAX[kind]; return [p[0] + a[1] * d, p[1] - a[0] * d]; };
+const along = (kind, k0, k1, hw) => [vOff(kind, vAt(kind, k0), hw), vOff(kind, vAt(kind, k1), hw), vOff(kind, vAt(kind, k1), -hw), vOff(kind, vAt(kind, k0), -hw)];
+const HOLES = {
+  crank: [[-86, 100], [86, 100], [96, -60], [-96, -60]],
+  bore: [[-43, 100], [43, 100], [43, 221], [-43, 221]],
+  chamber: [[43, 221], ...ROOF.slice(1, -1), [-43, 221]],
+  portIn: tubeOf(PORT_IN.slice(0, 5), 13), portEx: tubeOf(PORT_EX.slice(0, 5), 13),
+  guideIn: along('in', 10, 50, 4), guideEx: along('ex', 10, 50, 4),
+  pocketIn: along('in', 44, 64, 15), pocketEx: along('ex', 44, 64, 15),
+  well: [[-9, 241], [9, 241], [9, 300], [-9, 300]],
+  valley: [[-92, 300], [92, 300], [92, 360], [-92, 360]],
+  jL: [[48, 112], [60, 112], [60, 208], [48, 208]], jR: [[-60, 112], [-48, 112], [-48, 208], [-60, 208]],
+  hjL: [[16, 262], [26, 258], [30, 290], [16, 292]], hjR: [[-30, 290], [-26, 258], [-16, 262], [-16, 292]],
+  hjL2: [[70, 282], [96, 284], [96, 294], [70, 294]], hjR2: [[-96, 280], [-70, 280], [-70, 294], [-96, 294]],
+  pan: [[-96, -60], [96, -60], [88, -150], [-88, -150]],
+  runIn: tubeOf(PORT_IN.slice(4), 13), runEx: tubeOf(PORT_EX.slice(4), 13),
+};
+function castB(o = {}) {
+  const K = KB; let s = '';
+  // back face of the slice openings: the far side of the hollows
+  const blk = [[-100, 219], [100, 219], [100, 100], [112, -60], [-112, -60], [-100, 100]];
+  s += K.prism(blk, YZ, 0, SL, 'mid', { cutFace: true });
+  s += K.prism([[-100, 219], [100, 219], [100, 221], [-100, 221]], YZ, 0, SL, o.gasket ? 'lit' : 'mid', { cutFace: true, frontTone: o.gasket ? 'lit' : 'hi' });
+  s += K.prism([[-100, 221], [100, 221], [100, 360], [-100, 360]], YZ, 0, SL, 'mid', { cutFace: true });
+  s += K.prism([[-100, 360], [100, 360], [100, 368], [-100, 368]], YZ, 0, SL, 'mid', { cutFace: true });
+  s += K.prism([[-112, -60], [112, -60], [100, -158], [-100, -158]], YZ, 0, SL, 'mid', { cutFace: true });
+  // manifolds: intake runner up to the plenum, exhaust down to the pipe
+  s += K.prism(tubeOf(PORT_IN.slice(4), 19), YZ, 0, SL, o.intake ? 'lit' : 'mid', { cutFace: true, frontTone: o.intake ? 'lit' : 'hi' });
+  s += K.prism(tubeOf(PORT_EX.slice(4), 19), YZ, 0, SL, o.exhaust ? 'lit' : 'mid', { cutFace: true, frontTone: o.exhaust ? 'lit' : 'hi' });
+  s += K.prism([[166, 352], [228, 352], [228, 400], [166, 400]], YZ, 0, SL, o.intake ? 'lit' : 'mid', { cutFace: true, frontTone: o.intake ? 'lit' : 'hi' });
+  return s;
+}
+const holeFill = '#12306a';
+function holesB(o = {}) {
+  const K = KB, P2 = p => p.map(([y, z]) => [X1 - 0.1, y, z]); let s = '';
+  for (const [k, h] of Object.entries(HOLES)) {
+    let fill = holeFill;
+    if ((k[0] === 'j' || k.startsWith('hj')) && o.coolant) fill = mix(PAL.ground, PAL.dim, 0.2 + 0.3 * o.coolant);
+    s += K.poly(P2(h), fill, ST('hi', 1.3));
+  }
+  // oil in the pan
+  s += K.poly(P2([[-92, -112], [92, -112], [88, -150], [-88, -150]]), o.oil ? mix(PAL.ground, PAL.lit, 0.35) : mix(PAL.ground, PAL.dim, 0.12), ST(o.oil ? 'lit' : 'lo', 1));
+  return s;
+}
+function clipB() { const K = KB; const pp = h => h.map(([y, z]) => { const q = K.P([X1, y, z]); return f(q[0]) + ',' + f(q[1]); }).join(' ');
+  return `<clipPath id="clipB"><polygon points="${pp(HOLES.crank)}"/><polygon points="${pp(HOLES.bore)}"/><polygon points="${pp(HOLES.chamber)}"/></clipPath>`; }
+function behindB(th, o = {}) {
+  const K = KB; let s = '';
+  const a = crankAng(th, 0), [py, pz] = pinPos(a), crown = pistonZ(a) + M.ch;
+  const lit = o.crank ? 'lit' : 'hi', pl = o.pistons ? 'lit' : 'hi';
+  // far face of the slice inside the crankcase: the next bulkhead, with the main bearing
+  s += K.face([[X1 + 43, -100, -60], [X1 + 43, 100, -60], [X1 + 43, 100, 100], [X1 + 43, -100, 100]], 'deep', { both: true });
+  s += K.cyl([X1 + 25, 0, 0], [X1 + 44, 0, 0], 26, lit, { n: 28 });
+  const prof = hull(circ(0, 0, 32, 24).concat(circ(py, pz, 28, 24)).concat(range(-55, 55, 8).map(t => { const b = (a + 180 + t) * deg; return [62 * Math.sin(b), 62 * Math.cos(b)]; })));
+  s += K.prism(prof, YZ, 11, 25, lit);
+  s += K.cyl([X1, py, pz], [X1 + 11, py, pz], 24, lit, { n: 24 });
+  // bore back wall (concave) above the piston, piston crown back half
+  const n = 12;
+  for (let k = 0; k < n; k++) {
+    const a0 = k / n * Math.PI, a1 = (k + 1) / n * Math.PI;
+    const ya = 43 * Math.cos(a0), yb = 43 * Math.cos(a1), xa = 43 * Math.sin(a0), xb = 43 * Math.sin(a1);
+    const nrm = [-Math.sin((a0 + a1) / 2), -Math.cos((a0 + a1) / 2), 0], fl = fillFor('lo', 0.15 + 0.85 * lam(nrm));
+    s += K.poly([[X1 + xa, ya, crown], [X1 + xb, yb, crown], [X1 + xb, yb, 221], [X1 + xa, ya, 221]], fl, `stroke="${fl}" stroke-width="0.6" vector-effect="non-scaling-stroke"`);
+  }
+  s += K.poly(circ(0, 0, 42.4, 24, -Math.PI / 2, Math.PI / 2).map(([x, y]) => [X1 + x, y, crown]), fillFor(pl, 0.9), ST(pl, 1.2));
+  return `<g clip-path="url(#clipB)">${s}</g>`;
+}
+function inPlaneB(th, o = {}) {
+  const K = KB; let s = '';
+  const ph = o.camPh != null ? o.camPh : phase(th, 0), a = crankAng(th, 0), [py, pz] = pinPos(a), zp = pistonZ(a), crown = zp + M.ch;
+  const rl = o.rods ? 'lit' : 'hi', pl = o.pistons ? 'lit' : 'hi', lit = o.crank ? 'lit' : 'hi';
+  const P2 = p => p.map(([y, z]) => [X1 - 0.3, y, z]);
+  const cutP = (p, t) => K.poly(P2(p), PAL.ground) + K.poly(P2(p), 'url(#hatch)') + K.poly(P2(p), 'none', ST(t, 1.6));
+  const solid = (p, t, l = 0.8) => K.poly(P2(p), fillFor(t, l), ST(t, 1.4));
+  // rod, crank pin, wrist pin
+  s += cutP(hull(circ(py, pz, 31, 28).concat(circ(0, zp, 16, 20))), rl);
+  s += cutP(circ(py, pz, 22, 24), lit);
+  // piston: crown, ring lands, skirts, pin boss
+  s += cutP([[-42.4, crown], [42.4, crown], [42.4, crown - 56], [37, crown - 56], [37, crown - 15], [-37, crown - 15], [-37, crown - 56], [-42.4, crown - 56]], pl);
+  s += cutP([[-15, crown - 15], [15, crown - 15], [15, zp - 12], [-15, zp - 12]], pl);
+  s += cutP(circ(0, zp, 10, 16), pl);
+  for (const dz of [-5, -9.5, -14]) for (const sd of [1, -1]) s += K.line(P2([[sd * 42.6, crown + dz], [sd * 38.5, crown + dz]]), ST(pl, 1.6));
+  // valves, springs, buckets, cams
+  for (const kind of ['in', 'ex']) {
+    const L = (kind === 'in' ? liftIn(ph) : liftEx(ph)) * VL, t = o.valves ? 'lit' : 'hi';
+    const at = k => vAt(kind, k - L), off = (p, d) => vOff(kind, p, d);
+    s += solid([off(at(4), 3), off(at(70), 3), off(at(70), -3), off(at(4), -3)], t);
+    s += solid([off(at(0), 16), off(at(0), -16), off(at(2.5), -15), off(at(7), -3.2), off(at(7), 3.2), off(at(2.5), 15)], t, 0.95);
+    const zz = []; for (let k = 0; k <= 14; k++) zz.push(off(vAt(kind, 46 + (60 - L - 46) * k / 14), k % 2 ? 12 : -12));
+    s += K.line(P2(zz), ST(t, 2));
+    s += cutP([off(at(60), 15), off(at(60), -15), off(at(72), -15), off(at(72), 15)], t);
+    // the cam sits on the bucket; lobe peak points down the axis at full lift
+    const cc = vAt(kind, 72 + 14), mid = kind === 'in' ? 465 : 255;
+    const dir = Math.atan2(-VAX[kind][1], -VAX[kind][0]) + (ph - mid) / 2 * deg * (kind === 'in' ? 1 : 1);
+    const prof = hull(circ(cc[0], cc[1], 14, 28).concat(circ(cc[0] + Math.cos(dir) * 17, cc[1] + Math.sin(dir) * 17, 6, 14)).concat([[cc[0] + Math.cos(dir) * 23, cc[1] + Math.sin(dir) * 23]]));
+    s += solid(prof, o.cams ? 'lit' : 'hi', 0.85) + cutP(circ(cc[0], cc[1], 10, 20), o.cams ? 'lit' : 'hi');
+  }
+  // spark plug, coil, injector
+  const pt = o.plugs ? 'lit' : 'hi';
+  s += solid([[-4, 243], [4, 243], [4, 258], [-4, 258]], pt) + solid([[-8, 258], [8, 258], [8, 274], [-8, 274]], pt, 0.6) + solid([[-5, 274], [5, 274], [5, 318], [-5, 318]], 'hi', 0.95) + solid([[-11, 318], [11, 318], [11, 362], [-11, 362]], 'mid', 0.5);
+  s += K.line(P2([[0, 243], [0, 240]]), ST(pt, 2));
+  const it = o.injector ? 'lit' : 'hi';
+  s += solid([[120, 296], [128, 288], [100, 268], [94, 274]], it) + solid([[118, 298], [134, 314], [142, 306], [128, 290]], it, 0.5);
+  return s;
+}
+function gasB(th, o = {}) {
+  const K = KB; let s = '';
+  const ph = phase(th, 0), crown = pistonZ(crankAng(th, 0)) + M.ch, g = gasState(ph);
+  const P2 = p => p.map(([y, z]) => [X1 - 0.2, y, z]);
+  const region = [[-43, crown], [43, crown], ...ROOF];
+  s += K.poly(P2(region), g.col, `fill-opacity="${f(Math.min(0.85, g.a * 1.5))}"`);
+  const n = 46, top = 240, h = top - crown;
+  const dotCol = ph >= 180 && ph < 360 ? '#c4ccd8' : '#a7d4e4';
+  const showDots = !(ph < 40 || ph > 708);
+  if (showDots) for (let k = 0; k < n; k++) {
+    const r1 = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, r2 = Math.abs(Math.sin(k * 78.233) * 12543.2341) % 1;
+    const y = (r1 * 2 - 1) * 38, v = Math.min(1, Math.max(0, r2 + Math.sin(th * deg * 0.7 + k) * 0.05));
+    const z = crown + 4 + v * Math.max(2, h - 6 - Math.abs(y) * 0.3);
+    const p = K.P([X1 - 0.3, y, z]);
+    s += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="2.4" fill="${dotCol}" opacity="0.8"/>`;
+  }
+  const sIn = liftIn(ph), sEx = liftEx(ph);
+  const dash = (pth, col, a) => `<polyline points="${K.pts(P2(pth))}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="3 12" stroke-dashoffset="${f(-th * 0.5)}" stroke-opacity="${f(a)}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  if (sIn > 0.03) s += dash(PORT_IN.slice().reverse().concat([[10, 228]]), '#a7d4e4', Math.min(1, sIn * 2));
+  if (sEx > 0.03) s += dash([[-10, 228]].concat(PORT_EX), '#c4ccd8', Math.min(1, sEx * 2));
+  if (ph > 370 && ph < 470) { const k = Math.sin(Math.PI * (ph - 370) / 100); const p0 = K.P([X1 - 0.3, 96, 270]); for (let j = 0; j < 7; j++) { const p1 = K.P([X1 - 0.3, 52 - j * 3, 252 - j * 2.5]); s += `<line x1="${f(p0[0])}" y1="${f(p0[1])}" x2="${f(p0[0] + (p1[0] - p0[0]) * k)}" y2="${f(p0[1] + (p1[1] - p0[1]) * k)}" stroke="#fff3d6" stroke-opacity="${f(0.7 * k)}" stroke-width="1.6" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>`; } }
+  const fl = o.knock ? Math.max(g.flame, 0.5) : g.flame;
+  if (fl > 0.02) { const c = K.P([X1 - 0.3, 0, 240]); s += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(25 + 60 * fl)}" fill="url(#flameG)" opacity="${f(Math.min(1, fl * 1.5))}"/>`; }
+  if (o.knock) { const c = K.P([X1 - 0.3, -34, 226]); s += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(16 + 30 * o.knock)}" fill="url(#flameG)" opacity="${f(o.knock)}"/>` + spark(c, o.knock); }
+  if (g.spark > 0) s += spark(K.P([X1 - 0.3, 0, 241]), g.spark);
+  return s;
+}
+let cachedCast = {};
+function viewB(th, o = {}) {
+  const key = JSON.stringify([!!o.gasket, !!o.intake, !!o.exhaust, o.coolant || 0, !!o.oil]);
+  if (!cachedCast[key]) cachedCast[key] = clipB() + castB(o) + holesB(o);
+  let s = cachedCast[key] + behindB(th, o) + gasB(th, o) + inPlaneB(th, o);
+  if (o.coolant) s += coolantFlowB(th, o.coolant);
+  if (o.oil) s += oilFlowB(th, o.oil);
+  return s;
+}
+function coolantFlowB(th, a) {
+  const K = KB; let s = '';
+  const P2 = p => p.map(([y, z]) => [X1 - 0.4, y, z]);
+  for (const pth of [[[54, 116], [54, 204]], [[-54, 116], [-54, 204]], [[22, 264], [23, 288]], [[-22, 264], [-23, 288]], [[74, 288], [94, 288]], [[-74, 287], [-94, 287]]])
+    s += `<polyline points="${K.pts(P2(pth))}" fill="none" stroke="#e8f6fb" stroke-width="3.5" stroke-dasharray="4 9" stroke-dashoffset="${f(-th * 0.2)}" stroke-opacity="${f(a)}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  return s;
+}
+function oilFlowB(th, a) {
+  const K = KB, P2 = p => p.map(([y, z]) => [X1 - 0.4, y, z]);
+  const pth = [[0, -140], [0, -96], [70, -96], [70, -20], [30, -6]];
+  return `<polyline points="${K.pts(P2(pth))}" fill="none" stroke="#f3a257" stroke-width="4" stroke-opacity="${f(0.8 * a)}" vector-effect="non-scaling-stroke"/>` +
+    `<polyline points="${K.pts(P2(pth))}" fill="none" stroke="#fff3d6" stroke-width="4" stroke-dasharray="4 16" stroke-dashoffset="${f(-th * 0.3)}" stroke-opacity="${f(a)}" vector-effect="non-scaling-stroke"/>`;
+}
+
+const api = { PAL, M, CAM, KA, KB, viewA, viewB, phase, strokeOf, liftIn, liftEx, pistonZ, crankAng, X1 };
+if (typeof module !== 'undefined') module.exports = api; else root.Engine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
