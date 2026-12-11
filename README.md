@@ -8,12 +8,14 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 - `voice/voices/anatomy-male-a.wav` and `.txt`: the channel's narrator ("Energetic", chosen 11 Dec 2026). It was designed once with Qwen3-TTS VoiceDesign, and every line is cloned from this clip with `Qwen/Qwen3-TTS-12Hz-1.7B-Base`, so the voice never drifts. The `.txt` must match the clip word for word.
 - `voice/samples/`: the 14 candidate voices and `zipper-test-energetic.mp3`, a test of the chosen voice on new lines (sped up 1.08× and mastered to −15 LUFS).
 - `voice/`: the scripts that made them. `master.py` is copied from Atlas of Power. Run with `uv run python <script>` from `voice/`, with `HF_HUB_DISABLE_XET=1` set.
-- `scripts/`: narration drafts.
+- `scripts/`: narration drafts. `jet-engine.md` is the first finished Short.
+- `voice/narrate.py` reads a script line by line in the channel voice (no speed-up) and writes `narration.wav` plus line timings; `voice/words.py` uses faster-whisper to time every word for captions.
+- `videos/jet-engine/`: the first Short, a CFM56-class turbofan in half-section (55.9 s, 1080×1920, 30 fps). `engine.js` is the figure (profiles, blade rows, rotors, airflow, flame), `story.js` says what each narration line shows (camera, lit parts, callouts), and `render.js` draws every frame in headless Chromium and joins them with the narration through ffmpeg (`node render.js`, or `--stills 5,20` for test frames). `qa.py` flags frames that jump and compares repeat renders.
 
 ## Open questions
 
-- The cloned voice reads at about 223 words a minute with the 1.08× speed-up; Shorts usually sit around 180–200. Drop the speed-up if it sounds rushed.
-- The video pipeline (anatomy figure → vertical 9:16 video with narration and captions, likely Remotion as in Atlas of Power) is not built yet.
+- The jet engine narration has no speed-up and reads at about 170 words a minute. The zipper test used 1.08× (about 223 wpm).
+- The video pipeline is plain Chromium + ffmpeg rather than Remotion; each new Short needs its own figure module and `story.js`.
 
 ## Branding (blueprint style)
 

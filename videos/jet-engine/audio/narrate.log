@@ -1,0 +1,44 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1583.80it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+00  1.84s This is a jet engine.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+01  3.92s It works in four steps: suck, squeeze, bang, blow.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+02  0.80s Suck.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+03  4.16s The big fan at the front pulls in air, and most of it never goes inside the engine.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+04  6.64s It flows around the core and out the back, and on an airliner that bypass air makes about 80 percent of the thrust.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+05  0.80s Squeeze.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+06  6.32s The rest goes into the compressor, rows of small spinning blades that crush it to about 30 times normal pressure.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+07  0.72s Bang.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+08  2.72s Fuel sprays into that air and burns nonstop.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+09  8.16s The gas comes out hotter than the melting point of the first turbine blades, so cool air blows out of tiny holes in each blade to keep it alive.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+10  0.72s Blow.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+11  6.08s On its way out, the hot gas spins the turbine, and shafts carry that spin forward to the fan and compressor.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+12  2.24s Then it leaves through the nozzle.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+13  3.68s The fire keeps the fan turning, and the fan keeps feeding the fire.
+{'before_lufs': -21.71, 'target_lufs': -15.0} total 54.7
