@@ -1,0 +1,19 @@
+# Car engine, long-form YouTube video (16:9, 1920x1080)
+
+Progress note, so work can resume in a new session. Tick items as they finish and commit.
+
+Truth model: inline-4 gasoline, 2.0 L class, bore 86 mm, stroke 86 mm, rod 145 mm, CR 10:1,
+DOHC 16 valves, firing order 1-3-4-2, cams at half crank speed, toothed belt at the front, flywheel at the back.
+
+Steps
+- [x] Script: scripts/car-engine.md (chapters CH0-CH8, ~1170 words, ~7.5 min)
+- [ ] Narration: voice/narrate.py -> videos/car-engine/audio (line-NN.wav, narration.wav, timing.json). Re-running reuses finished lines.
+- [ ] Word timings: voice/words.py audio/narration.wav audio/timing.json audio/words.json
+- [ ] Figure: videos/car-engine/engine.js (half-section inline-4, iso, blueprint palette)
+- [ ] Scenes: videos/car-engine/story.js (beats per line: camera, crank speed, lit parts, labels, panels)
+- [ ] Renderer: videos/car-engine/render.js (1920x1080, captions, chapter stamp, RPM readout)
+- [ ] Stills checked for every chapter
+- [ ] Full render x3 + qa.py, transitions and text checked
+- [ ] Commit mp4, send to user with what it lacks
+
+Resume: run `git pull`, read this file, carry on from the first unticked step.
