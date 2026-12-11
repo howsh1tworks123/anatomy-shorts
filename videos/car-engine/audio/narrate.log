@@ -1,0 +1,94 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2175.47it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+00  4.80s Right now, under millions of car hoods, fuel is exploding about a hundred times a second.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+01  5.84s Each explosion is a tiny, perfectly timed puff of fire that shoves a piece of metal down a tube.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+02  2.08s Do that fast enough, and you've got a car.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+03  7.28s In the next few minutes we'll take one apart: how it breathes, how it fires, how it keeps from melting, and what happens when it breaks.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+04  4.80s This is a four-cylinder gasoline engine, the kind you'd find in a normal family car.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+05  2.72s We've cut it in half so you can see inside.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+06  3.04s The heavy block in the middle is cast from iron or aluminum.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+07  1.76s Four round holes run through it.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+08  3.68s Those are the cylinders, and each one is about as wide as a coffee mug.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+09  4.56s Inside each cylinder sits a piston, a metal plug that slides up and down.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+10  3.52s A connecting rod joins each piston to the crankshaft down here.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+11  3.28s The crankshaft has offset arms, like the pedals on a bike.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+12  3.04s When a piston pushes its rod down, the crank turns.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+13  2.80s That's how up and down becomes round and round.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+14  1.92s On top sits the cylinder head.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+15  4.00s It holds the valves, little doors that let air in and exhaust out.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+16  4.80s Two camshafts push the valves open, and a belt from the crankshaft keeps them in time.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+17  3.04s And in the middle of each cylinder there's a spark plug.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+18  3.36s Every cylinder does the same four things, over and over.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+19  2.72s Suck, squeeze, bang, blow.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+20  0.72s Suck.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+21  3.04s The intake valve opens and the piston slides down.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+22  7.60s That pulls in air, and an injector sprays in a fine mist of fuel, about one gram of fuel for every fifteen grams of air.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+23  1.12s Squeeze.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+24  3.12s Both valves close and the piston comes back up.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+25  4.56s It squashes the mix into about a tenth of the space, and squeezed air gets hot.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+26  0.64s Bang.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+27  3.76s Just before the piston reaches the top, the spark plug fires.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+28  3.68s The flame sweeps across the chamber in a few thousandths of a second.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+29  5.76s The gas gets hotter than two thousand degrees, and the pressure shoves the piston down with about four tonnes of force.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+30  2.32s This is the only stroke that makes power.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+31  0.64s Blow.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+32  5.60s The exhaust valve opens, and the piston rises again and pushes the burnt gas out into the exhaust pipe.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+33  1.92s Then the whole thing starts over.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+34  3.04s Those four strokes take two full turns of the crankshaft.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+35  3.68s At highway speed, each cylinder fires about twenty times a second.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+36  5.68s A German engineer named Nikolaus Otto built the first working four-stroke engine in 1876.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+37  3.60s Almost every gasoline car since then runs on his idea.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+38  3.52s One cylinder only pushes during one stroke out of four.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
