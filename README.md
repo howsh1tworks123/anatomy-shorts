@@ -10,6 +10,7 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 - `voice/`: the scripts that made them. `master.py` is copied from Atlas of Power. Run with `uv run python <script>` from `voice/`, with `HF_HUB_DISABLE_XET=1` set.
 - `scripts/`: narration drafts. `jet-engine.md` is the first finished Short.
 - `voice/narrate.py` reads a script line by line in the channel voice (no speed-up) and writes `narration.wav` plus line timings; `voice/words.py` uses faster-whisper to time every word for captions.
+- `publish/`: uploads a finished Short to YouTube on command (`publish/README.md` has the one-time Google setup and the per-upload token steps).
 - `videos/jet-engine/`: the first Short, a CFM56-class turbofan in half-section (55.9 s, 1080×1920, 30 fps). `engine.js` is the figure (profiles, blade rows, rotors, airflow, flame), `story.js` says what each narration line shows (camera, lit parts, callouts), and `render.js` draws every frame in headless Chromium and joins them with the narration through ffmpeg (`node render.js`, or `--stills 5,20` for test frames). `qa.py` flags frames that jump and compares repeat renders.
 
 ## Open questions
