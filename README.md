@@ -17,8 +17,8 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 
 ## Branding (blueprint style)
 
-`branding/`: channel art for **How Sh\*t Works** in a blueprint schematic style, which the videos should share. Palette from Wada's book: ground Deep Lyons Blue `#1c4286`, lines Sulpher Yellow `#f5ecc2`, grid and dimension lines Pale King's Blue `#a7d4e4`, accent Golden Yellow `#f3a257` for the one part a drawing explains (combinations #126, #151, #167, #179). Type is Barlow Condensed. Drawings are isometric line art with a light wash, centre lines, callouts and a title block (`blueprint.js`).
+`branding/`: channel art for **How Sh\*t Works** in a blueprint schematic style, which the videos should share. Palette from Wada's book: ground Deep Lyons Blue `#1c4286`, lines Sulpher Yellow `#f5ecc2`, grid and dimension lines Pale King's Blue `#a7d4e4`, accent Golden Yellow `#f3a257` for the one part a drawing explains (combinations #126, #151, #167, #179). Type is Barlow Condensed. Drawings are isometric line art with a light wash, centre lines, callouts and a title block (`blueprint.js`). The channel's figure is a cog: a 24-tooth spur gear driving a 12-tooth pinion with a hand crank (module 4, ratio 2:1), built in the anatomy style (`cog/`: `model.js` for the gear numbers, `iso.js` for the iso kit, `figure.js` for the parts).
 
-- `banner.png`: 2560×1440, the name inside YouTube's 1546×423 safe area (`banner-mobile-crop.png` shows what phones see).
-- `profile-cog.png`, `profile-toilet.png`: two profile options, 800×800 (`preview-small.png` shows them at YouTube's sizes).
+- `banner.png`: 2560×1440, with the name inside YouTube's 1546×423 safe area, a plan view of the gears on the left and an iso detail on the right (`banner-mobile-crop.png` shows what phones see).
+- `profile-cog.png`: 800×800, the iso cog figure (`preview-small.png` shows it at YouTube's sizes).
 - Rebuild with `node build.js && node render.js` from `branding/`.
