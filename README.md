@@ -13,6 +13,12 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 - `publish/`: uploads a finished Short to YouTube on command (`publish/README.md` has the one-time Google setup and the per-upload token steps).
 - `videos/jet-engine/`: the first Short, a CFM56-class turbofan in half-section (55.9 s, 1080×1920, 30 fps). `engine.js` is the figure (profiles, blade rows, rotors, airflow, flame), `story.js` says what each narration line shows (camera, lit parts, callouts), and `render.js` draws every frame in headless Chromium and joins them with the narration through ffmpeg (`node render.js`, or `--stills 5,20` for test frames). `qa.py` flags frames that jump and compares repeat renders.
 
+## Platform rules
+
+- **TikTok versions must run longer than 1 minute** (aim for 61-75 s). TikTok's Creator Rewards Program only pays for videos over 1 minute. Write the TikTok cut a little longer than the YouTube Short, for example one extra fact or a slower ending, and check the final duration before sending.
+- YouTube Shorts stay under 60 s, so they count as Shorts.
+- Uploads happen only on command; the user uploads by hand for now.
+
 ## Open questions
 
 - The jet engine narration has no speed-up and reads at about 170 words a minute. The zipper test used 1.08× (about 223 wpm).
