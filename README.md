@@ -15,6 +15,10 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 - The cloned voice reads at about 223 words a minute with the 1.08× speed-up; Shorts usually sit around 180–200. Drop the speed-up if it sounds rushed.
 - The video pipeline (anatomy figure → vertical 9:16 video with narration and captions, likely Remotion as in Atlas of Power) is not built yet.
 
-## Branding
+## Branding (blueprint style)
 
-`branding/`: channel art for **How Sh\*t Works**. Palette is Wada combination #190 (Ivory Buff `#ebd3a2`, English Red `#d96629`, Black `#111314`); type is Barlow Condensed. `banner.png` is 2560×1440 with the name inside YouTube's 1546×423 safe area (`banner-mobile-crop.png` shows what phones see). Two profile options: `profile-cog.png` and `profile-toilet.png` (800×800; `preview-small.png` shows them at YouTube's sizes). Rebuild with `node build.js && node render.js` from `branding/`.
+`branding/`: channel art for **How Sh\*t Works** in a blueprint schematic style, which the videos should share. Palette from Wada's book: ground Deep Lyons Blue `#1c4286`, lines Sulpher Yellow `#f5ecc2`, grid and dimension lines Pale King's Blue `#a7d4e4`, accent Golden Yellow `#f3a257` for the one part a drawing explains (combinations #126, #151, #167, #179). Type is Barlow Condensed. Drawings are isometric line art with a light wash, centre lines, callouts and a title block (`blueprint.js`).
+
+- `banner.png`: 2560×1440, the name inside YouTube's 1546×423 safe area (`banner-mobile-crop.png` shows what phones see).
+- `profile-cog.png`, `profile-toilet.png`: two profile options, 800×800 (`preview-small.png` shows them at YouTube's sizes).
+- Rebuild with `node build.js && node render.js` from `branding/`.
