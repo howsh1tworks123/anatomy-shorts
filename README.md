@@ -14,3 +14,7 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 
 - The cloned voice reads at about 223 words a minute with the 1.08× speed-up; Shorts usually sit around 180–200. Drop the speed-up if it sounds rushed.
 - The video pipeline (anatomy figure → vertical 9:16 video with narration and captions, likely Remotion as in Atlas of Power) is not built yet.
+
+## Branding
+
+`branding/`: channel art for **How Sh\*t Works**. Palette is Wada combination #190 (Ivory Buff `#ebd3a2`, English Red `#d96629`, Black `#111314`); type is Barlow Condensed. `banner.png` is 2560×1440 with the name inside YouTube's 1546×423 safe area (`banner-mobile-crop.png` shows what phones see). Two profile options: `profile-cog.png` and `profile-toilet.png` (800×800; `preview-small.png` shows them at YouTube's sizes). Rebuild with `node build.js && node render.js` from `branding/`.
