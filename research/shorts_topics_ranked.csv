@@ -1,0 +1,74 @@
+Rank,Object,Category,Total (/15),Demand (1-5),Draws well (1-5),Fits a Short (1-5),YouTube autocomplete score,Google Trends YouTube interest (toilet=100),Trends term ambiguous?,Hook
+1,Toilet,Household,14.4,4.4,5,5,9.7,100.0,,The siphon is why one push empties the whole bowl.
+2,Jet engine,Vehicles,14.2,4.2,5,5,16.3,18.5,,It's just a fan that sets its own air on fire.
+3,Car engine (4-stroke),Vehicles,14.0,5.0,5,4,108.5,46.0,yes,"Suck, squeeze, bang, blow, up to 50 times a second in every cylinder."
+4,Clutch,Vehicles,14.0,4.0,5,5,11.5,82.9,yes,"Two plates, a spring, and your left foot."
+5,Glock pistol,Firearms (monetisation risk),13.9,4.9,5,4,28.5,37.6,,A striker instead of a hammer.
+6,Record player,Household,13.6,3.6,5,5,13.3,4.5,,A needle reads sound carved in a groove.
+7,Zipper,Household,13.5,3.5,5,5,11.5,5.3,,Angled channels inside the slider force the teeth to hook together.
+8,Generator,Electronics,13.5,4.5,5,4,14.6,83.3,yes,A motor running backwards.
+9,Electric motor,Electronics,13.4,4.4,5,4,23.4,19.4,,"Magnets push, the commutator flips, and it keeps spinning."
+10,Turbocharger,Vehicles,13.1,3.1,5,5,9.9,1.1,,The engine's own exhaust spins a fan that force-feeds it air.
+11,Iron lung,Medical,13.1,3.1,5,5,9.0,2.7,,Breathing for you by changing the air pressure around your body.
+12,Pin-tumbler lock,Household,13.0,3.0,5,5,7.0,253.4,yes,"Five pins, one line: why only your key turns it."
+13,X-ray tube,Medical,13.0,4.0,5,4,22.0,8.0,,"Fire electrons at tungsten, and X-rays come out."
+14,Carburetor,Vehicles,12.9,3.9,5,4,9.1,21.6,,No computer: a narrow throat sucks fuel in by itself.
+15,Diesel engine,Vehicles,12.8,3.8,5,4,7.5,28.0,,No spark plug: squeeze air until it's hot enough to light the fuel.
+16,Manual transmission,Vehicles,12.8,3.8,5,4,12.3,9.2,,Gears that are always meshed; you just choose which one locks.
+17,Sewing machine,Household,12.8,3.8,5,4,5.9,43.6,,A hook catches the thread under the fabric: the lockstitch.
+18,Alternator,Vehicles,12.7,3.7,5,4,9.9,14.0,,A spinning magnet inside copper coils charges your car battery.
+19,Mechanical watch,Household,12.7,3.7,5,4,26.6,2.3,,The escapement ticks out energy one tooth at a time.
+20,Lithium-ion battery,Electronics,12.6,4.6,4,4,17.4,243.6,yes,Lithium ions swim between two sheets.
+21,Air conditioner,Household,12.5,4.5,4,4,17.5,27.6,,It doesn't make cold. It moves heat outside.
+22,Steam engine,Vehicles,12.4,3.4,5,4,8.2,11.7,,Boiling water ran the first factories and the first trains.
+23,Differential,Vehicles,12.4,2.4,5,5,0,16.9,,Why your outer wheel can spin faster round a corner.
+24,Zippo lighter,Household,12.4,2.4,5,5,8.4,0.1,,A steel wheel scrapes the flint and throws sparks onto a fuel-soaked wick.
+25,Water tower,Big machines,12.4,2.4,5,5,7.4,0.4,,Your water pressure comes from gravity.
+26,Elevator,Big machines,12.4,3.4,5,4,4.4,33.0,,A counterweight does most of the lifting.
+27,Espresso machine,Household,12.3,3.3,5,4,13.0,1.1,,9 bars of pressure through a puck of coffee.
+28,Refrigerator,Household,12.2,4.2,4,4,9.6,36.0,,Evaporating liquid pulls heat out of the box.
+29,Water heater,Household,12.2,4.2,4,4,11.7,25.9,,The dip tube: cold water goes to the bottom on purpose.
+30,Nail gun,Tools,12.2,2.2,5,5,4.4,1.0,,"Compressed air fires a piston, and the nail goes in."
+31,Garbage disposal,Household,12.1,2.1,5,5,4.4,0.8,,There are no blades.
+32,Revolver,Firearms (monetisation risk),12.1,2.1,5,5,2.6,5.4,,"Pull the trigger, and the cylinder turns, aligns and fires."
+33,Rotary (Wankel) engine,Vehicles,12.0,2.0,5,5,4.3,0.9,,A triangle spinning in a peanut does all four strokes at once.
+34,Automatic transmission,Vehicles,12.0,4.0,5,3,15.4,14.1,,"One set of planetary gears gives you every gear, so there's no clutch pedal."
+35,Piano,Household,12.0,3.0,5,4,6.9,183.2,yes,The action: a key throws a hammer that has already let go.
+36,Submarine,Vehicles,11.9,3.9,4,4,11.8,15.8,,"Ballast tanks: sink by letting the sea in, rise by blowing it out."
+37,Impact driver,Tools,11.8,1.8,5,5,4.5,0.1,,"A hammer inside hits the shaft sideways 3,000 times a minute."
+38,Inhaler,Medical,11.8,1.8,5,5,4.1,0.7,,A metering valve measures exactly one dose.
+39,Helicopter,Vehicles,11.7,3.7,5,3,5.2,38.2,,The swashplate: tilting a spinning disc to fly in any direction.
+40,Heat pump,Household,11.7,3.7,4,4,9.0,17.9,,An AC running backwards heats your house.
+41,Dishwasher,Household,11.7,3.7,4,4,6.3,34.6,,"Less water than you think, sprayed from a spinning arm."
+42,Etch A Sketch,Toys,11.7,1.7,5,5,4.1,0.4,,Aluminium powder and a stylus on strings.
+43,Escalator,Big machines,11.7,1.7,5,5,3.3,0.9,,Why the steps flatten at the top.
+44,Microwave,Household,11.6,3.6,4,4,5.7,34.4,,The magnetron makes water molecules spin.
+45,Wind turbine,Big machines,11.6,2.6,5,4,4.7,4.4,,"The whole head turns to face the wind, and a gearbox speeds up the slow blades for the generator."
+46,Jake brake,Vehicles,11.4,2.4,4,5,8.0,0.1,,Trucks turn the engine into an air compressor to slow down. That's the noise.
+47,Human heart,Body,11.3,3.3,4,4,7.7,411.2,yes,"Four chambers with one-way valves, beating about 100,000 times a day."
+48,Yo-yo,Toys,11.2,2.2,4,5,4.3,1.8,,Why a yo-yo sleeps at the bottom.
+49,Transformer,Electronics,11.2,3.2,4,4,7.4,38.4,yes,Two coils that never touch.
+50,MRI machine,Medical,11.2,4.2,4,3,12.9,20.3,,"A magnet 60,000× Earth's makes your atoms wobble."
+51,Nuclear reactor,Big machines,11.2,4.2,4,3,19.9,14.8,,It's a very fancy kettle.
+52,Oil rig,Big machines,11.2,4.2,4,3,12.8,22.3,,"A drill string kilometres long, turned from the deck."
+53,Quartz watch,Household,11.1,3.1,4,4,10.9,1.4,,"A crystal that vibrates 32,768 times a second."
+54,Garbage truck,Big machines,11.0,2.0,5,4,4.4,0.7,,The packer blade: how it fits a street's trash in one truck.
+55,Electric guitar,Household,10.8,2.8,4,4,4.7,7.4,,"Steel strings wiggle a magnet's field, and the pickup turns that wiggle into the signal."
+56,Air fryer,Household,10.6,3.6,3,4,5.7,32.7,,It's a small convection oven with a fan.
+57,Kaleidoscope,Toys,10.6,1.6,4,5,3.9,0.6,,Three mirrors turn a few beads into endless patterns.
+58,Dam,Big machines,10.5,2.5,4,4,5.0,44.9,yes,Falling water spins a turbine.
+59,Zamboni,Big machines,10.4,1.4,4,5,3.9,0.0,,"Shave, wash, squeegee, flood."
+60,Light bulb / LED,Electronics,10.3,3.3,3,4,7.1,14.7,,A wire glowing hot vs a chip that glows cold.
+61,Roller coaster,Big machines,10.3,2.3,4,4,3.6,6.9,,No engine after the first hill.
+62,Sump pump,Household,9.9,1.9,4,4,3.5,1.8,,A float switch saves the basement.
+63,Ultrasound,Medical,9.8,2.8,3,4,6.7,2.8,,"Seeing inside you with echoes, like a bat."
+64,Washing machine,Household,9.6,2.6,4,3,5.5,88.9,yes,"The drum spins at up to 1,400 rpm and flings the water out through its holes."
+65,Noise-cancelling headphones,Electronics,9.6,2.6,3,4,4.9,5.2,,They play the noise back upside down.
+66,Outboard motor,Vehicles,9.5,1.5,4,4,3.8,0.4,,The engine sits on top and turns the propeller through a long shaft and one right-angle gear.
+67,One-way mirror,Household,9.5,1.5,3,5,4.2,0.0,,"It's a half-silvered mirror: whoever sits on the bright side sees a reflection, and the dark side sees through."
+68,Human ear,Body,9.2,1.2,4,4,2.9,64.9,yes,The three smallest bones in your body amplify sound.
+69,Water softener,Household,9.0,3.0,3,3,6.4,6.8,,Resin beads swap calcium for salt.
+70,Combine harvester,Big machines,8.9,1.9,4,3,4.2,0.8,,"Cut, thresh and clean in one pass."
+71,Nuclear submarine,Big machines,8.5,1.5,4,3,4.0,0.1,,A reactor that runs for 30 years without refuelling.
+72,Lungs,Body,8.3,1.3,3,4,3.3,38.5,yes,300 million tiny balloons.
+73,Kidney,Body,8.3,1.3,3,4,3.3,32.6,yes,A million filters clean all your blood 30 times a day.

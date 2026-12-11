@@ -1,0 +1,19 @@
+[project]
+name = "anatomy-voice"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "qwen-tts>=0.1.1",
+  "faster-whisper>=1.1",
+  "soundfile>=0.12",
+  "numpy>=1.26",
+  "librosa>=0.10",
+  # qwen-tts imports pkg_resources through a dependency
+  "setuptools<81",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false

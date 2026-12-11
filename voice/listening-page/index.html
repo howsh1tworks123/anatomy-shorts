@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Male narrator samples</title>
+<meta name="claude:search" content="A listening page comparing candidate male narrator voices for a how-things-work Shorts channel. Each card plays the same short script about how a toilet siphon works, read by a different text-to-speech voice, so the voices can be compared side by side. Laid out like an engineering drawing sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8eef0);--sea:light-dark(#bfe3ee,#16323e);--line:light-dark(#a8551b,#d38a52);--acc:#d6127e;--card:light-dark(#fff,#13262f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sea);padding:40px 16px 32px}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800}
+.script{max-width:68ch;margin:0;font-size:17px}
+.script b{color:var(--line)}
+section{padding:28px 16px}
+h2{font-size:22px;margin:8px 0 4px}
+.note{margin:0 0 16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.c{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 40%,transparent);border-radius:10px;padding:14px 16px}
+.c h3{margin:0;font-size:18px}
+.c .id{font-size:13px;color:var(--line);font-weight:600}
+.c p{margin:6px 0 10px;font-size:15px}
+audio{width:100%}
+.pick{color:var(--acc);font-weight:800;font-size:13px}
+</style></head><body>
+<header><div class="w">
+<h1>Male narrator samples</h1>
+<p class="script"><b>Script read by every voice:</b> “Every time you flush, you start a siphon. Press the handle, and a rubber flapper lifts. Water rushes into the bowl faster than it can drain, the curved pipe behind it fills to the top, and gravity pulls everything through in one go. No pump. No motor. Just a bent tube.”</p>
+</div></header>
+<main id="m"></main>
+<script>{
+const groups=[
+ {t:"Designed voices (Qwen3-TTS)",n:"Made from a written description, the way Atlas made its female voice. The one you pick gets saved as a fixed clip, and every Short is then cloned from it, so the voice never changes. Raw output, not yet mastered.",v:[
+  ["q1-documentary","Documentary","Warm, deep baritone in his 40s. American, measured and confident, like a premium science documentary."],
+  ["q2-energetic","Energetic","Bright and friendly late-20s American, a little fast, like a popular science YouTuber."],
+  ["q3-british","British curator","Crisp English accent, mid-low, precise and gently amused."],
+  ["q4-radio","Late-night radio","Low, slightly gravelly American in his 50s, close to the mic."]]},
+ {t:"Ready-made voices (Qwen3-TTS)",n:"Qwen's built-in speakers. Consistent from day one, but anyone can use them.",v:[]},
+ {t:"Kokoro voices",n:"The engine Atlas started with. Very fast and gives exact word timings, but it sounds flatter.",v:[
+  ["k-am_michael","Michael","American"],["k-am_fenrir","Fenrir","American"],["k-am_puck","Puck","American"],["k-am_onyx","Onyx","American"],["k-am_adam","Adam","American"],
+  ["k-bm_george","George","British"],["k-bm_fable","Fable","British"],["k-bm_lewis","Lewis","British"]]}];
+groups[1].v=[["qc-ryan","Ryan","Qwen's built-in English male voice."],["qc-aiden","Aiden","Qwen's other built-in English male voice."]];
+document.getElementById('m').innerHTML=groups.filter(g=>g.v.length).map(g=>`<section><div class="w"><h2>${g.t}</h2><p class="note">${g.n}</p><div class="grid">${
+ g.v.map(([f,name,d,p])=>`<div class="c"><span class="id">${f}</span>${p?` <span class="pick">${p}</span>`:''}<h3>${name}</h3><p>${d}</p><audio controls preload="none" src="${f}.mp3"></audio></div>`).join('')}</div></div></section>`).join('');
+}</script>
+</body></html>
