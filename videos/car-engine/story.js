@@ -15,7 +15,7 @@ const FRONT = { c: [-250, -150, 60], w: 2300 };
 const REAR = { c: [560, -100, 0], w: 2000 };
 const BEATS = [
   // CH0 intro
-  { line: 0, ch: 0, view: 'A', cam: { ...FULL_A, w: 1700 }, crank: { spin: 420 } },
+  { line: 0, ch: 0, view: 'A', cam: { ...FULL_A, w: 1700 }, crank: { spin: 420 }, from: 'camry', car: 1, camry: 1, carFade: [2.4, 1.4], zoom: [0.6, 3.8] },
   { line: 1, view: 'A', cam: { c: [156, 0, 200], w: 820 }, crank: { spin: 240 }, lit: { power: 1 } },
   { line: 2, view: 'A', cam: FULL_A, crank: { spin: 560 } },
   { line: 3, view: 'A', cam: FULL_A, crank: { spin: 300 } },

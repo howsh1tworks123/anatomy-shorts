@@ -49,6 +49,9 @@ const client = () => {
   }
   window.thetaAt = t => TH[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
   const K = { A: E.KA, B: E.KB };
+  let FROM_VB = null;
+  const fromBox = b => { if (FROM_VB) return FROM_VB; const g = document.getElementById('gA'); g.innerHTML = E.viewA(0, { car: 1, camry: 1 }); const q = g.getBBox(); g.innerHTML = '';
+    const pad = V ? 110 : 40, w = Math.max(q.width + 2 * pad, (q.height + 2 * pad) * FW / FH), h = w * FH / FW; return FROM_VB = [q.x + q.width / 2 - w / 2, q.y + q.height / 2 - h / 2 + 10, w, h]; };
   const camBox = (v, c) => { const p = c.p || K[v].P(c.c); const w = !V ? c.w : v === 'B' ? Math.min(c.w, 700) : c.w > 3000 ? c.w : Math.min(c.w, 950), h = w * FH / FW; return [p[0] - w / 2, p[1] - h / 2 + (c.dy || 0), w, h]; };
   const T = (x, y, size, txt, { w = 600, fill = '#a7d4e4', anchor = 'start', ls = 0.06, op = 1, stroke = false } = {}) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-weight="${w}" font-size="${size}" fill="${fill}" fill-opacity="${op}" letter-spacing="${(size * ls).toFixed(2)}"${stroke ? ` stroke="#1c4286" stroke-width="${size * 0.18}" stroke-linejoin="round" paint-order="stroke"` : ''}>${txt}</text>`;
@@ -72,7 +75,7 @@ const client = () => {
     const o = Object.assign({}, b.lit || {});
     if (b.coolant) o.coolant = 1; if (b.oil) o.oil = 1; if (b.knock) o.knock = b.knock;
     if (b.snap !== undefined) o.camPh = b.snap;
-    if (b.wires) o.wires = 1; if (b.fuel) o.fuel = 1;
+    if (b.wires) o.wires = 1; if (b.fuel) o.fuel = 1; if (b.camry) o.camry = 1;
     return o;
   };
   const render = (v, th, o, vb) => {
@@ -97,9 +100,13 @@ const client = () => {
     const switching = !cut && k > 0 && pb.view !== b.view, x = switching ? sm(since / 0.7) : 1;
     const u = cut ? 1 : ease(since / (b.camT || 1.0));
     const vbNow = camBox(b.view, b.cam), vbPrev = switching ? camBox(pb.view, pb.cam) : camBox(b.view, pb.cam);
-    const vb = switching || k === 0 ? vbNow : vbPrev.map((q, i) => lerp(q, vbNow[i], u));
-    if (k === 0) { const z = 1 - 0.07 * sm(t / 4); vb[0] += vb[2] * (1 - z) / 2; vb[1] += vb[3] * (1 - z) / 2; vb[2] *= z; vb[3] *= z; }
-    const o = optsOf(b, th); { const c0 = pb.car || 0, c1 = b.car || 0; const cv = cut ? c1 : lerp(c0, c1, sm(since / (c1 > c0 ? 1.6 : 0.9))); if (cv > 0.01) o.car = cv; if (o.wires) o.wires = Math.min(1, since / 0.6); }
+    let vb = switching || k === 0 ? vbNow : vbPrev.map((q, i) => lerp(q, vbNow[i], u));
+    // opening: start on the whole car and zoom in to the engine (width eases geometrically so the zoom feels even)
+    if (k === 0 && b.from) { const f = fromBox(b), z = ease((t - b.zoom[0]) / b.zoom[1]), w = f[2] * Math.pow(vbNow[2] / f[2], z), h = w * FH / FW;
+      const cx = lerp(f[0] + f[2] / 2, vbNow[0] + vbNow[2] / 2, (f[2] - w) / (f[2] - vbNow[2])), cy = lerp(f[1] + f[3] / 2, vbNow[1] + vbNow[3] / 2, (f[2] - w) / (f[2] - vbNow[2]));
+      vb = [cx - w / 2, cy - h / 2, w, h]; }
+    else if (k === 0) { const z = 1 - 0.07 * sm(t / 4); vb[0] += vb[2] * (1 - z) / 2; vb[1] += vb[3] * (1 - z) / 2; vb[2] *= z; vb[3] *= z; }
+    const o = optsOf(b, th); { const c0 = pb.carFade ? 0 : pb.car || 0, c1 = b.car || 0; let cv = cut || k === 0 ? c1 : lerp(c0, c1, sm(since / (c1 > c0 ? 1.6 : 0.9))); if (b.carFade) cv *= 1 - sm((since - b.carFade[0]) / b.carFade[1]); if (cv > 0.01) o.car = cv; if (o.wires) o.wires = Math.min(1, since / 0.6); }
     // the snapped belt: the cams stop, the piston rises into the open valve
     render(b.view, th, o, vb);
     document.getElementById('w' + b.view).setAttribute('opacity', x.toFixed(3));
@@ -119,9 +126,12 @@ const client = () => {
     ui += T(FX, ty0, 54, title, { w: 800, fill: '#f5ecc2', ls: 0.03 });
     if (b.stamp) { const a = Math.min(1, since / 0.25); const tw = title.length * 25.5 + 36; ui += T(FX + tw, ty0, 54, b.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
     // big title over the opening shot
-    if (k <= 1) { const a = k === 0 ? Math.min(1, t / 0.6) : Math.max(0, 1 - since / 0.6);
+    if (k <= 1) { const t1 = b.from || pb.from ? 4.1 : 0, hold = pb.from ? 2.6 : 0; const a = k === 0 ? Math.max(0, Math.min(1, (t - t1) / 0.6)) : Math.max(0, 1 - (since - hold) / 0.6);
       if (V) ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 40, FY + FH - 215, 130, 'HOW A CAR', { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 40, FY + FH - 90, 130, 'ENGINE WORKS', { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 44, FY + FH - 36, 32, 'FOUR STROKES, FOUR CYLINDERS, ONE CRANKSHAFT', { w: 600, ls: 0.1, stroke: true }) + `</g>`;
       else ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 50, FY + FH - 120, 120, 'HOW A CAR ENGINE WORKS', { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 54, FY + FH - 60, 40, 'FOUR STROKES, FOUR CYLINDERS, ONE CRANKSHAFT', { w: 600, ls: 0.1, stroke: true }) + `</g>`; }
+    // which car this is, while the whole car is in shot
+    if (k === 0 && b.carFade) { const a = Math.min(1, t / 0.5) * (1 - sm((t - b.carFade[0] + 0.6) / 0.8));
+      if (a > 0.01) ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 40, FY + FH - (V ? 104 : 96), V ? 54 : 48, 'TOYOTA CAMRY, 1997-2001', { w: 800, fill: '#f5ecc2', ls: 0.03, stroke: true }) + T(FX + 42, FY + FH - (V ? 58 : 54), V ? 28 : 28, 'INLINE-FOUR ENGINE, MOUNTED SIDEWAYS UP FRONT', { ls: 0.08, stroke: true }) + `</g>`; }
     // readout, bottom right of the frame
     const ph = E.phase(th, 0);
     if (V) { if (k > 1) ui += T(FX + 24, FY + FH - 22, 26, `CYL 1: ${STROKE_NAME[E.strokeOf(ph)]}   /   CRANK ${String(Math.round(((th % 360) + 360) % 360)).padStart(3, '0')}°   /   SLOW MOTION`, { ls: 0.1, op: 0.9, stroke: true }); }
