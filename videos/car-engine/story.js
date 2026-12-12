@@ -12,6 +12,8 @@ const CH = ['', 'THE PARTS', 'FOUR STROKES', 'FOUR CYLINDERS', 'TIMING', 'KEEPIN
 const SLOW = 150, CRAWL = 60;
 const CAR = { p: [1190, -284], w: 5400 };
 const FRONT = { c: [-250, -150, 60], w: 2300 };
+const CAMRY = { fit: 'camry' };
+const BAY = { c: [380, -100, 0], w: 2700 };
 const REAR = { c: [560, -100, 0], w: 2000 };
 const BEATS = [
   // CH0 intro
@@ -120,21 +122,21 @@ const BEATS = [
   { line: 95, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 240 }, stamp: 'SMOKE', panel: 'smoke' },
   // CH8 the rest of the car: zoom out to the whole car round the engine
   { line: 96, ch: 8, view: 'A', cam: FULL_A, crank: { spin: 240 } },
-  { line: 97, view: 'A', cam: CAR, camT: 2.2, crank: { spin: 300 }, car: 1 },
-  { line: 98, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, lit: { pedal: 1 }, labels: [{ at: [1380, 300, -170], text: 'GAS PEDAL', dx: 160, dy: -120 }] },
-  { line: 99, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, wires: 1, lit: { ecu: 1 }, labels: [{ at: [990, 450, 290], text: 'ENGINE CONTROL UNIT', sub: 'THE ENGINE\u2019S COMPUTER', dx: 120, dy: -150 }] },
-  { line: 100, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, wires: 1, lit: { throttle: 1 }, labels: [{ at: [150, 180, 370], text: 'THROTTLE', sub: 'LETS IN MORE AIR', dx: 140, dy: -130 }] },
-  { line: 101, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, wires: 1, lit: { sensors: 1, ecu: 1 }, labels: [{ at: [420, -110, -60], text: 'CRANK SENSOR', dx: -420, dy: 160 }, { at: [150, 180, 330], text: 'AIRFLOW', dx: -330, dy: -150 }, { at: [900, -150, -320], text: 'OXYGEN SENSOR', dx: 120, dy: 170 }] },
-  { line: 102, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, wires: 1, lit: { ecu: 1, plugs: 1 }, labels: [{ at: [156, 0, 345], text: 'FUEL + SPARK TIMING', sub: 'SET FRESH EVERY CYCLE', dx: -200, dy: -230 }] },
-  { line: 103, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, lit: { flywheel: 1 }, labels: [{ at: [430, -140, 60], text: 'FLYWHEEL', dx: -260, dy: -200 }] },
-  { line: 104, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, lit: { clutch: 1, gearbox: 1, driveshaft: 1, axle: 1, wheels: 1 }, labels: [{ at: [500, -160, 60], text: 'CLUTCH + GEARBOX', dx: 60, dy: -260 }, { at: [2850, -700, -130], text: 'TO THE WHEELS', dx: 80, dy: 120 }] },
-  { line: 105, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, lit: { gearbox: 1 }, labels: [{ at: [700, -105, -10], text: 'GEARBOX', sub: 'KEEPS THE ENGINE IN ITS SWEET SPOT', dx: 60, dy: 150 }] },
-  { line: 106, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, lit: { alternator: 1 }, labels: [{ at: [-110, -140, 262], text: 'ALTERNATOR', sub: 'DRIVEN BY A SECOND BELT', dx: -200, dy: -170 }] },
-  { line: 107, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, lit: { alternator: 1, battery: 1 }, labels: [{ at: [-470, -470, 120], text: 'BATTERY', dx: -260, dy: 150 }] },
-  { line: 108, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, lit: { battery: 1 } },
-  { line: 109, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, lit: { starter: 1, battery: 1, flywheel: 1 }, labels: [{ at: [560, -216, -80], text: 'STARTER MOTOR', sub: 'SPINS THE FLYWHEEL TO START', dx: 60, dy: 170 }] },
-  { line: 110, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, fuel: 1, lit: { tank: 1, fuel: 1 }, labels: [{ at: [2550, -450, -130], text: 'FUEL TANK + PUMP', dx: 60, dy: 140 }] },
-  { line: 111, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, lit: { exhaust: 1, cat: 1, muffler: 1 }, labels: [{ at: [1150, -220, -390], text: 'CATALYTIC CONVERTER', sub: 'CLEANS THE GAS', dx: -500, dy: 170 }, { at: [3300, -265, -390], text: 'MUFFLER', sub: 'QUIETS IT', dx: -160, dy: 190 }] },
+  { line: 97, view: 'A', cam: CAMRY, camT: 2.2, crank: { spin: 300 }, car: 1, camry: 1 },
+  { line: 98, view: 'A', cam: CAMRY, crank: { spin: 300 }, car: 1, camry: 1, lit: { pedal: 1 }, labels: [{ at: [860, 1280, -250], text: 'GAS PEDAL', dx: 260, dy: -40 }] },
+  { line: 99, view: 'A', cam: CAMRY, crank: { spin: 300 }, car: 1, camry: 1, wires: 1, lit: { ecu: 1 }, labels: [{ at: [660, 1200, 320], text: 'ENGINE CONTROL UNIT', sub: 'THE ENGINE\u2019S COMPUTER', dx: 120, dy: -150 }] },
+  { line: 100, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, camry: 1, wires: 1, lit: { throttle: 1 }, labels: [{ at: [150, 180, 370], text: 'THROTTLE', sub: 'LETS IN MORE AIR', dx: 140, dy: -130 }] },
+  { line: 101, view: 'A', cam: BAY, crank: { spin: 300 }, car: 1, camry: 1, wires: 1, lit: { sensors: 1, ecu: 1 }, labels: [{ at: [420, -110, -60], text: 'CRANK SENSOR', dx: -420, dy: 160 }, { at: [150, 180, 330], text: 'AIRFLOW', dx: -330, dy: -150 }, { at: [260, -190, -330], text: 'OXYGEN', dx: 220, dy: -10 }] },
+  { line: 102, view: 'A', cam: BAY, crank: { spin: 300 }, car: 1, camry: 1, wires: 1, lit: { ecu: 1, plugs: 1 }, labels: [{ at: [156, 0, 345], text: 'FUEL + SPARK TIMING', sub: 'SET FRESH EVERY CYCLE', dx: -200, dy: -230 }] },
+  { line: 103, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, camry: 1, lit: { flywheel: 1 }, labels: [{ at: [430, -140, 60], text: 'FLYWHEEL', dx: -260, dy: -200 }] },
+  { line: 104, view: 'A', cam: BAY, crank: { spin: 300 }, car: 1, camry: 1, lit: { clutch: 1, gearbox: 1, axle: 1, wheelsF: 1 }, labels: [{ at: [680, 120, 120], text: 'CLUTCH + GEARBOX', dx: 120, dy: -230 }, { at: [-395, 300, -126], text: 'TO THE FRONT WHEELS', dx: -120, dy: 190 }] },
+  { line: 105, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, camry: 1, lit: { gearbox: 1 }, labels: [{ at: [680, 120, 60], text: 'GEARBOX', sub: 'KEEPS THE ENGINE IN ITS SWEET SPOT', dx: 60, dy: 150 }] },
+  { line: 106, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, camry: 1, lit: { alternator: 1 }, labels: [{ at: [-80, -140, 262], text: 'ALTERNATOR', sub: 'DRIVEN BY A SECOND BELT', dx: -200, dy: -170 }] },
+  { line: 107, view: 'A', cam: BAY, crank: { spin: 300 }, car: 1, camry: 1, lit: { alternator: 1, battery: 1 }, labels: [{ at: [975, -360, 140], text: 'BATTERY', dx: 120, dy: -150 }] },
+  { line: 108, view: 'A', cam: BAY, crank: { spin: 300 }, car: 1, camry: 1, lit: { battery: 1 } },
+  { line: 109, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, camry: 1, lit: { starter: 1, battery: 1, flywheel: 1 }, labels: [{ at: [550, 200, -60], text: 'STARTER MOTOR', sub: 'SPINS THE FLYWHEEL TO START', dx: 60, dy: 170 }] },
+  { line: 110, view: 'A', cam: CAMRY, crank: { spin: 300 }, car: 1, camry: 1, fuel: 1, lit: { tank: 1, fuel: 1 }, labels: [{ at: [375, 2560, -170], text: 'FUEL TANK + PUMP', dx: -300, dy: -150 }] },
+  { line: 111, view: 'A', cam: CAMRY, crank: { spin: 300 }, car: 1, camry: 1, lit: { exhaust: 1, cat: 1, muffler: 1 }, labels: [{ at: [380, 735, -400], text: 'CATALYTIC CONVERTER', sub: 'CLEANS THE GAS', dx: -470, dy: 20 }, { at: [750, 3400, -320], text: 'MUFFLER', sub: 'QUIETS IT', dx: -160, dy: -190 }] },
   // CH9 future
   { line: 112, ch: 9, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
   { line: 113, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },

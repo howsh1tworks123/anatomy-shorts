@@ -52,7 +52,7 @@ const client = () => {
   let FROM_VB = null;
   const fromBox = b => { if (FROM_VB) return FROM_VB; const g = document.getElementById('gA'); g.innerHTML = E.viewA(0, { car: 1, camry: 1 }); const q = g.getBBox(); g.innerHTML = '';
     const pad = V ? 110 : 40, w = Math.max(q.width + 2 * pad, (q.height + 2 * pad) * FW / FH), h = w * FH / FW; return FROM_VB = [q.x + q.width / 2 - w / 2, q.y + q.height / 2 - h / 2 + 10, w, h]; };
-  const camBox = (v, c) => { const p = c.p || K[v].P(c.c); const w = !V ? c.w : v === 'B' ? Math.min(c.w, 700) : c.w > 3000 ? c.w : Math.min(c.w, 950), h = w * FH / FW; return [p[0] - w / 2, p[1] - h / 2 + (c.dy || 0), w, h]; };
+  const camBox = (v, c) => { if (c.fit) return fromBox().slice(); const p = c.p || K[v].P(c.c); const w = !V ? c.w : v === 'B' ? Math.min(c.w, 700) : c.w > 3000 ? c.w : Math.min(c.w, 950), h = w * FH / FW; return [p[0] - w / 2, p[1] - h / 2 + (c.dy || 0), w, h]; };
   const T = (x, y, size, txt, { w = 600, fill = '#a7d4e4', anchor = 'start', ls = 0.06, op = 1, stroke = false } = {}) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-weight="${w}" font-size="${size}" fill="${fill}" fill-opacity="${op}" letter-spacing="${(size * ls).toFixed(2)}"${stroke ? ` stroke="#1c4286" stroke-width="${size * 0.18}" stroke-linejoin="round" paint-order="stroke"` : ''}>${txt}</text>`;
   // caption chunks: up to 6 words, never across a sentence end

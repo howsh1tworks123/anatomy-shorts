@@ -111,8 +111,8 @@ You're telling a small computer, the engine control unit, how much power you wan
 It opens the throttle to let in more air.
 Then it reads sensors all over the engine: how fast the crank is turning, how much air is coming in, and how much oxygen is left in the exhaust.
 From that, it works out how much fuel to spray and when to fire each spark plug, cycle after cycle.
-The power leaves through the flywheel at the back.
-From there it goes through the clutch and the gearbox, and then out to the wheels.
+The power leaves through the flywheel at the end of the engine.
+From there it goes through the clutch and the gearbox, and out to the front wheels.
 The gearbox keeps the engine in a comfortable speed range, whether the car is crawling or cruising.
 At the front, a second belt off the crankshaft drives the alternator.
 That's a small generator that charges the battery and runs everything electric in the car.

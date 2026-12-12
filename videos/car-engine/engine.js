@@ -503,11 +503,22 @@ function camryA(th, o) {
   // rear crossmember, pedal, ECU behind the dash, steering wheel on the driver's side (left-hand drive)
   put(boxA(K, -300, 1060, Y.ry - 30, Y.ry + 30, -240, -200, 'lo'), [380, Y.ry, -220]);
   put(K.cyl([860, 1280, -330], [860, 1240, -170], 8, L('pedal'), { n: 10 }) + boxA(K, 830, 890, 1290, 1330, -340, -330, L('pedal')), [860, 1280, -250]);
+  if (o.pedal) items[items.length - 1].d = 2e9;   // x-ray: show the lit pedal through the engine
   put(boxA(K, 560, 760, 1150, 1260, 240, 320, L('ecu')), [660, 1200, 280]);
   put(K.cyl([760, 1260, 330], [760, 1700, 520], 18, 'lo', { n: 12 }) + K.cyl([760, 1700, 520], [760, 1722, 532], 185, 'mid', { n: 48 }), [760, 1700, 520]);
   // split into what sits behind and in front of the engine
   const dE = D([215, 120, 150]); items.sort((p, q) => p.d - q.d);
-  return { back: items.filter(i => i.d <= dE).map(i => i.svg).join(''), front: items.filter(i => i.d > dE).map(i => i.svg).join(''), wires: '' };
+  // signal wires from the ECU behind the dash to the pedal, sensors, injectors and spark plugs
+  let wires = '';
+  if (o.wires) {
+    const E0 = [660, 1150, 260], W = [[860, 1280, -170], [150, 180, 330], [420, -110, -60], [260, -190, -330], [200, 40, 350], [156, 0, 345]];
+    W.forEach((to, i) => {
+      const pth = i === 0 ? [E0, [760, 1230, 100], to] : [E0, [560 - 30 * i, 700, 300], [to[0], 260, to[2] + 30], to];
+      wires += K.line(pth, ST('lo', 1.4, o.wires)) + `<polyline points="${K.pts(pth)}" fill="none" stroke="#f3a257" stroke-width="3" stroke-dasharray="3 22" stroke-dashoffset="${f(-th * 0.6 - i * 7)}" stroke-opacity="${f(o.wires)}" vector-effect="non-scaling-stroke"/>`;
+      const q = K.P(to); wires += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="6" fill="#f3a257" opacity="${f(o.wires)}"/>`;
+    });
+  }
+  return { back: items.filter(i => i.d <= dE).map(i => i.svg).join(''), front: items.filter(i => i.d > dE).map(i => i.svg).join(''), wires };
 }
 
 let cacheA = {}, cacheB = {};
