@@ -586,7 +586,7 @@ function viewE(t, o = {}) {
     const path = pts => { const out = []; for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < 12; j++) { const u = j / 12; out.push([lerp(pts[i][0], pts[i + 1][0], u), lerp(pts[i][1], pts[i + 1][1], u)]); } out.push(pts[pts.length - 1]); return out; };
     const fwd = path([[-500, 700], [700, 680], [1600, 680], [2600, 640], [3600, 610], [4900, 600]]);
     const rev = path([[-500, 700], [700, 680], [1450, 690], [1800, 860], [1950, 1040], [1600, 1400], [1150, 1750]]);
-    const w = sm(rv * 1.6 - 0.45);
+    const w = sm((rv - 0.45) / 0.5);
     const core = path([[-500, 380], [600, 330], [1000, 380], [2600, 360], [3700, 360], [4900, 340]]);
     const dash = (P, sg, col, wdt, v, op = 1) => `<polyline opacity="${f(op)}" points="${K.pts(P.map(([x, r]) => [x, -40, sg * r]))}" fill="none" stroke="${col}" stroke-width="${wdt}" vector-effect="non-scaling-stroke" stroke-dasharray="24 16" stroke-dashoffset="${f(-(t * v) % 40)}" stroke-linecap="round"/>`;
     const head = (P, sg, col, op = 1) => { const a = P[P.length - 2], b = P[P.length - 1], A = [a[0], -40, sg * a[1]], B = [b[0], -40, sg * b[1]], d = norm(sub(B, A)), n = [-d[2], 0, d[0]];
