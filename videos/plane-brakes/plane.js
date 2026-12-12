@@ -107,9 +107,33 @@ const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], scl = (a, k) => a
 
 // ---- a body of revolution along a path of stations: silhouette fill, frames and outline ------------
 // st: [{c:[x,y,z], r}] in order; draws as a translucent shell. Returns { fill, frames, outline }.
-function shell(K, C, st, { op = 0.5, tone = 'mid', frames = 1, sw = 1.4 } = {}) {
-  const n = st.length, up = [], dn = [], fr = [];
+// xRings: the stations are vertical rings (x planes) whose centre height and radius change along x, as for the fuselage;
+// the outline is then the true silhouette of that surface (normal at right angles to the view), not the ring's own limb
+function shell(K, C, st, { op = 0.5, tone = 'mid', frames = 1, sw = 1.4, xRings = false } = {}) {
+  const n = st.length, up = [], dn = [], fr = []; let cap = null;
   for (let i = 0; i < n; i++) {
+    if (xRings) {
+      const i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1), dx = st[i1].c[0] - st[i0].c[0];
+      const rp = (st[i1].r - st[i0].r) / dx, zp = (st[i1].c[2] - st[i0].c[2]) / dx, r = st[i].r, d = C.d;
+      const P = q => add(st[i].c, [0, r * Math.cos(q), r * Math.sin(q)]);
+      const g = q => { // normal = dP/dq x dP/dx
+        const u = [0, -r * Math.sin(q), r * Math.cos(q)], v = [1, rp * Math.cos(q), zp + rp * Math.sin(q)];
+        return dot(cross(u, v), d); };
+      const roots = []; const N = 720;
+      for (let k = 0; k < N; k++) { const q0 = k / N * 2 * Math.PI, q1 = (k + 1) / N * 2 * Math.PI, g0 = g(q0), g1 = g(q1);
+        if (g0 === 0 || g0 * g1 < 0) roots.push(q0 + (q1 - q0) * (g0 / (g0 - g1 || 1))); }
+      // the upper-screen root goes to up, the other to dn
+      if (roots.length >= 2) { const pa = P(roots[0]), pb = P(roots[1]); const sa = C.P(pa)[1], sb = C.P(pb)[1]; if (sa < sb) { up.push(pa); dn.push(pb); } else { up.push(pb); dn.push(pa); }
+        // close the tip: at the first station with a silhouette, run round the nose-ward arc of its ring from dn to up
+        if (up.length === 1) { const ax = sub(C.P([1, 0, 0]), C.P([0, 0, 0])), sAx = q => { const s = C.P(P(q)); return s[0] * ax[0] + s[1] * ax[1]; };
+          let [qa, qb] = roots; const mid1 = (qa + qb) / 2, mid2 = mid1 + Math.PI, qm = sAx(mid1) < sAx(mid2) ? mid1 : mid2;
+          const qUp = sa < sb ? roots[0] : roots[1], qDn = sa < sb ? roots[1] : roots[0];
+          let d1 = qm - qDn; d1 = ((d1 % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI; // signed step from qDn toward qm
+          let span = qUp - qDn; span = ((span % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); if (d1 < 0) span -= 2 * Math.PI;
+          cap = range(0, 1, 16).map(s => P(qDn + span * s)); } }
+      if (frames && i % frames === 0 && r > 400) { const ring = range(0, 2 * Math.PI, 48).map(q => ({ p: P(q), near: g(q) !== 0 && dot([0, Math.cos(q), Math.sin(q)], d) > 0 })); fr.push(ring); }
+      continue;
+    }
     const a = norm(sub(st[Math.min(n - 1, i + 1)].c, st[Math.max(0, i - 1)].c));
     const t1 = norm(Math.abs(a[2]) < 0.95 ? cross([0, 0, 1], a) : cross([0, 1, 0], a)), t2 = cross(a, t1);
     const A = dot(t1, C.d), B = dot(t2, C.d), ph = Math.atan2(-A, B);
@@ -120,6 +144,7 @@ function shell(K, C, st, { op = 0.5, tone = 'mid', frames = 1, sw = 1.4 } = {}) 
       fr.push(ring);
     }
   }
+  if (cap) { dn.unshift(...cap.slice(0, -1).reverse()); }   // dn now starts at up[0] and runs round the tip
   const outline = up.concat(dn.slice().reverse());
   const fill = K.poly(outline, fillFor(tone, 0.6), `fill-opacity="${f(op)}"`);
   let frm = '';
@@ -129,7 +154,7 @@ function shell(K, C, st, { op = 0.5, tone = 'mid', frames = 1, sw = 1.4 } = {}) 
     if (far.length > 1) frm += K.line(far, ST('deep', 0.9, 0.5));
     if (near.length > 1) frm += K.line(near, ST(tone, 0.9, 0.55));
   }
-  return { fill, frames: frm, outline: K.line(up, ST(tone, sw)) + K.line(dn, ST(tone, sw)), up, dn };
+  return { fill, frames: frm, outline: K.line(up, ST(tone, sw)) + K.line(dn, ST(tone, sw)) + (xRings && up.length ? K.line([up[0], dn[0]], ST(tone, sw)) : ''), up, dn };
 }
 // a lathe from a profile [[s, r], ...] along an axis from c0 in direction ax
 const lathe = (c0, ax, prof) => prof.map(([s, r]) => ({ c: add(c0, scl(ax, s)), r }));
@@ -154,9 +179,10 @@ function cone(K, C, c0, c1, r0, r1, tone, { n = 40, sw = 1.2, op = 1, capTone } 
 
 // ---- the airplane (view A) -------------------------------------------------------------------------
 const AP = { L: 39470, R: 1880, Z0: 3000, xm: 19900, xn: 4300, track: 2860, dual: 430, rt: 565, wt: 420, ZW: 1950 };
-const zc = x => { if (x < 5500) return AP.Z0 - 300 * Math.pow(1 - x / 5500, 2); if (x > 27000) { const t = (x - 27000) / (AP.L - 27000); return AP.Z0 + 1300 * Math.pow(t, 1.5); } return AP.Z0; };
-const rf = x => { if (x < 5500) { const t = x / 5500; return AP.R * Math.pow(1 - Math.pow(1 - t, 2.4), 1 / 2.4); } if (x > 27000) { const t = (x - 27000) / (AP.L - 27000); return AP.R * Math.pow(1 - t, 0.85) * (1 - 0.13 * t) + 230 * t; } return AP.R; };
-const FUS = range(0, AP.L, 90).map(x => ({ c: [x, 0, zc(x)], r: rf(x) }));
+// nose: a rounded radome whose tip sits a third of the way up; the crown slopes down to the windscreen, the belly stays nearly flat
+const NOSE = 6200, zc = x => { if (x < NOSE) return AP.Z0 - 0.36 * (AP.R - rf(x)) - 120 * Math.pow(1 - x / NOSE, 2); if (x > 27000) { const t = (x - 27000) / (AP.L - 27000); return AP.Z0 + 1300 * Math.pow(t, 1.5); } return AP.Z0; };
+const rf = x => { if (x < NOSE) { const t = x / NOSE; return AP.R * Math.pow(1 - Math.pow(1 - t, 2.1), 0.56); } if (x > 27000) { const t = (x - 27000) / (AP.L - 27000); return AP.R * Math.pow(1 - t, 0.85) * (1 - 0.13 * t) + 230 * t; } return AP.R; };
+const FUS = range(0.03, 1, 48).map(u => NOSE * u * u).concat(range(NOSE + 90, AP.L, 90)).map(x => ({ c: [x, 0, zc(x)], r: rf(x) }));
 const wz = y => AP.ZW + (Math.abs(y) - AP.R) * 0.105;                    // 6 degree dihedral
 // wing planform, one side (s = -1 left, +1 right): leading edge root/tip, trailing edge root/kink/tip
 const WING = s => [[13600, AP.R], [21300, 17150], [22600, 17150], [21500, 5800], [20900, AP.R]].map(([x, y]) => [x, s * y, wz(y) + 0]);
@@ -296,8 +322,12 @@ function fuselageDetail(K, C, op) {
   const door = (x0, x1, t0, t1) => K.poly([onSkin(x0, t0), onSkin(x1, t0), onSkin(x1, t1), onSkin(x0, t1)], 'none', ST('mid', 1.1, 0.9));
   s += door(5700, 6550, -0.42, 0.55) + door(30900, 31650, -0.42, 0.55) + door(16750, 17300, -0.05, 0.42) + door(17500, 18050, -0.05, 0.42);
   s += door(9200, 10400, -0.95, -0.65) + door(25000, 26000, -0.95, -0.65);       // cargo doors
-  const cw = [[2350, 0.32, 0.62], [3000, 0.30, 0.6], [3550, 0.28, 0.55]];
-  for (const [x, a, b] of cw) s += K.poly([onSkin(x, a), onSkin(x + 520, a + 0.02), onSkin(x + 470, b), onSkin(x + 60, b)], fillFor('deep', 0.4), ST('mid', 1, 0.9));
+  // flight-deck glass: one band of four panes (windscreen wrapping round the front, then three side windows), sill and brow
+  // following the slope of the nose, thin posts between the panes
+  const sill = x => 0.34 + 0.12 * Math.max(0, (2900 - x) / 900), brow = x => 0.56 + 0.3 * Math.max(0, (3100 - x) / 1050);
+  const cw = [2150, 2750, 3250, 3700, 4100];
+  for (let k = 0; k < 4; k++) { const x0 = cw[k] + 30, x1 = cw[k + 1] - 30, xs = range(x0, x1, 6);
+    s += K.poly(xs.map(x => onSkin(x, sill(x))).concat(xs.slice().reverse().map(x => onSkin(x, brow(x) - (k === 3 ? 0.12 * (x - x0) / (x1 - x0) : 0)))), fillFor('deep', 0.4), ST('mid', 1, 0.9)); }
   s += K.line(range(800, 39000, 60).map(x => onSkin(x, -0.08)), ST('lo', 0.8, 0.45)); // cheat line
   return s;
 }
@@ -348,7 +378,11 @@ function tailH(K, sg, o, op) {
   return slab(K, stab, 160, { op, tone: lt('trim') }) + slab(K, elev, 110, { op, tone: lt('elevator') });
 }
 // the camera that draws view A: tilted for o.pitch (degrees nose up), about the main wheels' contact point
-function camFor(o = {}) { const C0 = o.high ? CAM_D : CAM_A; return rotCam(C0, [0, 1, 0], (o.pitch || 0) * deg, [AP.xm, 0, 0]); }
+function camFor(o = {}) {
+  const C0 = o.high ? CAM_D : CAM_A, C1 = rotCam(C0, [0, 1, 0], (o.pitch || 0) * deg, [AP.xm, 0, 0]), h = o.alt || 0;
+  if (!h) return C1;   // o.alt: the plane lifted h above the runway
+  return { d: C1.d, r: C1.r, u: C1.u, P: p => C1.P([p[0], p[1], p[2] + h]), D: p => C1.D([p[0], p[1], p[2] + h]) };
+}
 function viewA(t, o = {}) {
   const K0 = o.high ? KD : KA, C0 = o.high ? CAM_D : CAM_A;
   const op = o.skin === undefined ? 0.5 : o.skin;
@@ -358,7 +392,7 @@ function viewA(t, o = {}) {
   const g = o.gearUp ? 0 : o.gear === undefined ? 1 : clamp(o.gear), fold = 1 - g;
   const mainGear = sd => { const Cg = rotCam(C, [1, 0, 0], -sd * 88 * deg * fold, [AP.xm, sd * AP.track, 1780]); return gearSvg(Cg === C ? K : kit(Cg), Cg, sd, o, op); };
   const noseGear = () => { const Cg = rotCam(C, [0, 1, 0], 90 * deg * fold, [AP.xn + 200, 0, 1700]); return noseGearSvg(Cg === C ? K : kit(Cg), Cg, o, op); };
-  const F = shell(K, C, FUS, { op, frames: 9 });
+  const F = shell(K, C, FUS, { op, frames: 9, xRings: true });
   // far wing, far engine and far gear first, then fuselage, then near side
   const sides = [1, -1].sort((a, b) => C.D([0, a * 9000, 0]) - C.D([0, b * 9000, 0]));
   const far = sides[0], near = sides[1];
