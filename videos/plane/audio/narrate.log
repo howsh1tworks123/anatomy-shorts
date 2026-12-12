@@ -1,0 +1,57 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1902.18it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+00  5.44s Ever wonder how a seventy-nine tonne airplane gets off the ground, and how it gets back down again?
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+01  5.44s This is a Boeing 737 eight hundred, one of the most common airliners in the sky.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+02  4.88s In our last three Shorts we took apart its brakes, its wings and its thrust reversers.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+03  5.12s Now we'll put the whole plane together and fly it, from the gate, up to cruise, and back down.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+04  5.20s From nose to tail it's about forty meters long, and its wings span about thirty-six meters.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+05  5.92s The body is a long aluminum tube, built from rings called frames with thin skin riveted over them.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+06  1.76s A floor splits it in two.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+07  5.20s Up to a hundred and eighty-nine passengers sit on top, and bags and cargo ride underneath.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+08  5.52s The wings double as fuel tanks, and together with a tank in the middle they hold about twenty-six thousand liters.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+09  3.68s Hanging under the wings are the two engines, and at the back sits the tail.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+10  6.40s The tall fin keeps the nose pointing straight ahead, and the small wings at the back keep it from bobbing up and down.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+11  4.16s And tucked into the very tip of the tail is a third, much smaller engine.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+12  5.04s That little engine is called the APU, and it does the work while the main engines are off.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+13  3.68s It makes electricity for the cabin and blows compressed air through the plane.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+14  2.88s That air is also what starts the main engines.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+15  5.28s It spins each engine's core faster and faster, until it's turning quickly enough to light the fuel.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+16  3.68s Each engine is the same kind we took apart in our very first video.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+17  6.08s The big fan pulls in air, and most of that air flows around the core, down a duct behind the fan.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+18  5.68s The rest gets squeezed, mixed with fuel and burned, and the hot gas spins the turbines that turn the fan.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+19  2.64s Suck, squeeze, bang, blow.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
