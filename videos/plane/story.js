@@ -5,11 +5,11 @@
 (function (root) {
   // view A
   const FIT = { p: [15500, -7600], w: 40000 }, SIDE = { p: [15500, -8600], w: 40000 }, LAND = { p: [16500, -7000], w: 38000 }, ENG = { p: [13200, -2600], w: 11000 };
-  const CABIN = { p: [14000, -6400], w: 21000 }, TAIL = { p: [29500, -12600], w: 25000 }, APU = { p: [30000, -10200], w: 13000 };
+  const CABIN = { p: [14000, -6400], w: 21000 }, TAIL = { p: [29000, -12300], w: 29000 }, APU = { p: [30000, -10200], w: 13000 };
   const GEAR = { p: [15000, -2700], w: 15000 }, CLIMB = { p: [16500, -7600], w: 42000 };
   // view D, E, C, B
   const HIGH = { p: [18000, -11000], w: 56000 }, WINGD = { p: [21000, -2500], w: 24000 };
-  const SEC = { p: [2300, -350], w: 6000 }, WSEC = { p: [2000, -900], w: 7600 }, WSEC2 = { p: [2300, -1000], w: 9000 }, WHEEL = { p: [-100, -60], w: 2600 };
+  const SEC = { p: [2300, -100], w: 6600 }, WSEC = { p: [2000, -900], w: 7600 }, WSEC2 = { p: [2300, -1000], w: 9000 }, WHEEL = { p: [-100, -60], w: 2600 };
   const CH = ['BOEING 737-800', 'THE PLANE', 'AT THE GATE', 'THE ENGINES', 'TAKEOFF', 'LIFT', 'FLYING IT', 'CRUISE', 'LANDING', 'BACKUPS'];
   const air = { air: 1, gearUp: 1, fanSpin: 1 }, ground = { fanSpin: 1 };
   // label anchors (world points)
@@ -99,8 +99,8 @@
     { line: 44, view: 'A', cam: CLIMB, o: air, stamp: '≈ 840 KM/H' },
     { line: 45, view: 'A', cam: CLIMB, o: air, stamp: '≈ −50°C OUTSIDE' },
     { line: 46, view: 'A', cam: CABIN, o: air, stamp: 'PRESSURIZED' },
-    { line: 47, view: 'A', cam: CABIN, o: air,
-      labels: [{ at: P.engNear, text: 'AIR IN', sub: 'SQUEEZED BY THE ENGINES, COOLED', dx: -200, dy: 200 }, { at: P.outflow, text: 'OUTFLOW VALVE', sub: 'LETS JUST ENOUGH OUT', dx: -120, dy: 220 }] },
+    { line: 47, view: 'A', cam: SIDE, o: air,
+      labels: [{ at: P.engNear, text: 'AIR IN', sub: 'SQUEEZED BY THE ENGINES, COOLED', dx: -200, dy: 200 }, { at: P.outflow, text: 'OUTFLOW VALVE', sub: 'LETS JUST ENOUGH OUT', dx: -60, dy: -200 }] },
     { line: 48, view: 'A', cam: CABIN, o: air, stamp: '≈ 2,400 M INSIDE', readout: 'CABIN ALTITUDE KEPT AT OR BELOW 8,000 FT' },
     { line: 49, view: 'A', cam: CABIN, o: air,
       labels: [{ at: P.frame, text: 'ROUND TUBE', sub: 'PRESSURE PUSHES OUT EVENLY', dx: -200, dy: -330 }] },
