@@ -83,12 +83,14 @@ const client = () => {
   };
   window.frame = t => {
     const k = beatAt(t), b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b);
+    const out = k > 0 && since < 0.35 ? 1 - sm(since / 0.35) : 0;
     const switching = k > 0 && pb.view !== b.view, x = switching ? sm(since / 0.7) : 1;
     const u = ease(since / (b.camT || 1.2));
-    const vbNow = camBox(b.view, b.cam), vbPrev = camBox(pb.view, pb.cam);
+    const pushed = (q, z) => [q[0] + q[2] * (1 - z) / 2, q[1] + q[3] * (1 - z) / 2, q[2] * z, q[3] * z];
+    const vbNow = camBox(b.view, b.cam), vbPrev = k > 0 ? pushed(camBox(pb.view, pb.cam), 0.95) : vbNow;
     let vb = switching || k === 0 ? vbNow : vbPrev.map((q, i) => lerp(q, vbNow[i], u));
     // a slow push-in on every held shot, so nothing sits dead still
-    { const z = 1 - 0.05 * sm(since / Math.max(2, beatEnd(k) - beatStart(b))); vb = [vb[0] + vb[2] * (1 - z) / 2, vb[1] + vb[3] * (1 - z) / 2, vb[2] * z, vb[3] * z]; }
+    vb = pushed(vb, 1 - 0.05 * sm(since / Math.max(0.5, beatEnd(k) - beatStart(b))));
     const o = optsOf(k, t);
     render(b.view, t, o, vb);
     document.getElementById('w' + b.view).setAttribute('opacity', x.toFixed(3));
@@ -98,28 +100,36 @@ const client = () => {
     const scr = (v, lb, box) => { const q = lb.proj ? lb.at : K[v].P(lb.at); return [FX + (q[0] - box[0]) / box[2] * FW, FY + (q[1] - box[1]) / box[3] * FH]; };
     let ui = `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="none" stroke="#a7d4e4" stroke-opacity="0.45" stroke-width="2"/>`;
     for (const [px, py, dx, dy] of [[FX, FY, 1, 1], [FX + FW, FY, -1, 1], [FX, FY + FH, 1, -1], [FX + FW, FY + FH, -1, -1]]) ui += `<path d="M${px} ${py + dy * 34}V${py}H${px + dx * 34}" fill="none" stroke="#f5ecc2" stroke-width="5"/>`;
-    ui += T(FX + 4, 205, 28, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, 205, 28, 'BOEING 737-800', { anchor: 'end', ls: 0.12, fill: '#f3a257', w: 800 });
+    ui += T(FX + 4, 205, 28, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, 205, 28, 'PLANE SERIES  /  BOEING 737-800', { anchor: 'end', ls: 0.12, fill: '#f3a257', w: 800 });
     const ch = b.chapter, title = ch === 0 ? 'PLANE BRAKES' : `${String(ch).padStart(2, '0')}  ${window.CH[ch]}`;
     ui += T(FX, 290, 54, title, { w: 800, fill: '#f5ecc2', ls: 0.03 });
     if (b.stamp) { const a = Math.min(1, since / 0.25), tw = title.length * 25.5 + 36; ui += T(FX + tw, 290, 54, b.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
+    else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) { const tw = title.length * 25.5 + 36; ui += T(FX + tw, 290, 54, pb.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: 1 - since / 0.25 }); }
     // big title over the opening shot
-    if (k <= 1) { const a = k === 0 ? sm((t - 0.3) / 0.6) : 1 - sm(since / 0.6);
+    if (k <= 2) { const a = k < 2 ? sm((t - 0.3) / 0.6) : 1 - sm(since / 0.6);
       if (a > 0.01) ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 40, FY + 150, 130, 'HOW PLANE', { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 40, FY + 275, 130, 'BRAKES WORK', { w: 800, fill: '#f3a257', ls: 0.02, stroke: true }) + T(FX + 44, FY + 330, 32, 'AND HOW THEY BREAK', { w: 600, ls: 0.1, stroke: true }) + `</g>`; }
     // readouts at the bottom of the frame
-    if (b.view === 'B' && k > 1) { const st = o.release ? 'RELEASED' : o.squeeze > 0.5 ? 'BRAKES ON' : 'BRAKES OFF';
-      ui += T(FX + 24, FY + FH - 22, 26, `HALF SECTION THROUGH THE AXLE   /   ${st}${o.wear > 0.02 ? `   /   WEAR ${Math.round(o.wear * 100)}%` : ''}`, { ls: 0.1, op: 0.9, stroke: true }); }
+    { const ro = b.view === 'B' && k > 1 ? o : pb.view === 'B' && out > 0 ? optsOf(k - 1, t) : null, rop = b.view === 'B' ? 0.9 : 0.9 * out;
+      if (ro) { const st = ro.release ? 'RELEASED' : ro.squeeze > 0.5 ? 'BRAKES ON' : 'BRAKES OFF';
+      ui += T(FX + 24, FY + FH - 22, 26, `HALF SECTION THROUGH THE AXLE   /   ${st}${ro.wear > 0.02 ? `   /   WEAR ${Math.round(ro.wear * 100)}%` : ''}`, { ls: 0.1, op: rop, stroke: true }); } }
+    if (out > 0 && pb.skid && !b.skid) ui += `<g opacity="${out.toFixed(3)}"><g transform="translate(${FX + FW - 330} ${FY + 40})"><rect width="290" height="70" rx="8" fill="#f3a257" stroke="#f3a257" stroke-width="3"/>` + T(145, 50, 44, 'GRAB', { w: 800, fill: '#1c4286', anchor: 'middle' }) + `</g></g>`;
+    if (out > 0 && pb.panel === 'temp' && b.panel !== 'temp') ui += `<g opacity="${out.toFixed(3)}">` + T(FX + FW - 40, FY + 120, 120, '1,400°C', { w: 800, fill: '#f3a257', anchor: 'end', stroke: true }) + T(FX + FW - 44, FY + 170, 30, 'ABORTED TAKEOFF, FULL WEIGHT', { anchor: 'end', ls: 0.1, stroke: true }) + `</g>`;
     if (b.skid) { const on = !o.release; ui += `<g transform="translate(${FX + FW - 330} ${FY + 40})"><rect width="290" height="70" rx="8" fill="${on ? '#f3a257' : '#1c4286'}" stroke="#f3a257" stroke-width="3"/>` + T(145, 50, 44, on ? 'GRAB' : 'LET GO', { w: 800, fill: on ? '#1c4286' : '#f3a257', anchor: 'middle' }) + `</g>`; }
     if (b.panel === 'temp') { const v = sm(since / 0.4), n = Math.round(lerp(300, 1400, ease(since / Math.max(1, L[b.line].end - L[b.line].start)))) ;
       ui += `<g opacity="${v.toFixed(3)}">` + T(FX + FW - 40, FY + 120, 120, `${n.toLocaleString('en-US')}°C`, { w: 800, fill: '#f3a257', anchor: 'end', stroke: true }) + T(FX + FW - 44, FY + 170, 30, 'ABORTED TAKEOFF, FULL WEIGHT', { anchor: 'end', ls: 0.1, stroke: true }) + `</g>`; }
-    // callouts
-    (b.labels || []).forEach((lb, i) => { const a = Math.min(1, Math.max(0, (since - 0.45 - i * 0.6) / 0.35)) * (switching ? x : 1); if (a <= 0) return;
-      const [px, py] = scr(b.view, lb, vb); const wTxt = Math.max(lb.text.length * 25 + 10, lb.sub ? lb.sub.length * 15.5 : 0);
+    // callouts; the beat before fades its own out instead of cutting
+    const callouts = (bb, box, fade) => { let s = ''; (bb.labels || []).forEach((lb, i) => { const a = fade !== undefined ? fade : Math.min(1, Math.max(0, (since - 0.45 - i * 0.6) / 0.35)) * (switching ? x : 1); if (a <= 0) return;
+      let ui = '';
+      const [px, py] = scr(bb.view, lb, box); const wTxt = Math.max(lb.text.length * 25 + 10, lb.sub ? lb.sub.length * 15.5 : 0);
       const tx = Math.min(FX + FW - 30 - wTxt, Math.max(FX + 30, px + lb.dx)), ty = Math.min(FY + FH - 110, Math.max(FY + 70, py + lb.dy));
       ui += `<g opacity="${a.toFixed(3)}"><circle cx="${px}" cy="${py}" r="6" fill="#f5ecc2"/><circle cx="${px}" cy="${py}" r="13" fill="none" stroke="#f5ecc2" stroke-width="2.5"/>`;
       const ex = px < tx ? tx : px > tx + wTxt ? tx + wTxt : px;
       ui += `<polyline points="${px},${py} ${px},${ty + 12} ${ex},${ty + 12}" fill="none" stroke="#f5ecc2" stroke-width="2.5"/><line x1="${tx}" y1="${ty + 12}" x2="${tx + wTxt}" y2="${ty + 12}" stroke="#f5ecc2" stroke-width="2.5"/>`;
-      ui += T(tx, ty, 48, lb.text, { w: 800, fill: '#f5ecc2', ls: 0.03, stroke: true }) + (lb.sub ? T(tx, ty + 48, 28, lb.sub, { w: 600, ls: 0.08, stroke: true }) : '') + `</g>`; });
-    if (b.cta && t < L[L.length - 1].end + 0.3) { const a = sm(since / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(540 - 280, FY + FH - 130, 1, since > 2.0 ? 1 : 0) + `</g>`; }
+      ui += T(tx, ty, 48, lb.text, { w: 800, fill: '#f5ecc2', ls: 0.03, stroke: true }) + (lb.sub ? T(tx, ty + 48, 28, lb.sub, { w: 600, ls: 0.08, stroke: true }) : '') + `</g>`; s += ui; }); return s; };
+    ui += callouts(b, vb);
+    if (out > 0) ui += callouts(pb, switching ? vbPrev : vb, out);
+    if (b.tease) { const a = sm(since / 0.5) * (t < L[L.length - 1].end + 0.3 ? 1 : 0); ui += `<g opacity="${a.toFixed(3)}">` + T(540, FY + 150, 96, 'THE WHOLE PLANE', { w: 800, fill: '#f5ecc2', anchor: 'middle', stroke: true }) + T(540, FY + 230, 56, 'FULL VIDEO COMING SOON', { w: 800, fill: '#f3a257', anchor: 'middle', ls: 0.06, stroke: true }) + `</g>`; }
+    if (b.cta && t < L[L.length - 1].end + 0.3) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(540 - 280, FY + FH - 130, 1, since > 2.2 ? 1 : 0) + `</g>`; }
     // caption
     let ci = -1; for (let i = 0; i < chunks.length; i++) if (t >= chunks[i][0].start - 0.08) ci = i;
     if (ci >= 0) { const chk = chunks[ci], last = chk[chk.length - 1]; const nextStart = ci + 1 < chunks.length ? chunks[ci + 1][0].start - 0.08 : 1e9;

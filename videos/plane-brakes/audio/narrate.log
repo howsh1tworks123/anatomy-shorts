@@ -13,43 +13,28 @@ SoX could not be found!
     If you do (or think that you should) have SoX, double-check your
     path variables.
     
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1915.64it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 3002.90it/s]
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-00  3.84s This Boeing 737 runs on the jet engine from our last video.
+00  2.16s Ever wonder how a plane brakes?
+01  3.84s This Boeing 737 runs on the jet engine from our last video.
+02  6.00s It lands at about two hundred and sixty kilometers an hour, and its wheels have to make all that speed disappear.
+03  3.04s Inside each main wheel is a stack of carbon discs.
+04  2.16s The rotors spin with the wheel.
+05  4.00s The stators sit on a tube bolted to the landing gear, so they never turn.
+06  5.68s Press the pedals, and hydraulic pistons squeeze the whole stack together at up to three thousand psi.
+07  2.64s The friction turns the plane's speed into heat.
+08  4.08s A computer lets go of any wheel that starts to skid, then grabs again.
+09  4.72s And if the pilots abort a takeoff, the autobrake slams on full braking by itself.
+10  1.28s So how do they break?
+11  2.48s Every stop grinds a little carbon away.
+12  5.12s A steel pin gets shorter as the stack wears, and when it's flush, the brake gets replaced.
+13  1.84s The real danger is heat.
+14  5.84s In an aborted takeoff at full weight, carbon brakes can glow past fourteen hundred degrees Celsius.
+15  6.24s That heat pushes the tire pressure up, so plugs in the wheel melt and let the gas out before the tire can burst.
+16  6.16s To get certified, a fully loaded plane is stopped from takeoff speed on brakes ground down to their wear limit.
+17  4.32s Then the firefighters have to hold back, because the plane has to survive on its own.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-01  6.00s It lands at about two hundred and sixty kilometers an hour, and its wheels have to make all that speed disappear.
+18  4.00s The engine that gets it to takeoff speed is already on our channel.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-02  3.04s Inside each main wheel is a stack of carbon discs.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-03  2.16s The rotors spin with the wheel.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-04  4.00s The stators sit on a tube bolted to the landing gear, so they never turn.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-05  5.68s Press the pedals, and hydraulic pistons squeeze the whole stack together at up to three thousand psi.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-06  2.64s The friction turns the plane's speed into heat.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-07  4.08s A computer lets go of any wheel that starts to skid, then grabs again.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-08  4.72s And if the pilots abort a takeoff, the autobrake slams on full braking by itself.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-09  1.28s So how do they break?
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-10  2.48s Every stop grinds a little carbon away.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-11  5.12s A steel pin gets shorter as the stack wears, and when it's flush, the brake gets replaced.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-12  1.84s The real danger is heat.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-13  5.84s In an aborted takeoff at full weight, carbon brakes can glow past fourteen hundred degrees Celsius.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-14  6.24s That heat pushes the tire pressure up, so plugs in the wheel melt and let the gas out before the tire can burst.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-15  6.16s To get certified, a fully loaded plane is stopped from takeoff speed on brakes ground down to their wear limit.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-16  4.32s Then the firefighters have to hold back, because the plane has to survive on its own.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-17  2.80s Want to see the engine that gets it to takeoff speed?
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-18  2.88s It's on our channel, so hit like and subscribe.
-{'before_lufs': -21.51, 'target_lufs': -15.0} total 79.87
+19  4.16s And the whole plane gets its own video soon, so hit like and subscribe.
+{'before_lufs': -21.56, 'target_lufs': -15.0} total 84.76
