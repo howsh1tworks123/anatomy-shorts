@@ -1,0 +1,22 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 3049.29it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+00  1.36s That's just a taste.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+01  4.72s The full eight-minute video, with cooling, oil and the whole car, is on our YouTube channel.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+02  1.12s Link in bio.
+{'before_lufs': -21.27, 'target_lufs': -15.0} total 7.95
