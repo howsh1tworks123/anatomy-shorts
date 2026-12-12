@@ -92,3 +92,15 @@ Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 38  3.52s One cylinder only pushes during one stroke out of four.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+39  2.56s The rest of the time the crank just coasts.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+40  3.04s So engines have several cylinders that take turns.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+41  5.92s This one fires in the order one, three, four, two, so every half turn of the crank, one of them is pushing.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+42  1.36s Watch the pistons.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+43  4.56s The outer two move together, and the middle two move together, always opposite each other.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+44  3.04s That keeps the engine from shaking itself apart.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
