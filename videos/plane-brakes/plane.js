@@ -198,8 +198,26 @@ function wingSvg(K, C, s, o, op) {
     out += K.line(pts, `stroke="${PAL.dim}" stroke-opacity="${f(0.95 * clamp(o.vortex))}" stroke-width="2.6" vector-effect="non-scaling-stroke" fill="none"`); }
   return out;
 }
+// the nacelle splits at the thrust reverser: the fixed fan cowl ahead, the translating sleeve behind it
+const NAC_FIX = [[0, 860], [120, 930], [500, 1000], [1300, 1020], [1600, 1010]];
+const NAC_SLV = [[1600, 1010], [2300, 940], [3000, 760], [3150, 700]];
 function engineSvg(K, C, s, o, op, th) {
-  const E = ENG(s), sh = shell(K, C, lathe(E.c, E.ax, NAC), { op, tone: 'mid', frames: 2 });
+  const E = ENG(s), rv = clamp(o.rev || 0), slide = 650 * rv, revT = o.lit && o.lit.rev ? 'lit' : 'mid';
+  const sh0 = shell(K, C, lathe(E.c, E.ax, rv > 0.002 ? NAC_FIX : NAC), { op, tone: 'mid', frames: 2 });
+  const sh = rv > 0.002 ? (() => { const s1 = shell(K, C, lathe(add(E.c, [slide, 0, 0]), E.ax, NAC_SLV), { op, tone: 'mid', frames: 1 }); if (revT === 'lit') s1.outline = K.line(s1.up, ST('lit', 1.8)) + K.line(s1.dn, ST('lit', 1.8));
+    // the cascade band exposed in the gap: a ring of vanes
+    const cas = (() => { const rg = x => range(0, 2 * Math.PI, 40).map(a => C.P(add(E.c, [x, 985 * Math.cos(a), 985 * Math.sin(a)]))), h = hull(rg(1600).concat(rg(1600 + slide)));
+      return `<polygon points="${h.map(q => f(q[0]) + ',' + f(q[1])).join(' ')}" fill="${PAL.ground}" ${ST(revT === 'lit' ? 'lit' : 'lo', 1.2)}/>`; })();
+    let vanes = ''; const ax = E.ax, n = 36;
+    for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI, d = [0, Math.cos(a), Math.sin(a)]; if (dot(d, C.d) < -0.1) continue;
+      vanes += K.line([add(E.c, [1600, 985 * d[1], 985 * d[2]]), add(E.c, [1600 + slide, 985 * d[1], 985 * d[2]])], ST(revT === 'lit' ? 'lit' : 'lo', 0.8, 0.7)); }
+    for (let j = 1; j < 5; j++) { const x = 1600 + slide * j / 5; vanes += K.line(range(0, 2 * Math.PI, 48).map(a => add(E.c, [x, 985 * Math.cos(a), 985 * Math.sin(a)])).filter(q => dot(sub(q, add(E.c, [x, 0, 0])), C.d) > -50), ST(revT === 'lit' ? 'lit' : 'lo', 0.7, 0.6)); }
+    // air thrown out and forward through the cascades
+    let blast = '';
+    if (o.blast) for (let k = 0; k < 10; k++) { const a = k / 10 * 2 * Math.PI + 0.3, d = [0, Math.cos(a), Math.sin(a)]; if (dot(d, C.d) < -0.2) continue;
+      for (let m = 0; m < 3; m++) { const u0 = (((o.t || 0) * 0.9 + m / 3 + k * 0.17) % 1), seg = range(u0, Math.min(1, u0 + 0.16), 8).map(u => C.P(add(E.c, [1600 + slide * 0.5 - 1500 * u * u, (985 + 1700 * u) * d[1], (985 + 1700 * u) * d[2]])));
+        blast += `<polyline points="${seg.map(q => f(q[0]) + ',' + f(q[1])).join(' ')}" fill="none" stroke="${PAL.dim}" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="${f(clamp(o.blast) * Math.min(1, u0 * 6) * (1 - u0))}"/>`; } }
+    return { fill: sh0.fill + cas + vanes + s1.fill, frames: sh0.frames + s1.frames, outline: sh0.outline + s1.outline, blast }; })() : Object.assign(sh0, { blast: '' });
   const pl = shell(K, C, lathe(E.c, E.ax, PLUG), { op, tone: 'lo', frames: 0 });
   // fan face: dark disc, spinner, 24 blades turning
   const fc = add(E.c, [60, 0, 0]);
@@ -210,7 +228,7 @@ function engineSvg(K, C, s, o, op, th) {
   // pylon up to the wing
   const py = [[12300, 1000], [14300, 1000], [16200, wz(4900) - 1480 - 150], [13900, wz(4900) - 1480 - 150]].map(([x, z]) => [x, s * 4900, 1480 + z]);
   const pyl = slab(K, py.map(p => [p[0], p[1] - 110, p[2]]), 0, { op }) + K.poly(py.map(p => [p[0], p[1] - 110, p[2]]), fillFor('mid', 0.5), `fill-opacity="${f(op)}" ${ST('mid', 1)}`);
-  return { back: fan + sh.fill + sh.frames + pl.fill + pyl, front: sh.outline + pl.outline };
+  return { back: fan + sh.fill + sh.frames + pl.fill + pyl, front: sh.outline + pl.outline + sh.blast };
 }
 function tyre(K, C, c, r, w, tone, spin, { op = 1, hubR = 0.47, nuts = 10 } = {}) {
   // axle along y; tyre band, sidewall facing the camera with rim, hub, nuts and a turning tread mark
@@ -515,7 +533,70 @@ function viewC(t, o = {}) {
     s += K.line([a, b], `stroke="${PAL.lit}" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round"`) + K.poly([add(b, [0, 0, 260]), add(b, [-150, 0, 0]), add(b, [150, 0, 0])], PAL.lit, ''); }
   return s;
 }
+
+// ---- the engine cut in half along its axis (view E): fan, core, bypass duct, thrust reverser ------------------------------
+// Profiles are [x, r]: x aft from the inlet lip, r out from the axis. The front half (y < 0) is cut away: each part shows
+// its hatched cut face at the top and the bottom, and its back half as arcs.
+const KE = kit(camera(-14, 10)), CAM_E = camera(-14, 10), sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+function viewE(t, o = {}) {
+  const K = KE, rv = clamp(o.rev || 0), slide = 650 * rv, spin = o.fanSpin || 0;
+  const Lt = k => o.lit && o.lit[k];
+  const W3 = (x, r, a) => [x, r * Math.cos(a), r * Math.sin(a)];       // a = +90deg top cut, -90deg bottom cut, 0 straight back
+  const H = Math.PI / 2;
+  let back = '', cuts = '';
+  const part = (prof, tone, { arcs = true, fill = null, sw = 1.5 } = {}) => {
+    if (arcs) { const rs = prof.map(p => p[1]), rmax = Math.max(...rs);
+      for (const [x, r] of prof) if (r === rmax || r === Math.min(...rs)) back += K.line(range(-H, H, 28).map(a => W3(x, r, a)), ST('lo', 0.8, 0.35)); }
+    for (const sg of [1, -1]) { const q = prof.map(([x, r]) => W3(x, r, sg * H)); cuts += fill ? K.poly(q, fill, ST(tone, sw)) : K.cut(q, tone, sw); }
+  };
+  const T = k => Lt(k) ? 'lit' : 'hi';
+  // fixed structure: inlet and fan cowl, fan case, cascades, core cowl, core, plug, shaft
+  part([[0, 860], [120, 930], [500, 1000], [1300, 1020], [1600, 1010], [1600, 985], [1500, 905], [1450, 800], [600, 790], [150, 805], [40, 830]], T('cowl'));
+  part([[1600, 975], [2250, 975], [2250, 885], [1600, 885]], Lt('cascade') ? 'lit' : 'hi', { arcs: rv > 0.05 });
+  part([[900, 520], [1600, 562], [2600, 545], [3150, 470], [3700, 392], [3700, 352], [3150, 380], [2600, 430], [1600, 440], [1000, 430], [900, 470]], T('core'));
+  part([[1000, 330], [3700, 330], [3700, 300], [2600, 270], [1600, 220], [1000, 250]], 'mid');
+  part([[3700, 330], [4000, 250], [4300, 120], [4420, 40], [4420, 0], [3700, 0]], 'mid', { arcs: true });
+  part([[420, 0], [430, 120], [500, 230], [620, 260], [3700, 120], [3700, 60], [620, 60], [420, 0]], 'mid', { arcs: false });
+  // spinner and fan blades (cut silhouettes top and bottom)
+  part([[0, 0], [60, 90], [200, 190], [420, 255], [560, 262], [560, 0]], 'mid', { arcs: false });
+  part([[440, 262], [640, 262], [700, 785], [520, 785]], Lt('fan') ? 'lit' : 'hi', { arcs: false });
+  // compressor and turbine stages inside the core: rows of short blades
+  for (const [x, r0, r1] of [[1100, 260, 420], [1220, 255, 415], [1340, 245, 410], [1460, 235, 400], [1580, 225, 395], [1700, 218, 390], [2600, 270, 430], [2760, 275, 425], [2920, 285, 420], [3080, 300, 410]])
+    for (const sg of [1, -1]) cuts += K.line([W3(x, r0, sg * H), W3(x + 40, r1, sg * H)], ST('lo', 1.2, 0.9));
+  // combustor: a hot band in the core
+  for (const sg of [1, -1]) cuts += K.poly([[1900, 260], [2400, 260], [2400, 400], [1900, 400]].map(([x, r]) => W3(x, r, sg * H)), PAL.ground, ST('lo', 1, 0.8)) + K.poly([[1980, 300], [2330, 300], [2330, 360], [1980, 360]].map(([x, r]) => W3(x, r, sg * H)), mix(PAL.ground, PAL.lit, 0.55), ST('lit', 1, 0.8));
+  // fan blades in the back half, turning (the fan keeps its direction)
+  for (let k = 0; k < 24; k++) { const a = ((spin + k * 2 * Math.PI / 24) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; if (Math.abs(a) > H) continue;
+    back += K.line([W3(560, 265, a), W3(600, 780, a)], ST(Lt('fan') ? 'lit' : 'lo', 1, 0.6)); }
+  // the translating sleeve slides aft; blocker doors swing into the duct, pulled by drag links on the core cowl
+  const sl = [[1600, 1010], [2300, 940], [3000, 760], [3150, 700], [3150, 688], [2300, 768], [1640, 800], [1640, 990], [1600, 990]].map(([x, r]) => [x + slide, r]);
+  // cascade vanes: curved slats that turn the air out and forward
+  for (let k = 0; k < 7; k++) { const x = 1650 + k * 85; for (const sg of [1, -1]) cuts += K.line([W3(x + 40, 890, sg * H), W3(x + 10, 930, sg * H), W3(x - 30, 970, sg * H)], ST(Lt('cascade') ? 'lit' : 'hi', 1.2)); }
+  part(sl, Lt('sleeve') ? 'lit' : 'hi');
+  const da = rv * 76 * deg, xh = 1645 + slide, rh = 796, dl = 262, dt = 34;
+  const dpt = (u, v) => [xh + u * Math.cos(da) + v * Math.sin(da), rh - u * Math.sin(da) + v * Math.cos(da)];
+  const door = [dpt(0, 0), dpt(dl, 0), dpt(dl, -dt), dpt(0, -dt)];
+  const dTone = Lt('door') ? 'lit' : 'hi';
+  part(door, dTone, { arcs: false });
+  const dEnd = dpt(0.5 * dl, -dt), anchor = [1950, 556];
+  for (const sg of [1, -1]) cuts += K.line([W3(dEnd[0], dEnd[1], sg * H), W3(anchor[0], anchor[1], sg * H)], ST(dTone, 2.2));
+  // airflow in the cut plane: bypass air aft (or turned out and forward), core air aft
+  let air = '';
+  if (o.flow) {
+    const path = pts => { const out = []; for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < 12; j++) { const u = j / 12; out.push([lerp(pts[i][0], pts[i + 1][0], u), lerp(pts[i][1], pts[i + 1][1], u)]); } out.push(pts[pts.length - 1]); return out; };
+    const fwd = path([[-500, 700], [700, 680], [1600, 680], [2600, 640], [3600, 610], [4900, 600]]);
+    const rev = path([[-500, 700], [700, 680], [1450, 690], [1800, 860], [1950, 1040], [1600, 1400], [1150, 1750]]);
+    const w = sm(rv * 1.6 - 0.45);
+    const core = path([[-500, 380], [600, 330], [1000, 380], [2600, 360], [3700, 360], [4900, 340]]);
+    const dash = (P, sg, col, wdt, v, op = 1) => `<polyline opacity="${f(op)}" points="${K.pts(P.map(([x, r]) => [x, -40, sg * r]))}" fill="none" stroke="${col}" stroke-width="${wdt}" vector-effect="non-scaling-stroke" stroke-dasharray="24 16" stroke-dashoffset="${f(-(t * v) % 40)}" stroke-linecap="round"/>`;
+    const head = (P, sg, col, op = 1) => { const a = P[P.length - 2], b = P[P.length - 1], A = [a[0], -40, sg * a[1]], B = [b[0], -40, sg * b[1]], d = norm(sub(B, A)), n = [-d[2], 0, d[0]];
+      return `<g opacity="${f(op)}">` + K.poly([add(B, scl(d, 140)), add(B, scl(n, 90)), add(B, scl(n, -90))], col, '') + '</g>'; };
+    const rc = Lt('flow') ? PAL.lit : PAL.dim;
+    for (const sg of [1, -1]) { if (w < 1) air += dash(fwd, sg, PAL.dim, 3, 90, 1 - w) + head(fwd, sg, PAL.dim, 1 - w); if (w > 0) air += dash(rev, sg, rc, 3, 90, w) + head(rev, sg, rc, w); air += dash(core, sg, PAL.line, 2, 60) + head(core, sg, PAL.line); }
+  }
+  return back + cuts + air;
+}
 const viewD = (t, o = {}) => viewA(t, Object.assign({}, o, { high: 1 }));
-const api = { viewA, viewB, viewC, viewD, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
+const api = { viewA, viewB, viewC, viewD, viewE, KE, CAM_E, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
 if (typeof module !== 'undefined') module.exports = api; else root.Plane = api;
 })(typeof window !== 'undefined' ? window : globalThis);
