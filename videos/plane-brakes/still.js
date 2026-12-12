@@ -10,7 +10,7 @@ const [out, view = 'A', js = '{}', W = 1600, H = 1000, vbArg = 'fit'] = process.
   await pg.addScriptTag({ path: path.join(__dirname, 'plane.js') });
   const vb = await pg.evaluate(([view, js, W, H, vbArg]) => {
     const o = JSON.parse(js), g = document.getElementById('g');
-    g.innerHTML = view === 'A' ? Plane.viewA(o.t || 0, o.opts || {}) : Plane.viewB(o.t || 0, o.opts || {});
+    g.innerHTML = Plane['view' + view](o.t || 0, o.opts || {});
     let vb; if (vbArg === 'fit') { const r = g.getBBox(), w = Math.max(r.width * 1.04, r.height * 1.04 * W / H), h = w * H / W; vb = [r.x + r.width / 2 - w / 2, r.y + r.height / 2 - h / 2, w, h]; } else vb = vbArg.split(',').map(Number);
     document.getElementById('w').setAttribute('viewBox', vb.join(' ')); return vb;
   }, [view, js, +W, +H, vbArg]);

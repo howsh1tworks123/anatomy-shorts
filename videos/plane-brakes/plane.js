@@ -90,7 +90,7 @@ function kit(C) {
   }
   return { pts, poly, line, face, cut, prism, cyl, coil, P: C.P, D: C.D };
 }
-const KA = kit(camera(-38, 13)), KB = kit(camera(-66, 13));
+const KA = kit(camera(-38, 13)), KB = kit(camera(-66, 13)), KD = kit(camera(-24, 40)), CAM_D = camera(-24, 40);
 const CAM_A = camera(-38, 13), CAM_B = camera(-66, 13);
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], scl = (a, k) => a.map(c => c * k);
@@ -156,19 +156,33 @@ const PLUG = [[3150, 470], [3500, 400], [3900, 230], [4150, 60]];
 
 function wingSvg(K, C, s, o, op) {
   const W = WING(s), th = [560, 160, 160, 300, 560].map(t => t * 0.6);
-  let out = slab(K, W, th, { op, tone: 'mid' });
+  let out = slab(K, W, th, { op, tone: o.lit && o.lit.wing ? 'lit' : 'mid' });
   const lin = (a, b, t = 'mid', w = 0.9, q = 0.7) => K.line([a, b], ST(t, w, q * op / 0.5));
   const at = (u, v) => { // u along span 0..1, v along chord 0..1 on the upper surface
     const y = lerp(AP.R, 17150, u), le = lerp(13600, 21300, u), te = u < (5800 - AP.R) / (17150 - AP.R) ? lerp(20900, 21500, (y - AP.R) / (5800 - AP.R)) : lerp(21500, 22600, (y - 5800) / (17150 - 5800));
     return [lerp(le, te, v), s * y, wz(y)];
   };
-  // slats, flaps, spoilers, aileron
-  out += K.line(range(0.02, 0.98, 12).map(u => at(u, 0.12)), ST('lo', 0.9, op / 0.5 * 0.7));
-  for (const u of [0.02, 0.36, 0.7]) out += lin(at(u, 0.75), at(u, 1));
-  out += K.line(range(0.02, 0.7, 10).map(u => at(u, 0.75)), ST('mid', 0.9, op / 0.5 * 0.7));
-  out += K.line(range(0.7, 0.92, 4).map(u => at(u, 0.78)), ST('mid', 0.9, op / 0.5 * 0.7)) + lin(at(0.92, 0.78), at(0.92, 1));
-  for (let k = 0; k <= 5; k++) out += lin(at(0.1 + k * 0.09, 0.6), at(0.1 + k * 0.09, 0.75), 'lo', 0.8, 0.6);
-  out += K.line(range(0.1, 0.55, 6).map(u => at(u, 0.6)), ST('lo', 0.8, op / 0.5 * 0.6));
+  // moving surfaces: each sits in a dark recess, so a deployed panel leaves a visible gap behind it
+  const up = [0, 0, 1], cd = u => norm(sub(at(u, 1), at(u, 0))), Lc = u => Math.hypot(...sub(at(u, 1), at(u, 0)));
+  const panel = (u0, u1, v0, v1, map, tone) => { const A = range(u0, u1, 6), q = A.map(u => map(u, v0)).concat(A.slice().reverse().map(u => map(u, v1)));
+    return K.poly(q, fillFor(tone, 0.75), `fill-opacity="${f(tone === 'lit' ? 0.85 : Math.min(1, op * 1.6))}" ${ST(tone, 1, op / 0.5)}`); };
+  const recess = (u0, u1, v0, v1) => panel(u0, u1, v0, v1, at, 'deep');
+  const flapA = (o.flap || 0) * 30 * deg, flapE = o.flap || 0, slat = o.slat || 0;
+  const ail = s * (o.ail || 0) * 20 * deg;                                  // + is trailing edge down
+  const fsp = Math.max(0, -s * (o.ail || 0)) * 30 * deg, gsp = (o.spoiler || 0) * 50 * deg;
+  const flapAt = (u, v) => { const h = at(u, 0.75), c = cd(u), L = Lc(u), r = (v - 0.75) * L; return add(add(h, scl(c, r * Math.cos(flapA) + flapE * 0.14 * L)), scl(up, -r * Math.sin(flapA) - flapE * 0.03 * L)); };
+  const ailAt = (u, v) => { const h = at(u, 0.78), c = cd(u), r = (v - 0.78) * Lc(u); return add(add(h, scl(c, r * Math.cos(ail))), scl(up, -r * Math.sin(ail))); };
+  const spAt = a => (u, v) => { const h = at(u, 0.6), c = cd(u), r = (v - 0.6) * Lc(u); return add(add(h, scl(c, r * Math.cos(a))), scl(up, r * Math.sin(a))); };
+  const slatAt = (u, v) => { const h = at(u, 0.12), c = cd(u), L = Lc(u), r = (0.12 - v) * L, a = slat * 22 * deg; return add(sub(h, scl(c, r * Math.cos(a) + slat * 0.06 * L)), scl(up, -r * Math.sin(a) - slat * 0.025 * L)); };
+  const krAt = (u, v) => { const h = at(u, 0), c = cd(u), r = v * Lc(u), b = slat * 105 * deg; return add(add(h, scl(c, r * Math.cos(b))), scl(up, -r * Math.sin(b) - 60)); };
+  out += recess(0.02, 0.7, 0.75, 1) + recess(0.7, 0.92, 0.78, 1) + recess(0.3, 0.98, 0, 0.12);
+  for (let k = 0; k < 6; k++) out += recess(0.08 + k * 0.085, 0.155 + k * 0.085, 0.6, 0.75);
+  const Lt = key => o.lit && o.lit[key] ? 'lit' : 'mid';
+  if (slat > 0.01) out += panel(0.02, 0.27, 0, 0.08, krAt, Lt('slat'));
+  out += panel(0.3, 0.98, 0, 0.12, slatAt, Lt('slat'));
+  out += panel(0.02, 0.36, 0.75, 1, flapAt, Lt('flap')) + panel(0.36, 0.7, 0.75, 1, flapAt, Lt('flap'));
+  out += panel(0.7, 0.92, 0.78, 1, ailAt, Lt('ail'));
+  for (let k = 0; k < 6; k++) { const ground = k < 2, a = Math.max(gsp, ground ? 0 : fsp); out += panel(0.08 + k * 0.085, 0.155 + k * 0.085, 0.6, 0.75, spAt(a), Lt('spoiler')); }
   // structure seen through the skin: front and rear spar, ribs, fuel tank end
   out += K.line(range(0, 1, 10).map(u => at(u, 0.15)), ST('deep', 1, 0.8)) + K.line(range(0, 1, 10).map(u => at(u, 0.65)), ST('deep', 1, 0.8));
   for (let k = 1; k < 22; k++) out += K.line([at(k / 22, 0.15), at(k / 22, 0.65)], ST('deep', 0.7, 0.5));
@@ -176,7 +190,12 @@ function wingSvg(K, C, s, o, op) {
   // blended winglet: rises 2.4 m, canted outward
   const tip = [[21300, 17150], [22600, 17150]].map(([x, y]) => [x, s * y, wz(y)]);
   const wl = [tip[0], tip[1], [23050, s * 17800, wz(17150) + 2440], [22650, s * 17800, wz(17150) + 2440]];
-  out += K.poly([tip[0], [21900, s * 17400, wz(17150) + 600], wl[3], wl[2], tip[1]], fillFor('mid', 0.6), `fill-opacity="${f(op)}" ${ST('mid', 1.2)}`);
+  const wlT = o.lit && o.lit.winglet ? 'lit' : 'mid';
+  out += K.poly([tip[0], [21900, s * 17400, wz(17150) + 600], wl[3], wl[2], tip[1]], fillFor(wlT, 0.6), `fill-opacity="${f(wlT === 'lit' ? 0.85 : op)}" ${ST(wlT, 1.2)}`);
+  // the swirl of air that trails off the tip: a helix running back, turning; the winglet makes it smaller
+  if (o.vortex && s === -1) { const r0 = (o.lit && o.lit.winglet ? 650 : 1200) * clamp(o.vortex), c0 = [22700, s * 17700, wz(17150) + 1300], N = 600, ph = (o.t || 0) * 7, pts = [];
+    for (let i = 0; i <= N; i++) { const x = i / N * 14000, r = r0 * (0.3 + 0.7 * Math.min(1, x / 2500)), a = ph - x / 330; pts.push([c0[0] + x, c0[1] + r * Math.cos(a), c0[2] + r * Math.sin(a)]); }
+    out += K.line(pts, `stroke="${PAL.dim}" stroke-opacity="${f(0.95 * clamp(o.vortex))}" stroke-width="2.6" vector-effect="non-scaling-stroke" fill="none"`); }
   return out;
 }
 function engineSvg(K, C, s, o, op, th) {
@@ -275,26 +294,26 @@ function cabinSvg(K, C, o) {
   return s;
 }
 function viewA(t, o = {}) {
-  const K = KA, C = CAM_A, it = [], put = (svg, p) => it.push({ svg, d: C.D(p) });
+  const K = o.high ? KD : KA, C = o.high ? CAM_D : CAM_A, it = [], put = (svg, p) => it.push({ svg, d: C.D(p) });
   const op = o.skin === undefined ? 0.5 : o.skin;
-  let s = runway(K, C, o);
+  let s = o.air ? '' : runway(K, C, o);
   const F = shell(K, C, FUS, { op, frames: 9 });
   // far wing, far engine and far gear first, then fuselage, then near side
   const sides = [1, -1].sort((a, b) => C.D([0, a * 9000, 0]) - C.D([0, b * 9000, 0]));
   const far = sides[0], near = sides[1];
   put(wingSvg(K, C, far, o, op * 0.7), [19000, far * 9000, 2500]);
   const eF = engineSvg(K, C, far, o, op * 0.8, t); put(eF.back + eF.front, [13000, far * 4900, 1500]);
-  gearSvg(K, C, far, o, op).forEach(i => { i.d -= 1e5; it.push(i); });
+  if (!o.gearUp) gearSvg(K, C, far, o, op).forEach(i => { i.d -= 1e5; it.push(i); });
   // horizontal stabiliser and fin
   const hs = sg => [[34800, sg * 900], [37900, sg * 7170], [38900, sg * 7170], [39000, sg * 900]].map(([x, y]) => [x, y, zc(36000) - 250 + Math.abs(y) * 0.12]);
   put(slab(K, hs(far), 160, { op: op * 0.8 }), [37000, far * 4000, 4500]);
-  noseGearSvg(K, C, o, op).forEach(i => it.push(i));
+  if (!o.gearUp) noseGearSvg(K, C, o, op).forEach(i => it.push(i));
   put(F.fill + F.frames + cabinSvg(K, C, o), [20000, 0, 3000]);
   put(fuselageDetail(K, C, op) + F.outline, [20000, near * 1500, 3000]);
   const fin = [[30600, zc(30600) + rf(30600) - 60], [36700, 12550], [38250, 12550], [39150, zc(39150) + 180]].map(([x, z]) => [x, 0, z]);
   put(K.poly(fin.map(p => [p[0], -150, p[2]]), fillFor('mid', 0.6), `fill-opacity="${f(op)}" ${ST('mid', 1.3)}`) + K.line([[36900 + 700, -150, 12550], [38300, -150, zc(38300) + 500]], ST('lo', 0.9, 0.7)), [36000, 0, 8000]);
   put(slab(K, hs(near), 160, { op }), [37000, near * 4000, 4500]);
-  gearSvg(K, C, near, o, op).forEach(i => { i.d += 2e4; it.push(i); });
+  if (!o.gearUp) gearSvg(K, C, near, o, op).forEach(i => { i.d += o.high ? -2e4 : 2e4; it.push(i); });
   put(wingSvg(K, C, near, o, op), [19000, near * 9000, 2500]);
   const eN = engineSvg(K, C, near, o, op, t); put(eN.back + eN.front, [13000, near * 4900, 1500]);
   it.sort((a, b) => a.d - b.d);
@@ -415,6 +434,88 @@ function viewB(t, o = {}) {
     for (const q of [c, c2]) s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(110 + 40 * heat)}" ry="${f(55 + 20 * heat)}" fill="url(#flameG)" opacity="${f(heat * 0.35)}" style="mix-blend-mode:screen"/>`; }
   return s;
 }
-const api = { viewA, viewB, stack, KA, KB, AP, CAM_A, CAM_B };
+
+// ---- a slice through the wing (view C): airfoil, spars, fuel, slat, double-slotted flap, spoiler, airflow ------------------------
+const KC = kit(camera(-16, 14)), CAM_C = camera(-16, 14);
+const WC = { C: 4000, D: 1500, alpha: 4 };
+const naca = x => { const m = 0.04, pp = 0.4, t = 0.11; const yt = 5 * t * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+  const yc = x < pp ? m / pp ** 2 * (2 * pp * x - x * x) : m / (1 - pp) ** 2 * (1 - 2 * pp + 2 * pp * x - x * x); return { u: yc + yt, l: yc - yt * 0.75, c: yc }; };
+const foil = (xa, xb, n = 24) => { const xs = range(xa, xb, n).map(x => 0.5 - 0.5 * Math.cos(Math.PI * x)); // cosine spacing in x
+  return xs.map(x => [x, naca(x).u]).concat(xs.slice().reverse().map(x => [x, naca(x).l])); };
+const xsOf = (a, b, n = 24) => range(Math.acos(1 - 2 * a) / Math.PI, Math.acos(1 - 2 * b) / Math.PI, n).map(s => 0.5 - 0.5 * Math.cos(Math.PI * s));
+const piece = (a, b, n = 20) => { const xs = xsOf(a, b, n); return xs.map(x => [x, naca(x).u]).concat(xs.slice().reverse().map(x => [x, naca(x).l])); };
+const rot2 = (P, c, a) => P.map(([x, z]) => { const dx = x - c[0], dz = z - c[1]; return [c[0] + dx * Math.cos(a) - dz * Math.sin(a), c[1] + dx * Math.sin(a) + dz * Math.cos(a)]; });
+const mov2 = (P, d) => P.map(([x, z]) => [x + d[0], z + d[1]]);
+function wingPieces(o) {
+  const sl = clamp(o.slat || 0), fl = clamp(o.flap || 0), sp = clamp(o.spoiler || 0);
+  const pivot = x => [x, naca(x).c];
+  let slat = piece(0, 0.13); slat = mov2(rot2(slat, [0.13, naca(0.13).u], sl * 24 * deg), [-0.05 * sl, -0.035 * sl]);
+  const main = piece(0.13, 0.70).concat([]);
+  // the upper skin runs on past the main box as a shroud, over the flap cove
+  const shroud = xsOf(0.70, 0.76, 6).map(x => [x, naca(x).u]).concat(xsOf(0.70, 0.76, 6).reverse().map(x => [x, naca(x).u - 0.012]));
+  const fT = P => mov2(rot2(P, pivot(0.72), -fl * 20 * deg), [0.11 * fl, -0.03 * fl]);
+  const fore = fT(piece(0.72, 0.87));
+  const aftEnd = fT([[0.87, naca(0.87).c]])[0];
+  const aft = rot2(fT(piece(0.87, 1.0, 14)), aftEnd, -fl * 18 * deg).map(([x, z]) => [x + 0.02 * fl, z - 0.006 * fl]);
+  const spoil = rot2(xsOf(0.58, 0.70, 8).map(x => [x, naca(x).u + 0.002]).concat(xsOf(0.58, 0.70, 8).reverse().map(x => [x, naca(x).u - 0.01])), [0.58, naca(0.58).u], sp * 50 * deg);
+  return { slat, main, shroud, fore, aft, spoil };
+}
+function viewC(t, o = {}) {
+  const K = KC, C = WC.C, D = WC.D, al = -(o.alpha === undefined ? WC.alpha : o.alpha) * deg;
+  const W = P => rot2(P, [0.25, 0], al).map(([x, z]) => [x * C, z * C]);          // chord units to mm, with the angle of attack
+  const M = (x, z, y) => [x, y, z];
+  const pcs = wingPieces(o), lit = k => o.lit && o.lit[k];
+  const parts = [['slat', pcs.slat], ['main', pcs.main], ['shroud', pcs.shroud], ['fore', pcs.fore], ['aft', pcs.aft], ['spoiler', pcs.spoil]].map(([k, P]) => [k, W(P)]);
+  const toneOf = k => lit(k === 'fore' || k === 'aft' ? 'flap' : k === 'shroud' ? 'main' : k) ? 'lit' : 'mid';
+  let s = '';
+  // back outlines and the extruded sides of every piece, then all the cut faces in front
+  for (const [k, P] of parts) s += K.line(P.concat([P[0]]).map(([x, z]) => M(x, z, D)), ST('lo', 0.9, 0.5));
+  for (const [k, P] of parts) { const tn = toneOf(k);
+    for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; const q = [M(a[0], a[1], 0), M(b[0], b[1], 0), M(b[0], b[1], D), M(a[0], a[1], D)];
+      const fc = K.face(q, tn, { sw: 0.6, stroke: false }); s += fc; } }
+  for (const [k, P] of parts) { const tn = toneOf(k); s += K.cut(P.map(([x, z]) => M(x, z, 0)), tn === 'lit' ? 'lit' : 'hi', 1.6);
+    // a few long edges running back along the span
+    for (const i of [0, Math.floor(P.length / 4), Math.floor(P.length / 2), P.length - 1]) { const a = P[i]; s += K.line([M(a[0], a[1], 0), M(a[0], a[1], D)], ST(tn === 'lit' ? 'lit' : 'lo', 0.9, 0.7)); } }
+  // inside the main box: front and rear spars, fuel between them
+  const box = (x0, x1, ins) => W(xsOf(x0, x1, 10).map(x => [x, naca(x).u - ins]).concat(xsOf(x0, x1, 10).reverse().map(x => [x, naca(x).l + ins])));
+  if (o.fuel) s += K.poly(box(0.19, 0.61, 0.008).map(([x, z]) => M(x, z, -1)), mix(PAL.ground, PAL.dim, 0.42 * clamp(o.fuel)), ST('lo', 1, 0.9));
+  for (const x0 of [0.17, 0.62]) s += K.poly(box(x0, x0 + 0.02, 0.003).map(([x, z]) => M(x, z, -2)), fillFor(lit('spar') ? 'lit' : 'hi', 0.9), ST(lit('spar') ? 'lit' : 'hi', 1.3));
+  // airflow: streamlines that follow the wing and leave it pushed downward; dashes travel faster over the top
+  if (o.flow) {
+    const allP = parts.filter(([k]) => k !== 'spoiler' || (o.spoiler || 0) < 0.05).map(p => p[1]).flat();
+    const xle = Math.min(...allP.map(p => p[0])), xte = Math.max(...allP.map(p => p[0]));
+    const env0 = (x, up) => { let best = null; for (const [, P] of parts) for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if ((a[0] - x) * (b[0] - x) <= 0 && a[0] !== b[0]) { const z = a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); if (best === null || (up ? z > best : z < best)) best = z; } } return best; };
+    // sample both envelopes, bridge the gaps between pieces and smooth them, so the flow never steps
+    const NS = 120, gx = range(xle, xte, NS), smooth = up => { const a = gx.map(x => env0(x, up)); for (let i = 0; i <= NS; i++) if (a[i] === null) { let l = i, r = i; while (l > 0 && a[l] === null) l--; while (r < NS && a[r] === null) r++; a[i] = a[l] !== null && a[r] !== null ? lerp(a[l], a[r], (i - l) / Math.max(1, r - l)) : (a[l] !== null ? a[l] : a[r]); }
+      return a.map((_, i) => { let s = 0, w = 0; for (let k = -4; k <= 4; k++) { const j = Math.min(NS, Math.max(0, i + k)), q = Math.exp(-k * k / 8); s += a[j] * q; w += q; } return s / w; }); };
+    const EU = smooth(true), EL = smooth(false);
+    const env = (x, up) => { const u = (x - xle) / (xte - xle) * NS, i = Math.max(0, Math.min(NS - 1, Math.floor(u))), E = up ? EU : EL; return lerp(E[i], E[i + 1], Math.min(1, Math.max(0, u - i))); };
+    const zle = env(xle + 1, true), dte = (env(xte - 1, true) + env(xte - 1, false)) / 2, slope = (dte - (env(xte - 0.12 * C, true) + env(xte - 0.12 * C, false)) / 2) / (0.12 * C);
+    const lift = 0.5 + 0.5 * clamp(o.flap || 0) - 0.9 * clamp(o.spoiler || 0);
+    const dwn = x => x > xte ? slope * 0.9 * C * (1 - Math.exp(-(x - xte) / (0.9 * C))) : 0;
+    const line = (d, up) => { const w = Math.exp(-Math.abs(d) / (0.9 * C)), pts = [], e0 = env(xle, up), e1 = env(xte, up);
+      for (let x = xle - 1.3 * C; x <= xte + 1.9 * C; x += C / 40) {
+        const base = x < xle ? e0 - 0.05 * C * lift * (1 - Math.exp((x - xle) / (0.6 * C))) : x > xte ? e1 + dwn(x) : env(x, up);
+        pts.push([x, w * base + (1 - w) * 0.6 * dwn(x) + (up ? d : -d)]); }
+      return pts; };
+    const speedUp = 1 + 0.4 * lift;
+    for (const [d, up] of [[0.06, 1], [0.2, 1], [0.4, 1], [0.65, 1], [0.06, 0], [0.22, 0], [0.45, 0]]) {
+      const pts = line(d * C, up), v = up ? 60 * speedUp : 60;
+      s += `<polyline points="${K.pts(pts.map(([x, z]) => M(x, z, -30)))}" fill="none" stroke="${PAL.dim}" stroke-opacity="0.85" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-dasharray="22 16" stroke-dashoffset="${f(-(t * v) % 38)}" stroke-linecap="round"/>`; }
+  }
+  // pressure: suction pulling up on top (long near the front), a push from below
+  if (o.pressure) { const k = clamp(o.pressure) * (1 + 0.6 * clamp(o.flap || 0)) * (1 - 0.85 * clamp(o.spoiler || 0));
+    const arrow = (a, b, tone, sw) => { const d = norm(sub(b, a)), n = [d[2], 0, -d[0]], hl = Math.min(Math.hypot(...sub(b, a)) * 0.45, C * 0.04);
+      return K.line([a, b], ST(tone, sw)) + K.poly([b, add(b, add(scl(d, -hl), scl(n, hl * 0.5))), add(b, add(scl(d, -hl), scl(n, -hl * 0.5)))], tone === 'lit' ? PAL.lit : PAL.line, ST(tone, 1)); };
+    for (const x of [0.06, 0.14, 0.24, 0.35, 0.46, 0.57]) { const [p] = W([[x, naca(x).u]]), L = C * 0.32 * k * Math.pow(1 - x, 1.6) + C * 0.04 * k;
+      const [q] = W([[x, naca(x).u + L / C]]); s += arrow(M(p[0], p[1], -40), M(q[0], q[1], -40), 'lit', 2.4); }
+    for (const x of [0.2, 0.4, 0.6]) { const [p] = W([[x, naca(x).l]]), [q] = W([[x, naca(x).l - 0.09 * k]]); s += arrow(M(q[0], q[1], -40), M(p[0], p[1], -40), 'hi', 2); }
+  }
+  if (o.lift) { const a = M(0.3 * C, 0.03 * C, -60), b = M(0.3 * C, 0.03 * C + 0.42 * C * clamp(o.lift), -60), d = [0, 0, 1];
+    s += K.line([a, b], `stroke="${PAL.lit}" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round"`) + K.poly([add(b, [0, 0, 260]), add(b, [-150, 0, 0]), add(b, [150, 0, 0])], PAL.lit, ''); }
+  return s;
+}
+const viewD = (t, o = {}) => viewA(t, Object.assign({}, o, { high: 1 }));
+const api = { viewA, viewB, viewC, viewD, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
 if (typeof module !== 'undefined') module.exports = api; else root.Plane = api;
 })(typeof window !== 'undefined' ? window : globalThis);

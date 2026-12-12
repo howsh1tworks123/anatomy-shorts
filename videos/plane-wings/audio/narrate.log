@@ -1,0 +1,55 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1824.40it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+00  2.56s Ever wonder how wings hold up a plane?
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+01  5.04s This is the same Boeing 737, and its wings carry up to seventy-nine tonnes.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+02  3.44s From the side, the wing is curved and tilted slightly up.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+03  3.36s As it moves, it bends the air flowing past it downward.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+04  2.56s Pushing the air down pushes the wing up.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+05  3.04s That leaves lower pressure on top of the wing than underneath.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+06  4.24s Spread over a hundred and twenty-five square meters, that difference holds up the whole plane.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+07  5.60s Inside, between two long beams called spars, the wings double as fuel tanks.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+08  4.96s At cruise, around eight hundred and forty kilometers an hour, a slim wing is plenty.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+09  2.72s But to land slowly, the wing changes shape.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+10  3.76s Slats slide out of the front, and flaps roll out the back and droop down.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+11  4.64s The wing gets bigger and more curved, so it lifts enough at a much lower speed.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+12  4.40s Gaps between the pieces let fast air from underneath keep the flow stuck to the top.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+13  3.60s To roll, the ailerons near the tips tilt in opposite directions.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+14  5.20s Spoilers on top rise to help, and when the wheels touch down, they all pop up at once.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+15  4.32s That dumps the lift, so the weight lands on the wheels and the brakes can grip.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+16  5.92s And the bent-up tips, called winglets, shrink the swirl of air at each wingtip, which saves fuel.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+17  2.00s Those brakes are in our last video.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+18  4.80s And the whole plane gets its own video soon, so hit like and subscribe.
+{'before_lufs': -21.64, 'target_lufs': -15.0} total 80.91
