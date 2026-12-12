@@ -515,7 +515,8 @@ function viewA(th, o = {}) {
   const key = JSON.stringify([!!o.gasket, !!o.oil, !!o.block, !!o.head]);
   if (!cacheA.back) cacheA.back = staticBackA();
   if (!cacheA[key]) cacheA[key] = staticCutA(o);
-  const C = o.car ? (o.camry ? camryA(th, o) : carA(th, o)) : null;
+  let C = o.car ? (o.camry ? camryA(th, o) : carA(th, o)) : null;
+  if (C && o.camry && o.car < 1) { const g = x => x ? `<g opacity="${f(o.car)}">${x}</g>` : ''; C = { back: g(C.back), front: g(C.front), wires: g(C.wires) }; }
   let s = (C ? C.back : '') + flywheelA(th, o) + cacheA.back + backMovingA(th, o) + gasA(th, o) + cacheA[key];
   s += frontMovingA(th, o);
   for (let i = 3; i >= 0; i--) s += cylinderA(th, i, o);
