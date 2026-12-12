@@ -1,0 +1,420 @@
+// Boeing 737-800 and its main-wheel carbon brake, blueprint palette. Runs in the browser (window.Plane) or Node.
+// World units are millimetres. View A: the whole airplane on the runway; x aft from the nose, y to the right wing,
+// z up from the ground. View B: a main wheel cut in half through its axle, axle along y (inboard at y < 0).
+// Sizes: length 39.5 m, span 34.3 m (+ blended winglets), fuselage 3.76 m wide, wheelbase 15.6 m, track 5.72 m,
+// main tyres H44.5x16.5-21 (1130 mm across, 420 wide, 21 in rim), four carbon rotors per brake, CFM56-7B engines.
+(function (root) {
+const PAL = { ground: '#1c4286', line: '#f5ecc2', dim: '#a7d4e4', lit: '#f3a257' };
+const deg = Math.PI / 180;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = v => { const n = Math.hypot(...v); return v.map(c => c / n); };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+function camera(a, e) {
+  a *= deg; e *= deg;
+  const d = [Math.sin(a) * Math.cos(e), -Math.cos(a) * Math.cos(e), Math.sin(e)], r = [Math.cos(a), Math.sin(a), 0], u = cross(d, r);
+  return { d, r, u, P: p => [dot(p, r), -dot(p, u)], D: p => dot(p, d) };
+}
+const CAM = { A: camera(-28, 22), B: camera(-76, 14) };
+const LV = norm([-0.45, -0.55, 0.8]);
+const f = n => (Math.round(n * 100) / 100).toString();
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, '0')).join(''); };
+const TONE = { deep: [PAL.dim, 0.03], lo: [PAL.dim, 0.07], mid: [PAL.line, 0.10], hi: [PAL.line, 0.15], lit: [PAL.lit, 0.30] };
+const SC = { deep: [PAL.dim, 0.45], lo: [PAL.dim, 0.75], mid: [PAL.line, 0.75], hi: [PAL.line, 1], lit: [PAL.lit, 1] };
+const fillFor = (tone, light) => { const [c, w] = TONE[tone]; return mix(PAL.ground, c, w * (0.3 + 0.7 * light)); };
+const ST = (tone, sw = 1.3, op = 1) => { const [c, o] = SC[tone]; return `stroke="${c}" stroke-opacity="${f(o * op)}" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"`; };
+const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+const circ = (cx, cy, r, n = 40, a0 = 0, a1 = 2 * Math.PI) => range(a0, a1, n).map(a => [cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+function hull(P) {
+  const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+const lam = n => Math.max(0, dot(n, LV));
+
+// ---- drawing primitives, bound to a camera ------------------------------------------------
+function kit(C) {
+  const pts = a => a.map(p => { const q = C.P(p); return f(q[0]) + ',' + f(q[1]); }).join(' ');
+  const poly = (q3, fill, st = '') => `<polygon points="${pts(q3)}" fill="${fill}" ${st}/>`;
+  const line = (q3, st) => `<polyline points="${pts(q3)}" fill="none" ${st}/>`;
+  const faceN = q => norm(cross(sub(q[1], q[0]), sub(q[2], q[0])));
+  // a flat face, shaded by its facing; drawn only when it faces the camera
+  const face = (q, tone, { sw = 1.1, op = 1, stroke = true, both = false } = {}) => {
+    let n = faceN(q); if (dot(n, C.d) < 0) { if (!both) return ''; n = n.map(c => -c); }
+    const fl = fillFor(tone, lam(n)); return poly(q, fl, stroke ? ST(tone, sw, op) : `stroke="${fl}" stroke-width="0.5" vector-effect="non-scaling-stroke"`);
+  };
+  // a cut face: ground, hatch and a strong outline
+  const cut = (q, tone = 'hi', sw = 1.5) => poly(q, PAL.ground) + poly(q, 'url(#hatch)') + poly(q, 'none', ST(tone, sw));
+  // extrude a 2D profile: M(u, v, w) gives world points; w0 is the face nearest the camera
+  function prism(prof, M, w0, w1, tone, { cutFace = false, sw = 1.2, frontTone } = {}) {
+    let n = prof.length, s = 0; for (let i = 0; i < n; i++) { const a = prof[i], b = prof[(i + 1) % n]; s += a[0] * b[1] - b[0] * a[1]; }
+    const P = s < 0 ? prof.slice().reverse() : prof, sides = [];
+    for (let i = 0; i < P.length; i++) {
+      const a = P[i], b = P[(i + 1) % P.length];
+      const q = [M(a[0], a[1], w0), M(b[0], b[1], w0), M(b[0], b[1], w1), M(a[0], a[1], w1)];
+      const nn = faceN(q), cen = M((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (w0 + w1) / 2), mid = M(0, 0, (w0 + w1) / 2);
+      sides.push({ q, d: C.D(cen) });
+    }
+    sides.sort((x, y) => x.d - y.d);
+    let out = '';
+    for (const sd of sides) out += face(sd.q, tone, { sw: sw * 0.8 }) || face(sd.q.slice().reverse(), tone, { sw: sw * 0.8 });
+    const front = P.map(p => M(p[0], p[1], w0));
+    out += cutFace ? cut(front, frontTone || 'hi', sw + 0.3) : (face(front, frontTone || tone, { sw, both: true }));
+    return out;
+  }
+  // a solid cylinder between two centres, any axis: hull band then the cap that faces the camera
+  function cyl(c0, c1, r, tone, { n = 40, sw = 1.2, ribs = 0, capTone } = {}) {
+    const ax = norm(sub(c1, c0)), t1 = norm(Math.abs(ax[2]) < 0.9 ? cross(ax, [0, 0, 1]) : cross(ax, [1, 0, 0])), t2 = cross(ax, t1);
+    const ring = c => range(0, 2 * Math.PI, n).slice(0, n).map(a => [c[0] + r * (Math.cos(a) * t1[0] + Math.sin(a) * t2[0]), c[1] + r * (Math.cos(a) * t1[1] + Math.sin(a) * t2[1]), c[2] + r * (Math.cos(a) * t1[2] + Math.sin(a) * t2[2])]);
+    const R0 = ring(c0), R1 = ring(c1);
+    const all = R0.concat(R1), sp = all.map(p => C.P(p)), h = hull(sp.map((p, i) => [p[0], p[1], i]));
+    // band shading: lit by the side that faces the light
+    const sideN = norm(sub(C.d, ax.map(c => c * dot(C.d, ax))));
+    const band = `<polygon points="${h.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${fillFor(tone, 0.35 + 0.65 * lam(sideN))}" ${ST(tone, sw)}/>`;
+    const capFront = dot(ax, C.d) < 0 ? R0 : R1, capN = dot(ax, C.d) < 0 ? ax.map(c => -c) : ax;
+    let ribsSvg = '';
+    if (ribs) for (let k = 1; k < ribs; k++) { const c = c0.map((v, i) => v + (c1[i] - v) * k / ribs); ribsSvg += line(ring(c).filter(p => dot(sub(p, c), C.d) > -0.2 * r).concat([]), ST(tone, 0.8, 0.5)); }
+    return band + ribsSvg + poly(capFront, fillFor(capTone || tone, lam(capN)), ST(capTone || tone, sw));
+  }
+  // helix (coil spring) along an axis, front turns drawn stronger
+  function coil(c0, c1, r, turns, tone) {
+    const ax = norm(sub(c1, c0)), t1 = norm(Math.abs(ax[2]) < 0.9 ? cross(ax, [0, 0, 1]) : cross(ax, [1, 0, 0])), t2 = cross(ax, t1), L = Math.hypot(...sub(c1, c0));
+    const N = Math.round(turns * 24), P = [];
+    for (let i = 0; i <= N; i++) { const a = i / 24 * 2 * Math.PI, s = i / N * L; P.push([0, 1, 2].map(k => c0[k] + ax[k] * s + r * (Math.cos(a) * t1[k] + Math.sin(a) * t2[k]))); }
+    let back = '', front = '';
+    for (let i = 0; i < N; i++) { const m = P[i].map((v, k) => (v + P[i + 1][k]) / 2), c = c0.map((v, k) => v + ax[k] * (i + 0.5) / N * L); const seg = line([P[i], P[i + 1]], ST(tone, dot(sub(m, c), C.d) > 0 ? 2.2 : 1.1, dot(sub(m, c), C.d) > 0 ? 1 : 0.5)); if (dot(sub(m, c), C.d) > 0) front += seg; else back += seg; }
+    return { back, front };
+  }
+  return { pts, poly, line, face, cut, prism, cyl, coil, P: C.P, D: C.D };
+}
+const KA = kit(camera(-38, 13)), KB = kit(camera(-66, 13));
+const CAM_A = camera(-38, 13), CAM_B = camera(-66, 13);
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], scl = (a, k) => a.map(c => c * k);
+
+// ---- a body of revolution along a path of stations: silhouette fill, frames and outline ------------
+// st: [{c:[x,y,z], r}] in order; draws as a translucent shell. Returns { fill, frames, outline }.
+function shell(K, C, st, { op = 0.5, tone = 'mid', frames = 1, sw = 1.4 } = {}) {
+  const n = st.length, up = [], dn = [], fr = [];
+  for (let i = 0; i < n; i++) {
+    const a = norm(sub(st[Math.min(n - 1, i + 1)].c, st[Math.max(0, i - 1)].c));
+    const t1 = norm(Math.abs(a[2]) < 0.95 ? cross([0, 0, 1], a) : cross([0, 1, 0], a)), t2 = cross(a, t1);
+    const A = dot(t1, C.d), B = dot(t2, C.d), ph = Math.atan2(-A, B);
+    const P = q => add(st[i].c, add(scl(t1, st[i].r * Math.cos(q)), scl(t2, st[i].r * Math.sin(q))));
+    up.push(P(ph)); dn.push(P(ph + Math.PI));
+    if (frames && i % frames === 0 && st[i].r > 1) {
+      const ring = range(0, 2 * Math.PI, 48).map(q => ({ p: P(q), near: Math.cos(q) * A + Math.sin(q) * B > 0 }));
+      fr.push(ring);
+    }
+  }
+  const outline = up.concat(dn.slice().reverse());
+  const fill = K.poly(outline, fillFor(tone, 0.6), `fill-opacity="${f(op)}"`);
+  let frm = '';
+  for (const ring of fr) { // near half solid, far half faint
+    let near = [], far = [];
+    ring.forEach(({ p, near: nr }) => (nr ? near : far).push(p));
+    if (far.length > 1) frm += K.line(far, ST('deep', 0.9, 0.5));
+    if (near.length > 1) frm += K.line(near, ST(tone, 0.9, 0.55));
+  }
+  return { fill, frames: frm, outline: K.line(up, ST(tone, sw)) + K.line(dn, ST(tone, sw)), up, dn };
+}
+// a lathe from a profile [[s, r], ...] along an axis from c0 in direction ax
+const lathe = (c0, ax, prof) => prof.map(([s, r]) => ({ c: add(c0, scl(ax, s)), r }));
+// flat polygon with thickness (wings, tail): top face, bottom face, edge faces; translucent
+function slab(K, top, thick, { tone = 'mid', op = 0.5, sw = 1.3 } = {}) {
+  const bot = top.map((p, i) => [p[0], p[1], p[2] - (Array.isArray(thick) ? thick[i] : thick)]);
+  const fl = fillFor(tone, 0.7);
+  let s = K.poly(bot, fl, `fill-opacity="${f(op * 0.5)}" ${ST('deep', 0.9, 0.6)}`);
+  for (let i = 0; i < top.length; i++) { const j = (i + 1) % top.length; s += K.face([top[i], top[j], bot[j], bot[i]], tone, { both: true, sw: 0.9 }).replace('<polygon', `<polygon fill-opacity="${f(op)}"`); }
+  return s + K.poly(top, fl, `fill-opacity="${f(op)}" ${ST(tone, sw)}`);
+}
+// a cone frustum (variable-radius cylinder) between two centres
+function cone(K, C, c0, c1, r0, r1, tone, { n = 40, sw = 1.2, op = 1, capTone } = {}) {
+  const ax = norm(sub(c1, c0)), t1 = norm(Math.abs(ax[2]) < 0.9 ? cross(ax, [0, 0, 1]) : cross(ax, [1, 0, 0])), t2 = cross(ax, t1);
+  const ring = (c, r) => range(0, 2 * Math.PI, n).slice(0, n).map(a => add(c, add(scl(t1, r * Math.cos(a)), scl(t2, r * Math.sin(a)))));
+  const R0 = ring(c0, r0), R1 = ring(c1, r1), sp = R0.concat(R1).map(p => C.P(p)), h = hull(sp);
+  const sideN = norm(sub(C.d, ax.map(c => c * dot(C.d, ax))));
+  const band = `<polygon points="${h.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${fillFor(tone, 0.35 + 0.65 * lam(sideN))}" fill-opacity="${f(op)}" ${ST(tone, sw)}/>`;
+  const front = dot(ax, C.d) < 0, cap = front ? R0 : R1, capN = front ? ax.map(c => -c) : ax;
+  return band + K.poly(cap, fillFor(capTone || tone, lam(capN)), `fill-opacity="${f(op)}" ${ST(capTone || tone, sw)}`);
+}
+
+// ---- the airplane (view A) -------------------------------------------------------------------------
+const AP = { L: 39470, R: 1880, Z0: 3000, xm: 19900, xn: 4300, track: 2860, dual: 430, rt: 565, wt: 420, ZW: 1950 };
+const zc = x => { if (x < 5500) return AP.Z0 - 300 * Math.pow(1 - x / 5500, 2); if (x > 27000) { const t = (x - 27000) / (AP.L - 27000); return AP.Z0 + 1300 * Math.pow(t, 1.5); } return AP.Z0; };
+const rf = x => { if (x < 5500) { const t = x / 5500; return AP.R * Math.pow(1 - Math.pow(1 - t, 2.4), 1 / 2.4); } if (x > 27000) { const t = (x - 27000) / (AP.L - 27000); return AP.R * Math.pow(1 - t, 0.85) * (1 - 0.13 * t) + 230 * t; } return AP.R; };
+const FUS = range(0, AP.L, 90).map(x => ({ c: [x, 0, zc(x)], r: rf(x) }));
+const wz = y => AP.ZW + (Math.abs(y) - AP.R) * 0.105;                    // 6 degree dihedral
+// wing planform, one side (s = -1 left, +1 right): leading edge root/tip, trailing edge root/kink/tip
+const WING = s => [[13600, AP.R], [21300, 17150], [22600, 17150], [21500, 5800], [20900, AP.R]].map(([x, y]) => [x, s * y, wz(y) + 0]);
+const ENG = s => ({ c: [11500, s * 4900, 1480], ax: [1, 0, 0] });
+const NAC = [[0, 860], [120, 930], [500, 1000], [1300, 1020], [2300, 940], [3000, 760], [3150, 700]];
+const PLUG = [[3150, 470], [3500, 400], [3900, 230], [4150, 60]];
+
+function wingSvg(K, C, s, o, op) {
+  const W = WING(s), th = [560, 160, 160, 300, 560].map(t => t * 0.6);
+  let out = slab(K, W, th, { op, tone: 'mid' });
+  const lin = (a, b, t = 'mid', w = 0.9, q = 0.7) => K.line([a, b], ST(t, w, q * op / 0.5));
+  const at = (u, v) => { // u along span 0..1, v along chord 0..1 on the upper surface
+    const y = lerp(AP.R, 17150, u), le = lerp(13600, 21300, u), te = u < (5800 - AP.R) / (17150 - AP.R) ? lerp(20900, 21500, (y - AP.R) / (5800 - AP.R)) : lerp(21500, 22600, (y - 5800) / (17150 - 5800));
+    return [lerp(le, te, v), s * y, wz(y)];
+  };
+  // slats, flaps, spoilers, aileron
+  out += K.line(range(0.02, 0.98, 12).map(u => at(u, 0.12)), ST('lo', 0.9, op / 0.5 * 0.7));
+  for (const u of [0.02, 0.36, 0.7]) out += lin(at(u, 0.75), at(u, 1));
+  out += K.line(range(0.02, 0.7, 10).map(u => at(u, 0.75)), ST('mid', 0.9, op / 0.5 * 0.7));
+  out += K.line(range(0.7, 0.92, 4).map(u => at(u, 0.78)), ST('mid', 0.9, op / 0.5 * 0.7)) + lin(at(0.92, 0.78), at(0.92, 1));
+  for (let k = 0; k <= 5; k++) out += lin(at(0.1 + k * 0.09, 0.6), at(0.1 + k * 0.09, 0.75), 'lo', 0.8, 0.6);
+  out += K.line(range(0.1, 0.55, 6).map(u => at(u, 0.6)), ST('lo', 0.8, op / 0.5 * 0.6));
+  // structure seen through the skin: front and rear spar, ribs, fuel tank end
+  out += K.line(range(0, 1, 10).map(u => at(u, 0.15)), ST('deep', 1, 0.8)) + K.line(range(0, 1, 10).map(u => at(u, 0.65)), ST('deep', 1, 0.8));
+  for (let k = 1; k < 22; k++) out += K.line([at(k / 22, 0.15), at(k / 22, 0.65)], ST('deep', 0.7, 0.5));
+  out += K.line([at(0.78, 0.15), at(0.78, 0.65)], ST('lo', 1.1, 0.8));
+  // blended winglet: rises 2.4 m, canted outward
+  const tip = [[21300, 17150], [22600, 17150]].map(([x, y]) => [x, s * y, wz(y)]);
+  const wl = [tip[0], tip[1], [23050, s * 17800, wz(17150) + 2440], [22650, s * 17800, wz(17150) + 2440]];
+  out += K.poly([tip[0], [21900, s * 17400, wz(17150) + 600], wl[3], wl[2], tip[1]], fillFor('mid', 0.6), `fill-opacity="${f(op)}" ${ST('mid', 1.2)}`);
+  return out;
+}
+function engineSvg(K, C, s, o, op, th) {
+  const E = ENG(s), sh = shell(K, C, lathe(E.c, E.ax, NAC), { op, tone: 'mid', frames: 2 });
+  const pl = shell(K, C, lathe(E.c, E.ax, PLUG), { op, tone: 'lo', frames: 0 });
+  // fan face: dark disc, spinner, 24 blades turning
+  const fc = add(E.c, [60, 0, 0]);
+  let fan = cone(K, C, add(E.c, [40, 0, 0]), add(E.c, [80, 0, 0]), 880, 880, 'deep', { op: 1, capTone: 'deep', sw: 1 });
+  const bl = (o.fanSpin || 0) + th * 0.0;
+  for (let k = 0; k < 24; k++) { const a = bl + k * 15 * deg; fan += K.line([add(fc, [0, 260 * Math.cos(a), 260 * Math.sin(a)]), add(fc, [0, 860 * Math.cos(a + 0.18), 860 * Math.sin(a + 0.18)])], ST('lo', 0.9, 0.8)); }
+  fan += cone(K, C, add(E.c, [-60, 0, 0]), add(E.c, [80, 0, 0]), 40, 250, 'mid', { sw: 1 });
+  // pylon up to the wing
+  const py = [[12300, 1000], [14300, 1000], [16200, wz(4900) - 1480 - 150], [13900, wz(4900) - 1480 - 150]].map(([x, z]) => [x, s * 4900, 1480 + z]);
+  const pyl = slab(K, py.map(p => [p[0], p[1] - 110, p[2]]), 0, { op }) + K.poly(py.map(p => [p[0], p[1] - 110, p[2]]), fillFor('mid', 0.5), `fill-opacity="${f(op)}" ${ST('mid', 1)}`);
+  return { back: fan + sh.fill + sh.frames + pl.fill + pyl, front: sh.outline + pl.outline };
+}
+function tyre(K, C, c, r, w, tone, spin, { op = 1, hubR = 0.47, nuts = 10 } = {}) {
+  // axle along y; tyre band, sidewall facing the camera with rim, hub, nuts and a turning tread mark
+  const s = dot([0, 1, 0], C.d) > 0 ? 1 : -1, face = add(c, [0, s * w / 2, 0]);
+  let out = cone(K, C, add(c, [0, -w / 2, 0]), add(c, [0, w / 2, 0]), r, r, tone, { n: 56, op });
+  const ringP = (rr, a) => add(face, [rr * Math.cos(a), 0, rr * Math.sin(a)]);
+  const ring = rr => range(0, 2 * Math.PI, 48).map(a => ringP(rr, a));
+  // tread grooves on the band (near half only)
+  for (const yy of [-0.3, -0.1, 0.1, 0.3]) { const cc = add(c, [0, yy * w, 0]); out += K.line(range(0, 2 * Math.PI, 56).map(a => add(cc, [r * Math.cos(a), 0, r * Math.sin(a)])).filter(p => dot(norm(sub(p, cc)), C.d) > 0.05), ST(tone, 0.8, 0.45)); }
+  out += K.line(ring(r * 0.86), ST(tone, 0.8, 0.45)) + K.poly(ring(r * 0.55), fillFor('lo', 0.7), ST(tone, 1.3)) + K.line(ring(r * 0.5), ST(tone, 0.8, 0.6)) + K.poly(ring(r * hubR * 0.8), fillFor(tone, 0.8), ST(tone, 1.1));
+  out += K.poly(ring(r * hubR * 0.45), fillFor('hi', 0.8), ST(tone, 1));
+  for (let k = 0; k < nuts; k++) { const q = C.P(ringP(r * hubR * 0.6, spin + k * 2 * Math.PI / nuts)); out += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(r * 0.022)}" fill="#f5ecc2" fill-opacity="0.8"/>`; }
+  for (let k = 0; k < 6; k++) { const a = spin + k * Math.PI / 3; out += K.line([ringP(r * hubR * 0.85, a), ringP(r * 0.5, a)], ST(tone, 1, 0.4)); }
+  return out;
+}
+function gearSvg(K, C, s, o, op) {
+  const lit = k => o[k] ? 'lit' : 'mid', y0 = s * AP.track, x = AP.xm, zt = 1780, za = AP.rt - 25;
+  const it = [];
+  const put = (svg, p) => it.push({ svg, d: C.D(p) });
+  put(cone(K, C, [x - 150, y0, zt], [x - 60, y0, 1250], 115, 115, lit('gear'), {}), [x - 100, y0, 1700]);
+  put(cone(K, C, [x - 60, y0, 1300], [x, y0, za], 82, 82, lit('gear'), {}), [x - 30, y0, 900]);
+  put(cone(K, C, [x - 120, y0, 1550], [x - 120, y0 - s * 1050, AP.ZW - 60], 45, 45, 'lo', {}), [x - 120, y0 - s * 500, 1800]);
+  put(K.line([[x - 120, y0, 1350], [x - 300, y0, 1050], [x - 40, y0, 760]], ST(lit('gear'), 2.2)), [x - 200, y0, 1000]);
+  put(cone(K, C, [x, y0 - AP.dual - AP.wt / 2, za], [x, y0 + AP.dual + AP.wt / 2, za], 60, 60, lit('gear'), {}), [x, y0, za]);
+  for (const k of [-1, 1]) {
+    const c = [x, y0 + k * AP.dual, za], spin = -(o.roll || 0) / AP.rt;
+    const brakeLit = o.brake ? 'lit' : 'mid';
+    put(tyre(K, C, c, AP.rt, AP.wt, o.tyre ? 'lit' : 'hi', spin, {}) , c);
+    // brake housing ring on the inboard face, seen only through the gap
+    put(cone(K, C, add(c, [0, -s * (AP.wt / 2 + 10), 0]), add(c, [0, -s * (AP.wt / 2 + 70), 0]), 250, 250, brakeLit, { sw: 1 }), add(c, [0, -s * 200, 0]));
+  }
+  return it;
+}
+function noseGearSvg(K, C, o, op) {
+  const x = AP.xn, it = [], put = (svg, p) => it.push({ svg, d: C.D(p) }), za = 340;
+  put(cone(K, C, [x + 200, 0, 1700], [x, 0, za], 70, 70, 'mid', {}), [x, 0, 900]);
+  put(cone(K, C, [x, -330, za], [x, 330, za], 35, 35, 'mid', {}), [x, 0, za]);
+  for (const k of [-1, 1]) { const c = [x, k * 210, za]; put(tyre(K, C, c, 345, 190, 'hi', -(o.roll || 0) / 345, { nuts: 6 }), c); }
+  return it;
+}
+function runway(K, C, o) {
+  const off = -(o.roll || 0) % 6000;
+  let s = K.poly([[-9000, -6200, 0], [52000, -6200, 0], [52000, 6200, 0], [-9000, 6200, 0]], fillFor('deep', 0.3), `fill-opacity="0.5" ${ST('deep', 1, 0.5)}`);
+  for (let x = -9000 + ((off % 6000) + 6000) % 6000 - 6000; x < 52000; x += 6000) if (x > -9000) s += K.poly([[x, -120, 0], [Math.min(52000, x + 3000), -120, 0], [Math.min(52000, x + 3000), 120, 0], [x, 120, 0]], 'none', ST('lo', 1, 0.6));
+  for (const y of [-5800, 5800]) s += K.line([[-9000, y, 0], [52000, y, 0]], ST('lo', 1, 0.5));
+  // soft shadow under the airplane
+  s += K.poly(range(0, 2 * Math.PI, 40).map(a => [19500 + 20000 * Math.cos(a), 6000 * Math.sin(a), 0]), PAL.ground, 'fill-opacity="0.35"');
+  return s;
+}
+function fuselageDetail(K, C, op) {
+  // windows, doors and cockpit glass on the near (left, y < 0) side; frames come from the shell
+  const nearS = dot([0, -1, 0], C.d) > 0 ? -1 : 1, onSkin = (x, th) => { const r = rf(x); return [x, nearS * r * Math.cos(th), zc(x) + r * Math.sin(th)]; };
+  let s = '';
+  for (let x = 6900; x < 30500; x += 520) { if (x > 16600 && x < 18100) continue; s += K.poly([onSkin(x - 110, 0.2), onSkin(x + 110, 0.2), onSkin(x + 110, 0.36), onSkin(x - 110, 0.36)], fillFor('lo', 0.4), ST('mid', 0.8, 0.8)); }
+  const door = (x0, x1, t0, t1) => K.poly([onSkin(x0, t0), onSkin(x1, t0), onSkin(x1, t1), onSkin(x0, t1)], 'none', ST('mid', 1.1, 0.9));
+  s += door(5700, 6550, -0.42, 0.55) + door(30900, 31650, -0.42, 0.55) + door(16750, 17300, -0.05, 0.42) + door(17500, 18050, -0.05, 0.42);
+  s += door(9200, 10400, -0.95, -0.65) + door(25000, 26000, -0.95, -0.65);       // cargo doors
+  const cw = [[2350, 0.32, 0.62], [3000, 0.30, 0.6], [3550, 0.28, 0.55]];
+  for (const [x, a, b] of cw) s += K.poly([onSkin(x, a), onSkin(x + 520, a + 0.02), onSkin(x + 470, b), onSkin(x + 60, b)], fillFor('deep', 0.4), ST('mid', 1, 0.9));
+  s += K.line(range(800, 39000, 60).map(x => onSkin(x, -0.08)), ST('lo', 0.8, 0.45)); // cheat line
+  return s;
+}
+function cabinSvg(K, C, o) {
+  // cabin floor, seat rows (3 + 3), overhead bins, cockpit seats, cargo floor, wheel wells, APU
+  const zf = AP.Z0 - 700, y0 = 1740;
+  let s = K.poly([[4200, -y0 + 100, zf], [31500, -y0, zf], [31500, y0, zf], [4200, y0 - 100, zf]], fillFor('deep', 0.5), `fill-opacity="0.35" ${ST('deep', 0.9, 0.6)}`);
+  for (let x = 7300; x < 30000; x += 790) { if (x > 16600 && x < 18300) continue; for (const sg of [-1, 1]) {
+    const a = sg * 300, b = sg * 1620, h = 460, back = 650;
+    s += K.poly([[x, a, zf + h], [x, b, zf + h], [x + 380, b, zf + h], [x + 380, a, zf + h]], fillFor('lo', 0.6), `fill-opacity="0.5" ${ST('lo', 0.7, 0.55)}`);
+    s += K.line([[x + 380, a, zf + h], [x + 380 + 60, a, zf + h + back], [x + 380 + 60, b, zf + h + back], [x + 380, b, zf + h]], ST('lo', 0.7, 0.5)); } }
+  for (const sg of [-1, 1]) s += K.line([[5000, sg * 1500, AP.Z0 + 1000], [31000, sg * 1500, AP.Z0 + 1000]], ST('deep', 0.9, 0.6)) + K.line([[5000, sg * 1150, AP.Z0 + 1450], [31000, sg * 1150, AP.Z0 + 1450]], ST('deep', 0.9, 0.5));
+  for (const sg of [-1, 1]) s += K.poly([[2700, sg * 500, zf + 250], [2700, sg * 1000, zf + 250], [3150, sg * 1000, zf + 250], [3150, sg * 500, zf + 250]], fillFor('lo', 0.6), ST('lo', 0.8, 0.7)) + K.line([[3150, sg * 750, zf + 250], [3250, sg * 750, zf + 1100]], ST('lo', 1, 0.7));
+  s += K.line([[6000, 0, AP.Z0 - 1500], [16000, 0, AP.Z0 - 1500]], ST('deep', 0.9, 0.5)) + K.line([[22500, 0, AP.Z0 - 1450], [30000, 0, AP.Z0 - 1300]], ST('deep', 0.9, 0.5));
+  // main wheel wells in the belly, behind the wing box
+  for (const sg of [-1, 1]) s += K.poly([[19300, sg * 300, AP.Z0 - 1700], [20500, sg * 300, AP.Z0 - 1700], [20500, sg * 1700, AP.Z0 - 1350], [19300, sg * 1700, AP.Z0 - 1350]], 'none', ST('deep', 1, 0.7));
+  // APU in the tail cone, exhaust at the tip
+  s += cone(K, CAM_A, [37000, 0, zc(37000) + 150], [38700, 0, zc(38700) + 150], 280, 200, 'lo', { op: 0.6, sw: 0.9 });
+  // hydraulic brake lines from the wheel well down each gear leg
+  const hl = o.hyd ? 'lit' : 'lo';
+  for (const sg of [-1, 1]) s += K.line([[19900, sg * 600, AP.Z0 - 1600], [19800, sg * 1900, AP.ZW - 120], [19750, sg * AP.track - sg * 130, 1700], [19820, sg * AP.track - sg * 120, 1000], [19870, sg * AP.track - sg * 260, AP.rt + 60]], ST(hl, o.hyd ? 2.2 : 1, o.hyd ? 1 : 0.7));
+  return s;
+}
+function viewA(t, o = {}) {
+  const K = KA, C = CAM_A, it = [], put = (svg, p) => it.push({ svg, d: C.D(p) });
+  const op = o.skin === undefined ? 0.5 : o.skin;
+  let s = runway(K, C, o);
+  const F = shell(K, C, FUS, { op, frames: 9 });
+  // far wing, far engine and far gear first, then fuselage, then near side
+  const sides = [1, -1].sort((a, b) => C.D([0, a * 9000, 0]) - C.D([0, b * 9000, 0]));
+  const far = sides[0], near = sides[1];
+  put(wingSvg(K, C, far, o, op * 0.7), [19000, far * 9000, 2500]);
+  const eF = engineSvg(K, C, far, o, op * 0.8, t); put(eF.back + eF.front, [13000, far * 4900, 1500]);
+  gearSvg(K, C, far, o, op).forEach(i => { i.d -= 1e5; it.push(i); });
+  // horizontal stabiliser and fin
+  const hs = sg => [[34800, sg * 900], [37900, sg * 7170], [38900, sg * 7170], [39000, sg * 900]].map(([x, y]) => [x, y, zc(36000) - 250 + Math.abs(y) * 0.12]);
+  put(slab(K, hs(far), 160, { op: op * 0.8 }), [37000, far * 4000, 4500]);
+  noseGearSvg(K, C, o, op).forEach(i => it.push(i));
+  put(F.fill + F.frames + cabinSvg(K, C, o), [20000, 0, 3000]);
+  put(fuselageDetail(K, C, op) + F.outline, [20000, near * 1500, 3000]);
+  const fin = [[30600, zc(30600) + rf(30600) - 60], [36700, 12550], [38250, 12550], [39150, zc(39150) + 180]].map(([x, z]) => [x, 0, z]);
+  put(K.poly(fin.map(p => [p[0], -150, p[2]]), fillFor('mid', 0.6), `fill-opacity="${f(op)}" ${ST('mid', 1.3)}`) + K.line([[36900 + 700, -150, 12550], [38300, -150, zc(38300) + 500]], ST('lo', 0.9, 0.7)), [36000, 0, 8000]);
+  put(slab(K, hs(near), 160, { op }), [37000, near * 4000, 4500]);
+  gearSvg(K, C, near, o, op).forEach(i => { i.d += 2e4; it.push(i); });
+  put(wingSvg(K, C, near, o, op), [19000, near * 9000, 2500]);
+  const eN = engineSvg(K, C, near, o, op, t); put(eN.back + eN.front, [13000, near * 4900, 1500]);
+  it.sort((a, b) => a.d - b.d);
+  return s + it.map(i => i.svg).join('');
+}
+
+// ---- the wheel and brake, cut in half through the axle (view B) -----------------------------------
+// Profiles are [r, y] polygons (r out from the axle, y along it; inboard y < 0). The front half (x < 0) is cut away:
+// each part shows its hatched cut face at the top and bottom, and its back half as arcs behind.
+const WB = { rt: 565, bead: 267, w: 420 };
+// brake stack, inboard to outboard: pressure plate, 4 rotors (keyed to the wheel), 3 stators (keyed to the torque tube), back plate
+function stack(o) {
+  const sq = clamp(o.squeeze || 0), wear = clamp(o.wear || 0), gap = 9 * (1 - sq);
+  const tR = 26 * (1 - 0.35 * wear), tS = 22 * (1 - 0.35 * wear), tP = 16, tB = 22;
+  const parts = []; let y = 46 + 4 * (1 - sq);
+  const push = (kind, t, r0, r1) => { parts.push({ kind, y0: y, y1: y + t, r0, r1 }); y += t + gap; };
+  push('plate', tP, 128, 238);
+  for (let k = 0; k < 4; k++) { push('rotor', tR, 150, 246); if (k < 3) push('stator', tS, 122, 232); }
+  // the back plate sits on the torque tube flange: fixed position
+  const end = y - gap; parts.forEach(p => { p.y0 += 262 - tB - end; p.y1 += 262 - tB - end; });
+  parts.push({ kind: 'back', y0: 262 - tB, y1: 262, r0: 122, r1: 236 });
+  return parts;
+}
+const rect = (r0, r1, y0, y1) => [[r0, y0], [r1, y0], [r1, y1], [r0, y1]];
+function tyreProfile() { // hollow tyre section between the two beads
+  const out = [], inn = [], N = 28;
+  for (let i = 0; i <= N; i++) { const a = -Math.PI / 2 + Math.PI * i / N; const ry = 210 + 8 * Math.cos(a), rr = 416 + 149 * Math.cos(a) * 0; }
+  const P = []; // outer contour, from inboard bead round the crown to the outboard bead
+  const ell = (cy, cr, ay, ar, a0, a1, n) => range(a0, a1, n).map(a => [cr + ar * Math.sin(a), cy + ay * Math.cos(a)]);
+  const o1 = [[WB.bead, 12], [300, 4]].concat(ell(210, 430, 222, 135, Math.PI * 1.0, Math.PI * 0.0, 30).map(([r, y]) => [Math.min(WB.rt, r), y])).concat([[300, 416], [WB.bead, 408]]);
+  const i1 = [[WB.bead + 14, 392], [300, 398]].concat(ell(210, 430, 196, 110, 0, Math.PI, 30)).concat([[300, 22], [WB.bead + 14, 28]]);
+  return o1.concat(i1);
+}
+function wheelProfiles() {
+  return {
+    rimIn: [[248, -2], [300, -2], [300, 14], [266, 18], [266, 210], [248, 210]],          // inboard wheel half
+    rimOut: [[248, 210], [266, 210], [266, 402], [300, 406], [300, 422], [248, 422]],    // outboard wheel half
+    web: [[248, 300], [248, 330], [150, 360], [138, 360], [138, 336], [150, 336]],
+    hub: rect(96, 140, 270, 430),
+    tube: rect(104, 120, 20, 262),
+    flange: rect(120, 132, 240, 262),
+    housing: [[100, -78], [258, -78], [258, -40], [232, -40], [232, 30], [100, 30]],
+    axle: rect(0, 72, -220, 470),
+  };
+}
+function viewB(t, o = {}) {
+  const K = KB, C = CAM_B, spin = o.spin || 0, heat = clamp(o.heat || 0);
+  const W3 = (r, y, a) => [r * Math.cos(a), y, r * Math.sin(a)];   // a = 90deg top cut, -90deg bottom cut, 0 = straight back
+  const it = [], put = (svg, d) => it.push({ svg, d });
+  const P = wheelProfiles(), lit = k => o[k] ? 'lit' : 'mid';
+  const hot = (base) => heat > 0.02 ? mix(base, heat > 0.6 ? '#fff3d6' : '#f3a257', Math.min(1, heat * 1.2)) : null;
+  // a part: back-half shell arcs at each profile vertex, then the two cut faces
+  function part(prof, tone, { cutTone = 'hi', arcs = true, depth = 0, heatFill = null, op = 1 } = {}) {
+    let back = '';
+    if (arcs) {
+      const rs = [...new Set(prof.map(p => p[0]))];
+      const rr = prof.map(p => p[0]), rMin = Math.min(...rr), rMax = Math.max(...rr);
+      for (const [r, y] of prof) if (r === rMax || (r === rMin && rMin > 0)) back += K.line(range(-Math.PI / 2, Math.PI / 2, 24).map(a => W3(r, y, a)), ST('lo', 0.8, 0.3 * op));
+      // shaded far surface: band between the outer radius arcs at the two ends of the part
+      const rmax = Math.max(...prof.map(p => p[0])), ys = prof.filter(p => p[0] === rmax).map(p => p[1]);
+      if (ys.length >= 2) { const y0 = Math.min(...ys), y1 = Math.max(...ys); const A = range(-Math.PI / 2, Math.PI / 2, 24); back += K.poly(A.map(a => W3(rmax, y0, a)).concat(A.slice().reverse().map(a => W3(rmax, y1, a))), heatFill || fillFor(tone, 0.5), `fill-opacity="${f(0.55 * op)}" ${ST(tone, 0.8, 0.5 * op)}`); }
+    }
+    const cutF = sgn => { const q = prof.map(([r, y]) => W3(r, y, sgn * Math.PI / 2)); return heatFill ? K.poly(q, heatFill, ST(cutTone, 1.5)) : K.cut(q, cutTone, 1.5); };
+    return { back, top: cutF(1), bot: cutF(-1) };
+  }
+  // order: axle, hub, torque tube, stack, housing, wheel halves, tyre (outermost last so its cut face sits on top)
+  const layers = [];
+  layers.push(part(P.axle, lit('axle')));
+  layers.push(part(P.tube, lit('tube'), { cutTone: o.tube ? 'lit' : 'hi' }));
+  layers.push(part(P.flange, lit('tube'), { cutTone: o.tube ? 'lit' : 'hi' }));
+  for (const sp of stack(o)) {
+    const key = sp.kind === 'rotor' ? 'rotors' : sp.kind === 'plate' || sp.kind === 'back' ? 'plates' : 'stators';
+    const isLit = o[key] || (o.stack && true);
+    const hf = hot(fillFor('mid', 0.6));
+    layers.push(part(rect(sp.r0, sp.r1, sp.y0, sp.y1), isLit ? 'lit' : 'mid', { cutTone: isLit ? 'lit' : 'hi', heatFill: hf, arcs: true }));
+  }
+  layers.push(part(P.hub, 'mid'));
+  layers.push(part(P.web, 'mid'));
+  layers.push(part(P.housing, lit('housing'), { cutTone: o.housing ? 'lit' : 'hi' }));
+  layers.push(part(P.rimIn, lit('wheel'), { cutTone: o.wheel ? 'lit' : 'hi' }));
+  layers.push(part(P.rimOut, lit('wheel'), { cutTone: o.wheel ? 'lit' : 'hi' }));
+  const tp = tyreProfile();
+  layers.push(part(tp, o.tyre ? 'lit' : 'mid', { cutTone: o.tyre ? 'lit' : 'hi', arcs: false, heatFill: o.tyreHot ? mix(fillFor('mid', 0.6), '#f3a257', clamp(o.tyreHot) * 0.7) : null }));
+  let s = '';
+  // the gear leg holding the axle, behind everything (inboard end of the axle)
+  s += cone(K, C, [0, -235, -60], [0, -235, 760], 80, 80, 'lo', { sw: 1, op: 0.8 });
+  // tyre back half: outer crown and sidewalls as arcs, with tread grooves turning
+  for (const y of [8, 60, 130, 210, 290, 360, 412]) { const r = y < 40 || y > 380 ? 470 : WB.rt; s += K.line(range(-Math.PI / 2, Math.PI / 2, 40).map(a => W3(r, y, a)), ST('lo', 0.9, 0.5)); }
+  for (let k = 0; k < 16; k++) { const a = -Math.PI / 2 + ((spin + k * Math.PI / 8) % Math.PI + Math.PI) % Math.PI; s += K.line([W3(WB.rt, 40, a), W3(WB.rt, 380, a)], ST('lo', 0.8, 0.35)); }
+  // drive keys inside the wheel barrel (the rotors lock into these) turning with the wheel
+  for (let k = 0; k < 18; k++) { const a = -Math.PI / 2 + ((spin + k * Math.PI / 9) % Math.PI + Math.PI) % Math.PI; s += K.line([W3(246, 40, a), W3(246, 262, a)], ST(o.rotors ? 'lit' : 'lo', 1.2, 0.7)); }
+  // torque tube splines (the stators lock into these), fixed
+  for (let k = 0; k < 12; k++) { const a = -Math.PI / 2 + (k + 0.5) * Math.PI / 12; s += K.line([W3(121, 40, a), W3(121, 250, a)], ST(o.stators ? 'lit' : 'lo', 1.2, 0.7)); }
+  for (const L of layers) s += L.back;
+  for (const L of layers) s += L.bot;
+  for (const L of layers) s += L.top;
+  // pistons in the housing (top and bottom cuts): bore, piston pushing the pressure plate
+  const sq = clamp(o.squeeze || 0), st0 = stack(o)[0];
+  for (const sg of [1, -1]) {
+    const a = sg * Math.PI / 2, r = 190;
+    s += K.poly([W3(r - 24, -62, a), W3(r + 24, -62, a), W3(r + 24, 30, a), W3(r - 24, 30, a)], PAL.ground, ST('hi', 1.2));
+    s += K.poly([W3(r - 21, -50, a), W3(r + 21, -50, a), W3(r + 21, st0.y0, a), W3(r - 21, st0.y0, a)], fillFor(o.pistons ? 'lit' : 'hi', 0.8), ST(o.pistons ? 'lit' : 'hi', 1.4));
+    // hydraulic fluid behind the piston
+    s += K.poly([W3(r - 21, -62, a), W3(r + 21, -62, a), W3(r + 21, -50, a), W3(r - 21, -50, a)], o.hyd ? '#f3a257' : fillFor('lo', 0.5), ST('hi', 0.8));
+  }
+  // wear pin (top only): fixed to the pressure plate, sticks out of the housing face; shorter as the stack wears
+  { const a = Math.PI / 2, r = 244, yEnd = st0.y0 - 52 - 40 - 70 * (1 - clamp(o.wear || 0)) + 70;
+    const pinT = o.pin ? 'lit' : 'hi';
+    s += cone(K, C, W3(r, st0.y0, a), W3(r, Math.min(-78, yEnd - 40 * (1 - clamp(o.wear || 0))), a), 7, 7, pinT, { sw: 1.3 });
+  }
+  // fuse plug in the wheel web (top cut): melts and vents
+  { const a = Math.PI / 2, pr = 205, py = 318, m = clamp(o.melt || 0);
+    s += K.poly([W3(pr - 10, py - 4, a), W3(pr + 10, py - 4, a), W3(pr + 10, py + 30, a), W3(pr - 10, py + 30, a)], o.plug ? mix(fillFor('hi', 0.8), '#f3a257', 0.4 + 0.6 * m) : fillFor('hi', 0.8), ST(o.plug ? 'lit' : 'hi', 1.3));
+    if (m > 0.3) for (let k = 0; k < 6; k++) { const u = ((t * 1.4 + k / 6) % 1), q = C.P(W3(pr + 30 + 220 * u, py - 60 * u + 30 * Math.sin(k), a)); s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(10 + 30 * u)}" fill="url(#puff)" opacity="${f((m - 0.3) * (1 - u) * 0.9)}"/>`; }
+  }
+  // heat glow over the stack
+  if (heat > 0.05) { const c = C.P(W3(190, 150, Math.PI / 2)), c2 = C.P(W3(190, 150, -Math.PI / 2));
+    for (const q of [c, c2]) s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(150 + 60 * heat)}" ry="${f(70 + 30 * heat)}" fill="url(#flameG)" opacity="${f(heat * 0.65)}" style="mix-blend-mode:screen"/>`; }
+  return s;
+}
+const api = { viewA, viewB, stack, KA, KB, AP, CAM_A, CAM_B };
+if (typeof module !== 'undefined') module.exports = api; else root.Plane = api;
+})(typeof window !== 'undefined' ? window : globalThis);
