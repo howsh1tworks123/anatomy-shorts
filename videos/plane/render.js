@@ -80,14 +80,26 @@ const client = () => {
     const hs = 7 * vb[2] / FW, hp = document.getElementById('hatch' + ly); hp.setAttribute('width', hs); hp.setAttribute('height', hs); hp.firstElementChild.setAttribute('y2', hs);
     g.innerHTML = E['view' + v](t, o).replace(/url\(#hatch\)/g, `url(#hatch${ly})`);
   };
+  // like / subscribe buttons. press runs 0..1 and crossfades the idle state into the pressed one, so nothing snaps;
+  // the thumb gives one small bounce as it fills
+  let ctaN = 0;
   const cta = (x, y, k, press = 0) => {
-    const thumb = `<path transform="translate(${x + 26} ${y + 14}) scale(1.05)" d="M4 18h8v20H4z M14 18l8-13c4 0 6 3 5 7l-2 6h11c3 0 5 3 4 6l-4 11c-1 2-3 3-5 3H14z" fill="${press > 0.5 ? '#f3a257' : 'none'}" stroke="#f5ecc2" stroke-width="3" stroke-linejoin="round"/>`;
-    const sub = press > 0.5 ? 'SUBSCRIBED' : 'SUBSCRIBE', sx = x + 230, sw = 330;
+    const p = Math.max(0, Math.min(1, press)), bump = 1 + 0.12 * Math.sin(Math.PI * Math.max(0, Math.min(1, p * 1.6)));
+    const thumb = fill => `<path transform="translate(${x + 26} ${y + 14}) translate(16 22) scale(${(1.05 * bump).toFixed(3)}) translate(-16 -22)" d="M4 18h8v20H4z M14 18l8-13c4 0 6 3 5 7l-2 6h11c3 0 5 3 4 6l-4 11c-1 2-3 3-5 3H14z" fill="${fill}" stroke="#f5ecc2" stroke-width="3" stroke-linejoin="round"/>`;
+    // subscribe: the pressed state wipes in from the left, solid colours on both sides of the edge (no see-through blend)
+    const sx = x + 230, sw = 330, sub = on => `<rect x="${sx}" y="${y}" width="${sw}" height="72" rx="36" fill="${on ? '#1c4286' : '#f3a257'}" stroke="#f3a257" stroke-width="3"/>` +
+      T(sx + sw / 2, y + 50, 40, on ? 'SUBSCRIBED' : 'SUBSCRIBE', { w: 800, fill: on ? '#f3a257' : '#1c4286', anchor: 'middle', ls: 0.04 });
+    const ps = sm(Math.max(0, Math.min(1, (p - 0.35) / 0.65)));  // subscribe follows a beat after the like
+    const cid = 'wipe' + (ctaN++), wx = sx - 4 + (sw + 8) * ps;
     return `<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})">` +
-      `<rect x="${x}" y="${y}" width="200" height="72" rx="36" fill="#1c4286" stroke="#f5ecc2" stroke-width="3"/>${thumb}` + T(x + 86, y + 50, 40, 'LIKE', { w: 800, fill: '#f5ecc2' }) +
-      `<rect x="${sx}" y="${y}" width="${sw}" height="72" rx="36" fill="${press > 0.5 ? '#1c4286' : '#f3a257'}" stroke="#f3a257" stroke-width="3"/>` + T(sx + sw / 2, y + 50, 40, sub, { w: 800, fill: press > 0.5 ? '#f3a257' : '#1c4286', anchor: 'middle', ls: 0.04 }) + `</g>`;
+      `<rect x="${x}" y="${y}" width="200" height="72" rx="36" fill="#1c4286" stroke="#f5ecc2" stroke-width="3"/>` +
+      thumb(p >= 0.31 ? '#f3a257' : 'none') + T(x + 86, y + 50, 40, 'LIKE', { w: 800, fill: '#f5ecc2' }) +
+      (ps < 1 ? `<defs><clipPath id="${cid}a"><rect x="${wx}" y="${y - 4}" width="${sx + sw + 8 - wx}" height="80"/></clipPath><clipPath id="${cid}b"><rect x="${sx - 4}" y="${y - 4}" width="${wx - sx + 4}" height="80"/></clipPath></defs>` +
+        `<g clip-path="url(#${cid}a)">${sub(false)}</g>` : '') + (ps > 0 ? `<g clip-path="url(#${cid}b)">${sub(true)}</g>` : '') + `</g>`;
   };
-  const popAt = (() => { const pb = B.find(b => b.popup); return pb ? beatStart(pb) + 0.3 : -1; })();
+  // mid-video reminder: on a quiet beat with no labels, it starts once the shot has settled and is gone before the cut
+  const POP = (() => { const i = B.findIndex(b => b.popup); if (i < 0) return null; const s = beatStart(B[i]) + 1.2, e = i + 1 < B.length ? beatStart(B[i + 1]) - 0.4 : s + 5.2;
+    return { s, len: Math.min(5.2, e - s) }; })();
   window.frame = t => {
     const k = beatAt(t), b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b);
     const out = k > 0 && since < 0.35 ? 1 - sm(since / 0.35) : 0;
@@ -136,10 +148,11 @@ const client = () => {
       g += T(tx, ty, 48, lb.text, { w: 800, fill: '#f5ecc2', ls: 0.03, stroke: true }) + (lb.sub ? T(tx, ty + 48, 28, lb.sub, { w: 600, ls: 0.08, stroke: true }) : '') + `</g>`; s += g; }); return s; };
     ui += callouts(b, vb, o);
     if (out > 0) ui += callouts(pb, switching ? vbPrev : vb, po || optsOf(k - 1, t), out);
-    // like/subscribe pop-up after the engines chapter, top right of the frame
-    { const d = t - popAt; if (popAt > 0 && d > 0 && d < 5) { const a = sm(d / 0.4) * (1 - sm((d - 4.4) / 0.6)), xs = FX + FW - 600 + 80 * (1 - sm(d / 0.4));
-      ui += `<g opacity="${a.toFixed(3)}">` + cta(xs, FY + 30, 1, d > 2.2 ? 1 : 0) + `</g>`; } }
-    if (b.cta && t < LEND + 0.3) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(960 - 280, FY + FH - 130, 1, since > 2.6 ? 1 : 0) + `</g>`; }
+    // like/subscribe reminder halfway through: drifts up into the empty top-right corner, presses itself, drifts away
+    if (POP) { const d = t - POP.s, L = POP.len; if (d > 0 && d < L) { const ein = sm(d / 0.7), eout = sm((d - (L - 0.8)) / 0.8), a = ein * (1 - eout);
+      const xs = FX + FW - 600, ys = FY + 30 + 24 * (1 - ein) - 12 * eout;
+      ui += `<g opacity="${a.toFixed(3)}">` + cta(xs, ys, 0.9, (d - 1.4) / 0.9) + `</g>`; } }
+    if (b.cta && t < LEND + 0.3) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(960 - 280, FY + FH - 130, 1, (since - 2.4) / 0.9) + `</g>`; }
     // caption
     let ci = -1; for (let i = 0; i < chunks.length; i++) if (t >= chunks[i][0].start - 0.08) ci = i;
     if (ci >= 0) { const chk = chunks[ci], last = chk[chk.length - 1]; const nextStart = ci + 1 < chunks.length ? chunks[ci + 1][0].start - 0.08 : 1e9;

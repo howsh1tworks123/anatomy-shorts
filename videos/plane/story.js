@@ -63,7 +63,7 @@
     // CH4 takeoff
     { line: 22, ch: 4, view: 'D', cam: WINGD, slat: [0, 1], flap: [0, 0.3], o: { fanSpin: 1, lit: { slat: 1, flap: 1 } },
       labels: [{ at: [18300, -11000, 2900], text: 'SLATS', dx: -330, dy: 230 }, { at: [21300, -8000, 2500], text: 'FLAPS', sub: 'A LITTLE, FOR TAKEOFF', dx: 40, dy: -300 }] },
-    { line: 23, view: 'A', cam: LAND, popup: 1, roll: 9000, o: ground, readout: 'TAKEOFF THRUST' },
+    { line: 23, view: 'A', cam: LAND, roll: 9000, o: ground, readout: 'TAKEOFF THRUST' },
     { line: 24, view: 'A', cam: LAND, roll: 10500, o: ground, stamp: '≈ 270 KM/H', readout: 'ROTATE' },
     { line: 25, view: 'A', cam: LAND, elev: [0, 16], pitch: [0, 8], o: { fanSpin: 1, lit: { elevator: 1 } },
       labels: [{ at: P.elev, text: 'ELEVATORS', sub: 'TAIL DOWN, NOSE UP', dx: -420, dy: -200 }] },
@@ -76,7 +76,7 @@
       labels: [{ at: [5600, -30, -900], text: 'AIR TURNED DOWN', dx: -380, dy: 200 }] },
     { line: 30, view: 'C', cam: WSEC, lift: [0, 1], pressure: [0, 1], readout: 'SLICE THROUGH THE WING', stamp: 'LIFT',
       labels: [{ at: [700, -40, 1300], text: 'LOW PRESSURE', dx: -200, dy: -230 }, { at: [1600, -40, -500], text: 'HIGHER PRESSURE', dx: -300, dy: 200 }] },
-    { line: 31, view: 'D', cam: WINGD, flow: 0, lift: 0, pressure: 0, slat: [1, 0], flap: [0.3, 0], o: { air: 1, gearUp: 1, fanSpin: 1, lit: { slat: 1, flap: 1 } } },
+    { line: 31, view: 'D', cam: WINGD, popup: 1, flow: 0, lift: 0, pressure: 0, slat: [1, 0], flap: [0.3, 0], o: { air: 1, gearUp: 1, fanSpin: 1, lit: { slat: 1, flap: 1 } } },
     // CH6 flying it
     { line: 32, ch: 6, view: 'D', cam: HIGH, o: Object.assign({ lit: { ail: 1 } }, air),
       labels: [{ at: P.ail, text: 'AILERONS', dx: -260, dy: 230 }] },
