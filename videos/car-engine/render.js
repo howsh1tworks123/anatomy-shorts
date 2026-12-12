@@ -157,6 +157,7 @@ const client = () => {
     if (b.cta && t < L[L.length - 1].end + 0.3) { const a = sm(since / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(960 - 280, FY + FH - 130, 1, since > 2.6 ? 1 : 0) + `</g>`; }
     // panels
     if (b.panel) ui += panel(b, t, since);
+    else if (pb.panel && since < 0.4 && !cut) ui += `<g opacity="${(1 - sm(since / 0.4)).toFixed(3)}">` + panel(pb, t, 1) + `</g>`; // panels fade out, never pop
     // collision flash for the snapped belt
     if (b.snap !== undefined) { const crown = E.pistonZ(E.crankAng(th, 0)) + E.M.ch; if (crown > 216) { const p = scr('B', [60, 26, 222], vb); const a = Math.min(1, (crown - 216) / 3); ui += `<circle cx="${p[0]}" cy="${p[1]}" r="${30 + 30 * a}" fill="url(#flameG)" opacity="${a}"/>` + T(p[0] - 30, p[1] + 90, 44, 'CLANG', { w: 800, fill: '#f3a257', anchor: 'end', stroke: true, op: a }); } }
     if (b.leak) { const a = Math.min(1, since / 0.6); ui += T(FX + FW - 40, FY + 80, 44, 'COOLANT IN THE CYLINDER = WHITE SMOKE', { w: 800, anchor: 'end', fill: '#f5ecc2', op: a, stroke: true }); }
