@@ -5,7 +5,10 @@ const here = __dirname, A = process.env.AUDIO_DIR || path.join(here, 'audio');
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 const FPS = 30, TAIL = 3, DUR = timing[timing.length - 1].end + TAIL;
-const W = 1920, H = 1080, FX = 40, FY = 128, FW = 1840, FH = 808;
+// --vertical: 1080x1920 for TikTok/Shorts cuts; --cut: no crossfade into the first beat of a clip
+const V = args.includes('--vertical'), CUT = args.includes('--cut');
+const W = V ? 1080 : 1920, H = V ? 1920 : 1080, FX = 40, FY = V ? 330 : 128, FW = V ? 1000 : 1840, FH = V ? 1110 : 808;
+const FROM = +(arg('--from') || 0);
 const defs = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=block" rel="stylesheet">
@@ -24,7 +27,7 @@ ${defs('hatchA')}${defs('hatchB')}
 </g></svg>
 <svg id="ui" width="${W}" height="${H}"></svg></body></html>`;
 const client = () => {
-  const E = window.Engine, deg = Math.PI / 180, { FX, FY, FW, FH, FPS } = window.LAYOUT;
+  const E = window.Engine, deg = Math.PI / 180, { FX, FY, FW, FH, FPS, V, T0 } = window.LAYOUT;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   const lerp = (a, b, u) => a + (b - a) * u;
@@ -46,12 +49,12 @@ const client = () => {
   }
   window.thetaAt = t => TH[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
   const K = { A: E.KA, B: E.KB };
-  const camBox = (v, c) => { const p = c.p || K[v].P(c.c); const w = c.w, h = w * FH / FW; return [p[0] - w / 2, p[1] - h / 2 + (c.dy || 0), w, h]; };
+  const camBox = (v, c) => { const p = c.p || K[v].P(c.c); const w = !V ? c.w : v === 'B' ? Math.min(c.w, 700) : c.w > 3000 ? c.w : Math.min(c.w, 950), h = w * FH / FW; return [p[0] - w / 2, p[1] - h / 2 + (c.dy || 0), w, h]; };
   const T = (x, y, size, txt, { w = 600, fill = '#a7d4e4', anchor = 'start', ls = 0.06, op = 1, stroke = false } = {}) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-weight="${w}" font-size="${size}" fill="${fill}" fill-opacity="${op}" letter-spacing="${(size * ls).toFixed(2)}"${stroke ? ` stroke="#1c4286" stroke-width="${size * 0.18}" stroke-linejoin="round" paint-order="stroke"` : ''}>${txt}</text>`;
   // caption chunks: up to 6 words, never across a sentence end
   const chunks = []; let cur = [];
-  Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === 6 || end) { chunks.push(cur); cur = []; } });
+  Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === (V ? 4 : 6) || end) { chunks.push(cur); cur = []; } });
   const wordsOf = line => Wd.filter(w => w.line === line);
   // named anchors that move with the engine
   const anchor = (v, at, th) => {
@@ -90,12 +93,13 @@ const client = () => {
   window.frame = t => {
     const k = beatAt(t), b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b);
     const th = window.thetaAt(t);
-    const switching = k > 0 && pb.view !== b.view, x = switching ? sm(since / 0.7) : 1;
-    const u = ease(since / (b.camT || 1.0));
+    const cut = T0 !== undefined && k > 0 && beatStart(b) < T0 + 0.01;
+    const switching = !cut && k > 0 && pb.view !== b.view, x = switching ? sm(since / 0.7) : 1;
+    const u = cut ? 1 : ease(since / (b.camT || 1.0));
     const vbNow = camBox(b.view, b.cam), vbPrev = switching ? camBox(pb.view, pb.cam) : camBox(b.view, pb.cam);
     const vb = switching || k === 0 ? vbNow : vbPrev.map((q, i) => lerp(q, vbNow[i], u));
     if (k === 0) { const z = 1 - 0.07 * sm(t / 4); vb[0] += vb[2] * (1 - z) / 2; vb[1] += vb[3] * (1 - z) / 2; vb[2] *= z; vb[3] *= z; }
-    const o = optsOf(b, th); { const c0 = pb.car || 0, c1 = b.car || 0; const cv = lerp(c0, c1, sm(since / (c1 > c0 ? 1.6 : 0.9))); if (cv > 0.01) o.car = cv; if (o.wires) o.wires = Math.min(1, since / 0.6); }
+    const o = optsOf(b, th); { const c0 = pb.car || 0, c1 = b.car || 0; const cv = cut ? c1 : lerp(c0, c1, sm(since / (c1 > c0 ? 1.6 : 0.9))); if (cv > 0.01) o.car = cv; if (o.wires) o.wires = Math.min(1, since / 0.6); }
     // the snapped belt: the cams stop, the piston rises into the open valve
     render(b.view, th, o, vb);
     document.getElementById('w' + b.view).setAttribute('opacity', x.toFixed(3));
@@ -107,22 +111,26 @@ const client = () => {
     // frame and header
     ui += `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="none" stroke="#a7d4e4" stroke-opacity="0.45" stroke-width="2"/>`;
     for (const [px, py, dx, dy] of [[FX, FY, 1, 1], [FX + FW, FY, -1, 1], [FX, FY + FH, 1, -1], [FX + FW, FY + FH, -1, -1]]) ui += `<path d="M${px} ${py + dy * 34}V${py}H${px + dx * 34}" fill="none" stroke="#f5ecc2" stroke-width="5"/>`;
-    ui += T(FX + 4, 50, 26, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, 50, 26, 'FIG. 004  /  FOUR-STROKE GASOLINE ENGINE', { anchor: 'end', ls: 0.14 });
+    if (V) ui += T(FX + 4, 205, 28, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, 205, 28, 'FULL VIDEO ON YOUTUBE', { anchor: 'end', ls: 0.12, fill: '#f3a257', w: 800 });
+    else ui += T(FX + 4, 50, 26, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, 50, 26, 'FIG. 004  /  FOUR-STROKE GASOLINE ENGINE', { anchor: 'end', ls: 0.14 });
     const ch = b.chapter;
     const title = ch === 0 ? 'CAR ENGINE' : `${String(ch).padStart(2, '0')}  ${window.CH[ch]}`;
-    ui += T(FX, 108, 54, title, { w: 800, fill: '#f5ecc2', ls: 0.03 });
-    if (b.stamp) { const a = Math.min(1, since / 0.25); const tw = title.length * 25.5 + 36; ui += T(FX + tw, 108, 54, b.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
+    const ty0 = V ? 290 : 108;
+    ui += T(FX, ty0, 54, title, { w: 800, fill: '#f5ecc2', ls: 0.03 });
+    if (b.stamp) { const a = Math.min(1, since / 0.25); const tw = title.length * 25.5 + 36; ui += T(FX + tw, ty0, 54, b.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
     // big title over the opening shot
     if (k <= 1) { const a = k === 0 ? Math.min(1, t / 0.6) : Math.max(0, 1 - since / 0.6);
-      ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 50, FY + FH - 120, 120, 'HOW A CAR ENGINE WORKS', { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 54, FY + FH - 60, 40, 'FOUR STROKES, FOUR CYLINDERS, ONE CRANKSHAFT', { w: 600, ls: 0.1, stroke: true }) + `</g>`; }
+      if (V) ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 40, FY + FH - 215, 130, 'HOW A CAR', { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 40, FY + FH - 90, 130, 'ENGINE WORKS', { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 44, FY + FH - 36, 32, 'FOUR STROKES, FOUR CYLINDERS, ONE CRANKSHAFT', { w: 600, ls: 0.1, stroke: true }) + `</g>`;
+      else ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 50, FY + FH - 120, 120, 'HOW A CAR ENGINE WORKS', { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 54, FY + FH - 60, 40, 'FOUR STROKES, FOUR CYLINDERS, ONE CRANKSHAFT', { w: 600, ls: 0.1, stroke: true }) + `</g>`; }
     // readout, bottom right of the frame
     const ph = E.phase(th, 0);
-    ui += T(FX + FW - 24, FY + FH - 22, 28, `CYLINDER 1: ${STROKE_NAME[E.strokeOf(ph)]}   /   CRANK ${String(Math.round(((th % 360) + 360) % 360)).padStart(3, '0')}°   /   SLOW MOTION`, { anchor: 'end', ls: 0.1, op: 0.9, stroke: true });
+    if (V) { if (k > 1) ui += T(FX + 24, FY + FH - 22, 26, `CYL 1: ${STROKE_NAME[E.strokeOf(ph)]}   /   CRANK ${String(Math.round(((th % 360) + 360) % 360)).padStart(3, '0')}°   /   SLOW MOTION`, { ls: 0.1, op: 0.9, stroke: true }); }
+    else ui += T(FX + FW - 24, FY + FH - 22, 28, `CYLINDER 1: ${STROKE_NAME[E.strokeOf(ph)]}   /   CRANK ${String(Math.round(((th % 360) + 360) % 360)).padStart(3, '0')}°   /   SLOW MOTION`, { anchor: 'end', ls: 0.1, op: 0.9, stroke: true });
     // the cycle dial
     const dialOn = b.dial ? Math.min(1, since / 0.4) * (switching ? x : 1) : (pb.dial && since < 0.4 ? 1 - since / 0.4 : 0);
     if (dialOn > 0) {
       const cx = 1690, cy = 440, r = 128;
-      ui += `<g opacity="${dialOn.toFixed(3)}"><circle cx="${cx}" cy="${cy}" r="${r + 26}" fill="#1c4286" stroke="#a7d4e4" stroke-opacity="0.5" stroke-width="2"/>`;
+      ui += `<g opacity="${dialOn.toFixed(3)}"${V ? ` transform="translate(${FX + FW - 158} ${FY + 160}) scale(0.8) translate(${-cx} ${-cy})"` : ''}><circle cx="${cx}" cy="${cy}" r="${r + 26}" fill="#1c4286" stroke="#a7d4e4" stroke-opacity="0.5" stroke-width="2"/>`;
       const Q = [['SUCK', 360], ['SQUEEZE', 540], ['BANG', 0], ['BLOW', 180]];
       const angOf = p => (((p - 360) % 720 + 720) % 720) / 720 * 2 * Math.PI - Math.PI / 2;
       const stepWords = b.steps ? wordsOf(b.line) : [];
@@ -153,7 +161,7 @@ const client = () => {
     if (b.snap !== undefined) { const crown = E.pistonZ(E.crankAng(th, 0)) + E.M.ch; if (crown > 216) { const p = scr('B', [60, 26, 222], vb); const a = Math.min(1, (crown - 216) / 3); ui += `<circle cx="${p[0]}" cy="${p[1]}" r="${30 + 30 * a}" fill="url(#flameG)" opacity="${a}"/>` + T(p[0] - 30, p[1] + 90, 44, 'CLANG', { w: 800, fill: '#f3a257', anchor: 'end', stroke: true, op: a }); } }
     if (b.leak) { const a = Math.min(1, since / 0.6); ui += T(FX + FW - 40, FY + 80, 44, 'COOLANT IN THE CYLINDER = WHITE SMOKE', { w: 800, anchor: 'end', fill: '#f5ecc2', op: a, stroke: true }); }
     // callouts
-    const rightLimit = dialOn > 0 ? 1530 : b.panel ? 1250 : FX + FW - 30;
+    const rightLimit = V ? (dialOn > 0 ? FX + FW - 300 : 960) : dialOn > 0 ? 1530 : b.panel ? 1250 : FX + FW - 30;
     (b.labels || []).forEach((lb, i) => { const a = Math.min(1, Math.max(0, (since - 0.45 - i * 0.6) / 0.35)) * (switching ? x : 1); if (a <= 0) return;
       const [px, py] = scr(b.view, lb.at, vb); const wTxt = Math.max(lb.text.length * 25 + 10, lb.sub ? lb.sub.length * 15.5 : 0);
       const tx = Math.min(rightLimit - wTxt, Math.max(FX + 30, px + lb.dx)), ty = Math.min(FY + FH - 70, Math.max(FY + 70, py + lb.dy));
@@ -167,10 +175,37 @@ const client = () => {
       if (t < Math.min(nextStart, last.end + 0.7)) {
         let on = -1; chk.forEach((w, j) => { if (t >= w.start - 0.03) on = j; }); if (on >= 0 && t > chk[on].end + 0.25) on = -1;
         const spans = chk.map((w, j) => `<tspan fill="${j === on ? '#f3a257' : '#f5ecc2'}">${w.w.replace(/&/g, '&amp;')}</tspan>`).join(' ');
-        ui += `<text x="960" y="1018" text-anchor="middle" font-weight="800" font-size="58" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${spans}</text>`; } }
+        ui += `<text x="${V ? 540 : 960}" y="${V ? FY + FH + 120 : 1018}" text-anchor="middle" font-weight="800" font-size="${V ? 64 : 58}" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${spans}</text>`; } }
     // end card
     if (t > L[L.length - 1].end + 0.3) { const a = Math.min(1, (t - L[L.length - 1].end - 0.3) / 0.8);
       ui += `<g opacity="${a}"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#1c4286" fill-opacity="0.82"/>` + T(960, 520, 130, 'HOW SH*T WORKS', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.04 }) + T(960, 590, 40, 'EVERYDAY MACHINES, TAKEN APART', { anchor: 'middle', ls: 0.14 }) + cta(960 - 280, 650, 1, 1) + `</g>`; }
+    document.getElementById('ui').innerHTML = ui;
+  };
+  // trailer end card: the whole car, turning over, with the pointer to the full video
+  window.outro = (t, OL, OW) => {
+    const th = window.thetaAt(362) + 300 * t, z = 1 - 0.08 * sm(t / OL[OL.length - 1].end);
+    const c = camBox('A', { p: [1190, -284], w: 5400 * z });
+    render('A', th, { car: 1 }, c); document.getElementById('wA').setAttribute('opacity', '1');
+    document.getElementById('wB').setAttribute('opacity', '0'); document.getElementById('gB').innerHTML = '';
+    const on = i => sm((t - OL[i].start + 0.15) / 0.4);
+    let ui = `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="none" stroke="#a7d4e4" stroke-opacity="0.45" stroke-width="2"/>`;
+    for (const [px, py, dx, dy] of [[FX, FY, 1, 1], [FX + FW, FY, -1, 1], [FX, FY + FH, 1, -1], [FX + FW, FY + FH, -1, -1]]) ui += `<path d="M${px} ${py + dy * 34}V${py}H${px + dx * 34}" fill="none" stroke="#f5ecc2" stroke-width="5"/>`;
+    ui += T(FX + 4, 205, 28, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, 205, 28, 'FULL VIDEO ON YOUTUBE', { anchor: 'end', ls: 0.12, fill: '#f3a257', w: 800 }) + T(FX, 290, 54, 'CAR ENGINE', { w: 800, fill: '#f5ecc2', ls: 0.03 });
+    const a1 = on(1), a2 = on(2);
+    ui += `<g opacity="${a1.toFixed(3)}">` + T(540, FY + 175, 120, 'THE FULL', { w: 800, fill: '#f5ecc2', anchor: 'middle', stroke: true }) + T(540, FY + 300, 120, '8-MINUTE VIDEO', { w: 800, fill: '#f3a257', anchor: 'middle', stroke: true }) +
+      T(540, FY + 360, 32, 'COOLING  /  OIL  /  KNOCK  /  THE WHOLE CAR', { anchor: 'middle', ls: 0.1, stroke: true }) + `</g>`;
+    const bx = 540 - 300, by = FY + FH - 250, k = 1 + 0.06 * Math.max(0, 1 - Math.abs(t - OL[2].start - 0.5) / 0.5);
+    ui += `<g opacity="${a2.toFixed(3)}" transform="translate(540 ${by + 50}) scale(${k.toFixed(3)}) translate(-540 ${-(by + 50)})"><rect x="${bx}" y="${by}" width="600" height="100" rx="50" fill="#f3a257"/>` +
+      `<circle cx="${bx + 62}" cy="${by + 50}" r="30" fill="#1c4286"/><path d="M${bx + 52} ${by + 34}L${bx + 78} ${by + 50}L${bx + 52} ${by + 66}Z" fill="#f3a257"/>` +
+      T(bx + 330, by + 68, 52, 'WATCH ON YOUTUBE', { w: 800, fill: '#1c4286', anchor: 'middle', ls: 0.04 }) + `</g>` +
+      `<g opacity="${a2.toFixed(3)}">` + T(540, by + 175, 54, 'LINK IN BIO', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.12, stroke: true }) + `</g>`;
+    // captions from the outro's own word timings
+    const ch = []; let cur = [];
+    OW.forEach((w, i) => { cur.push(w); if (cur.length === 4 || /[.!?,]$/.test(w.w) || i === OW.length - 1) { ch.push(cur); cur = []; } });
+    let ci = -1; for (let i = 0; i < ch.length; i++) if (t >= ch[i][0].start - 0.08) ci = i;
+    if (ci >= 0 && t < (ci + 1 < ch.length ? ch[ci + 1][0].start - 0.08 : ch[ci][ch[ci].length - 1].end + 0.7)) {
+      let o = -1; ch[ci].forEach((w, j) => { if (t >= w.start - 0.03) o = j; });
+      ui += `<text x="540" y="${FY + FH + 120}" text-anchor="middle" font-weight="800" font-size="64" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${ch[ci].map((w, j) => `<tspan fill="${j === o ? '#f3a257' : '#f5ecc2'}">${w.w}</tspan>`).join(' ')}</text>`; }
     document.getElementById('ui').innerHTML = ui;
   };
   // cards on the right of the frame
@@ -214,11 +249,18 @@ const client = () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
   await pg.addScriptTag({ path: path.join(here, 'engine.js') }); await pg.addScriptTag({ path: path.join(here, 'story.js') });
-  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS }]);
+  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, V, T0: CUT ? FROM : undefined }]);
   await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(() => document.fonts.ready);
+  const OD = arg('--outro');
+  if (OD) { const OL = JSON.parse(fs.readFileSync(path.join(OD, 'timing.json'))), OW = JSON.parse(fs.readFileSync(path.join(OD, 'words.json'))), od = OL[OL.length - 1].end + 2.2;
+    const st = arg('--stills'); if (st) { for (const t of st.split(',').map(Number)) { await pg.evaluate(([t, a, w]) => window.outro(t, a, w), [t, OL, OW]); await pg.screenshot({ path: path.join(here, 'stills-v', `outro-${t}.png`) }); } await b.close(); return; }
+    const out = arg('--out'), ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', path.join(OD, 'narration.wav'),
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let i = 0; i < Math.round(od * FPS); i++) { await pg.evaluate(([t, a, w]) => window.outro(t, a, w), [i / FPS, OL, OW]); const buf = await pg.screenshot({ type: 'jpeg', quality: 92 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
+    ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close(); console.log('wrote', out, od.toFixed(1)); return; }
   const stills = arg('--stills');
-  if (stills) { fs.mkdirSync(path.join(here, 'stills'), { recursive: true });
-    for (const t of stills.split(',').map(Number)) { await pg.evaluate(t => window.frame(t), t); const f = path.join(here, 'stills', `t${t.toFixed(2)}.png`); await pg.screenshot({ path: f }); console.log(f); }
+  if (stills) { const sd = path.join(here, arg('--stilldir') || 'stills'); fs.mkdirSync(sd, { recursive: true });
+    for (const t of stills.split(',').map(Number)) { await pg.evaluate(t => window.frame(t), t); const f = path.join(sd, `t${t.toFixed(2)}.png`); await pg.screenshot({ path: f }); console.log(f); }
     await b.close(); return; }
   const from = +(arg('--from') || 0), to = +(arg('--to') || DUR), out = arg('--out') || path.join(here, 'car-engine.mp4');
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-ss', String(from), '-t', String(to - from), '-i', path.join(A, 'narration.wav'),

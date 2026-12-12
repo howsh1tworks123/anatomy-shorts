@@ -4,3 +4,4 @@ __pycache__/
 !voice/voices/*.wav
 branding/*.html
 videos/*/stills/
+videos/*/stills-v/
