@@ -18,6 +18,7 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 - **TikTok versions must run longer than 1 minute** (aim for 61-75 s). TikTok's Creator Rewards Program only pays for videos over 1 minute. Write the TikTok cut a little longer than the YouTube Short, for example one extra fact or a slower ending, and check the final duration before sending.
 - YouTube Shorts stay under 60 s, so they count as Shorts.
 - Uploads happen only on command; the user uploads by hand for now.
+- **Every Short loops.** After the last spoken word the picture crossfades (0.35 s pause, then 0.65 s) into an exact copy of the first frame, so when the player restarts there is no visible seam and the narration runs straight back into the opening line. There is no brand end card in Shorts; the like/subscribe ask stays in the last line. To keep the dissolve nearly invisible, end the last beat on the opening shot's camera and view. `videos/plane-reversers/render.js` is the template with the loop built in (`LOOP0`, `LOOPD`); copy it for new Shorts. QA checks that the last frame matches frame 0.
 - **Every video asks viewers to like and subscribe.** Long videos: an on-screen like/subscribe pop-up after the first big chapter, and a spoken ask as the last line, with a subscribe button on the end card. Shorts and TikToks: a short spoken or on-screen ask at the end, kept under 2 seconds so it doesn't hurt watch-through.
 
 ## Open questions
