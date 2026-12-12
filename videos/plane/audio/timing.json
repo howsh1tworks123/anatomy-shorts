@@ -1,0 +1,386 @@
+[
+ {
+  "i": 0,
+  "text": "Ever wonder how a seventy-nine tonne airplane gets off the ground, and how it gets back down again?",
+  "start": 0.0,
+  "end": 5.44
+ },
+ {
+  "i": 1,
+  "text": "This is a Boeing 737 eight hundred, one of the most common airliners in the sky.",
+  "start": 5.69,
+  "end": 11.13
+ },
+ {
+  "i": 2,
+  "text": "In our last three Shorts we took apart its brakes, its wings and its thrust reversers.",
+  "start": 11.38,
+  "end": 16.26
+ },
+ {
+  "i": 3,
+  "text": "Now we'll put the whole plane together and fly it, from the gate, up to cruise, and back down.",
+  "start": 16.51,
+  "end": 21.63
+ },
+ {
+  "i": 4,
+  "text": "From nose to tail it's about forty meters long, and its wings span about thirty-six meters.",
+  "start": 21.88,
+  "end": 27.08
+ },
+ {
+  "i": 5,
+  "text": "The body is a long aluminum tube, built from rings called frames with thin skin riveted over them.",
+  "start": 27.33,
+  "end": 33.25
+ },
+ {
+  "i": 6,
+  "text": "A floor splits it in two.",
+  "start": 33.5,
+  "end": 35.26
+ },
+ {
+  "i": 7,
+  "text": "Up to a hundred and eighty-nine passengers sit on top, and bags and cargo ride underneath.",
+  "start": 35.51,
+  "end": 40.71
+ },
+ {
+  "i": 8,
+  "text": "The wings double as fuel tanks, and together with a tank in the middle they hold about twenty-six thousand liters.",
+  "start": 40.96,
+  "end": 46.48
+ },
+ {
+  "i": 9,
+  "text": "Hanging under the wings are the two engines, and at the back sits the tail.",
+  "start": 46.73,
+  "end": 50.41
+ },
+ {
+  "i": 10,
+  "text": "The tall fin keeps the nose pointing straight ahead, and the small wings at the back keep it from bobbing up and down.",
+  "start": 50.66,
+  "end": 57.06
+ },
+ {
+  "i": 11,
+  "text": "And tucked into the very tip of the tail is a third, much smaller engine.",
+  "start": 57.31,
+  "end": 61.47
+ },
+ {
+  "i": 12,
+  "text": "That little engine is called the APU, and it does the work while the main engines are off.",
+  "start": 61.72,
+  "end": 66.76
+ },
+ {
+  "i": 13,
+  "text": "It makes electricity for the cabin and blows compressed air through the plane.",
+  "start": 67.01,
+  "end": 70.69
+ },
+ {
+  "i": 14,
+  "text": "That air is also what starts the main engines.",
+  "start": 70.94,
+  "end": 73.82
+ },
+ {
+  "i": 15,
+  "text": "It spins each engine's core faster and faster, until it's turning quickly enough to light the fuel.",
+  "start": 74.07,
+  "end": 79.35
+ },
+ {
+  "i": 16,
+  "text": "Each engine is the same kind we took apart in our very first video.",
+  "start": 79.6,
+  "end": 83.28
+ },
+ {
+  "i": 17,
+  "text": "The big fan pulls in air, and most of that air flows around the core, down a duct behind the fan.",
+  "start": 83.53,
+  "end": 89.61
+ },
+ {
+  "i": 18,
+  "text": "The rest gets squeezed, mixed with fuel and burned, and the hot gas spins the turbines that turn the fan.",
+  "start": 89.86,
+  "end": 95.54
+ },
+ {
+  "i": 19,
+  "text": "Suck, squeeze, bang, blow.",
+  "start": 95.79,
+  "end": 98.43
+ },
+ {
+  "i": 20,
+  "text": "On this plane, each engine can push with up to about twenty-seven thousand pounds of force.",
+  "start": 98.68,
+  "end": 103.0
+ },
+ {
+  "i": 21,
+  "text": "And most of that push comes from the cool air going around the core, not from the fire.",
+  "start": 103.25,
+  "end": 108.13
+ },
+ {
+  "i": 22,
+  "text": "To take off, the pilots set a little flap and slat, which makes the wing bigger and more curved.",
+  "start": 108.38,
+  "end": 113.66
+ },
+ {
+  "i": 23,
+  "text": "Then they push the thrust levers forward, and the plane starts rolling.",
+  "start": 113.91,
+  "end": 117.83
+ },
+ {
+  "i": 24,
+  "text": "On a typical day, at around two hundred and seventy kilometers an hour, the pilot gently pulls back.",
+  "start": 118.08,
+  "end": 124.0
+ },
+ {
+  "i": 25,
+  "text": "The elevators on the tail tilt up, pushing the tail down and the nose up.",
+  "start": 124.25,
+  "end": 128.57
+ },
+ {
+  "i": 26,
+  "text": "Now the wing meets the air at a steeper angle, it makes more lift than the plane weighs, and the plane climbs.",
+  "start": 128.82,
+  "end": 135.22
+ },
+ {
+  "i": 27,
+  "text": "A few seconds later the wheels fold up into the belly, so they don't drag through the air.",
+  "start": 135.47,
+  "end": 140.19
+ },
+ {
+  "i": 28,
+  "text": "Remember how the wing does it.",
+  "start": 140.44,
+  "end": 141.88
+ },
+ {
+  "i": 29,
+  "text": "It's curved and tilted, so it bends the air flowing past it downward.",
+  "start": 142.13,
+  "end": 146.29
+ },
+ {
+  "i": 30,
+  "text": "Pushing the air down pushes the wing up, and it leaves lower pressure on top than underneath.",
+  "start": 146.54,
+  "end": 151.5
+ },
+ {
+  "i": 31,
+  "text": "As the plane speeds up, the slats and flaps slide back in, and the wing goes back to its slim cruise shape.",
+  "start": 151.75,
+  "end": 157.67
+ },
+ {
+  "i": 32,
+  "text": "To steer, the pilots have three sets of moving surfaces.",
+  "start": 157.92,
+  "end": 160.96
+ },
+ {
+  "i": 33,
+  "text": "Ailerons near the wingtips tilt in opposite directions, so one wing rises and the plane rolls into a turn.",
+  "start": 161.21,
+  "end": 167.45
+ },
+ {
+  "i": 34,
+  "text": "The elevators on the tail tip the nose up or down.",
+  "start": 167.7,
+  "end": 170.58
+ },
+ {
+  "i": 35,
+  "text": "And the rudder on the fin swings the nose left or right.",
+  "start": 170.83,
+  "end": 174.11
+ },
+ {
+  "i": 36,
+  "text": "None of them move by muscle power alone.",
+  "start": 174.36,
+  "end": 176.84
+ },
+ {
+  "i": 37,
+  "text": "The pilots' controls pull cables that run back to hydraulic actuators, pistons that push each surface with fluid at high pressure.",
+  "start": 177.09,
+  "end": 184.05
+ },
+ {
+  "i": 38,
+  "text": "There are two main hydraulic systems, and either one can fly the plane by itself.",
+  "start": 184.3,
+  "end": 188.78
+ },
+ {
+  "i": 39,
+  "text": "If both fail, a backup system still powers the rudder, and the pilots can move the ailerons and elevators through the cables by hand.",
+  "start": 189.03,
+  "end": 196.47
+ },
+ {
+  "i": 40,
+  "text": "To hold a steady climb without pushing on the controls, the whole horizontal tail slowly tilts.",
+  "start": 196.72,
+  "end": 202.64
+ },
+ {
+  "i": 41,
+  "text": "That's called trim, and two big wheels in the cockpit spin whenever it moves.",
+  "start": 202.89,
+  "end": 207.37
+ },
+ {
+  "i": 42,
+  "text": "Eventually the plane levels off, usually between ten and twelve kilometers up.",
+  "start": 207.62,
+  "end": 212.02
+ },
+ {
+  "i": 43,
+  "text": "It's allowed to go as high as forty-one thousand feet, about twelve and a half kilometers.",
+  "start": 212.27,
+  "end": 217.15
+ },
+ {
+  "i": 44,
+  "text": "Up there it cruises at around eight hundred and forty kilometers an hour.",
+  "start": 217.4,
+  "end": 221.0
+ },
+ {
+  "i": 45,
+  "text": "The air outside is far too thin to breathe, and around minus fifty degrees.",
+  "start": 221.25,
+  "end": 225.65
+ },
+ {
+  "i": 46,
+  "text": "So the cabin is pumped up like a balloon.",
+  "start": 225.9,
+  "end": 228.14
+ },
+ {
+  "i": 47,
+  "text": "Air squeezed by the engines is cooled and blown in, and a valve near the tail lets just enough of it back out.",
+  "start": 228.39,
+  "end": 234.55
+ },
+ {
+  "i": 48,
+  "text": "That keeps the air inside like being on a mountain no higher than about two and a half kilometers.",
+  "start": 234.8,
+  "end": 239.76
+ },
+ {
+  "i": 49,
+  "text": "The extra pressure pushes out on every part of the body, and that's one reason the tube is round.",
+  "start": 240.01,
+  "end": 245.05
+ },
+ {
+  "i": 50,
+  "text": "Coming down, the wing changes shape again.",
+  "start": 245.3,
+  "end": 248.34
+ },
+ {
+  "i": 51,
+  "text": "Slats slide out of the front, and flaps roll out the back and droop down, so the plane can fly slowly without stalling.",
+  "start": 248.59,
+  "end": 255.87
+ },
+ {
+  "i": 52,
+  "text": "The wheels unfold and lock.",
+  "start": 256.12,
+  "end": 257.96
+ },
+ {
+  "i": 53,
+  "text": "It touches down at about two hundred and sixty kilometers an hour.",
+  "start": 258.21,
+  "end": 261.33
+ },
+ {
+  "i": 54,
+  "text": "The instant the wheels touch, the spoilers on top of the wings pop up and dump the lift, so the weight lands on the tires.",
+  "start": 261.58,
+  "end": 268.54
+ },
+ {
+  "i": 55,
+  "text": "The pilots pull the reverse levers, sleeves on the engines slide back, and curved vanes throw the air forward.",
+  "start": 268.79,
+  "end": 275.51
+ },
+ {
+  "i": 56,
+  "text": "Inside each main wheel, a stack of carbon discs squeezes together, turning all that speed into heat.",
+  "start": 275.76,
+  "end": 281.6
+ },
+ {
+  "i": 57,
+  "text": "A computer lets go of any wheel that starts to skid, then grabs again.",
+  "start": 281.85,
+  "end": 285.93
+ },
+ {
+  "i": 58,
+  "text": "As the plane slows, the reversers are throttled back, and it rolls off the runway toward the gate.",
+  "start": 286.18,
+  "end": 291.46
+ },
+ {
+  "i": 59,
+  "text": "Almost everything you've seen has a backup.",
+  "start": 291.71,
+  "end": 294.19
+ },
+ {
+  "i": 60,
+  "text": "There are two engines, and the plane can keep flying on either one alone.",
+  "start": 294.44,
+  "end": 298.52
+ },
+ {
+  "i": 61,
+  "text": "There are two hydraulic systems plus a standby, cables if all of them fail, and brakes that are tested worn down to their limit.",
+  "start": 298.77,
+  "end": 305.49
+ },
+ {
+  "i": 62,
+  "text": "The jet engine, the brakes, the wings and the thrust reversers each have their own video on our channel.",
+  "start": 305.74,
+  "end": 311.58
+ },
+ {
+  "i": 63,
+  "text": "If you learned something, hit like and subscribe, and tell us in the comments what we should take apart next.",
+  "start": 311.83,
+  "end": 317.11
+ }
+]
