@@ -395,11 +395,11 @@ function camryA(th, o) {
   const D = c => CAM.A.D(c), put = (svg, c) => items.push({ svg, d: D(c) });
   // body: both sides, cross lines, glass, doors, front and rear faces
   for (const side of [1, -1]) {
-    const op = side > 0 ? 0.75 : 1, sx = Y.xc + side * Y.hw;
+    const op = side > 0 ? 0.32 : 1, sx = Y.xc + side * Y.hw; // far side (+x) drawn faint so the near side reads
     const near = side < 0, out = (q, d) => { const p = at(side, q); p[0] += side * d; return p; };
     const poly = (Q, fill, fo, st) => `<polygon points="${K.pts(Q)}" fill="${fill}" fill-opacity="${fo}" ${st || ''}/>`;
-    let b = poly(CDLO.map(q => at(side, q)), PAL.dim, near ? 0.14 : 0.06);                            // side glass
-    b += poly([[2790, 1376], [2862, 1376], [2862, 990], [2790, 986]].map(q => at(side, q)), '#12306a', near ? 0.9 : 0.5); // B-pillar
+    let b = poly(CDLO.map(q => at(side, q)), PAL.dim, near ? 0.14 : 0.03);                            // side glass
+    b += poly([[2790, 1376], [2862, 1376], [2862, 990], [2790, 986]].map(q => at(side, q)), '#12306a', near ? 0.9 : 0.25); // B-pillar
     b += K.line(CPROF.concat([CPROF[0]]).map(q => at(side, q)), ST('lo', 1.6, op)) + K.line(CDLO.concat([CDLO[0]]).map(q => at(side, q)), ST('lo', 1.3, 0.9 * op));
     b += K.line([at(side, [3625, 1300]), at(side, [3625, 1068])], ST('lo', 1.1, 0.8 * op));           // fixed quarter glass
     b += K.line([[1740, 958], [1740, 230], [2825, 215], [2825, 1000]].map(q => at(side, q)), ST('lo', 1, 0.65 * op)); // front door
