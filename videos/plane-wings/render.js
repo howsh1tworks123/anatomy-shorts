@@ -124,8 +124,8 @@ const client = () => {
       ui += T(tx, ty, 48, lb.text, { w: 800, fill: '#f5ecc2', ls: 0.03, stroke: true }) + (lb.sub ? T(tx, ty + 48, 28, lb.sub, { w: 600, ls: 0.08, stroke: true }) : '') + `</g>`; s += ui; }); return s; };
     ui += callouts(b, vb);
     if (out > 0) ui += callouts(pb, switching ? vbPrev : vb, out);
-    if (b.tease) { const a = sm(since / 0.5) * (t < L[L.length - 1].end + 0.3 ? 1 : 0); ui += `<g opacity="${a.toFixed(3)}">` + T(540, FY + 150, 96, 'THE WHOLE PLANE', { w: 800, fill: '#f5ecc2', anchor: 'middle', stroke: true }) + T(540, FY + 230, 56, 'FULL VIDEO COMING SOON', { w: 800, fill: '#f3a257', anchor: 'middle', ls: 0.06, stroke: true }) + `</g>`; }
-    if (b.cta && t < L[L.length - 1].end + 0.3) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(540 - 280, FY + FH - 130, 1, since > 2.2 ? 1 : 0) + `</g>`; }
+    if (b.tease) { const a = sm(since / 0.5) * (1 - sm((t - L[L.length - 1].end - 0.3) / 0.6)); ui += `<g opacity="${a.toFixed(3)}">` + T(540, FY + 150, 96, 'THE WHOLE PLANE', { w: 800, fill: '#f5ecc2', anchor: 'middle', stroke: true }) + T(540, FY + 230, 56, 'FULL VIDEO COMING SOON', { w: 800, fill: '#f3a257', anchor: 'middle', ls: 0.06, stroke: true }) + `</g>`; }
+    if (b.cta) { const a = sm((since - 0.35) / 0.5) * (1 - sm((t - L[L.length - 1].end - 0.3) / 0.6)); ui += `<g opacity="${a.toFixed(3)}">` + cta(540 - 280, FY + FH - 130, 1, since > 2.2 ? 1 : 0) + `</g>`; }
     // caption
     let ci = -1; for (let i = 0; i < chunks.length; i++) if (t >= chunks[i][0].start - 0.08) ci = i;
     if (ci >= 0) { const chk = chunks[ci], last = chk[chk.length - 1]; const nextStart = ci + 1 < chunks.length ? chunks[ci + 1][0].start - 0.08 : 1e9;
