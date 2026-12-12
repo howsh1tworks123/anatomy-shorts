@@ -103,7 +103,24 @@ The smoke from the tailpipe tells you a lot.
 Blue smoke means the engine is burning oil, often past worn piston rings.
 Black smoke means too much fuel.
 And white smoke that won't go away means coolant.
-# CH8 future
+# CH8 rest of the car
+So far we've stayed inside the engine.
+But it's only one part of the car, so let's zoom out.
+When you press the gas pedal, you aren't pushing fuel in yourself.
+You're telling a small computer, the engine control unit, how much power you want.
+It opens the throttle to let in more air.
+Then it reads sensors all over the engine: how fast the crank is turning, how much air is coming in, and how much oxygen is left in the exhaust.
+From that, it works out how much fuel to spray and when to fire each spark plug, cycle after cycle.
+The power leaves through the flywheel at the back.
+From there it goes through the clutch and the gearbox, and then out to the wheels.
+The gearbox keeps the engine in a comfortable speed range, whether the car is crawling or cruising.
+At the front, a second belt off the crankshaft drives the alternator.
+That's a small generator that charges the battery and runs everything electric in the car.
+The battery's main job is starting the engine.
+It powers the starter motor, which spins the flywheel until the engine fires on its own.
+Fuel comes from the tank at the back, through a pump and a thin line all the way to the injectors.
+And the exhaust runs under the car, through a catalytic converter that cleans it and a muffler that quiets it, before it leaves the tailpipe.
+# CH9 future
 So is this engine on its way out?
 Partly.
 Electric cars are taking a bigger share of new car sales every year, and several countries plan to stop selling new gasoline-only cars in the next decade or so.
@@ -113,3 +130,4 @@ Some race teams are already testing engines that burn hydrogen.
 Others make synthetic fuel from carbon dioxide and electricity, so an engine can run with far less climate damage.
 Either way, the idea is the one Nikolaus Otto had a hundred and fifty years ago.
 Suck, squeeze, bang, blow, about a hundred times a second, right under your hood.
+If you learned something, hit like and subscribe, and tell us in the comments what we should take apart next.

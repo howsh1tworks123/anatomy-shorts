@@ -289,16 +289,102 @@ function gasState(ph) {
   return { col: grey, a: 0.22 - 0.12 * sm((ph - 180) / 180), flame: 0, spark: 0 };
 }
 
+
+// ---- the rest of the car, built round view A's engine in the same world -------------------------
+// A front-engine, rear-wheel-drive layout so the power path reads left to right: flywheel, clutch,
+// gearbox, driveshaft, differential, rear wheels. Ground at z = -450, wheels r 320, wheelbase 2700.
+const CAR = { ground: -450, wz: -130, wr: 320, fx: 150, rx: 2850, ty: 770, side: 820 };
+const BODY = [[-950, -300], [-960, 0], [-900, 140], [-400, 210], [560, 300], [1350, 730], [2550, 760], [3150, 470], [3560, 420], [3660, 120], [3640, -300],
+  [3260, -300], [3220, -60], [3000, 70], [2700, 70], [2480, -60], [2440, -300], [560, -300], [520, -60], [300, 70], [0, 70], [-220, -60], [-260, -300]];
+const GLASS = [[640, 320], [1360, 700], [2480, 720], [3020, 470], [2700, 420], [640, 320]];
+function tube(K, pts, r, tone) { let s = ''; for (let i = 0; i < pts.length - 1; i++) s += K.cyl(pts[i], pts[i + 1], r, tone, { n: 16 }) + (i < pts.length - 2 ? K.cyl(pts[i + 1], pts[i + 1].map((v, j) => v + (pts[i + 2][j] - pts[i + 1][j]) * 0.001), r, tone, { n: 16 }) : ''); return s; }
+function boxA(K, x0, x1, y0, y1, z0, z1, tone) { return K.prism([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], XA, y0, y1, tone); }
+function wheelA(K, x, side, th, tone) {
+  const y0 = side * (CAR.ty + 100), y1 = side * (CAR.ty - 100), z = CAR.wz; let s = '';
+  const near = side < 0, outer = near ? y0 : y1;
+  s += K.cyl([x, y0, z], [x, y1, z], CAR.wr, tone, { n: 56, ribs: 5 });
+  s += K.cyl([x, outer, z], [x, outer + side * 6, z], 205, tone, { n: 44 });
+  for (let j = 0; j < 5; j++) { const b = (th * 0.5 + j * 72) * deg; s += K.line([[x, outer - side * 1, z], [x + 190 * Math.sin(b), outer - side * 1, z + 190 * Math.cos(b)]], ST(tone, 1.6, 0.8)); }
+  return s + K.cyl([x, outer, z], [x, outer - side * 4, z], 40, tone, { n: 16 });
+}
+function bodySide(K, y, op) {
+  const P = BODY.map(([x, z]) => [x, y, z]); const G = GLASS.map(([x, z]) => [x, y, z]);
+  return `<g opacity="${f(op)}">` + K.line(P.concat([P[0]]), ST('lo', 1.6)) + K.line(G, ST('lo', 1.2, 0.8)) + K.line([[600, y, 300], [600, y, -60]], ST('lo', 1, 0.5)) + K.line([[1900, y, 730], [1900, y, -60]], ST('lo', 1, 0.5)) + `</g>`;
+}
+function carA(th, o) {
+  const K = KA, a = o.car; const L = k => o[k] ? 'lit' : 'mid';
+  let back = '', front = '';
+  // ground outline and the far body side, with cross lines over the top
+  const G = CAR.ground, S = CAR.side;
+  back += `<g opacity="${f(a * 0.7)}">` + K.line([[-950, -S, G], [3650, -S, G], [3650, S, G], [-950, S, G], [-950, -S, G]], ST('deep', 1.2) + ' stroke-dasharray="6 8"') + `</g>`;
+  back += bodySide(K, S, a * 0.8);
+  back += `<g opacity="${f(a * 0.6)}">` + [[-960, 0], [-900, 140], [560, 300], [1350, 730], [2550, 760], [3150, 470], [3560, 420], [3660, 120]].map(([x, z]) => K.line([[x, S, z], [x, -S, z]], ST('lo', 1, 0.7))).join('') + `</g>`;
+  let mid = '';
+  mid += wheelA(K, CAR.rx, 1, th, L('wheels')) + wheelA(K, CAR.fx, 1, th, 'mid');
+  // fuel tank and line
+  mid += boxA(K, 2350, 2750, -450, 450, -330, -130, L('tank'));
+  mid += K.line([[2350, 260, -300], [700, 260, -330], [120, 230, -320], [60, 140, 300], [200, 60, 340], [400, 60, 340]], ST(L('fuel'), 2.2));
+  if (o.fuel) mid += `<polyline points="${K.pts([[2350, 260, -300], [700, 260, -330], [120, 230, -320], [60, 140, 300], [200, 60, 340], [400, 60, 340]])}" fill="none" stroke="#fff3d6" stroke-width="3" stroke-dasharray="4 18" stroke-dashoffset="${f(-th * 0.4)}" vector-effect="non-scaling-stroke"/>`;
+  // rear axle: half shafts and differential
+  mid += K.cyl([CAR.rx, 680, CAR.wz], [CAR.rx, -680, CAR.wz], 26, L('axle'), { n: 16 });
+  mid += K.cyl([CAR.rx - 90, 0, CAR.wz], [CAR.rx + 90, 0, CAR.wz], 120, L('axle'), { n: 36, ribs: 3 });
+  // driveshaft with marks that turn
+  mid += K.cyl([820, 0, -40], [CAR.rx - 90, 0, CAR.wz], 34, L('driveshaft'), { n: 20 });
+  for (let k = 1; k < 8; k++) { const x = 820 + (CAR.rx - 910) * k / 8, z = -40 + (CAR.wz + 40) * k / 8, b = (th * 2 + k * 40) * deg; mid += K.line([[x, 34 * Math.sin(b), z + 34 * Math.cos(b)], [x + 40, 34 * Math.sin(b), z + 34 * Math.cos(b) - 1.7]], ST(L('driveshaft'), 1.4, Math.cos(b) > -0.2 ? 0.9 : 0)); }
+  // ECU in the cowl, pedal, air box and throttle body
+  mid += boxA(K, 900, 1080, 380, 520, 230, 290, L('ecu')) + K.line([[920, 380, 291], [1060, 380, 291]], ST(L('ecu'), 1, 0.6));
+  mid += K.cyl([1380, 300, -260], [1380, 300, -170], 8, L('pedal'), { n: 10 }) + boxA(K, 1350, 1440, 260, 340, -270, -260, L('pedal'));
+  mid += boxA(K, -620, -360, 220, 440, 200, 330, L('throttle')) + tube(K, [[-360, 330, 270], [0, 240, 300], [150, 180, 330]], 30, L('throttle')) + K.cyl([150, 210, 330], [150, 150, 330], 40, L('throttle'), { n: 20 });
+  // gearbox and clutch housing behind the flywheel, starter beside it
+  mid += K.cyl([560, 0, 0], [820, 0, -30], 105, L('gearbox'), { n: 36, ribs: 4 });
+  mid += K.cyl([432, 0, 0], [560, 0, 0], 160, L('clutch'), { n: 48 });
+  mid += K.cyl([470, -170, -80], [640, -170, -80], 46, L('starter'), { n: 20 });
+  back += `<g opacity="${f(a)}">${mid}</g>`;
+  // front: radiator and hoses, accessory belt with alternator, battery, exhaust, near wheels and body
+  let fr = '';
+  fr += boxA(K, -760, -720, -330, 330, -250, 230, L('radiator'));
+  for (let k = 1; k < 12; k++) { const y = -330 + 660 * k / 12; fr += K.line([[-760.5, y, -240], [-760.5, y, 220]], ST(L('radiator'), 0.8, 0.5)); }
+  fr += tube(K, [[-720, 200, 180], [-300, 160, 200], [-30, 60, 190]], 18, L('radiator')) + tube(K, [[-720, -200, -180], [-300, -150, -150], [-30, -40, -90]], 18, L('radiator'));
+  const AX = -78, alt = [-140, 210, 52], cp = [0, 0, 38];
+  const bh = hull(circ(cp[0], cp[1], cp[2] + 4, 40).concat(circ(alt[0], alt[1], 30, 40)).concat(circ(120, 120, 26, 30)));
+  fr += K.prism(bh, (u, v, w) => [AX + w, u, v], -6, 6, L('alternator'));
+  fr += K.face(hull(circ(cp[0], cp[1], cp[2], 40).concat(circ(alt[0], alt[1], 26, 40)).concat(circ(120, 120, 22, 30))).map(([y, z]) => [AX - 6, y, z]), 'deep', { both: true });
+  fr += K.cyl([AX - 8, cp[0], cp[1]], [AX + 8, cp[0], cp[1]], cp[2], L('alternator'), { n: 28 }) + K.cyl([AX - 8, 120, 120], [AX + 8, 120, 120], 22, 'mid', { n: 20 });
+  fr += K.cyl([AX - 60, alt[0], alt[1]], [AX + 40, alt[0], alt[1]], alt[2], L('alternator'), { n: 28, ribs: 4 }) + K.cyl([AX - 8, alt[0], alt[1]], [AX + 8, alt[0], alt[1]], 26, L('alternator'), { n: 20 });
+  fr += boxA(K, -560, -380, -560, -380, -80, 120, L('battery'));
+  fr += K.cyl([-520, -470, 120], [-520, -470, 140], 12, L('battery'), { n: 12 }) + K.cyl([-420, -470, 120], [-420, -470, 140], 12, L('battery'), { n: 12 });
+  fr += K.line([[-420, -470, 140], [-200, -330, 160], [-130, -200, 200]], ST(L('battery'), 2)) + K.line([[-520, -470, 140], [-300, -420, -120], [400, -260, -120], [470, -190, -80]], ST(L('battery'), 2));
+  const EX = [[220, -130, -150], [320, -150, -380], [1000, -150, -390], [1300, -150, -390], [3100, -150, -390], [3500, -150, -390], [3720, -150, -380]];
+  fr += tube(K, [EX[0], EX[1], EX[2]], 26, L('exhaust')) + K.cyl(EX[2], EX[3], 70, L('cat'), { n: 28 }) + tube(K, [EX[3], EX[4]], 26, L('exhaust')) + K.cyl(EX[4], EX[5], 115, L('muffler'), { n: 36, ribs: 3 }) + tube(K, [EX[5], EX[6]], 22, L('exhaust'));
+  fr += K.cyl([900, -150, -362], [900, -150, -320], 9, L('sensors'), { n: 10 });
+  fr += `<g opacity="0.62">` + wheelA(K, CAR.fx, -1, th, L('wheelsF')) + wheelA(K, CAR.rx, -1, th, L('wheels')) + `</g>`;
+  fr += bodySide(K, -S, a);
+  front += `<g opacity="${f(a)}">${fr}</g>`;
+  // signal wires from the ECU to the sensors, injectors, spark plugs and the pedal
+  let wires = '';
+  if (o.wires) {
+    const E0 = [990, 450, 260], W = [[[1380, 300, -170]], [[150, 180, 330]], [[420, -110, -60]], [[900, -150, -320]], [[200, 40, 350]], [[156, 0, 345]]];
+    W.forEach(([to], i) => {
+      const pth = [E0, [E0[0] - 100, E0[1] - 40 * i, E0[2] + 40], to];
+      wires += K.line(pth, ST('lo', 1.4, o.wires)) + `<polyline points="${K.pts(pth)}" fill="none" stroke="#f3a257" stroke-width="3" stroke-dasharray="3 22" stroke-dashoffset="${f(-th * 0.6 - i * 7)}" stroke-opacity="${f(o.wires)}" vector-effect="non-scaling-stroke"/>`;
+      const q = K.P(to); wires += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="6" fill="#f3a257" opacity="${f(o.wires)}"/>`;
+    });
+  }
+  return { back, front, wires };
+}
+
 let cacheA = {}, cacheB = {};
 function viewA(th, o = {}) {
   const key = JSON.stringify([!!o.gasket, !!o.oil, !!o.block, !!o.head]);
   if (!cacheA.back) cacheA.back = staticBackA();
   if (!cacheA[key]) cacheA[key] = staticCutA(o);
-  let s = flywheelA(th, o) + cacheA.back + backMovingA(th, o) + gasA(th, o) + cacheA[key];
+  const C = o.car ? carA(th, o) : null;
+  let s = (C ? C.back : '') + flywheelA(th, o) + cacheA.back + backMovingA(th, o) + gasA(th, o) + cacheA[key];
   s += frontMovingA(th, o);
   for (let i = 3; i >= 0; i--) s += cylinderA(th, i, o);
   s += plugsA(th, o) + frontEndA(th, o);
   if (o.oil) s += oilFlowA(th, o.oil);
+  if (C) s += C.front + C.wires;
   return s;
 }
 // oil: pickup in the sump, pump at the front, gallery along the back, feeds to each main bearing

@@ -46,7 +46,7 @@ const client = () => {
   }
   window.thetaAt = t => TH[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
   const K = { A: E.KA, B: E.KB };
-  const camBox = (v, c) => { const p = K[v].P(c.c); const w = c.w, h = w * FH / FW; return [p[0] - w / 2, p[1] - h / 2 + (c.dy || 0), w, h]; };
+  const camBox = (v, c) => { const p = c.p || K[v].P(c.c); const w = c.w, h = w * FH / FW; return [p[0] - w / 2, p[1] - h / 2 + (c.dy || 0), w, h]; };
   const T = (x, y, size, txt, { w = 600, fill = '#a7d4e4', anchor = 'start', ls = 0.06, op = 1, stroke = false } = {}) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-weight="${w}" font-size="${size}" fill="${fill}" fill-opacity="${op}" letter-spacing="${(size * ls).toFixed(2)}"${stroke ? ` stroke="#1c4286" stroke-width="${size * 0.18}" stroke-linejoin="round" paint-order="stroke"` : ''}>${txt}</text>`;
   // caption chunks: up to 6 words, never across a sentence end
@@ -69,6 +69,7 @@ const client = () => {
     const o = Object.assign({}, b.lit || {});
     if (b.coolant) o.coolant = 1; if (b.oil) o.oil = 1; if (b.knock) o.knock = b.knock;
     if (b.snap !== undefined) o.camPh = b.snap;
+    if (b.wires) o.wires = 1; if (b.fuel) o.fuel = 1;
     return o;
   };
   const render = (v, th, o, vb) => {
@@ -77,16 +78,24 @@ const client = () => {
     const hs = 7 * vb[2] / FW, hp = document.getElementById('hatch' + v); hp.setAttribute('width', hs); hp.setAttribute('height', hs); hp.firstElementChild.setAttribute('y2', hs);
     g.innerHTML = (v === 'A' ? E.viewA(th, o) : E.viewB(th, o)).replace(/url\(#hatch\)/g, `url(#hatch${v})`).replace(/id="clipB"/g, `id="clipB${v}"`).replace(/url\(#clipB\)/g, `url(#clipB${v})`);
   };
+  // like and subscribe buttons
+  const cta = (x, y, k, press = 0) => {
+    const thumb = `<path transform="translate(${x + 26} ${y + 14}) scale(1.05)" d="M4 18h8v20H4z M14 18l8-13c4 0 6 3 5 7l-2 6h11c3 0 5 3 4 6l-4 11c-1 2-3 3-5 3H14z" fill="${press > 0.5 ? '#f3a257' : 'none'}" stroke="#f5ecc2" stroke-width="3" stroke-linejoin="round"/>`;
+    const sub = press > 0.5 ? 'SUBSCRIBED' : 'SUBSCRIBE', sx = x + 230, sw = 330;
+    return `<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})">` +
+      `<rect x="${x}" y="${y}" width="200" height="72" rx="36" fill="#1c4286" stroke="#f5ecc2" stroke-width="3"/>${thumb}` + T(x + 86, y + 50, 40, 'LIKE', { w: 800, fill: '#f5ecc2' }) +
+      `<rect x="${sx}" y="${y}" width="${sw}" height="72" rx="36" fill="${press > 0.5 ? '#1c4286' : '#f3a257'}" stroke="#f3a257" stroke-width="3"/>` + T(sx + sw / 2, y + 50, 40, sub, { w: 800, fill: press > 0.5 ? '#f3a257' : '#1c4286', anchor: 'middle', ls: 0.04 }) + `</g>`;
+  };
   const STROKE_NAME = { POWER: 'BANG', EXHAUST: 'BLOW', INTAKE: 'SUCK', COMPRESSION: 'SQUEEZE' };
   window.frame = t => {
     const k = beatAt(t), b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b);
     const th = window.thetaAt(t);
     const switching = k > 0 && pb.view !== b.view, x = switching ? sm(since / 0.7) : 1;
-    const u = ease(since / 1.0);
+    const u = ease(since / (b.camT || 1.0));
     const vbNow = camBox(b.view, b.cam), vbPrev = switching ? camBox(pb.view, pb.cam) : camBox(b.view, pb.cam);
     const vb = switching || k === 0 ? vbNow : vbPrev.map((q, i) => lerp(q, vbNow[i], u));
     if (k === 0) { const z = 1 - 0.07 * sm(t / 4); vb[0] += vb[2] * (1 - z) / 2; vb[1] += vb[3] * (1 - z) / 2; vb[2] *= z; vb[3] *= z; }
-    const o = optsOf(b, th);
+    const o = optsOf(b, th); { const c0 = pb.car || 0, c1 = b.car || 0; const cv = lerp(c0, c1, sm(since / (c1 > c0 ? 1.6 : 0.9))); if (cv > 0.01) o.car = cv; if (o.wires) o.wires = Math.min(1, since / 0.6); }
     // the snapped belt: the cams stop, the piston rises into the open valve
     render(b.view, th, o, vb);
     document.getElementById('w' + b.view).setAttribute('opacity', x.toFixed(3));
@@ -134,6 +143,10 @@ const client = () => {
       ui += `<g opacity="${a}">` + T(x0, y0 - 16, 28, 'FIRING ORDER', { ls: 0.12 });
       ord.forEach((ci, j) => { const on = E.phase(th, ci) < 180; ui += `<rect x="${x0 + j * 86}" y="${y0}" width="70" height="70" rx="6" fill="${on ? '#f3a257' : '#1c4286'}" stroke="${on ? '#f3a257' : '#a7d4e4'}" stroke-width="3"/>` + T(x0 + j * 86 + 35, y0 + 52, 46, String(ci + 1), { w: 800, anchor: 'middle', fill: on ? '#1c4286' : '#f5ecc2' }); });
       ui += `</g>`; }
+    // like/subscribe pop-up after the four strokes chapter, top right of the frame
+    { const t0 = L[38].start - 0.3, d = t - t0; if (d > 0 && d < 5) { const a = sm(d / 0.4) * (1 - sm((d - 4.4) / 0.6)); const xs = FX + FW - 600 + 80 * (1 - sm(d / 0.4));
+      ui += `<g opacity="${a.toFixed(3)}">` + cta(xs, FY + 30, 1, d > 2.2 ? 1 : 0) + `</g>`; } }
+    if (b.cta && t < L[L.length - 1].end + 0.3) { const a = sm(since / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(960 - 280, FY + FH - 130, 1, since > 2.6 ? 1 : 0) + `</g>`; }
     // panels
     if (b.panel) ui += panel(b, t, since);
     // collision flash for the snapped belt
@@ -157,7 +170,7 @@ const client = () => {
         ui += `<text x="960" y="1018" text-anchor="middle" font-weight="800" font-size="58" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${spans}</text>`; } }
     // end card
     if (t > L[L.length - 1].end + 0.3) { const a = Math.min(1, (t - L[L.length - 1].end - 0.3) / 0.8);
-      ui += `<g opacity="${a}"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#1c4286" fill-opacity="0.82"/>` + T(960, 520, 130, 'HOW SH*T WORKS', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.04 }) + T(960, 590, 40, 'EVERYDAY MACHINES, TAKEN APART', { anchor: 'middle', ls: 0.14 }) + `</g>`; }
+      ui += `<g opacity="${a}"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#1c4286" fill-opacity="0.82"/>` + T(960, 520, 130, 'HOW SH*T WORKS', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.04 }) + T(960, 590, 40, 'EVERYDAY MACHINES, TAKEN APART', { anchor: 'middle', ls: 0.14 }) + cta(960 - 280, 650, 1, 1) + `</g>`; }
     document.getElementById('ui').innerHTML = ui;
   };
   // cards on the right of the frame
@@ -190,9 +203,9 @@ const client = () => {
     }
     if (b.panel === 'future') {
       s += T(x0 + 40, y0 + 80, 44, 'WHAT COMES NEXT', { w: 800, fill: '#f5ecc2' });
-      const rows = [['HYBRID', 'ENGINE + ELECTRIC MOTOR;', 'ENGINE RUNS WHERE IT’S EFFICIENT', 100], ['HYDROGEN', 'BURNS H₂ INSTEAD OF GASOLINE;', 'BEING TESTED IN RACING', 101], ['SYNTHETIC FUEL', 'MADE FROM CO₂ AND ELECTRICITY;', 'WORKS IN TODAY’S ENGINES', 102]];
+      const rows = [['HYBRID', 'ENGINE + ELECTRIC MOTOR;', 'ENGINE RUNS WHERE IT’S EFFICIENT', 116], ['HYDROGEN', 'BURNS H₂ INSTEAD OF GASOLINE;', 'BEING TESTED IN RACING', 117], ['SYNTHETIC FUEL', 'MADE FROM CO₂ AND ELECTRICITY;', 'WORKS IN TODAY’S ENGINES', 118]];
       rows.forEach(([n, l1, l2, ln], i) => { const v = lineOn(ln), y = y0 + 180 + i * 165; s += `<g opacity="${v}"><rect x="${x0 + 30}" y="${y - 50}" width="${w - 60}" height="140" rx="8" fill="none" stroke="#f3a257" stroke-width="3"/>` + T(x0 + 54, y + 4, 46, n, { w: 800, fill: '#f3a257' }) + T(x0 + 54, y + 44, 26, l1, { ls: 0.08 }) + T(x0 + 54, y + 76, 26, l2, { ls: 0.08 }) + `</g>`; });
-      const v0 = lineOn(98) * (1 - lineOn(100)); s += `<g opacity="${v0}">` + T(x0 + 40, y0 + 260, 40, 'ELECTRIC SHARE OF', { w: 600, fill: '#a7d4e4' }) + T(x0 + 40, y0 + 310, 40, 'NEW CAR SALES: RISING', { w: 600, fill: '#a7d4e4' }) + `</g>`;
+      const v0 = lineOn(114) * (1 - lineOn(116)); s += `<g opacity="${v0}">` + T(x0 + 40, y0 + 260, 40, 'ELECTRIC SHARE OF', { w: 600, fill: '#a7d4e4' }) + T(x0 + 40, y0 + 310, 40, 'NEW CAR SALES: RISING', { w: 600, fill: '#a7d4e4' }) + `</g>`;
     }
     return s + `</g>`;
   }

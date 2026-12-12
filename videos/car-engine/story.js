@@ -8,8 +8,11 @@ const FULL_A = { c: [190, 0, 100], w: 1350, dy: 0 };
 const FULL_B = { c: [60, 0, 120], w: 1250, dy: 0 };
 const HEAD_B = { c: [60, 0, 262], w: 600, dy: 10 };
 const CYL_B = { c: [60, 0, 150], w: 1000, dy: 0 };
-const CH = ['', 'THE PARTS', 'FOUR STROKES', 'FOUR CYLINDERS', 'TIMING', 'KEEPING COOL', 'WHERE THE ENERGY GOES', 'WHEN IT GOES WRONG', 'WHAT COMES NEXT'];
+const CH = ['', 'THE PARTS', 'FOUR STROKES', 'FOUR CYLINDERS', 'TIMING', 'KEEPING COOL', 'WHERE THE ENERGY GOES', 'WHEN IT GOES WRONG', 'THE REST OF THE CAR', 'WHAT COMES NEXT'];
 const SLOW = 150, CRAWL = 60;
+const CAR = { p: [1190, -284], w: 5400 };
+const FRONT = { c: [-250, -150, 60], w: 2300 };
+const REAR = { c: [560, -100, 0], w: 2000 };
 const BEATS = [
   // CH0 intro
   { line: 0, ch: 0, view: 'A', cam: { ...FULL_A, w: 1700 }, crank: { spin: 420 } },
@@ -115,18 +118,36 @@ const BEATS = [
   { line: 93, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 240 }, stamp: 'SMOKE', panel: 'smoke' },
   { line: 94, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 240 }, stamp: 'SMOKE', panel: 'smoke' },
   { line: 95, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 240 }, stamp: 'SMOKE', panel: 'smoke' },
-  // CH8 future
-  { line: 96, ch: 8, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
-  { line: 97, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
-  { line: 98, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
-  { line: 99, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
-  { line: 100, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
-  { line: 101, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
-  { line: 102, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
-  { line: 103, view: 'A', cam: FULL_A, crank: { spin: 300 } },
-  { line: 104, view: 'A', cam: { ...FULL_A, w: 1700 }, crank: { spin: 480 }, lit: { power: 1 } },
+  // CH8 the rest of the car: zoom out to the whole car round the engine
+  { line: 96, ch: 8, view: 'A', cam: FULL_A, crank: { spin: 240 } },
+  { line: 97, view: 'A', cam: CAR, camT: 2.2, crank: { spin: 300 }, car: 1 },
+  { line: 98, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, lit: { pedal: 1 }, labels: [{ at: [1380, 300, -170], text: 'GAS PEDAL', dx: 160, dy: -120 }] },
+  { line: 99, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, wires: 1, lit: { ecu: 1 }, labels: [{ at: [990, 450, 290], text: 'ENGINE CONTROL UNIT', sub: 'THE ENGINE\u2019S COMPUTER', dx: 120, dy: -150 }] },
+  { line: 100, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, wires: 1, lit: { throttle: 1 }, labels: [{ at: [150, 180, 370], text: 'THROTTLE', sub: 'LETS IN MORE AIR', dx: 140, dy: -130 }] },
+  { line: 101, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, wires: 1, lit: { sensors: 1, ecu: 1 }, labels: [{ at: [420, -110, -60], text: 'CRANK SENSOR', dx: -420, dy: 160 }, { at: [150, 180, 330], text: 'AIRFLOW', dx: -330, dy: -150 }, { at: [900, -150, -320], text: 'OXYGEN SENSOR', dx: 120, dy: 170 }] },
+  { line: 102, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, wires: 1, lit: { ecu: 1, plugs: 1 }, labels: [{ at: [156, 0, 345], text: 'FUEL + SPARK TIMING', sub: 'SET FRESH EVERY CYCLE', dx: -200, dy: -230 }] },
+  { line: 103, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, lit: { flywheel: 1 }, labels: [{ at: [430, -140, 60], text: 'FLYWHEEL', dx: -260, dy: -200 }] },
+  { line: 104, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, lit: { clutch: 1, gearbox: 1, driveshaft: 1, axle: 1, wheels: 1 }, labels: [{ at: [500, -160, 60], text: 'CLUTCH + GEARBOX', dx: 60, dy: -260 }, { at: [2850, -700, -130], text: 'TO THE WHEELS', dx: 80, dy: 120 }] },
+  { line: 105, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, lit: { gearbox: 1 }, labels: [{ at: [700, -105, -10], text: 'GEARBOX', sub: 'KEEPS THE ENGINE IN ITS SWEET SPOT', dx: 60, dy: 150 }] },
+  { line: 106, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, lit: { alternator: 1 }, labels: [{ at: [-110, -140, 262], text: 'ALTERNATOR', sub: 'DRIVEN BY A SECOND BELT', dx: -200, dy: -170 }] },
+  { line: 107, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, lit: { alternator: 1, battery: 1 }, labels: [{ at: [-470, -470, 120], text: 'BATTERY', dx: -260, dy: 150 }] },
+  { line: 108, view: 'A', cam: FRONT, crank: { spin: 300 }, car: 1, lit: { battery: 1 } },
+  { line: 109, view: 'A', cam: REAR, crank: { spin: 300 }, car: 1, lit: { starter: 1, battery: 1, flywheel: 1 }, labels: [{ at: [560, -216, -80], text: 'STARTER MOTOR', sub: 'SPINS THE FLYWHEEL TO START', dx: 60, dy: 170 }] },
+  { line: 110, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, fuel: 1, lit: { tank: 1, fuel: 1 }, labels: [{ at: [2550, -450, -130], text: 'FUEL TANK + PUMP', dx: 60, dy: 140 }] },
+  { line: 111, view: 'A', cam: CAR, crank: { spin: 300 }, car: 1, lit: { exhaust: 1, cat: 1, muffler: 1 }, labels: [{ at: [1150, -220, -390], text: 'CATALYTIC CONVERTER', sub: 'CLEANS THE GAS', dx: -500, dy: 170 }, { at: [3300, -265, -390], text: 'MUFFLER', sub: 'QUIETS IT', dx: -160, dy: 190 }] },
+  // CH9 future
+  { line: 112, ch: 9, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
+  { line: 113, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
+  { line: 114, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
+  { line: 115, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
+  { line: 116, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
+  { line: 117, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
+  { line: 118, view: 'A', cam: { ...FULL_A, w: 1500, c: [340, 0, 100] }, crank: { spin: 200 }, panel: 'future' },
+  { line: 119, view: 'A', cam: FULL_A, crank: { spin: 300 } },
+  { line: 120, view: 'A', cam: { ...FULL_A, w: 1700 }, crank: { spin: 480 }, lit: { power: 1 } },
+  { line: 121, view: 'A', cam: { ...FULL_A, w: 1600 }, crank: { spin: 300 }, cta: 1 },
 ];
 // smoke cards appear on their lines; future cards on theirs; energy bars on theirs
-const PANEL_LINES = { smoke: [93, 94, 95], future: [100, 101, 102], energy: [72, 73, 74, 75] };
+const PANEL_LINES = { smoke: [93, 94, 95], future: [116, 117, 118], energy: [72, 73, 74, 75] };
 if (typeof module !== 'undefined') module.exports = { BEATS, CH, PANEL_LINES };
 else Object.assign(window, { BEATS, CH, PANEL_LINES });

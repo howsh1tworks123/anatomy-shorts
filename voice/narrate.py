@@ -1,6 +1,6 @@
 """Narrate a script line by line with the cloned channel voice.
-usage: python narrate.py script.md outdir  -> outdir/line-NN.wav, narration.wav, timing.json"""
-import os, sys, json, re, pathlib, subprocess, soundfile as sf, numpy as np, torch
+usage: python narrate.py script.md outdir  -> outdir/l-<texthash>.wav, narration.wav, timing.json"""
+import os, sys, json, re, pathlib, subprocess, hashlib, soundfile as sf, numpy as np, torch
 os.environ.setdefault("HF_HUB_DISABLE_XET","1")
 from qwen_tts import Qwen3TTSModel
 from master import master
@@ -15,7 +15,8 @@ p = m.create_voice_clone_prompt(ref_audio=str(here/"voices/anatomy-male-a.wav"),
 gap = {"short":0.25, "long":0.55}
 parts, timing, t = [], [], 0.0
 for i, line in enumerate(lines):
-    f = out/f"line-{i:02d}.wav"
+    f = out/f"l-{hashlib.sha1(line.encode()).hexdigest()[:12]}.wav"   # keyed by text: edits elsewhere keep finished lines
+    if not f.exists() and (out/f"line-{i:02d}.wav").exists(): f = out/f"line-{i:02d}.wav"
     if f.exists(): w, sr = sf.read(f, dtype="float32")
     else:
         ws, sr = m.generate_voice_clone(text=line, language="English", voice_clone_prompt=p)
