@@ -619,116 +619,116 @@
  },
  {
   "i": 103,
-  "text": "The power leaves through the flywheel at the back.",
+  "text": "The power leaves through the flywheel at the end of the engine.",
   "start": 385.75,
-  "end": 388.55
+  "end": 389.11
  },
  {
   "i": 104,
-  "text": "From there it goes through the clutch and the gearbox, and then out to the wheels.",
-  "start": 388.8,
-  "end": 393.44
+  "text": "From there it goes through the clutch and the gearbox, and out to the front wheels.",
+  "start": 389.36,
+  "end": 393.52
  },
  {
   "i": 105,
   "text": "The gearbox keeps the engine in a comfortable speed range, whether the car is crawling or cruising.",
-  "start": 393.69,
-  "end": 399.13
+  "start": 393.77,
+  "end": 399.21
  },
  {
   "i": 106,
   "text": "At the front, a second belt off the crankshaft drives the alternator.",
-  "start": 399.38,
-  "end": 403.46
+  "start": 399.46,
+  "end": 403.54
  },
  {
   "i": 107,
   "text": "That's a small generator that charges the battery and runs everything electric in the car.",
-  "start": 403.71,
-  "end": 408.51
+  "start": 403.79,
+  "end": 408.59
  },
  {
   "i": 108,
   "text": "The battery's main job is starting the engine.",
-  "start": 408.76,
-  "end": 411.24
+  "start": 408.84,
+  "end": 411.32
  },
  {
   "i": 109,
   "text": "It powers the starter motor, which spins the flywheel until the engine fires on its own.",
-  "start": 411.49,
-  "end": 416.29
+  "start": 411.57,
+  "end": 416.37
  },
  {
   "i": 110,
   "text": "Fuel comes from the tank at the back, through a pump and a thin line all the way to the injectors.",
-  "start": 416.54,
-  "end": 422.3
+  "start": 416.62,
+  "end": 422.38
  },
  {
   "i": 111,
   "text": "And the exhaust runs under the car, through a catalytic converter that cleans it and a muffler that quiets it, before it leaves the tailpipe.",
-  "start": 422.55,
-  "end": 429.99
+  "start": 422.63,
+  "end": 430.07
  },
  {
   "i": 112,
   "text": "So is this engine on its way out?",
-  "start": 430.24,
-  "end": 432.72
+  "start": 430.32,
+  "end": 432.8
  },
  {
   "i": 113,
   "text": "Partly.",
-  "start": 433.27,
-  "end": 434.15
+  "start": 433.35,
+  "end": 434.23
  },
  {
   "i": 114,
   "text": "Electric cars are taking a bigger share of new car sales every year, and several countries plan to stop selling new gasoline-only cars in the next decade or so.",
-  "start": 434.7,
-  "end": 443.58
+  "start": 434.78,
+  "end": 443.66
  },
  {
   "i": 115,
   "text": "But the engine isn't finished yet.",
-  "start": 443.83,
-  "end": 445.99
+  "start": 443.91,
+  "end": 446.07
  },
  {
   "i": 116,
   "text": "Hybrids pair it with an electric motor, so the engine only runs when it works best.",
-  "start": 446.24,
-  "end": 451.28
+  "start": 446.32,
+  "end": 451.36
  },
  {
   "i": 117,
   "text": "Some race teams are already testing engines that burn hydrogen.",
-  "start": 451.53,
-  "end": 455.37
+  "start": 451.61,
+  "end": 455.45
  },
  {
   "i": 118,
   "text": "Others make synthetic fuel from carbon dioxide and electricity, so an engine can run with far less climate damage.",
-  "start": 455.62,
-  "end": 462.34
+  "start": 455.7,
+  "end": 462.42
  },
  {
   "i": 119,
   "text": "Either way, the idea is the one Nikolaus Otto had a hundred and fifty years ago.",
-  "start": 462.59,
-  "end": 467.15
+  "start": 462.67,
+  "end": 467.23
  },
  {
   "i": 120,
   "text": "Suck, squeeze, bang, blow, about a hundred times a second, right under your hood.",
-  "start": 467.4,
-  "end": 472.12
+  "start": 467.48,
+  "end": 472.2
  },
  {
   "i": 121,
   "text": "If you learned something, hit like and subscribe, and tell us in the comments what we should take apart next.",
-  "start": 472.37,
-  "end": 477.73
+  "start": 472.45,
+  "end": 477.81
  }
 ]
