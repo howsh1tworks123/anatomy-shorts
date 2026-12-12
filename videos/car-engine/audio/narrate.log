@@ -1,3 +1,7 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Installed 113 packages in 8.73s
 
 ********
 Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
@@ -12,128 +16,3 @@ SoX could not be found!
     If you do (or think that you should) have SoX, double-check your
     path variables.
     
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 983.31it/s]
-00  4.80s Right now, under millions of car hoods, fuel is exploding about a hundred times a second.
-01  5.84s Each explosion is a tiny, perfectly timed puff of fire that shoves a piece of metal down a tube.
-02  2.08s Do that fast enough, and you've got a car.
-03  7.28s In the next few minutes we'll take one apart: how it breathes, how it fires, how it keeps from melting, and what happens when it breaks.
-04  4.80s This is a four-cylinder gasoline engine, the kind you'd find in a normal family car.
-05  2.72s We've cut it in half so you can see inside.
-06  3.04s The heavy block in the middle is cast from iron or aluminum.
-07  1.76s Four round holes run through it.
-08  3.68s Those are the cylinders, and each one is about as wide as a coffee mug.
-09  4.56s Inside each cylinder sits a piston, a metal plug that slides up and down.
-10  3.52s A connecting rod joins each piston to the crankshaft down here.
-11  3.28s The crankshaft has offset arms, like the pedals on a bike.
-12  3.04s When a piston pushes its rod down, the crank turns.
-13  2.80s That's how up and down becomes round and round.
-14  1.92s On top sits the cylinder head.
-15  4.00s It holds the valves, little doors that let air in and exhaust out.
-16  4.80s Two camshafts push the valves open, and a belt from the crankshaft keeps them in time.
-17  3.04s And in the middle of each cylinder there's a spark plug.
-18  3.36s Every cylinder does the same four things, over and over.
-19  2.72s Suck, squeeze, bang, blow.
-20  0.72s Suck.
-21  3.04s The intake valve opens and the piston slides down.
-22  7.60s That pulls in air, and an injector sprays in a fine mist of fuel, about one gram of fuel for every fifteen grams of air.
-23  1.12s Squeeze.
-24  3.12s Both valves close and the piston comes back up.
-25  4.56s It squashes the mix into about a tenth of the space, and squeezed air gets hot.
-26  0.64s Bang.
-27  3.76s Just before the piston reaches the top, the spark plug fires.
-28  3.68s The flame sweeps across the chamber in a few thousandths of a second.
-29  5.76s The gas gets hotter than two thousand degrees, and the pressure shoves the piston down with about four tonnes of force.
-30  2.32s This is the only stroke that makes power.
-31  0.64s Blow.
-32  5.60s The exhaust valve opens, and the piston rises again and pushes the burnt gas out into the exhaust pipe.
-33  1.92s Then the whole thing starts over.
-34  3.04s Those four strokes take two full turns of the crankshaft.
-35  3.68s At highway speed, each cylinder fires about twenty times a second.
-36  5.68s A German engineer named Nikolaus Otto built the first working four-stroke engine in 1876.
-37  3.60s Almost every gasoline car since then runs on his idea.
-38  3.52s One cylinder only pushes during one stroke out of four.
-39  2.56s The rest of the time the crank just coasts.
-40  3.04s So engines have several cylinders that take turns.
-41  5.92s This one fires in the order one, three, four, two, so every half turn of the crank, one of them is pushing.
-42  1.36s Watch the pistons.
-43  4.56s The outer two move together, and the middle two move together, always opposite each other.
-44  3.04s That keeps the engine from shaking itself apart.
-45  6.64s At the back sits the flywheel, a heavy disc that stores spin between the pushes, so you don't feel every bang.
-46  4.08s The valves have to open at exactly the right moment, every single time.
-47  1.52s That's the camshaft's job.
-48  2.24s Each cam is an egg-shaped bump.
-49  4.88s As the shaft turns, the bump pushes the valve open, and a spring snaps it shut again.
-50  5.92s The camshafts turn at half the speed of the crankshaft, because each valve only opens once every two turns.
-51  3.20s A toothed belt links them, so they can never slip out of step.
-52  4.80s At six thousand RPM, every valve opens and closes fifty times a second.
-53  1.76s And here's a neat trick.
-54  3.28s For a moment near the top, both valves are open at once.
-55  3.36s The exhaust rushing out helps pull the fresh air in behind it.
-56  2.16s Engineers call that overlap.
-57  2.56s All that fire makes a lot of heat.
-58  3.52s The burning gas is hotter than the melting point of the aluminum around it.
-59  1.68s So why doesn't the engine melt?
-60  3.20s First, each flame only lasts a split second.
-61  3.12s And second, coolant never stops flowing.
-62  5.20s A pump pushes water and antifreeze through channels around every cylinder, called the water jacket.
-63  5.60s The hot coolant flows to the radiator at the front of the car, where the air rushing past cools it down.
-64  2.96s A thermostat keeps the engine at about ninety degrees.
-65  1.12s Then there's oil.
-66  4.88s Without it, the metal parts would rub, overheat and weld themselves together in seconds.
-67  5.04s So a pump pulls oil up from the pan at the bottom and pushes it into every bearing.
-68  3.76s The crankshaft actually floats on a film of oil thinner than a human hair.
-69  2.88s The oil also sprays up under the pistons to cool them.
-70  2.96s So how much of the fuel actually moves the car?
-71  1.52s Less than you'd think.
-72  3.12s At best, about a third of the energy turns the crankshaft.
-73  3.44s Roughly another third leaves through the tailpipe as hot gas.
-74  2.96s The rest heats up the coolant and the air around the engine.
-75  3.04s The best car engines today reach about forty percent.
-76  2.24s Now, what happens when something goes wrong?
-77  1.20s Start with knock.
-78  4.16s As the flame spreads, it squeezes and heats the fuel that hasn't burned yet.
-79  3.84s Sometimes that last bit explodes by itself before the flame gets there.
-80  4.16s The shock makes a metallic pinging sound, and over time it can crack a piston.
-81  2.88s That's what the octane number at the pump is about.
-82  3.04s Higher octane fuel resists going off on its own.
-83  1.92s Next, the head gasket.
-84  4.32s It's a thin seal between the block and the head that keeps the fire in and the coolant out.
-85  2.88s If the engine overheats, the gasket can fail.
-86  4.96s Coolant leaks into the cylinder and burns, and thick white smoke pours out the back.
-87  1.60s Then the timing belt.
-88  4.88s In many engines, the valves and pistons use the same space, just at different moments.
-89  4.16s If the belt snaps, the camshafts stop but the crankshaft keeps going.
-90  4.08s The pistons slam into open valves, and the engine can be wrecked in a second.
-91  2.24s That's why belts get replaced on a schedule.
-92  2.24s The smoke from the tailpipe tells you a lot.
-93  4.56s Blue smoke means the engine is burning oil, often past worn piston rings.
-94  2.16s Black smoke means too much fuel.
-95  2.88s And white smoke that won't go away means coolant.
-96  2.16s So far we've stayed inside the engine.
-97  3.04s But it's only one part of the car, so let's zoom out.
-98  3.44s When you press the gas pedal, you aren't pushing fuel in yourself.
-99  4.32s You're telling a small computer, the engine control unit, how much power you want.
-100  2.32s It opens the throttle to let in more air.
-101  8.08s Then it reads sensors all over the engine: how fast the crank is turning, how much air is coming in, and how much oxygen is left in the exhaust.
-102  5.92s From that, it works out how much fuel to spray and when to fire each spark plug, cycle after cycle.
-103  2.80s The power leaves through the flywheel at the back.
-104  4.64s From there it goes through the clutch and the gearbox, and then out to the wheels.
-105  5.44s The gearbox keeps the engine in a comfortable speed range, whether the car is crawling or cruising.
-106  4.08s At the front, a second belt off the crankshaft drives the alternator.
-107  4.80s That's a small generator that charges the battery and runs everything electric in the car.
-108  2.48s The battery's main job is starting the engine.
-109  4.80s It powers the starter motor, which spins the flywheel until the engine fires on its own.
-110  5.76s Fuel comes from the tank at the back, through a pump and a thin line all the way to the injectors.
-111  7.44s And the exhaust runs under the car, through a catalytic converter that cleans it and a muffler that quiets it, before it leaves the tailpipe.
-112  2.48s So is this engine on its way out?
-113  0.88s Partly.
-114  8.88s Electric cars are taking a bigger share of new car sales every year, and several countries plan to stop selling new gasoline-only cars in the next decade or so.
-115  2.16s But the engine isn't finished yet.
-116  5.04s Hybrids pair it with an electric motor, so the engine only runs when it works best.
-117  3.84s Some race teams are already testing engines that burn hydrogen.
-118  6.72s Others make synthetic fuel from carbon dioxide and electricity, so an engine can run with far less climate damage.
-119  4.56s Either way, the idea is the one Nikolaus Otto had a hundred and fifty years ago.
-120  4.72s Suck, squeeze, bang, blow, about a hundred times a second, right under your hood.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-121  5.36s If you learned something, hit like and subscribe, and tell us in the comments what we should take apart next.
-{'before_lufs': -21.56, 'target_lufs': -15.0} total 477.98
