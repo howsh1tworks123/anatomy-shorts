@@ -410,7 +410,7 @@ function camryA(th, o) {
     put(b, [sx, 1800, 300]);
   }
   let x = '';
-  for (const q of [[1700, 935], [2450, 1390], [3400, 1400], [3950, 1065], [4500, 1050]]) x += K.line([at(1, q), at(-1, q)], ST('lo', 1, 0.6));
+  for (const q of [[1700, 935], [2450, 1390], [3400, 1400], [3950, 1065], [4500, 1050]]) x += K.line([at(1, q), at(-1, q)], ST('lo', 1, 0.25)); // roof and deck lines, faint
   // windshield and rear window: tinted glass set in from the pillars
   const pane = (q0, q1, din) => [at(1, q0), at(1, q1), at(-1, q1), at(-1, q0)].map((p, i) => { p[0] -= (i < 2 ? 1 : -1) * din; return p; });
   for (const [q0, q1] of [[[1730, 945], [2420, 1378]], [[3430, 1390], [3930, 1078]]]) { const P = pane(q0, q1, 70); x += `<polygon points="${K.pts(P)}" fill="${PAL.dim}" fill-opacity="0.08"/>` + K.line(P.concat([P[0]]), ST('lo', 1.2, 0.8)); }
@@ -453,8 +453,9 @@ function camryA(th, o) {
   const tPatch = (side, u0, u1, h0, h1) => range(u0, u1, 12).map(u => tail(side, u, h0)).concat(range(u1, u0, 12).map(u => tail(side, u, h1))).concat([tail(side, u0, h0)]);
   let rr = '';
   for (const h of [230, 520, 640, 1010]) rr += K.line(tAcross(h), ST('lo', 1.2, 0.75));
-  for (const sd of [1, -1]) { rr += `<polygon points="${K.pts(tPatch(sd, 0.56, 1, 740, 905))}" fill="${PAL.dim}" fill-opacity="0.16"/>` + K.line(tPatch(sd, 0.56, 1, 740, 905), ST('mid', 1.5, 0.85));
-    rr += K.line([tail(sd, 0.64, 740), tail(sd, 0.64, 905)], ST('lo', 1, 0.6)); }
+  for (const sd of [1, -1]) { const k = sd > 0 ? 0.32 : 1; // far taillight faint, like the far side
+    rr += `<polygon points="${K.pts(tPatch(sd, 0.56, 1, 740, 905))}" fill="${PAL.dim}" fill-opacity="${f(0.16 * k)}"/>` + K.line(tPatch(sd, 0.56, 1, 740, 905), ST('mid', 1.5, 0.85 * k));
+    rr += K.line([tail(sd, 0.64, 740), tail(sd, 0.64, 905)], ST('lo', 1, 0.6 * k)); }
   rr += K.line([tail(1, 0.555, 1010), tail(1, 0.555, 725)].concat(tAcross(725, 0.555)).concat([tail(-1, 0.555, 725), tail(-1, 0.555, 1010)]), ST('lo', 1.1, 0.7)); // trunk lid shut line
   rr += K.line(tPatch(1, 0, 0.2, 765, 880).concat(tPatch(-1, 0, 0.2, 765, 880).reverse()), ST('lo', 1.1, 0.7));  // plate recess
   put(rr, [Y.xc, Y.yF + 4700, 300]);
