@@ -15,9 +15,9 @@ Steps
 - [x] Stills checked for every chapter
 - [x] Full render x3 + qa.py, transitions and text checked
 - [x] Sent to user. The mp4 (200 MB) is kept out of git: over the GitHub 100 MB limit.
+- [x] TikTok/Shorts trailer: trailer.sh -> car-engine-tiktok.mp4 (69.8 s), caption in tiktok-caption.txt
 
 Resume: run `git pull`, read this file, carry on from the first unticked step.
 
 Notes: test stills with placeholder timing: AUDIO_DIR=<dir with fake timing.json/words.json> node render.js --stills ...
-Render speed ~?fps at 1920x1080; full video ~8 min.
-- [x] TikTok\/Shorts trailer: trailer.sh -> car-engine-tiktok.mp4 (69.8 s), caption in tiktok-caption.txt
+Render speed ~12 fps at 1920x1080; full video ~8 min.
