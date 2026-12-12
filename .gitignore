@@ -5,3 +5,4 @@ __pycache__/
 branding/*.html
 videos/*/stills/
 videos/*/stills-v/
+videos/car-engine/trailer/*.mp4
