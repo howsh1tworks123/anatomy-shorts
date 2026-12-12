@@ -4,14 +4,14 @@
 // and rev / blast / flow / spoiler / slat / flap carry on until a beat changes them.
 (function (root) {
   const AIR = { p: [15550, -11600], w: 34000 }, LAND = { p: [17000, -3600], w: 21000 }, ENG = { p: [13450, -2300], w: 6800 };
-  const SEC = { p: [2200, 0], w: 5600 }, TOP = { p: [2150, -560], w: 3600 };
+  const SEC = { p: [2150, 0], w: 4700 }, TOP = { p: [2150, -560], w: 3600 };
   const CH = ['THRUST REVERSERS', 'HOW THEY WORK', 'ON THE RUNWAY', 'SAFETY', 'NEXT'];
   const air = { air: 1, gearUp: 1, fanSpin: 1 };
   const SLEEVE = [13700, -5900, 1350], GEAR = [19850, -2860, 300], SPOIL = [19700, -6460, 2700];
   const BEATS = [
     { line: 0, ch: 0, view: 'A', cam: LAND, roll: 5200, rev: 1, blast: 1, spoiler: 1, flap: 1, slat: 1, o: { brake: 1, fanSpin: 1 } },
     { line: 1, view: 'E', cam: SEC, rev: 0, flow: 1, o: { fanSpin: 1, lit: { fan: 1 } },
-      labels: [{ at: [600, 0, 700], text: 'THE FAN', sub: 'ALWAYS SPINS THE SAME WAY', dx: -160, dy: -330 }] },
+      labels: [{ at: [600, 0, -700], text: 'THE FAN', sub: 'ALWAYS SPINS THE SAME WAY', dx: -120, dy: 300 }] },
     { line: 2, view: 'A', cam: ENG, roll: 0, rev: 0, blast: 0, spoiler: 0, flap: 0, slat: 0, o: { fanSpin: 1 },
       labels: [{ at: [11650, -5800, 1480], text: 'CFM56-7B', sub: 'FROM OUR FIRST VIDEO', dx: -120, dy: 280 }] },
     { line: 3, ch: 1, view: 'E', cam: SEC, flow: 1, o: { fanSpin: 1 }, stamp: '5 : 1', readout: 'ENGINE CUT IN HALF   /   NORMAL THRUST',

@@ -1,0 +1,51 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2196.26it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+00  2.88s Ever wonder how a jet engine pushes backwards?
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+01  3.84s It doesn't run in reverse, the fan keeps spinning the same way.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+02  4.00s This is the engine from our first video, on the same Boeing 737.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+03  5.20s About five times more air flows around its core than through it, down a duct behind the fan.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+04  3.84s To reverse, a sleeve on the back of the engine slides backward.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+05  3.04s Blocker doors fold down into the duct and close it off.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+06  4.08s Now the air can only escape through rows of curved vanes, called cascades.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+07  3.76s They throw it outward and forward, so it pushes against the plane's motion.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+08  4.80s Pilots pull the reverse levers right after touchdown, along with the spoilers and brakes.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+09  5.76s On a dry runway, they only add a little, and the certified landing distance doesn't count on them at all.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+10  5.20s But on wet or icy runways, where the tires can't grip as well, they really help.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+11  5.68s As the plane slows down, they're throttled back, so the blast doesn't kick dirt back into the engines.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+12  2.96s Opening one in the air is extremely dangerous.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+13  4.80s In 1991, a reverser that opened in flight brought down a Boeing 767.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+14  7.76s So on the 737, they only unlock when the plane senses it's on the ground, and extra locks hold them shut in the air.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+15  3.52s The spoilers and brakes they work with are in our last two videos.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+16  4.40s And the whole plane gets its own video soon, so hit like and subscribe.
+{'before_lufs': -21.56, 'target_lufs': -15.0} total 79.77
