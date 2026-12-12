@@ -15,6 +15,16 @@ function camera(a, e) {
   const d = [Math.sin(a) * Math.cos(e), -Math.cos(a) * Math.cos(e), Math.sin(e)], r = [Math.cos(a), Math.sin(a), 0], u = cross(d, r);
   return { d, r, u, P: p => [dot(p, r), -dot(p, u)], D: p => dot(p, d) };
 }
+// rotate vector v about unit axis a by angle th (Rodrigues)
+const rotV = (v, a, th) => { const c = Math.cos(th), s = Math.sin(th), k = dot(a, v), x = cross(a, v);
+  return [v[0] * c + x[0] * s + a[0] * k * (1 - c), v[1] * c + x[1] * s + a[1] * k * (1 - c), v[2] * c + x[2] * s + a[2] * k * (1 - c)]; };
+// A part turned by th about axis a through point c is drawn by a camera turned the other way: shading, hidden faces
+// and depth stay right with no change to the drawing code. Cameras compose, so a gear can fold inside a pitched plane.
+function rotCam(C, a, th, c) {
+  if (!th) return C;
+  const T = p => { const q = rotV([p[0] - c[0], p[1] - c[1], p[2] - c[2]], a, th); return [q[0] + c[0], q[1] + c[1], q[2] + c[2]]; };
+  return { d: rotV(C.d, a, -th), r: rotV(C.r, a, -th), u: rotV(C.u, a, -th), P: p => C.P(T(p)), D: p => C.D(T(p)), T };
+}
 const CAM = { A: camera(-28, 22), B: camera(-76, 14) };
 const LV = norm([-0.45, -0.55, 0.8]);
 const f = n => (Math.round(n * 100) / 100).toString();
@@ -311,27 +321,58 @@ function cabinSvg(K, C, o) {
   for (const sg of [-1, 1]) s += K.line([[19900, sg * 600, AP.Z0 - 1600], [19800, sg * 1900, AP.ZW - 120], [19750, sg * AP.track - sg * 130, 1700], [19820, sg * AP.track - sg * 120, 1000], [19870, sg * AP.track - sg * 260, AP.rt + 60]], ST(hl, o.hyd ? 2.2 : 1, o.hyd ? 1 : 0.7));
   return s;
 }
+// ---- tail: fin with rudder, horizontal tail with elevators and stabiliser trim -----------------------------------------
+// o.rud: rudder angle in degrees (+ swings the trailing edge to +y); o.elev: elevator degrees (+ trailing edge up, nose up);
+// o.trim: stabiliser degrees (+ leading edge down, nose up). Lit with o.lit.rudder / elevator / trim.
+const finTE = z => 38250 + (12550 - z) / (12550 - (zc(39150) + 180)) * 900;
+function finSvg(K, o, op) {
+  const yF = -150, zT = 12400, zB = 4900, top = [finTE(zT), zT], bot = [finTE(zB), zB], hT = [top[0] - 800, zT], hB = [bot[0] - 800, zB];
+  const fin = [[30600, zc(30600) + rf(30600) - 60], [36700, 12550], [38250, 12550], top, hT, hB, bot, [39150, zc(39150) + 180]];
+  let s = K.poly(fin.map(([x, z]) => [x, yF, z]), fillFor('mid', 0.6), `fill-opacity="${f(op)}" ${ST('mid', 1.3)}`);
+  const H1 = [hT[0], yF, hT[1]], H2 = [hB[0], yF, hB[1]], ax = norm(sub(H2, H1)), th = (o.rud || 0) * deg;
+  const turn = q => { const v = rotV(sub(q, H1), ax, th); return add(H1, v); };
+  const rud = [H1, turn([top[0], yF, top[1]]), turn([bot[0], yF, bot[1]]), H2];
+  const t = o.lit && o.lit.rudder ? 'lit' : 'mid';
+  s += K.poly(rud, t === 'lit' ? PAL.ground : fillFor('mid', 0.7), `${t === 'lit' ? '' : `fill-opacity="${f(op)}"`} ${ST(t, t === 'lit' ? 1.8 : 1.3)}`);
+  return s;
+}
+function tailH(K, sg, o, op) {
+  const z0 = zc(36000) - 250, Z = y => z0 + Math.abs(y) * 0.12;
+  const pv = [37400, 0, z0], tr = (o.trim || 0) * deg, eTh = (o.elev || 0) * deg;
+  const trimT = q => add(pv, rotV(sub(q, pv), [0, 1, 0], -tr));       // + trim: leading edge down
+  const stab = [[34800, 900], [37900, 7170], [38600, 7170], [37900, 900]].map(([x, y]) => trimT([x, sg * y, Z(y)]));
+  const H1 = trimT([37900, sg * 900, Z(900)]), H2 = trimT([38600, sg * 7170, Z(7170)]), ax = norm(sub(H2, H1));
+  const elevT = q => add(H1, rotV(sub(trimT(q), H1), ax, sg * eTh));    // + elevator: trailing edge up on both sides
+  const elev = [H1, H2, elevT([38900, sg * 7170, Z(7170)]), elevT([39000, sg * 900, Z(900)])];
+  const lt = k => o.lit && o.lit[k] ? 'lit' : 'mid';
+  return slab(K, stab, 160, { op, tone: lt('trim') }) + slab(K, elev, 110, { op, tone: lt('elevator') });
+}
+// the camera that draws view A: tilted for o.pitch (degrees nose up), about the main wheels' contact point
+function camFor(o = {}) { const C0 = o.high ? CAM_D : CAM_A; return rotCam(C0, [0, 1, 0], (o.pitch || 0) * deg, [AP.xm, 0, 0]); }
 function viewA(t, o = {}) {
-  const K = o.high ? KD : KA, C = o.high ? CAM_D : CAM_A, it = [], put = (svg, p) => it.push({ svg, d: C.D(p) });
+  const K0 = o.high ? KD : KA, C0 = o.high ? CAM_D : CAM_A;
   const op = o.skin === undefined ? 0.5 : o.skin;
-  let s = o.air ? '' : runway(K, C, o);
+  let s = o.air ? '' : runway(K0, C0, o);
+  const C = camFor(o), K = C === C0 ? K0 : kit(C), it = [], put = (svg, p) => it.push({ svg, d: C.D(p) });
+  // gear: 1 down, 0 up; main legs fold inward about their trunnions, the nose leg folds forward
+  const g = o.gearUp ? 0 : o.gear === undefined ? 1 : clamp(o.gear), fold = 1 - g;
+  const mainGear = sd => { const Cg = rotCam(C, [1, 0, 0], -sd * 88 * deg * fold, [AP.xm, sd * AP.track, 1780]); return gearSvg(Cg === C ? K : kit(Cg), Cg, sd, o, op); };
+  const noseGear = () => { const Cg = rotCam(C, [0, 1, 0], 90 * deg * fold, [AP.xn + 200, 0, 1700]); return noseGearSvg(Cg === C ? K : kit(Cg), Cg, o, op); };
   const F = shell(K, C, FUS, { op, frames: 9 });
   // far wing, far engine and far gear first, then fuselage, then near side
   const sides = [1, -1].sort((a, b) => C.D([0, a * 9000, 0]) - C.D([0, b * 9000, 0]));
   const far = sides[0], near = sides[1];
   put(wingSvg(K, C, far, o, op * 0.7), [19000, far * 9000, 2500]);
   const eF = engineSvg(K, C, far, o, op * 0.8, t); put(eF.back + eF.front, [13000, far * 4900, 1500]);
-  if (!o.gearUp) gearSvg(K, C, far, o, op).forEach(i => { i.d -= 1e5; it.push(i); });
+  if (g > 0.001) mainGear(far).forEach(i => { i.d -= 1e5; it.push(i); });
   // horizontal stabiliser and fin
-  const hs = sg => [[34800, sg * 900], [37900, sg * 7170], [38900, sg * 7170], [39000, sg * 900]].map(([x, y]) => [x, y, zc(36000) - 250 + Math.abs(y) * 0.12]);
-  put(slab(K, hs(far), 160, { op: op * 0.8 }), [37000, far * 4000, 4500]);
-  if (!o.gearUp) noseGearSvg(K, C, o, op).forEach(i => it.push(i));
+  put(tailH(K, far, o, op * 0.8), [37000, far * 4000, 4500]);
+  if (g > 0.001) noseGear().forEach(i => it.push(i));
   put(F.fill + F.frames + cabinSvg(K, C, o), [20000, 0, 3000]);
   put(fuselageDetail(K, C, op) + F.outline, [20000, near * 1500, 3000]);
-  const fin = [[30600, zc(30600) + rf(30600) - 60], [36700, 12550], [38250, 12550], [39150, zc(39150) + 180]].map(([x, z]) => [x, 0, z]);
-  put(K.poly(fin.map(p => [p[0], -150, p[2]]), fillFor('mid', 0.6), `fill-opacity="${f(op)}" ${ST('mid', 1.3)}`) + K.line([[36900 + 700, -150, 12550], [38300, -150, zc(38300) + 500]], ST('lo', 0.9, 0.7)), [36000, 0, 8000]);
-  put(slab(K, hs(near), 160, { op }), [37000, near * 4000, 4500]);
-  if (!o.gearUp) gearSvg(K, C, near, o, op).forEach(i => { i.d += o.high ? -2e4 : 2e4; it.push(i); });
+  put(finSvg(K, o, op), [36000, 0, 8000]);
+  put(tailH(K, near, o, op), [37000, near * 4000, 4500]);
+  if (g > 0.001) mainGear(near).forEach(i => { i.d += o.high ? -2e4 : 2e4; it.push(i); });
   put(wingSvg(K, C, near, o, op), [19000, near * 9000, 2500]);
   const eN = engineSvg(K, C, near, o, op, t); put(eN.back + eN.front, [13000, near * 4900, 1500]);
   it.sort((a, b) => a.d - b.d);
@@ -564,7 +605,7 @@ function viewE(t, o = {}) {
   for (const [x, r0, r1] of [[1100, 260, 420], [1220, 255, 415], [1340, 245, 410], [1460, 235, 400], [1580, 225, 395], [1700, 218, 390], [2600, 270, 430], [2760, 275, 425], [2920, 285, 420], [3080, 300, 410]])
     for (const sg of [1, -1]) cuts += K.line([W3(x, r0, sg * H), W3(x + 40, r1, sg * H)], ST('lo', 1.2, 0.9));
   // combustor: a hot band in the core
-  for (const sg of [1, -1]) cuts += K.poly([[1900, 260], [2400, 260], [2400, 400], [1900, 400]].map(([x, r]) => W3(x, r, sg * H)), PAL.ground, ST('lo', 1, 0.8)) + K.poly([[1980, 300], [2330, 300], [2330, 360], [1980, 360]].map(([x, r]) => W3(x, r, sg * H)), mix(PAL.ground, PAL.lit, 0.55), ST('lit', 1, 0.8));
+  for (const sg of [1, -1]) cuts += K.poly([[1900, 260], [2400, 260], [2400, 400], [1900, 400]].map(([x, r]) => W3(x, r, sg * H)), PAL.ground, ST('lo', 1, 0.8)) + K.poly([[1980, 300], [2330, 300], [2330, 360], [1980, 360]].map(([x, r]) => W3(x, r, sg * H)), PAL.ground, ST('lit', 1.4));
   // fan blades in the back half, turning (the fan keeps its direction)
   for (let k = 0; k < 24; k++) { const a = ((spin + k * 2 * Math.PI / 24) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; if (Math.abs(a) > H) continue;
     back += K.line([W3(560, 265, a), W3(600, 780, a)], ST(Lt('fan') ? 'lit' : 'lo', 1, 0.6)); }
@@ -597,6 +638,6 @@ function viewE(t, o = {}) {
   return back + cuts + air;
 }
 const viewD = (t, o = {}) => viewA(t, Object.assign({}, o, { high: 1 }));
-const api = { viewA, viewB, viewC, viewD, viewE, KE, CAM_E, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
+const api = { camFor, rotCam, viewA, viewB, viewC, viewD, viewE, KE, CAM_E, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
 if (typeof module !== 'undefined') module.exports = api; else root.Plane = api;
 })(typeof window !== 'undefined' ? window : globalThis);
