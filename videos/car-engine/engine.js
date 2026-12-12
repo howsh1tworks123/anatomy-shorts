@@ -373,12 +373,101 @@ function carA(th, o) {
   return { back, front, wires };
 }
 
+// ---- Toyota Camry (XV20, 1997-2001), FWD, engine mounted sideways ----------------------------
+// The car's length runs along world y (front at -y), so the crank lies across the car, as in the real one.
+// 4785 long, 1785 wide, 1420 tall, wheelbase 2670, 205/65 R15 tyres (r 324). Car's right side is -x.
+const CAM_ = { yF: -650, xc: 380, hw: 892, ground: -450, fy: 300, ry: 2970, wx: [-395, 1155], wz: -126, wr: 324 };
+const CPROF = [[60, 200], [0, 330], [8, 520], [70, 700], [600, 800], [1200, 875], [1700, 935], [2450, 1390], [2700, 1415], [3100, 1420], [3400, 1400], [3950, 1065], [4200, 1065], [4600, 1050], [4760, 1010], [4785, 960], [4790, 700], [4780, 520], [4740, 230], [4100, 190]]
+  .concat(range(-20, 200, 22).map(a => [3620 + 390 * Math.cos(a * deg), 324 + 390 * Math.sin(a * deg)]))
+  .concat(range(-20, 200, 22).map(a => [950 + 390 * Math.cos(a * deg), 324 + 390 * Math.sin(a * deg)])).concat([[200, 190]]);
+const CDLO = [[1760, 950], [2420, 1355], [2700, 1378], [3100, 1382], [3380, 1365], [3880, 1075], [1760, 950]];
+function camryA(th, o) {
+  const K = KA, Y = CAM_, L = k => o[k] ? 'lit' : 'mid';
+  const inset = h => (h > 950 ? 170 * Math.min(1, (h - 950) / 400) : 0) + (h < 300 ? 40 * (300 - h) / 300 : 0);
+  const at = (side, [sv, h]) => [Y.xc + side * (Y.hw - inset(h)), Y.yF + sv, Y.ground + h];
+  const items = []; 
+  const D = c => CAM.A.D(c), put = (svg, c) => items.push({ svg, d: D(c) });
+  // body: both sides, cross lines, glass, doors, front and rear faces
+  for (const side of [1, -1]) {
+    const op = side > 0 ? 0.75 : 1, sx = Y.xc + side * Y.hw;
+    let b = K.line(CPROF.concat([CPROF[0]]).map(q => at(side, q)), ST('lo', 1.6, op)) + K.line(CDLO.map(q => at(side, q)), ST('lo', 1.2, 0.8 * op));
+    b += K.line([at(side, [2810, 1372]), at(side, [2790, 980])], ST('lo', 1.4, 0.8 * op));
+    for (const [s0, s1] of [[[1730, 945], [1730, 200]], [[2820, 1000], [2820, 190]], [[3870, 1062], [3560, 720]]]) b += K.line([at(side, s0), at(side, s1)], ST('lo', 1, 0.6 * op));
+    b += K.line([at(side, [220, 610]), at(side, [4700, 640])], ST('lo', 1, 0.45 * op));
+    b += K.line([at(side, [1800, 1000]), [sx + side * 120, Y.yF + 1820, Y.ground + 1010], [sx + side * 120, Y.yF + 1960, Y.ground + 990], at(side, [1950, 980])], ST('lo', 1.1, 0.7 * op));
+    put(b, [sx, 1800, 300]);
+  }
+  let x = '';
+  for (const q of [[0, 330], [8, 520], [70, 700], [1700, 935], [2450, 1390], [3400, 1400], [3950, 1065], [4600, 1050], [4785, 960], [4780, 520]]) x += K.line([at(1, q), at(-1, q)], ST('lo', 1, 0.6));
+  put(x, [Y.xc, 4500, 300]);
+  // front face: headlights, grille, bumper slot (drawn on the nose, nearest the camera)
+  let fr = ''; const yN = Y.yF + 14, zg = h => Y.ground + h;
+  for (const sd of [1, -1]) { const xo = Y.xc + sd * (Y.hw - 60), xi = Y.xc + sd * (Y.hw - 470);
+    fr += K.line([[xo, yN, zg(540)], [xi, yN, zg(545)], [xi, yN + 10, zg(650)], [xo, yN + 30, zg(660)], [xo, yN, zg(540)]], ST('mid', 1.4, 0.85)); }
+  fr += K.line([[Y.xc - 400, yN, zg(560)], [Y.xc + 400, yN, zg(560)], [Y.xc + 380, yN + 8, zg(650)], [Y.xc - 380, yN + 8, zg(650)], [Y.xc - 400, yN, zg(560)]], ST('lo', 1.2, 0.8));
+  for (let k = 1; k < 4; k++) fr += K.line([[Y.xc - 395, yN, zg(560 + 22 * k)], [Y.xc + 395, yN, zg(560 + 22 * k)]], ST('lo', 0.8, 0.5));
+  fr += K.line([[Y.xc - 520, Y.yF, zg(300)], [Y.xc + 520, Y.yF, zg(300)], [Y.xc + 520, Y.yF, zg(380)], [Y.xc - 520, Y.yF, zg(380)], [Y.xc - 520, Y.yF, zg(300)]], ST('lo', 1, 0.6));
+  put(fr, [Y.xc, Y.yF, 0]);
+  let rr = ''; const yT = Y.yF + 4782;
+  for (const sd of [1, -1]) { const xo = Y.xc + sd * (Y.hw - 50), xi = Y.xc + sd * (Y.hw - 420); rr += K.line([[xo, yT, zg(800)], [xi, yT, zg(805)], [xi, yT, zg(950)], [xo, yT - 20, zg(955)], [xo, yT, zg(800)]], ST('lo', 1.2, 0.7)); }
+  put(rr, [Y.xc, yT, 300]);
+  // wheels: axles across the car, spokes on the outer face of the near ones
+  for (const wx of Y.wx) for (const wy of [Y.fy, Y.ry]) {
+    const near = wx < Y.xc, out = near ? wx - 102 : wx + 102, inn = near ? wx + 102 : wx - 102, sd = near ? -1 : 1;
+    let w = K.cyl([inn, wy, Y.wz], [out, wy, Y.wz], Y.wr, near ? L('wheelsF') : 'mid', { n: 56, ribs: 5 });
+    if (near) { w += K.cyl([out, wy, Y.wz], [out + sd * 5, wy, Y.wz], 205, 'mid', { n: 44 });
+      for (let j = 0; j < 5; j++) { const b = (th * 0.5 + j * 72) * deg; w += K.line([[out + sd * 6, wy, Y.wz], [out + sd * 6, wy + 190 * Math.sin(b), Y.wz + 190 * Math.cos(b)]], ST('mid', 1.6, 0.8)); }
+      w += K.cyl([out + sd * 6, wy, Y.wz], [out + sd * 10, wy, Y.wz], 40, 'mid', { n: 16 }); }
+    put(near ? `<g opacity="0.7">${w}</g>` : w, [wx, wy, Y.wz]);
+  }
+  // transaxle on the left end of the engine: clutch bell, gear case, differential on the axle line
+  put(K.cyl([432, 0, 0], [560, 0, 0], 165, L('clutch'), { n: 48 }), [500, 60, 0]);
+  put(boxA(K, 560, 800, -60, 360, -240, 120, L('gearbox')) + K.cyl([560, Y.fy, Y.wz], [790, Y.fy, Y.wz], 130, L('gearbox'), { n: 36, ribs: 3 }), [680, 150, -60]);
+  put(K.cyl([470, 200, -60], [640, 200, -60], 46, L('starter'), { n: 20 }), [550, 200, -60]);
+  // drive shafts to the front wheels, with CV boots at each end
+  const shaft = (x0, x1) => K.cyl([x0, Y.fy, Y.wz], [x1, Y.fy, Y.wz], 24, L('axle'), { n: 16 }) + K.cyl([x0 + Math.sign(x1 - x0) * 10, Y.fy, Y.wz], [x0 + Math.sign(x1 - x0) * 90, Y.fy, Y.wz], 48, L('axle'), { n: 20, ribs: 3 }) + K.cyl([x1 - Math.sign(x1 - x0) * 90, Y.fy, Y.wz], [x1 - Math.sign(x1 - x0) * 10, Y.fy, Y.wz], 48, L('axle'), { n: 20, ribs: 3 });
+  put(shaft(560, -290), [100, Y.fy, Y.wz]); put(shaft(790, 1050), [920, Y.fy, Y.wz]);
+  // radiator and fan in the nose, hoses to the engine
+  // radiator drawn open (frame and fins) so the engine behind it stays readable
+  let rad = K.line([[-250, -570, -330], [1000, -570, -330], [1000, -570, 220], [-250, -570, 220], [-250, -570, -330]], ST(L('radiator'), 1.6));
+  for (let k = 1; k < 24; k++) { const xx = -250 + 1250 * k / 24; rad += K.line([[xx, -570, -320], [xx, -570, 210]], ST(L('radiator'), 0.7, 0.35)); }
+  rad += K.line(circ(0, 0, 200, 40).map(([u, v]) => [375 + u, -550, -55 + v]), ST(L('radiator'), 1.2, 0.6));
+  put(rad, [375, -570, -50]);
+  put(tube(K, [[60, -555, 190], [40, -300, 200], [30, -30, 190]], 18, L('radiator')) + tube(K, [[700, -555, -250], [500, -300, -200], [380, -40, -110]], 18, L('radiator')), [200, -300, 100]);
+  // battery and air box, front left; intake duct to the throttle
+  put(boxA(K, 850, 1100, -460, -260, -60, 140, L('battery')) + K.cyl([900, -420, 140], [900, -420, 160], 12, L('battery'), { n: 12 }) + K.cyl([1050, -420, 140], [1050, -420, 160], 12, L('battery'), { n: 12 }), [975, -360, 40]);
+  put(K.line([[900, -420, 160], [700, -100, 120], [560, 180, -40]], ST(L('battery'), 2)), [700, 0, 100]);
+  put(boxA(K, 620, 900, -360, -130, 150, 300, L('throttle')) + tube(K, [[620, -200, 260], [400, 60, 300], [180, 180, 330]], 30, L('throttle')) + K.cyl([150, 210, 330], [150, 150, 330], 40, L('throttle'), { n: 20 }), [500, -100, 280]);
+  // alternator on the front accessory belt (right end of the engine)
+  { const AX = -78, alt = [-140, 210, 52], cp = [0, 0, 38];
+    let a = K.prism(hull(circ(cp[0], cp[1], cp[2] + 4, 40).concat(circ(alt[0], alt[1], 30, 40)).concat(circ(120, 120, 26, 30))), (u, v, w) => [AX + w, u, v], -6, 6, L('alternator'));
+    a += K.cyl([AX - 60, alt[0], alt[1]], [AX + 40, alt[0], alt[1]], alt[2], L('alternator'), { n: 28, ribs: 4 }) + K.cyl([AX - 8, cp[0], cp[1]], [AX + 8, cp[0], cp[1]], cp[2], L('alternator'), { n: 28 });
+    items.push({ svg: a, d: 1e9 }); }
+  // exhaust: down from the manifold at the front, back along the tunnel, cat, centre and rear mufflers
+  const EX = [[230, -60, -150], [280, -200, -390], [380, 300, -400], [380, 520, -400], [380, 950, -400], [380, 1700, -400], [380, 2250, -400], [420, 3100, -400], [700, 3250, -390]];
+  put(tube(K, [EX[0], EX[1], EX[2], EX[3]], 26, L('exhaust')), [300, 0, -300]);
+  put(K.cyl(EX[3], EX[4], 70, L('cat'), { n: 28 }), [380, 735, -400]);
+  put(tube(K, [EX[4], EX[5]], 26, L('exhaust')) + K.cyl(EX[5], EX[6], 90, L('muffler'), { n: 32, ribs: 3 }) + tube(K, [EX[6], EX[7]], 24, L('exhaust')), [380, 2000, -400]);
+  put(boxA(K, 450, 1050, 3150, 3400, -390, -250, L('muffler')) + tube(K, [[980, 3400, -330], [1000, 4150, -340]], 22, L('exhaust')), [750, 3400, -320]);
+  // fuel tank under the rear seat, fuel line along the floor to the rail
+  put(boxA(K, -250, 1000, 2330, 2800, -390, -170, L('tank')), [375, 2560, -280]);
+  put(K.line([[-120, 2330, -330], [-120, 600, -340], [-80, 320, -260], [60, 220, 300], [200, 60, 340]], ST(L('fuel'), 2.2)), [-100, 1400, -300]);
+  // rear crossmember, pedal, ECU behind the dash, steering wheel on the driver's side (left-hand drive)
+  put(boxA(K, -300, 1060, Y.ry - 30, Y.ry + 30, -240, -200, 'lo'), [380, Y.ry, -220]);
+  put(K.cyl([860, 1280, -330], [860, 1240, -170], 8, L('pedal'), { n: 10 }) + boxA(K, 830, 890, 1290, 1330, -340, -330, L('pedal')), [860, 1280, -250]);
+  put(boxA(K, 560, 760, 1150, 1260, 240, 320, L('ecu')), [660, 1200, 280]);
+  put(K.cyl([760, 1260, 330], [760, 1700, 520], 18, 'lo', { n: 12 }) + K.cyl([760, 1700, 520], [760, 1722, 532], 185, 'mid', { n: 48 }), [760, 1700, 520]);
+  // split into what sits behind and in front of the engine
+  const dE = D([215, 120, 150]); items.sort((p, q) => p.d - q.d);
+  return { back: items.filter(i => i.d <= dE).map(i => i.svg).join(''), front: items.filter(i => i.d > dE).map(i => i.svg).join(''), wires: '' };
+}
+
 let cacheA = {}, cacheB = {};
 function viewA(th, o = {}) {
   const key = JSON.stringify([!!o.gasket, !!o.oil, !!o.block, !!o.head]);
   if (!cacheA.back) cacheA.back = staticBackA();
   if (!cacheA[key]) cacheA[key] = staticCutA(o);
-  const C = o.car ? carA(th, o) : null;
+  const C = o.car ? (o.camry ? camryA(th, o) : carA(th, o)) : null;
   let s = (C ? C.back : '') + flywheelA(th, o) + cacheA.back + backMovingA(th, o) + gasA(th, o) + cacheA[key];
   s += frontMovingA(th, o);
   for (let i = 3; i >= 0; i--) s += cylinderA(th, i, o);
