@@ -4,7 +4,8 @@ const fs = require('fs'), path = require('path'), { spawn } = require('child_pro
 const here = __dirname, PLANE_JS = path.join(here, '..', 'plane-brakes', 'plane.js'), A = process.env.AUDIO_DIR || path.join(here, 'audio');
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
-const FPS = 30, TAIL = 3, DUR = timing[timing.length - 1].end + TAIL;
+// LOOP: after the last word the picture crossfades into an exact copy of frame 0, so the Short loops without a seam.
+const FPS = 30, LOOP0 = 0.35, LOOPD = 0.65, TAIL = LOOP0 + LOOPD, DUR = timing[timing.length - 1].end + TAIL;
 const W = 1080, H = 1920, FX = 40, FY = 330, FW = 1000, FH = 1110;
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -26,7 +27,7 @@ ${hatch('hatchA')}${hatch('hatchB')}${hatch('hatchC')}${hatch('hatchD')}
 </g></svg>
 <svg id="ui" width="${W}" height="${H}"></svg></body></html>`;
 const client = () => {
-  const E = window.Plane, { FX, FY, FW, FH, FPS } = window.LAYOUT;
+  const E = window.Plane, { FX, FY, FW, FH, FPS, LOOP0, LOOPD } = window.LAYOUT;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   const lerp = (a, b, u) => a + (b - a) * u;
@@ -133,9 +134,9 @@ const client = () => {
         let on = -1; chk.forEach((w, j) => { if (t >= w.start - 0.03) on = j; }); if (on >= 0 && t > chk[on].end + 0.25) on = -1;
         const spans = chk.map((w, j) => `<tspan fill="${j === on ? '#f3a257' : '#f5ecc2'}">${w.w.replace(/&/g, '&amp;')}</tspan>`).join(' ');
         ui += `<text x="540" y="${FY + FH + 120}" text-anchor="middle" font-weight="800" font-size="64" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${spans}</text>`; } }
-    // end card
-    if (t > L[L.length - 1].end + 0.3) { const a = Math.min(1, (t - L[L.length - 1].end - 0.3) / 0.8);
-      ui += `<g opacity="${a.toFixed(3)}"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#1c4286" fill-opacity="0.82"/>` + T(540, FY + 470, 120, 'HOW SH*T WORKS', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.04 }) + T(540, FY + 535, 36, 'EVERYDAY MACHINES, TAKEN APART', { anchor: 'middle', ls: 0.14 }) + cta(540 - 280, FY + 600, 1, 1) + `</g>`; }
+    // loop: fade the copy of frame 0 in over everything; it is fully opaque by the second-to-last frame
+    { const lp = document.getElementById('loop'), e = L[L.length - 1].end + LOOP0;
+      if (lp) lp.style.opacity = t <= e ? '0' : Math.min(1, (t - e) / (LOOPD - 2 / FPS)).toFixed(3); }
     document.getElementById('ui').innerHTML = ui;
   };
 };
@@ -143,8 +144,11 @@ const client = () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
   await pg.addScriptTag({ path: PLANE_JS }); await pg.addScriptTag({ path: path.join(here, 'story.js') });
-  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS }]);
+  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD }]);
   await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(() => document.fonts.ready);
+  // a lossless copy of frame 0 on top of the page, for the loop at the end
+  await pg.evaluate(() => window.frame(0)); const first = await pg.screenshot({ type: 'png' });
+  await pg.evaluate(async src => { const im = document.createElement('img'); im.id = 'loop'; im.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;opacity:0'; im.src = src; document.body.appendChild(im); await im.decode(); }, 'data:image/png;base64,' + first.toString('base64'));
   const stills = arg('--stills');
   if (stills) { const sd = path.join(here, arg('--stilldir') || 'stills'); fs.mkdirSync(sd, { recursive: true });
     for (const t of stills.split(',').map(Number)) { await pg.evaluate(t => window.frame(t), t); const f = path.join(sd, `t${t.toFixed(2)}.png`); await pg.screenshot({ path: f }); console.log(f); }

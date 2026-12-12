@@ -38,7 +38,7 @@
       labels: [{ at: [2300, 0, 990], text: 'EXTRA LOCKS', sub: 'HOLD IT SHUT IN THE AIR', dx: -300, dy: -330 }] },
     { line: 15, ch: 4, view: 'A', cam: LAND, roll: 4200, rev: 1, blast: 0.6, spoiler: 1, flap: 1, slat: 1, flow: 0, o: { brake: 1, fanSpin: 1 },
       labels: [{ at: SPOIL, text: 'SPOILERS', sub: 'OUR WINGS VIDEO', dx: -330, dy: -330 }, { at: GEAR, text: 'BRAKES', sub: 'OUR BRAKES VIDEO', dx: -60, dy: 230 }] },
-    { line: 16, view: 'A', cam: AIR, roll: 0, rev: 0, blast: 0, spoiler: 0, flap: 0, slat: 0, cta: 1, tease: 1, o: air },
+    { line: 16, view: 'A', cam: LAND, roll: 5200, rev: 1, blast: 1, spoiler: 1, flap: 1, slat: 1, cta: 1, tease: 1, o: { brake: 1, fanSpin: 1 } }, // ends on the opening shot, for the loop
   ];
   const api = { BEATS, CH };
   if (typeof module !== 'undefined') module.exports = api; else { root.BEATS = BEATS; root.CH = CH; }
