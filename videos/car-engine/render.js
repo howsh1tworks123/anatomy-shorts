@@ -106,7 +106,7 @@ const client = () => {
       const cx = lerp(f[0] + f[2] / 2, vbNow[0] + vbNow[2] / 2, (f[2] - w) / (f[2] - vbNow[2])), cy = lerp(f[1] + f[3] / 2, vbNow[1] + vbNow[3] / 2, (f[2] - w) / (f[2] - vbNow[2]));
       vb = [cx - w / 2, cy - h / 2, w, h]; }
     else if (k === 0) { const z = 1 - 0.07 * sm(t / 4); vb[0] += vb[2] * (1 - z) / 2; vb[1] += vb[3] * (1 - z) / 2; vb[2] *= z; vb[3] *= z; }
-    const o = optsOf(b, th); { const c0 = pb.carFade ? 0 : pb.car || 0, c1 = b.car || 0; let cv = cut || k === 0 ? c1 : lerp(c0, c1, sm(since / (c1 > c0 ? 1.6 : 0.9))); if (b.carFade) cv *= 1 - sm((since - b.carFade[0]) / b.carFade[1]); if (cv > 0.01) o.car = cv; if (o.wires) o.wires = Math.min(1, since / 0.6); }
+    const o = optsOf(b, th); { const c0 = pb.carFade ? 0 : pb.car || 0, c1 = b.car || 0; let cv = cut || k === 0 ? c1 : lerp(c0, c1, sm(since / (c1 > c0 ? 1.6 : 0.9))); if (b.carFade) cv *= 1 - sm((since - b.carFade[0]) / b.carFade[1]); if (cv > 0.01) { o.car = cv; if (b.camry || (!b.car && pb.camry)) o.camry = 1; } if (o.wires) o.wires = Math.min(1, since / 0.6); }
     // the snapped belt: the cams stop, the piston rises into the open valve
     render(b.view, th, o, vb);
     document.getElementById('w' + b.view).setAttribute('opacity', x.toFixed(3));
