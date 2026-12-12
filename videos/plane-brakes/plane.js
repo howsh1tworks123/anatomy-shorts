@@ -380,7 +380,7 @@ function viewB(t, o = {}) {
   layers.push(part(tp, o.tyre ? 'lit' : 'mid', { cutTone: o.tyre ? 'lit' : 'hi', arcs: false, heatFill: o.tyreHot ? mix(fillFor('mid', 0.6), '#f3a257', clamp(o.tyreHot) * 0.7) : null }));
   let s = '';
   // the gear leg holding the axle, behind everything (inboard end of the axle)
-  s += cone(K, C, [0, -235, -60], [0, -235, 760], 80, 80, 'lo', { sw: 1, op: 0.8 });
+  s += cone(K, C, [0, -235, -60], [0, -235, 600], 60, 60, 'lo', { sw: 1, op: 0.45 });
   // tyre back half: outer crown and sidewalls as arcs, with tread grooves turning
   for (const y of [8, 60, 130, 210, 290, 360, 412]) { const r = y < 40 || y > 380 ? 470 : WB.rt; s += K.line(range(-Math.PI / 2, Math.PI / 2, 40).map(a => W3(r, y, a)), ST('lo', 0.9, 0.5)); }
   for (let k = 0; k < 16; k++) { const a = -Math.PI / 2 + ((spin + k * Math.PI / 8) % Math.PI + Math.PI) % Math.PI; s += K.line([W3(WB.rt, 40, a), W3(WB.rt, 380, a)], ST('lo', 0.8, 0.35)); }
@@ -412,7 +412,7 @@ function viewB(t, o = {}) {
   }
   // heat glow over the stack
   if (heat > 0.05) { const c = C.P(W3(190, 150, Math.PI / 2)), c2 = C.P(W3(190, 150, -Math.PI / 2));
-    for (const q of [c, c2]) s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(150 + 60 * heat)}" ry="${f(70 + 30 * heat)}" fill="url(#flameG)" opacity="${f(heat * 0.65)}" style="mix-blend-mode:screen"/>`; }
+    for (const q of [c, c2]) s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(110 + 40 * heat)}" ry="${f(55 + 20 * heat)}" fill="url(#flameG)" opacity="${f(heat * 0.35)}" style="mix-blend-mode:screen"/>`; }
   return s;
 }
 const api = { viewA, viewB, stack, KA, KB, AP, CAM_A, CAM_B };
