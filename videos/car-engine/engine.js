@@ -378,10 +378,15 @@ function carA(th, o) {
 // 4785 long, 1785 wide, 1420 tall, wheelbase 2670, 205/65 R15 tyres (r 324). Car's right side is -x.
 const CAM_ = { yF: -650, xc: 380, hw: 892, ground: -450, fy: 300, ry: 2970, wx: [-395, 1155], wz: -126, wr: 324 };
 const NR = 240; // plan-view radius of the nose corners
-const CPROF = [[60 + NR, 200], [0 + NR, 330], [8 + NR, 520], [70 + NR, 700], [600, 800], [1200, 875], [1700, 935], [2450, 1390], [2700, 1415], [3100, 1420], [3400, 1400], [3950, 1065], [4200, 1065], [4600, 1050], [4760, 1010], [4785, 960], [4790, 700], [4780, 520], [4740, 230], [4100, 190]]
+const CPROF = [[60 + NR, 200], [0 + NR, 330], [8 + NR, 520], [70 + NR, 700], [600, 800], [1200, 875], [1700, 935], [2450, 1390], [2700, 1415], [3100, 1420], [3400, 1400], [3950, 1065], [4200, 1065], [4500, 1050], [4580, 1010], [4585, 960], [4590, 700], [4580, 520], [4540, 230], [4100, 190]]
   .concat(range(-20, 200, 22).map(a => [3620 + 390 * Math.cos(a * deg), 324 + 390 * Math.sin(a * deg)]))
   .concat(range(-20, 200, 22).map(a => [950 + 390 * Math.cos(a * deg), 324 + 390 * Math.sin(a * deg)])).concat([[200, 190]]);
-const CDLO = [[1760, 950], [2420, 1355], [2700, 1378], [3100, 1382], [3380, 1365], [3880, 1075], [1760, 950]];
+const NRr = 200; // plan-view radius of the rear corners
+const chaikin = (P, n = 3, closed = true) => { let Q = P; for (let k = 0; k < n; k++) { const R = []; const m = closed ? Q.length : Q.length - 1; if (!closed) R.push(Q[0]);
+  for (let i = 0; i < m; i++) { const a = Q[i], b = Q[(i + 1) % Q.length]; R.push([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]], [0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]]); }
+  if (!closed) R.push(Q[Q.length - 1]); Q = R; } return Q; };
+const CDLO = chaikin([[1790, 965], [2380, 1330], [2560, 1376], [3250, 1376], [3480, 1318], [3890, 1080]]);
+const REARDOOR = [[3890, 1080], [3760, 800], [3600, 745]].concat(range(87, 145, 6).map(a => [3620 + 420 * Math.cos(a * deg), 324 + 420 * Math.sin(a * deg)])).concat([[3250, 215], [2825, 215]]);
 function camryA(th, o) {
   const K = KA, Y = CAM_, L = k => o[k] ? 'lit' : 'mid';
   const inset = h => (h > 950 ? 170 * Math.min(1, (h - 950) / 400) : 0) + (h < 300 ? 40 * (300 - h) / 300 : 0);
@@ -391,15 +396,24 @@ function camryA(th, o) {
   // body: both sides, cross lines, glass, doors, front and rear faces
   for (const side of [1, -1]) {
     const op = side > 0 ? 0.75 : 1, sx = Y.xc + side * Y.hw;
-    let b = K.line(CPROF.concat([CPROF[0]]).map(q => at(side, q)), ST('lo', 1.6, op)) + K.line(CDLO.map(q => at(side, q)), ST('lo', 1.2, 0.8 * op));
-    b += K.line([at(side, [2810, 1372]), at(side, [2790, 980])], ST('lo', 1.4, 0.8 * op));
-    for (const [s0, s1] of [[[1730, 945], [1730, 200]], [[2820, 1000], [2820, 190]], [[3870, 1062], [3560, 720]]]) b += K.line([at(side, s0), at(side, s1)], ST('lo', 1, 0.6 * op));
-    b += K.line([at(side, [220, 610]), at(side, [4700, 640])], ST('lo', 1, 0.45 * op));
-    b += K.line([at(side, [1800, 1000]), [sx + side * 120, Y.yF + 1820, Y.ground + 1010], [sx + side * 120, Y.yF + 1960, Y.ground + 990], at(side, [1950, 980])], ST('lo', 1.1, 0.7 * op));
+    const near = side < 0, out = (q, d) => { const p = at(side, q); p[0] += side * d; return p; };
+    const poly = (Q, fill, fo, st) => `<polygon points="${K.pts(Q)}" fill="${fill}" fill-opacity="${fo}" ${st || ''}/>`;
+    let b = poly(CDLO.map(q => at(side, q)), PAL.dim, near ? 0.14 : 0.06);                            // side glass
+    b += poly([[2790, 1376], [2862, 1376], [2862, 990], [2790, 986]].map(q => at(side, q)), '#12306a', near ? 0.9 : 0.5); // B-pillar
+    b += K.line(CPROF.concat([CPROF[0]]).map(q => at(side, q)), ST('lo', 1.6, op)) + K.line(CDLO.concat([CDLO[0]]).map(q => at(side, q)), ST('lo', 1.3, 0.9 * op));
+    b += K.line([at(side, [3625, 1300]), at(side, [3625, 1068])], ST('lo', 1.1, 0.8 * op));           // fixed quarter glass
+    b += K.line([[1740, 958], [1740, 230], [2825, 215], [2825, 1000]].map(q => at(side, q)), ST('lo', 1, 0.65 * op)); // front door
+    b += K.line(REARDOOR.map(q => at(side, q)), ST('lo', 1, 0.65 * op));                             // rear door around the arch
+    for (const h of [545, 578]) b += K.line([out([1370, h], 6), out([3215, h], 6)], ST('lo', 1, 0.5 * op)); // side moulding
+    for (const s0 of [2600, 3560]) b += K.line([out([s0, 905], 5), out([s0 + 90, 905], 5)], ST('mid', 2, 0.7 * op)); // door handles
+    b += poly([out([1800, 975], 0), out([1835, 1055], 115), out([1985, 1040], 120), out([1960, 975], 10)], PAL.ground, 0.8, ST('lo', 1.2, 0.8 * op)); // mirror
     put(b, [sx, 1800, 300]);
   }
   let x = '';
-  for (const q of [[1700, 935], [2450, 1390], [3400, 1400], [3950, 1065], [4600, 1050], [4785, 960], [4780, 520]]) x += K.line([at(1, q), at(-1, q)], ST('lo', 1, 0.6));
+  for (const q of [[1700, 935], [2450, 1390], [3400, 1400], [3950, 1065], [4500, 1050]]) x += K.line([at(1, q), at(-1, q)], ST('lo', 1, 0.6));
+  // windshield and rear window: tinted glass set in from the pillars
+  const pane = (q0, q1, din) => [at(1, q0), at(1, q1), at(-1, q1), at(-1, q0)].map((p, i) => { p[0] -= (i < 2 ? 1 : -1) * din; return p; });
+  for (const [q0, q1] of [[[1730, 945], [2420, 1378]], [[3430, 1390], [3930, 1078]]]) { const P = pane(q0, q1, 70); x += `<polygon points="${K.pts(P)}" fill="${PAL.dim}" fill-opacity="0.08"/>` + K.line(P.concat([P[0]]), ST('lo', 1.2, 0.8)); }
   put(x, [Y.xc, 4500, 300]);
   // the nose, rounded in plan: contour lines across it, lights and grille drawn on its surface
   const S0 = h => { const T = [[200, 60], [330, 0], [520, 8], [700, 70], [760, 160]]; for (let k = 0; k < T.length - 1; k++) if (h <= T[k + 1][0]) return T[k][1] + (T[k + 1][1] - T[k][1]) * (h - T[k][0]) / (T[k + 1][0] - T[k][0]); return 160; };
@@ -430,9 +444,20 @@ function camryA(th, o) {
   fr += K.line(patch(1, 0, 0.58, 270, 360).concat(patch(-1, 0, 0.58, 270, 360).reverse()), ST('lo', 1.2, 0.75)); // lower intake
   fr += K.line(across(315, 0, 0.56), ST('lo', 0.8, 0.45));
   items.push({ svg: fr, d: 2e9 }); // the nose is the nearest thing to the camera: drawn last
-  const zg = h => Y.ground + h; let rr = ''; const yT = Y.yF + 4782;
-  for (const sd of [1, -1]) { const xo = Y.xc + sd * (Y.hw - 50), xi = Y.xc + sd * (Y.hw - 420); rr += K.line([[xo, yT, zg(800)], [xi, yT, zg(805)], [xi, yT, zg(950)], [xo, yT - 20, zg(955)], [xo, yT, zg(800)]], ST('lo', 1.2, 0.7)); }
-  put(rr, [Y.xc, yT, 300]);
+  // the tail, rounded in plan like the nose: taillights wrap the corners, trunk lid and plate between them
+  const S0r = h => { const T = [[230, 4740], [520, 4780], [700, 4790], [960, 4785], [1010, 4760], [1050, 4700]]; for (let k = 0; k < T.length - 1; k++) if (h <= T[k + 1][0]) return T[k][1] + (T[k + 1][1] - T[k][1]) * (h - T[k][0]) / (T[k + 1][0] - T[k][0]); return 4700; };
+  const tail = (side, u, h) => { const w = Y.hw - inset(h), s0 = S0r(h), st = w - NRr, d = u * (st + Math.PI * NRr / 2);
+    let X, Sv; if (d <= st) { X = d; Sv = s0 + 25 * (1 - (d / st) ** 2); } else { const ph = (d - st) / NRr; X = st + NRr * Math.sin(ph); Sv = s0 - NRr + NRr * Math.cos(ph); }
+    return [Y.xc + side * X, Y.yF + Sv, Y.ground + h]; };
+  const tAcross = (h, u1 = 1) => range(-u1, u1, 40).map(u => tail(Math.sign(u) || 1, Math.abs(u), h));
+  const tPatch = (side, u0, u1, h0, h1) => range(u0, u1, 12).map(u => tail(side, u, h0)).concat(range(u1, u0, 12).map(u => tail(side, u, h1))).concat([tail(side, u0, h0)]);
+  let rr = '';
+  for (const h of [230, 520, 640, 1010]) rr += K.line(tAcross(h), ST('lo', 1.2, 0.75));
+  for (const sd of [1, -1]) { rr += `<polygon points="${K.pts(tPatch(sd, 0.56, 1, 740, 905))}" fill="${PAL.dim}" fill-opacity="0.16"/>` + K.line(tPatch(sd, 0.56, 1, 740, 905), ST('mid', 1.5, 0.85));
+    rr += K.line([tail(sd, 0.64, 740), tail(sd, 0.64, 905)], ST('lo', 1, 0.6)); }
+  rr += K.line([tail(1, 0.555, 1010), tail(1, 0.555, 725)].concat(tAcross(725, 0.555)).concat([tail(-1, 0.555, 725), tail(-1, 0.555, 1010)]), ST('lo', 1.1, 0.7)); // trunk lid shut line
+  rr += K.line(tPatch(1, 0, 0.2, 765, 880).concat(tPatch(-1, 0, 0.2, 765, 880).reverse()), ST('lo', 1.1, 0.7));  // plate recess
+  put(rr, [Y.xc, Y.yF + 4700, 300]);
   // wheels: axles across the car, spokes on the outer face of the near ones
   for (const wx of Y.wx) for (const wy of [Y.fy, Y.ry]) {
     const near = wx < Y.xc, out = near ? wx - 102 : wx + 102, inn = near ? wx + 102 : wx - 102, sd = near ? -1 : 1;
