@@ -1,0 +1,734 @@
+[
+ {
+  "i": 0,
+  "text": "Right now, under millions of car hoods, fuel is exploding about a hundred times a second.",
+  "start": 0.0,
+  "end": 4.8
+ },
+ {
+  "i": 1,
+  "text": "Each explosion is a tiny, perfectly timed puff of fire that shoves a piece of metal down a tube.",
+  "start": 5.05,
+  "end": 10.89
+ },
+ {
+  "i": 2,
+  "text": "Do that fast enough, and you've got a car.",
+  "start": 11.14,
+  "end": 13.22
+ },
+ {
+  "i": 3,
+  "text": "In the next few minutes we'll take one apart: how it breathes, how it fires, how it keeps from melting, and what happens when it breaks.",
+  "start": 13.47,
+  "end": 20.75
+ },
+ {
+  "i": 4,
+  "text": "This is a four-cylinder gasoline engine, the kind you'd find in a normal family car.",
+  "start": 21.0,
+  "end": 25.8
+ },
+ {
+  "i": 5,
+  "text": "We've cut it in half so you can see inside.",
+  "start": 26.05,
+  "end": 28.77
+ },
+ {
+  "i": 6,
+  "text": "The heavy block in the middle is cast from iron or aluminum.",
+  "start": 29.02,
+  "end": 32.06
+ },
+ {
+  "i": 7,
+  "text": "Four round holes run through it.",
+  "start": 32.31,
+  "end": 34.07
+ },
+ {
+  "i": 8,
+  "text": "Those are the cylinders, and each one is about as wide as a coffee mug.",
+  "start": 34.32,
+  "end": 38.0
+ },
+ {
+  "i": 9,
+  "text": "Inside each cylinder sits a piston, a metal plug that slides up and down.",
+  "start": 38.25,
+  "end": 42.81
+ },
+ {
+  "i": 10,
+  "text": "A connecting rod joins each piston to the crankshaft down here.",
+  "start": 43.06,
+  "end": 46.58
+ },
+ {
+  "i": 11,
+  "text": "The crankshaft has offset arms, like the pedals on a bike.",
+  "start": 46.83,
+  "end": 50.11
+ },
+ {
+  "i": 12,
+  "text": "When a piston pushes its rod down, the crank turns.",
+  "start": 50.36,
+  "end": 53.4
+ },
+ {
+  "i": 13,
+  "text": "That's how up and down becomes round and round.",
+  "start": 53.65,
+  "end": 56.45
+ },
+ {
+  "i": 14,
+  "text": "On top sits the cylinder head.",
+  "start": 56.7,
+  "end": 58.62
+ },
+ {
+  "i": 15,
+  "text": "It holds the valves, little doors that let air in and exhaust out.",
+  "start": 58.87,
+  "end": 62.87
+ },
+ {
+  "i": 16,
+  "text": "Two camshafts push the valves open, and a belt from the crankshaft keeps them in time.",
+  "start": 63.12,
+  "end": 67.92
+ },
+ {
+  "i": 17,
+  "text": "And in the middle of each cylinder there's a spark plug.",
+  "start": 68.17,
+  "end": 71.21
+ },
+ {
+  "i": 18,
+  "text": "Every cylinder does the same four things, over and over.",
+  "start": 71.46,
+  "end": 74.82
+ },
+ {
+  "i": 19,
+  "text": "Suck, squeeze, bang, blow.",
+  "start": 75.07,
+  "end": 77.79
+ },
+ {
+  "i": 20,
+  "text": "Suck.",
+  "start": 78.34,
+  "end": 79.06
+ },
+ {
+  "i": 21,
+  "text": "The intake valve opens and the piston slides down.",
+  "start": 79.61,
+  "end": 82.65
+ },
+ {
+  "i": 22,
+  "text": "That pulls in air, and an injector sprays in a fine mist of fuel, about one gram of fuel for every fifteen grams of air.",
+  "start": 82.9,
+  "end": 90.5
+ },
+ {
+  "i": 23,
+  "text": "Squeeze.",
+  "start": 91.05,
+  "end": 92.17
+ },
+ {
+  "i": 24,
+  "text": "Both valves close and the piston comes back up.",
+  "start": 92.72,
+  "end": 95.84
+ },
+ {
+  "i": 25,
+  "text": "It squashes the mix into about a tenth of the space, and squeezed air gets hot.",
+  "start": 96.09,
+  "end": 100.65
+ },
+ {
+  "i": 26,
+  "text": "Bang.",
+  "start": 101.2,
+  "end": 101.84
+ },
+ {
+  "i": 27,
+  "text": "Just before the piston reaches the top, the spark plug fires.",
+  "start": 102.39,
+  "end": 106.15
+ },
+ {
+  "i": 28,
+  "text": "The flame sweeps across the chamber in a few thousandths of a second.",
+  "start": 106.4,
+  "end": 110.08
+ },
+ {
+  "i": 29,
+  "text": "The gas gets hotter than two thousand degrees, and the pressure shoves the piston down with about four tonnes of force.",
+  "start": 110.33,
+  "end": 116.09
+ },
+ {
+  "i": 30,
+  "text": "This is the only stroke that makes power.",
+  "start": 116.34,
+  "end": 118.66
+ },
+ {
+  "i": 31,
+  "text": "Blow.",
+  "start": 119.21,
+  "end": 119.85
+ },
+ {
+  "i": 32,
+  "text": "The exhaust valve opens, and the piston rises again and pushes the burnt gas out into the exhaust pipe.",
+  "start": 120.4,
+  "end": 126.0
+ },
+ {
+  "i": 33,
+  "text": "Then the whole thing starts over.",
+  "start": 126.25,
+  "end": 128.17
+ },
+ {
+  "i": 34,
+  "text": "Those four strokes take two full turns of the crankshaft.",
+  "start": 128.42,
+  "end": 131.46
+ },
+ {
+  "i": 35,
+  "text": "At highway speed, each cylinder fires about twenty times a second.",
+  "start": 131.71,
+  "end": 135.39
+ },
+ {
+  "i": 36,
+  "text": "A German engineer named Nikolaus Otto built the first working four-stroke engine in 1876.",
+  "start": 135.64,
+  "end": 141.32
+ },
+ {
+  "i": 37,
+  "text": "Almost every gasoline car since then runs on his idea.",
+  "start": 141.57,
+  "end": 145.17
+ },
+ {
+  "i": 38,
+  "text": "One cylinder only pushes during one stroke out of four.",
+  "start": 145.42,
+  "end": 148.94
+ },
+ {
+  "i": 39,
+  "text": "The rest of the time the crank just coasts.",
+  "start": 149.19,
+  "end": 151.75
+ },
+ {
+  "i": 40,
+  "text": "So engines have several cylinders that take turns.",
+  "start": 152.0,
+  "end": 155.04
+ },
+ {
+  "i": 41,
+  "text": "This one fires in the order one, three, four, two, so every half turn of the crank, one of them is pushing.",
+  "start": 155.29,
+  "end": 161.21
+ },
+ {
+  "i": 42,
+  "text": "Watch the pistons.",
+  "start": 161.46,
+  "end": 162.82
+ },
+ {
+  "i": 43,
+  "text": "The outer two move together, and the middle two move together, always opposite each other.",
+  "start": 163.07,
+  "end": 167.63
+ },
+ {
+  "i": 44,
+  "text": "That keeps the engine from shaking itself apart.",
+  "start": 167.88,
+  "end": 170.92
+ },
+ {
+  "i": 45,
+  "text": "At the back sits the flywheel, a heavy disc that stores spin between the pushes, so you don't feel every bang.",
+  "start": 171.17,
+  "end": 177.81
+ },
+ {
+  "i": 46,
+  "text": "The valves have to open at exactly the right moment, every single time.",
+  "start": 178.06,
+  "end": 182.14
+ },
+ {
+  "i": 47,
+  "text": "That's the camshaft's job.",
+  "start": 182.39,
+  "end": 183.91
+ },
+ {
+  "i": 48,
+  "text": "Each cam is an egg-shaped bump.",
+  "start": 184.16,
+  "end": 186.4
+ },
+ {
+  "i": 49,
+  "text": "As the shaft turns, the bump pushes the valve open, and a spring snaps it shut again.",
+  "start": 186.65,
+  "end": 191.53
+ },
+ {
+  "i": 50,
+  "text": "The camshafts turn at half the speed of the crankshaft, because each valve only opens once every two turns.",
+  "start": 191.78,
+  "end": 197.7
+ },
+ {
+  "i": 51,
+  "text": "A toothed belt links them, so they can never slip out of step.",
+  "start": 197.95,
+  "end": 201.15
+ },
+ {
+  "i": 52,
+  "text": "At six thousand RPM, every valve opens and closes fifty times a second.",
+  "start": 201.4,
+  "end": 206.2
+ },
+ {
+  "i": 53,
+  "text": "And here's a neat trick.",
+  "start": 206.45,
+  "end": 208.21
+ },
+ {
+  "i": 54,
+  "text": "For a moment near the top, both valves are open at once.",
+  "start": 208.46,
+  "end": 211.74
+ },
+ {
+  "i": 55,
+  "text": "The exhaust rushing out helps pull the fresh air in behind it.",
+  "start": 211.99,
+  "end": 215.35
+ },
+ {
+  "i": 56,
+  "text": "Engineers call that overlap.",
+  "start": 215.6,
+  "end": 217.76
+ },
+ {
+  "i": 57,
+  "text": "All that fire makes a lot of heat.",
+  "start": 218.01,
+  "end": 220.57
+ },
+ {
+  "i": 58,
+  "text": "The burning gas is hotter than the melting point of the aluminum around it.",
+  "start": 220.82,
+  "end": 224.34
+ },
+ {
+  "i": 59,
+  "text": "So why doesn't the engine melt?",
+  "start": 224.59,
+  "end": 226.27
+ },
+ {
+  "i": 60,
+  "text": "First, each flame only lasts a split second.",
+  "start": 226.52,
+  "end": 229.72
+ },
+ {
+  "i": 61,
+  "text": "And second, coolant never stops flowing.",
+  "start": 229.97,
+  "end": 233.09
+ },
+ {
+  "i": 62,
+  "text": "A pump pushes water and antifreeze through channels around every cylinder, called the water jacket.",
+  "start": 233.34,
+  "end": 238.54
+ },
+ {
+  "i": 63,
+  "text": "The hot coolant flows to the radiator at the front of the car, where the air rushing past cools it down.",
+  "start": 238.79,
+  "end": 244.39
+ },
+ {
+  "i": 64,
+  "text": "A thermostat keeps the engine at about ninety degrees.",
+  "start": 244.64,
+  "end": 247.6
+ },
+ {
+  "i": 65,
+  "text": "Then there's oil.",
+  "start": 247.85,
+  "end": 248.97
+ },
+ {
+  "i": 66,
+  "text": "Without it, the metal parts would rub, overheat and weld themselves together in seconds.",
+  "start": 249.22,
+  "end": 254.1
+ },
+ {
+  "i": 67,
+  "text": "So a pump pulls oil up from the pan at the bottom and pushes it into every bearing.",
+  "start": 254.35,
+  "end": 259.39
+ },
+ {
+  "i": 68,
+  "text": "The crankshaft actually floats on a film of oil thinner than a human hair.",
+  "start": 259.64,
+  "end": 263.4
+ },
+ {
+  "i": 69,
+  "text": "The oil also sprays up under the pistons to cool them.",
+  "start": 263.65,
+  "end": 266.53
+ },
+ {
+  "i": 70,
+  "text": "So how much of the fuel actually moves the car?",
+  "start": 266.78,
+  "end": 269.74
+ },
+ {
+  "i": 71,
+  "text": "Less than you'd think.",
+  "start": 269.99,
+  "end": 271.51
+ },
+ {
+  "i": 72,
+  "text": "At best, about a third of the energy turns the crankshaft.",
+  "start": 271.76,
+  "end": 274.88
+ },
+ {
+  "i": 73,
+  "text": "Roughly another third leaves through the tailpipe as hot gas.",
+  "start": 275.13,
+  "end": 278.57
+ },
+ {
+  "i": 74,
+  "text": "The rest heats up the coolant and the air around the engine.",
+  "start": 278.82,
+  "end": 281.78
+ },
+ {
+  "i": 75,
+  "text": "The best car engines today reach about forty percent.",
+  "start": 282.03,
+  "end": 285.07
+ },
+ {
+  "i": 76,
+  "text": "Now, what happens when something goes wrong?",
+  "start": 285.32,
+  "end": 287.56
+ },
+ {
+  "i": 77,
+  "text": "Start with knock.",
+  "start": 287.81,
+  "end": 289.01
+ },
+ {
+  "i": 78,
+  "text": "As the flame spreads, it squeezes and heats the fuel that hasn't burned yet.",
+  "start": 289.26,
+  "end": 293.42
+ },
+ {
+  "i": 79,
+  "text": "Sometimes that last bit explodes by itself before the flame gets there.",
+  "start": 293.67,
+  "end": 297.51
+ },
+ {
+  "i": 80,
+  "text": "The shock makes a metallic pinging sound, and over time it can crack a piston.",
+  "start": 297.76,
+  "end": 301.92
+ },
+ {
+  "i": 81,
+  "text": "That's what the octane number at the pump is about.",
+  "start": 302.17,
+  "end": 305.05
+ },
+ {
+  "i": 82,
+  "text": "Higher octane fuel resists going off on its own.",
+  "start": 305.3,
+  "end": 308.34
+ },
+ {
+  "i": 83,
+  "text": "Next, the head gasket.",
+  "start": 308.59,
+  "end": 310.51
+ },
+ {
+  "i": 84,
+  "text": "It's a thin seal between the block and the head that keeps the fire in and the coolant out.",
+  "start": 310.76,
+  "end": 315.08
+ },
+ {
+  "i": 85,
+  "text": "If the engine overheats, the gasket can fail.",
+  "start": 315.33,
+  "end": 318.21
+ },
+ {
+  "i": 86,
+  "text": "Coolant leaks into the cylinder and burns, and thick white smoke pours out the back.",
+  "start": 318.46,
+  "end": 323.42
+ },
+ {
+  "i": 87,
+  "text": "Then the timing belt.",
+  "start": 323.67,
+  "end": 325.27
+ },
+ {
+  "i": 88,
+  "text": "In many engines, the valves and pistons use the same space, just at different moments.",
+  "start": 325.52,
+  "end": 330.4
+ },
+ {
+  "i": 89,
+  "text": "If the belt snaps, the camshafts stop but the crankshaft keeps going.",
+  "start": 330.65,
+  "end": 334.81
+ },
+ {
+  "i": 90,
+  "text": "The pistons slam into open valves, and the engine can be wrecked in a second.",
+  "start": 335.06,
+  "end": 339.14
+ },
+ {
+  "i": 91,
+  "text": "That's why belts get replaced on a schedule.",
+  "start": 339.39,
+  "end": 341.63
+ },
+ {
+  "i": 92,
+  "text": "The smoke from the tailpipe tells you a lot.",
+  "start": 341.88,
+  "end": 344.12
+ },
+ {
+  "i": 93,
+  "text": "Blue smoke means the engine is burning oil, often past worn piston rings.",
+  "start": 344.37,
+  "end": 348.93
+ },
+ {
+  "i": 94,
+  "text": "Black smoke means too much fuel.",
+  "start": 349.18,
+  "end": 351.34
+ },
+ {
+  "i": 95,
+  "text": "And white smoke that won't go away means coolant.",
+  "start": 351.59,
+  "end": 354.47
+ },
+ {
+  "i": 96,
+  "text": "So far we've stayed inside the engine.",
+  "start": 354.72,
+  "end": 356.88
+ },
+ {
+  "i": 97,
+  "text": "But it's only one part of the car, so let's zoom out.",
+  "start": 357.13,
+  "end": 360.17
+ },
+ {
+  "i": 98,
+  "text": "When you press the gas pedal, you aren't pushing fuel in yourself.",
+  "start": 360.42,
+  "end": 363.86
+ },
+ {
+  "i": 99,
+  "text": "You're telling a small computer, the engine control unit, how much power you want.",
+  "start": 364.11,
+  "end": 368.43
+ },
+ {
+  "i": 100,
+  "text": "It opens the throttle to let in more air.",
+  "start": 368.68,
+  "end": 371.0
+ },
+ {
+  "i": 101,
+  "text": "Then it reads sensors all over the engine: how fast the crank is turning, how much air is coming in, and how much oxygen is left in the exhaust.",
+  "start": 371.25,
+  "end": 379.33
+ },
+ {
+  "i": 102,
+  "text": "From that, it works out how much fuel to spray and when to fire each spark plug, cycle after cycle.",
+  "start": 379.58,
+  "end": 385.5
+ },
+ {
+  "i": 103,
+  "text": "The power leaves through the flywheel at the back.",
+  "start": 385.75,
+  "end": 388.55
+ },
+ {
+  "i": 104,
+  "text": "From there it goes through the clutch and the gearbox, and then out to the wheels.",
+  "start": 388.8,
+  "end": 393.44
+ },
+ {
+  "i": 105,
+  "text": "The gearbox keeps the engine in a comfortable speed range, whether the car is crawling or cruising.",
+  "start": 393.69,
+  "end": 399.13
+ },
+ {
+  "i": 106,
+  "text": "At the front, a second belt off the crankshaft drives the alternator.",
+  "start": 399.38,
+  "end": 403.46
+ },
+ {
+  "i": 107,
+  "text": "That's a small generator that charges the battery and runs everything electric in the car.",
+  "start": 403.71,
+  "end": 408.51
+ },
+ {
+  "i": 108,
+  "text": "The battery's main job is starting the engine.",
+  "start": 408.76,
+  "end": 411.24
+ },
+ {
+  "i": 109,
+  "text": "It powers the starter motor, which spins the flywheel until the engine fires on its own.",
+  "start": 411.49,
+  "end": 416.29
+ },
+ {
+  "i": 110,
+  "text": "Fuel comes from the tank at the back, through a pump and a thin line all the way to the injectors.",
+  "start": 416.54,
+  "end": 422.3
+ },
+ {
+  "i": 111,
+  "text": "And the exhaust runs under the car, through a catalytic converter that cleans it and a muffler that quiets it, before it leaves the tailpipe.",
+  "start": 422.55,
+  "end": 429.99
+ },
+ {
+  "i": 112,
+  "text": "So is this engine on its way out?",
+  "start": 430.24,
+  "end": 432.72
+ },
+ {
+  "i": 113,
+  "text": "Partly.",
+  "start": 433.27,
+  "end": 434.15
+ },
+ {
+  "i": 114,
+  "text": "Electric cars are taking a bigger share of new car sales every year, and several countries plan to stop selling new gasoline-only cars in the next decade or so.",
+  "start": 434.7,
+  "end": 443.58
+ },
+ {
+  "i": 115,
+  "text": "But the engine isn't finished yet.",
+  "start": 443.83,
+  "end": 445.99
+ },
+ {
+  "i": 116,
+  "text": "Hybrids pair it with an electric motor, so the engine only runs when it works best.",
+  "start": 446.24,
+  "end": 451.28
+ },
+ {
+  "i": 117,
+  "text": "Some race teams are already testing engines that burn hydrogen.",
+  "start": 451.53,
+  "end": 455.37
+ },
+ {
+  "i": 118,
+  "text": "Others make synthetic fuel from carbon dioxide and electricity, so an engine can run with far less climate damage.",
+  "start": 455.62,
+  "end": 462.34
+ },
+ {
+  "i": 119,
+  "text": "Either way, the idea is the one Nikolaus Otto had a hundred and fifty years ago.",
+  "start": 462.59,
+  "end": 467.15
+ },
+ {
+  "i": 120,
+  "text": "Suck, squeeze, bang, blow, about a hundred times a second, right under your hood.",
+  "start": 467.4,
+  "end": 472.12
+ },
+ {
+  "i": 121,
+  "text": "If you learned something, hit like and subscribe, and tell us in the comments what we should take apart next.",
+  "start": 472.37,
+  "end": 477.73
+ }
+]
