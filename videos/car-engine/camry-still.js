@@ -10,7 +10,7 @@ const LABELS = [ // text, sub, world point, text x, text baseline y (screen)
   ['ENGINE', 'INLINE-4, 2.0 L, SIDEWAYS', [400, 200, 380], 1470, 330],
   ['TRANSAXLE', 'GEARBOX AND DIFFERENTIAL', [680, 120, 120], 1470, 480],
   ['BATTERY', '', [1100, -360, 140], 1600, 610],
-  ['RADIATOR', 'COOLS THE ENGINE WATER', [200, -570, -300], 1470, 780],
+  ['RADIATOR', 'COOLS THE ENGINE WATER', [200, -540, -120], 1470, 780],
 ];
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });

@@ -377,7 +377,8 @@ function carA(th, o) {
 // The car's length runs along world y (front at -y), so the crank lies across the car, as in the real one.
 // 4785 long, 1785 wide, 1420 tall, wheelbase 2670, 205/65 R15 tyres (r 324). Car's right side is -x.
 const CAM_ = { yF: -650, xc: 380, hw: 892, ground: -450, fy: 300, ry: 2970, wx: [-395, 1155], wz: -126, wr: 324 };
-const CPROF = [[60, 200], [0, 330], [8, 520], [70, 700], [600, 800], [1200, 875], [1700, 935], [2450, 1390], [2700, 1415], [3100, 1420], [3400, 1400], [3950, 1065], [4200, 1065], [4600, 1050], [4760, 1010], [4785, 960], [4790, 700], [4780, 520], [4740, 230], [4100, 190]]
+const NR = 240; // plan-view radius of the nose corners
+const CPROF = [[60 + NR, 200], [0 + NR, 330], [8 + NR, 520], [70 + NR, 700], [600, 800], [1200, 875], [1700, 935], [2450, 1390], [2700, 1415], [3100, 1420], [3400, 1400], [3950, 1065], [4200, 1065], [4600, 1050], [4760, 1010], [4785, 960], [4790, 700], [4780, 520], [4740, 230], [4100, 190]]
   .concat(range(-20, 200, 22).map(a => [3620 + 390 * Math.cos(a * deg), 324 + 390 * Math.sin(a * deg)]))
   .concat(range(-20, 200, 22).map(a => [950 + 390 * Math.cos(a * deg), 324 + 390 * Math.sin(a * deg)])).concat([[200, 190]]);
 const CDLO = [[1760, 950], [2420, 1355], [2700, 1378], [3100, 1382], [3380, 1365], [3880, 1075], [1760, 950]];
@@ -398,17 +399,38 @@ function camryA(th, o) {
     put(b, [sx, 1800, 300]);
   }
   let x = '';
-  for (const q of [[0, 330], [8, 520], [70, 700], [1700, 935], [2450, 1390], [3400, 1400], [3950, 1065], [4600, 1050], [4785, 960], [4780, 520]]) x += K.line([at(1, q), at(-1, q)], ST('lo', 1, 0.6));
+  for (const q of [[1700, 935], [2450, 1390], [3400, 1400], [3950, 1065], [4600, 1050], [4785, 960], [4780, 520]]) x += K.line([at(1, q), at(-1, q)], ST('lo', 1, 0.6));
   put(x, [Y.xc, 4500, 300]);
-  // front face: headlights, grille, bumper slot (drawn on the nose, nearest the camera)
-  let fr = ''; const yN = Y.yF + 14, zg = h => Y.ground + h;
-  for (const sd of [1, -1]) { const xo = Y.xc + sd * (Y.hw - 60), xi = Y.xc + sd * (Y.hw - 470);
-    fr += K.line([[xo, yN, zg(540)], [xi, yN, zg(545)], [xi, yN + 10, zg(650)], [xo, yN + 30, zg(660)], [xo, yN, zg(540)]], ST('mid', 1.4, 0.85)); }
-  fr += K.line([[Y.xc - 400, yN, zg(560)], [Y.xc + 400, yN, zg(560)], [Y.xc + 380, yN + 8, zg(650)], [Y.xc - 380, yN + 8, zg(650)], [Y.xc - 400, yN, zg(560)]], ST('lo', 1.2, 0.8));
-  for (let k = 1; k < 4; k++) fr += K.line([[Y.xc - 395, yN, zg(560 + 22 * k)], [Y.xc + 395, yN, zg(560 + 22 * k)]], ST('lo', 0.8, 0.5));
-  fr += K.line([[Y.xc - 520, Y.yF, zg(300)], [Y.xc + 520, Y.yF, zg(300)], [Y.xc + 520, Y.yF, zg(380)], [Y.xc - 520, Y.yF, zg(380)], [Y.xc - 520, Y.yF, zg(300)]], ST('lo', 1, 0.6));
-  put(fr, [Y.xc, Y.yF, 0]);
-  let rr = ''; const yT = Y.yF + 4782;
+  // the nose, rounded in plan: contour lines across it, lights and grille drawn on its surface
+  const S0 = h => { const T = [[200, 60], [330, 0], [520, 8], [700, 70], [760, 160]]; for (let k = 0; k < T.length - 1; k++) if (h <= T[k + 1][0]) return T[k][1] + (T[k + 1][1] - T[k][1]) * (h - T[k][0]) / (T[k + 1][0] - T[k][0]); return 160; };
+  // u: 0 at the centre of the nose, 1 where the corner meets the side
+  const nose = (side, u, h) => { const w = Y.hw - inset(h), s0 = S0(h), st = w - NR, L1 = st + Math.PI * NR / 2, d = u * L1;
+    let X, Sv; if (d <= st) { X = d; Sv = s0 - 35 * (1 - (d / st) ** 2); } else { const ph = (d - st) / NR; X = st + NR * Math.sin(ph); Sv = s0 + NR - NR * Math.cos(ph); }
+    return [Y.xc + side * X, Y.yF + Sv, Y.ground + h]; };
+  const across = (h, u0 = 0, u1 = 1) => range(-u1, u1, 40).filter(u => Math.abs(u) >= u0).map(u => nose(Math.sign(u) || 1, Math.abs(u), h));
+  const patch = (side, u0, u1, h0, h1) => range(u0, u1, 12).map(u => nose(side, u, h0)).concat(range(u1, u0, 12).map(u => nose(side, u, h1))).concat([nose(side, u0, h0)]);
+  const fillP = (q3, fill, op) => `<polygon points="${K.pts(q3)}" fill="${fill}" fill-opacity="${op}"/>`;
+  let fr = fillP(across(200).concat(across(700).reverse()), PAL.ground, 0.55);                 // bumper and nose skin
+  for (const sd of [1, -1]) fr += fillP(patch(sd, 0.50, 0.95, 548, 650), PAL.dim, 0.22);        // headlight glass
+  fr += fillP(patch(1, 0, 0.45, 565, 668).concat(patch(-1, 0, 0.45, 565, 668).reverse()), '#12306a', 0.95); // grille opening
+  fr += fillP(patch(1, 0, 0.58, 270, 360).concat(patch(-1, 0, 0.58, 270, 360).reverse()), '#12306a', 0.8);  // lower intake
+  for (const h of [200, 330, 520]) fr += K.line(across(h), ST('lo', 1.3, 0.8));
+  fr += K.line(across(700), ST('mid', 1.6, 0.9));                                   // hood front edge
+  for (const sd of [1, -1]) {
+    fr += K.line(patch(sd, 0.50, 0.95, 548, 650), ST('hi', 2, 1));            // headlight, wrapping the corner
+    fr += K.line(range(0.52, 0.86, 8).map(u => nose(sd, u, 600)), ST('mid', 0.9, 0.5));
+    fr += K.line(patch(sd, 0.955, 0.995, 552, 645), ST('mid', 1.1, 0.7));            // side marker on the corner
+    fr += K.line(patch(sd, 0.70, 0.88, 395, 445), ST('lo', 1.1, 0.7));              // fog lamp in the bumper
+    const g0 = nose(sd, 0.44, 700), c0 = [Y.xc + sd * 300, Y.yF + 1700, Y.ground + 930];
+    fr += K.line([g0, [(g0[0] * 2 + c0[0]) / 3, (g0[1] * 2 + c0[1]) / 3, (g0[2] * 2 + c0[2]) / 3 + 18], c0], ST('lo', 1, 0.45)); // hood creases
+  }
+  fr += K.line(patch(1, 0, 0.45, 565, 668).concat(patch(-1, 0, 0.45, 565, 668).reverse()), ST('hi', 1.8, 1)); // grille surround
+  for (const h of [588, 611, 634]) fr += K.line(across(h, 0, 0.43), ST('lo', 0.9, 0.6));
+  { const c = nose(1, 0, 618); fr += K.line(circ(0, 0, 1, 24).map(([a, b]) => [c[0] + 60 * a, c[1] - 6, c[2] + 34 * b]), ST('mid', 1.1, 0.8)); }
+  fr += K.line(patch(1, 0, 0.58, 270, 360).concat(patch(-1, 0, 0.58, 270, 360).reverse()), ST('lo', 1.2, 0.75)); // lower intake
+  fr += K.line(across(315, 0, 0.56), ST('lo', 0.8, 0.45));
+  items.push({ svg: fr, d: 2e9 }); // the nose is the nearest thing to the camera: drawn last
+  const zg = h => Y.ground + h; let rr = ''; const yT = Y.yF + 4782;
   for (const sd of [1, -1]) { const xo = Y.xc + sd * (Y.hw - 50), xi = Y.xc + sd * (Y.hw - 420); rr += K.line([[xo, yT, zg(800)], [xi, yT, zg(805)], [xi, yT, zg(950)], [xo, yT - 20, zg(955)], [xo, yT, zg(800)]], ST('lo', 1.2, 0.7)); }
   put(rr, [Y.xc, yT, 300]);
   // wheels: axles across the car, spokes on the outer face of the near ones
@@ -429,11 +451,11 @@ function camryA(th, o) {
   put(shaft(560, -290), [100, Y.fy, Y.wz]); put(shaft(790, 1050), [920, Y.fy, Y.wz]);
   // radiator and fan in the nose, hoses to the engine
   // radiator drawn open (frame and fins) so the engine behind it stays readable
-  let rad = K.line([[-250, -570, -330], [1000, -570, -330], [1000, -570, 220], [-250, -570, 220], [-250, -570, -330]], ST(L('radiator'), 1.6));
-  for (let k = 1; k < 24; k++) { const xx = -250 + 1250 * k / 24; rad += K.line([[xx, -570, -320], [xx, -570, 210]], ST(L('radiator'), 0.7, 0.35)); }
-  rad += K.line(circ(0, 0, 200, 40).map(([u, v]) => [375 + u, -550, -55 + v]), ST(L('radiator'), 1.2, 0.6));
+  let rad = K.line([[-200, -540, -190], [950, -540, -190], [950, -540, 180], [-200, -540, 180], [-200, -540, -190]], ST(L('radiator'), 1.6));
+  for (let k = 1; k < 24; k++) { const xx = -200 + 1150 * k / 24; rad += K.line([[xx, -540, -182], [xx, -540, 172]], ST(L('radiator'), 0.7, 0.35)); }
+  rad += K.line(circ(0, 0, 160, 40).map(([u, v]) => [375 + u, -520, -5 + v]), ST(L('radiator'), 1.2, 0.6));
   put(rad, [375, -570, -50]);
-  put(tube(K, [[60, -555, 190], [40, -300, 200], [30, -30, 190]], 18, L('radiator')) + tube(K, [[700, -555, -250], [500, -300, -200], [380, -40, -110]], 18, L('radiator')), [200, -300, 100]);
+  put(tube(K, [[60, -525, 160], [40, -300, 190], [30, -30, 190]], 18, L('radiator')) + tube(K, [[700, -525, -170], [500, -300, -170], [380, -40, -110]], 18, L('radiator')), [200, -300, 100]);
   // battery and air box, front left; intake duct to the throttle
   put(boxA(K, 850, 1100, -460, -260, -60, 140, L('battery')) + K.cyl([900, -420, 140], [900, -420, 160], 12, L('battery'), { n: 12 }) + K.cyl([1050, -420, 140], [1050, -420, 160], 12, L('battery'), { n: 12 }), [975, -360, 40]);
   put(K.line([[900, -420, 160], [700, -100, 120], [560, 180, -40]], ST(L('battery'), 2)), [700, 0, 100]);
