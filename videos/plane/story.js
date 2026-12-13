@@ -27,6 +27,16 @@
   const FUELD = { p: [17000, -7600], w: 34000 }, FUELC = { p: [15500, -5000], w: 18000 }, NOSE = { p: [4000, -3030], w: 6000 };
   const HFULL = { p: [-250, -1200], w: 4600 }, HPANEL = { p: [-300, -1380], w: 2700 }, HPED = { p: [-230, -1150], w: 1700 }, HMCP = { p: [-300, -1500], w: 2200 }, HTILL = { p: [-850, -1000], w: 1900 };
   const GALL = { p: [-300, 650], w: 6000 }, GUP = { p: [-650, -20], w: 6300 }, GSTRUT = { p: [0, 560], w: 2700 }, GLINKS = { p: [0, 800], w: 3200 };
+  // close-up cutaways (parts.js): K fuselage barrel, L tail cone, M hydraulic actuator. Projected centres.
+  const KFULL = { p: [746, -191], w: 10000 }, KCAB = { p: [900, -500], w: 9000 }, KLOW = { p: [900, 500], w: 8600 };
+  const LFULL = { p: [-3200, -2200], w: 19000 }, LAPU = { p: [-3150, 780], w: 3600 }, LJACK = { p: [-1900, 880], w: 3700 }, LFIN = { p: [-2800, -880], w: 2700 };
+  const LELEV = { p: [-600, 700], w: 9000 }, LPCU = { p: [-2700, -250], w: 4600 }, LOFV = { p: [1650, 1050], w: 2600 }, LRUD = { p: [-2600, -2900], w: 15500 };
+  const MFULL = { p: [376, -238], w: 2300 }, MVAL = { p: [430, -330], w: 1500 };
+  const KP = { frame: [1016, 1628, 940], skin: [2540, 1440, -1208], floor: [1800, -700, -450], beam: [762, -900, -640], seat: [1200, -975, 150], cargo: [900, -200, -1150], bins: [1500, 1200, 1200], ring: [0, -1650, 900] };
+  const LP = { fin: [5300, 0, 5200], stab: [4600, 3500, 1100], elev: [6200, 4200, 1300], rudder: [6000, 0, 4300], apu: [5500, 0, 560], gen: [4870, -200, 560], inlet: [5060, 950, 1150],
+    bleed: [3000, 640, 1050], ofv: [-950, 1430, -1100], jack: [2740, 0, 300], motors: [2740, 560, -770], pcuR: [4300, 0, 1932], pcuS: [4450, 0, 2573], pcuE: [4100, 520, 760], cables: [900, 200, -1300] };
+  const MP = { valve: [350, 0, 160], piston: [175, 0, 40], sysA: [210, 30, 470], sysB: [350, 30, 470], input: [600, 0, 520], rod: [900, 0, 0], chamA: [80, 0, -40], chamB: [600, 0, -40] };
+  const hideL = (...k) => Object.fromEntries(k.map(x => [x, 1]));
   const fuelO = (x = {}) => Object.assign({ fuelSys: 1, fanSpin: 1 }, x), PFDH = [-830, 1328, 920];
   const BEATS = [
     // CH0 intro
@@ -38,24 +48,25 @@
     // CH1 the plane
     { line: 4, ch: 1, view: 'A', cam: FIT, o: ground, stamp: '39.5 M LONG',
       labels: [{ at: P.tipNear, text: 'WINGSPAN', sub: 'ABOUT 36 METERS, TIP TO TIP', dx: -150, dy: 230 }] },
-    { line: 5, view: 'A', cam: CABIN, o: ground,
-      labels: [{ at: P.frame, text: 'FRAMES', sub: 'RINGS, WITH THIN ALUMINUM SKIN OVER THEM', dx: -200, dy: -330 }] },
-    { line: 6, view: 'A', cam: CABIN, o: ground,
-      labels: [{ at: P.floor, text: 'FLOOR', sub: 'SPLITS THE TUBE IN TWO', dx: -360, dy: -300 }] },
-    { line: 7, view: 'A', cam: CABIN, o: ground, stamp: 'UP TO 189 SEATS',
-      labels: [{ at: P.cabin, text: 'CABIN', sub: 'PASSENGERS ON TOP', dx: -420, dy: -260 }, { at: P.cargo, text: 'CARGO HOLD', sub: 'BAGS UNDERNEATH', dx: 120, dy: 260 }] },
+    { line: 5, view: 'K', cam: KFULL, kpr: 0, kair: 0, o: { lit: { frames: 1 } },
+      labels: [{ at: KP.frame, text: 'FRAMES', sub: 'RINGS EVERY 25 CM', dx: 60, dy: -300 }, { at: KP.skin, text: 'SKIN', sub: 'THIN ALUMINUM, RIVETED ON', dx: 80, dy: 160 }] },
+    { line: 6, view: 'K', cam: KFULL, o: { lit: { floor: 1, beams: 1 } },
+      labels: [{ at: KP.floor, text: 'FLOOR', sub: 'ON BEAMS ACROSS THE FRAMES', dx: -520, dy: -330 }] },
+    { line: 7, view: 'K', cam: KFULL, o: { lit: { seats: 1, cargo: 1 } }, stamp: 'UP TO 189 SEATS',
+      labels: [{ at: KP.seat, text: 'CABIN', sub: 'PASSENGERS ON TOP', dx: -480, dy: -300 }, { at: KP.cargo, text: 'CARGO HOLD', sub: 'BAGS UNDERNEATH', dx: -560, dy: 200 }] },
     { line: 8, view: 'D', cam: HIGH, o: { fanSpin: 1, lit: { wing: 1 } }, stamp: '26,000 LITERS',
       labels: [{ at: P.wingFuel, text: 'FUEL', sub: 'IN THE WINGS AND A CENTER TANK', dx: 60, dy: 230 }] },
     { line: 9, view: 'A', cam: SIDE, o: ground,
       labels: [{ at: P.engNear, text: 'ENGINES', sub: 'ONE UNDER EACH WING', dx: -200, dy: 230 }, { at: P.fin, text: 'TAIL', dx: -330, dy: -120 }] },
-    { line: 10, view: 'A', cam: TAIL, wig: { rud: [12, 1.4], elev: [10, 1.1] }, o: { fanSpin: 1, lit: { rudder: 1, trim: 1 } },
-      labels: [{ at: P.fin, text: 'FIN', sub: 'KEEPS THE NOSE STRAIGHT', dx: -520, dy: -200 }, { at: P.stab, text: 'HORIZONTAL TAIL', sub: 'STOPS IT BOBBING UP AND DOWN', dx: -560, dy: 200 }] },
-    { line: 11, view: 'A', cam: APU, o: ground,
-      labels: [{ at: P.apu, text: 'A THIRD ENGINE', sub: 'IN THE TIP OF THE TAIL', dx: -560, dy: 160 }] },
+    { line: 10, view: 'L', cam: LFULL, wig: { rud: [12, 1.4], elev: [10, 1.1] }, apu: 0, bleed: 0, gen: 0, ofv: 0.15, cab: 0, xray: 0, trim: 0, o: { lit: { fin: 1, stab: 1 } },
+      labels: [{ at: LP.fin, text: 'FIN', sub: 'KEEPS THE NOSE STRAIGHT', dx: -560, dy: -120 }, { at: LP.stab, text: 'HORIZONTAL TAIL', sub: 'STOPS IT BOBBING UP AND DOWN', dx: 60, dy: 160 }] },
+    { line: 11, view: 'L', cam: LAPU, xray: 1, o: { lit: { apu: 1 }, hide: hideL('fin', 'stab', 'jack', 'cables', 'ofv') },
+      labels: [{ at: LP.apu, text: 'A THIRD ENGINE', sub: 'IN THE TIP OF THE TAIL', dx: -40, dy: 220 }] },
     // CH2 at the gate
-    { line: 12, ch: 2, view: 'A', cam: APU, o: ground, stamp: 'APU',
-      labels: [{ at: P.apu, text: 'AUXILIARY POWER UNIT', sub: 'RUNS WHILE THE MAIN ENGINES ARE OFF', dx: -680, dy: 160 }] },
-    { line: 13, view: 'A', cam: CABIN, o: ground, readout: 'APU: ELECTRICITY FOR THE CABIN  /  COMPRESSED AIR FOR THE PLANE' },
+    { line: 12, ch: 2, view: 'L', cam: LAPU, apu: [0, 1], o: { lit: { apu: 1, inlet: 1 }, hide: hideL('fin', 'stab', 'jack', 'cables', 'ofv') }, stamp: 'APU',
+      labels: [{ at: LP.inlet, text: 'INLET DOOR', sub: 'OPENS WHEN THE APU STARTS', dx: -620, dy: -220 }, { at: LP.apu, text: 'AUXILIARY POWER UNIT', sub: 'RUNS WHILE THE MAIN ENGINES ARE OFF', dx: -40, dy: 220 }] },
+    { line: 13, view: 'L', cam: { p: [-2400, 700], w: 5200 }, apu: 1, gen: [0, 1], bleed: [0, 1], o: { lit: { gen: 1, bleed: 1 }, hide: hideL('fin', 'stab', 'jack', 'cables', 'ofv') },
+      labels: [{ at: LP.gen, text: 'GENERATOR', sub: 'ELECTRICITY FOR THE CABIN', dx: -560, dy: 180 }, { at: LP.bleed, text: 'BLEED AIR DUCT', sub: 'COMPRESSED AIR FOR THE PLANE', dx: 60, dy: -260 }] },
     // CH3 the fuel
     { line: 14, ch: 3, view: 'D', cam: FUELD, fuelLevel: [0, 1], o: fuelO({ fuelFlow: 'refuel', lit: { refuel: 1 } }),
       labels: [{ at: [17100, 8293, 2623], text: 'REFUEL POINT', sub: 'ONE HOSE, UNDER THE RIGHT WING', dx: -560, dy: -120 }] },
@@ -131,17 +142,21 @@
       labels: [{ at: P.ail, text: 'AILERONS', sub: 'ONE UP, ONE DOWN: ROLL', dx: -300, dy: 230 }] },
     { line: 51, view: 'D', cam: WINGD, rock: 1, o: Object.assign({ lit: { spoiler: 1 } }, air),
       labels: [{ at: P.spoiler, text: 'SPOILERS', sub: 'RISE ON THE LOWER WING TO HELP', dx: -330, dy: -260 }] },
-    { line: 52, view: 'A', cam: TAIL, wig: { elev: [18, 1.3] }, pitch: 0, alt: 0, o: { air: 1, gearUp: 1, fanSpin: 1, lit: { elevator: 1 } },
-      labels: [{ at: P.elev, text: 'ELEVATORS', sub: 'NOSE UP OR DOWN', dx: -560, dy: 200 }] },
-    { line: 53, view: 'A', cam: TAIL, wig: { rud: [22, 1.2] }, o: { air: 1, gearUp: 1, fanSpin: 1, lit: { rudder: 1 } },
-      labels: [{ at: P.rudder, text: 'RUDDER', sub: 'NOSE LEFT OR RIGHT', dx: -560, dy: -150 }] },
-    { line: 54, view: 'A', cam: TAIL, wig: { rud: [10, 0.8], elev: [8, 0.7] }, o: air, stamp: 'HYDRAULICS' },
-    { line: 55, view: 'A', cam: TAIL, wig: { rud: [10, 0.8], elev: [8, 0.7] }, o: { air: 1, gearUp: 1, fanSpin: 1, lit: { rudder: 1, elevator: 1 } }, readout: 'CONTROLS  →  CABLES  →  HYDRAULIC ACTUATORS  →  SURFACES' },
-    { line: 56, view: 'A', cam: SIDE, o: air, stamp: 'SYSTEMS A + B', readout: 'EITHER HYDRAULIC SYSTEM CAN FLY THE PLANE ALONE' },
-    { line: 57, view: 'A', cam: TAIL, wig: { rud: [10, 0.8] }, o: { air: 1, gearUp: 1, fanSpin: 1, lit: { rudder: 1 } }, readout: 'BOTH FAIL: STANDBY POWERS THE RUDDER  /  AILERONS AND ELEVATORS BY CABLE' },
-    { line: 58, view: 'A', cam: TAIL, trim: [0, 4], o: { air: 1, gearUp: 1, fanSpin: 1, lit: { trim: 1 } },
-      labels: [{ at: P.stab, text: 'STABILIZER', sub: 'THE WHOLE TAIL TILTS', dx: -560, dy: 200 }] },
-    { line: 59, view: 'A', cam: TAIL, trim: [4, 1], o: { air: 1, gearUp: 1, fanSpin: 1, lit: { trim: 1 } }, stamp: 'TRIM', readout: 'TRIM WHEELS IN THE COCKPIT SPIN AS IT MOVES' },
+    { line: 52, view: 'L', cam: LELEV, wig: { elev: [18, 1.3] }, rud: 0, trim: 0, apu: 0, bleed: 0, gen: 0, ofv: 0.15, cab: 0, xray: 1, o: { lit: { elev: 1 }, hide: hideL('apu', 'bleed', 'gen', 'ofv', 'bulk') },
+      labels: [{ at: LP.elev, text: 'ELEVATORS', sub: 'NOSE UP OR DOWN', dx: -300, dy: 180 }] },
+    { line: 53, view: 'L', cam: LRUD, wig: { rud: [22, 1.2] }, elev: 0, o: { lit: { rudder: 1 }, hide: hideL('apu', 'bleed', 'gen', 'ofv', 'bulk', 'jack') },
+      labels: [{ at: LP.rudder, text: 'RUDDER', sub: 'NOSE LEFT OR RIGHT', dx: 80, dy: -140 }] },
+    { line: 54, view: 'L', cam: LPCU, wig: { rud: [10, 0.8], elev: [8, 0.7] }, o: { lit: { pcuR: 1, pcuS: 1, pcuE: 1 }, hide: hideL('apu', 'bleed', 'gen', 'ofv', 'bulk', 'jack') }, stamp: 'HYDRAULICS',
+      labels: [{ at: LP.pcuR, text: 'ACTUATORS', sub: 'HYDRAULIC PISTONS, ONE PER SURFACE', dx: 120, dy: -200 }] },
+    { line: 55, view: 'M', cam: MFULL, wig: { cmd: [0.8, 0.45] }, o: { lit: { input: 1, spool: 1, piston: 1 } }, readout: 'CONTROLS  →  CABLES  →  HYDRAULIC ACTUATORS  →  SURFACES',
+      labels: [{ at: MP.input, text: 'CABLE INPUT', sub: 'FROM THE PILOT', dx: 120, dy: -120 }, { at: MP.valve, text: 'VALVE', sub: 'SENDS THE FLUID', dx: -620, dy: -200 }, { at: MP.rod, text: 'PISTON ROD', sub: 'PUSHES THE SURFACE', dx: 60, dy: 150 }] },
+    { line: 56, view: 'M', cam: MFULL, wig: { cmd: [0.6, 0.35] }, o: { lit: { sysA: 1, sysB: 1 } }, stamp: 'SYSTEMS A + B', readout: 'EITHER HYDRAULIC SYSTEM CAN FLY THE PLANE ALONE',
+      labels: [{ at: MP.chamA, text: 'SYSTEM A', sub: 'ONE PISTON', dx: -440, dy: 200 }, { at: MP.chamB, text: 'SYSTEM B', sub: 'THE OTHER', dx: 40, dy: 200 }] },
+    { line: 57, view: 'L', cam: LFIN, wig: { rud: [10, 0.8] }, elev: 0, cab: 1, xray: 1, o: { lit: { pcuS: 1, cables: 1 }, hide: hideL('apu', 'bleed', 'gen', 'ofv', 'bulk', 'jack') }, readout: 'BOTH FAIL: STANDBY POWERS THE RUDDER  /  AILERONS AND ELEVATORS BY CABLE',
+      labels: [{ at: LP.pcuS, text: 'STANDBY ACTUATOR', sub: 'ITS OWN BACKUP PUMP', dx: 80, dy: -160 }] },
+    { line: 58, view: 'L', cam: LJACK, trim: [0, 4], rud: 0, elev: 0, cab: 0, xray: 1, o: { lit: { jack: 1 }, hide: hideL('fin', 'apu', 'bleed', 'gen', 'ofv', 'bulk') },
+      labels: [{ at: LP.jack, text: 'JACKSCREW', sub: 'TILTS THE WHOLE TAIL', dx: 100, dy: -200 }, { at: LP.motors, text: 'TRIM MOTORS', dx: 120, dy: 140 }] },
+    { line: 59, view: 'L', cam: LJACK, trim: [4, 1], o: { lit: { jack: 1 }, hide: hideL('fin', 'apu', 'bleed', 'gen', 'ofv', 'bulk') }, stamp: 'TRIM', readout: 'TRIM WHEELS IN THE COCKPIT SPIN AS IT MOVES' },
     // CH8 the cockpit
     { line: 60, ch: 8, popup: 2, view: 'H', cam: HFULL, thr: 0.5, flapL: 0, sbk: 0, bank: 0, pitch2: 2, o: {} },
     { line: 61, view: 'H', cam: HFULL, wig: { rollIn: [0.8, 0.5], pitchIn: [0.7, 0.35] }, o: { lit: { yokes: 1, pedals: 1 } },
@@ -171,12 +186,12 @@
     { line: 75, view: 'A', cam: CLIMB, o: air, stamp: '≈ 840 KM/H' },
     { line: 76, view: 'D', cam: FUELD, gear: 0, flap: 0, slat: 0, alt: 0, pitch: 0, fuelLevel: [0.85, 0.7], o: fuelO({ air: 1, gearUp: 1, fuelFlow: 'center', lit: { tankC: 1 } }), stamp: '≈ 2.5 TONNES / HOUR' },
     { line: 77, view: 'A', cam: CLIMB, o: air, stamp: '≈ −50°C OUTSIDE' },
-    { line: 78, view: 'A', cam: CABIN, o: air, stamp: 'PRESSURIZED' },
-    { line: 79, view: 'A', cam: SIDE, o: air,
-      labels: [{ at: P.engNear, text: 'AIR IN', sub: 'SQUEEZED BY THE ENGINES, COOLED', dx: -200, dy: 200 }, { at: P.outflow, text: 'OUTFLOW VALVE', sub: 'LETS JUST ENOUGH OUT', dx: -60, dy: -200 }] },
-    { line: 80, view: 'A', cam: CABIN, o: air, stamp: '≈ 2,400 M INSIDE', readout: 'CABIN ALTITUDE KEPT AT OR BELOW 8,000 FT' },
-    { line: 81, view: 'A', cam: CABIN, o: air,
-      labels: [{ at: P.frame, text: 'ROUND TUBE', sub: 'PRESSURE PUSHES OUT EVENLY', dx: -200, dy: -330 }] },
+    { line: 78, view: 'K', cam: KFULL, kpr: [0, 1], kair: 0, o: {}, stamp: 'PRESSURIZED' },
+    { line: 79, view: 'L', cam: LOFV, apu: 0, bleed: 0, gen: 0, ofv: [0.15, 0.7], xray: 0, o: { lit: { ofv: 1 }, hide: hideL('apu', 'bleed', 'gen') },
+      labels: [{ at: LP.ofv, text: 'OUTFLOW VALVE', sub: 'LETS JUST ENOUGH AIR OUT', dx: -620, dy: -260 }] },
+    { line: 80, view: 'K', cam: KFULL, kpr: 1, kair: [0, 1], o: { lit: { riser: 1 } }, stamp: '≈ 2,400 M INSIDE', readout: 'CABIN ALTITUDE KEPT AT OR BELOW 8,000 FT' },
+    { line: 81, view: 'K', cam: KFULL, kpr: 1, o: { lit: { frames: 1, skin: 1 } },
+      labels: [{ at: KP.ring, text: 'ROUND TUBE', sub: 'PRESSURE PUSHES OUT EVENLY', dx: -560, dy: -120 }] },
     // CH8 landing
     { line: 82, ch: 11, view: 'D', cam: WINGD, slat: [0, 0.4], flap: [0, 0.3], o: Object.assign({ lit: { slat: 1, flap: 1 } }, air) },
     { line: 83, view: 'D', cam: WINGD, slat: [0.4, 1], flap: [0.3, 1], o: Object.assign({ lit: { slat: 1, flap: 1 } }, air),

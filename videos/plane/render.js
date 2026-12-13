@@ -8,7 +8,8 @@ const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); retu
 const FPS = 30, TAIL = 4, DUR = timing[timing.length - 1].end + TAIL;
 const W = 1920, H = 1080, FX = 40, FY = 128, FW = 1840, FH = 808;
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
-const VIEWS = ['A', 'B', 'C', 'D', 'E', 'G', 'H', 'J'];
+const VIEWS = ['A', 'B', 'C', 'D', 'E', 'G', 'H', 'J', 'K', 'L', 'M'];
+const PARTS_JS = path.join(here, 'parts.js');  // close-up cutaways: fuselage barrel (K), tail cone (L), hydraulic actuator (M)
 const ENGINE_JS = path.join(here, '..', 'jet-engine', 'engine.js');  // the detailed turbofan from the jet engine Short (view J)
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=block" rel="stylesheet">
@@ -47,7 +48,9 @@ const client = () => {
       fv = lerp(fv, tgt('fan', t, k, 9), 1 - Math.exp(-1.5 / FPS)); fa += fv / FPS; FAN[n] = fa;
       ev = lerp(ev, tgt('espd', t, k, 1), 1 - Math.exp(-3 / FPS)); ea += ev / FPS; ENG[n] = ea; } }
   const at = (arr, t) => arr[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
-  const JE = window.Engine, K = { A: E.KA, B: E.KB, C: E.KC, D: E.KD, E: E.KE, G: E.KG, H: E.KH, J: { P: q => JE.P(...q) } };
+  const JE = window.Engine, K = { A: E.KA, B: E.KB, C: E.KC, D: E.KD, E: E.KE, G: E.KG, H: E.KH, J: { P: q => JE.P(...q) }, K: window.Parts.KK, L: window.Parts.KL, M: window.Parts.KM };
+  E.viewK = (t, o) => window.Parts.viewK(t, Object.assign({}, o, { pressure: o.kpr || 0, air: o.kair || 0 }));
+  E.viewL = window.Parts.viewL; E.viewM = window.Parts.viewM;
   // view J: the jet engine Short's turbofan. o.et is engine time (spools and air), o.lit uses the plane's keys
   E.viewJ = (t, o) => { const l = o.lit || {}, lit = {};
     for (const key of ['fan', 'comp', 'comb', 'hpt', 'lpt', 'shaft', 'nozzle']) if (l[key]) lit[key] = 1;
@@ -63,7 +66,7 @@ const client = () => {
   const chunks = []; let cur = [];
   Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === 6 || end) { chunks.push(cur); cur = []; } });
   // the state of one beat at time t
-  const CARRY = ['slat', 'flap', 'spoiler', 'rev', 'blast', 'flow', 'alpha', 'fuel', 'pressure', 'lift', 'gear', 'pitch', 'alt', 'trim', 'elev', 'rud', 'squeeze', 'wear', 'vortex', 'fuelLevel', 'comp', 'retract', 'knee', 'jet', 'thr', 'flapL', 'sbk', 'bank', 'pitch2', 'aoa', 'hdg', 'alt2', 'spd', 'jby', 'jco', 'jfl', 'jcool'];
+  const CARRY = ['slat', 'flap', 'spoiler', 'rev', 'blast', 'flow', 'alpha', 'fuel', 'pressure', 'lift', 'gear', 'pitch', 'alt', 'trim', 'elev', 'rud', 'squeeze', 'wear', 'vortex', 'fuelLevel', 'comp', 'retract', 'knee', 'jet', 'thr', 'flapL', 'sbk', 'bank', 'pitch2', 'aoa', 'hdg', 'alt2', 'spd', 'jby', 'jco', 'jfl', 'jcool', 'kpr', 'kair', 'apu', 'bleed', 'gen', 'ofv', 'cab', 'xray'];
   const optsOf = (k, t) => {
     const b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b), o = Object.assign({}, b.o || {}); o.lit = Object.assign({}, (b.o || {}).lit || {});
     o.t = t; o.roll = at(ROLL, t); o.spin = at(SPIN, t); if (o.fanSpin) o.fanSpin = at(FAN, t);
@@ -72,9 +75,10 @@ const client = () => {
     // the gear only exists on the ground or below a beat that lowers it; o.air drops the runway, so keep gear 0 there unless set
     if (o.gear !== undefined) delete o.gearUp;
     // surfaces that wiggle: {key: [amplitude degrees, cycles per second]}
-    if (b.wig) for (const [key, [amp, hz]] of Object.entries(b.wig)) o[key] = amp * Math.sin(since * hz * 2 * Math.PI) * sm(since / 0.6);
+    if (b.wig) for (const [key, [amp, hz]] of Object.entries(b.wig)) { o[key] = amp * Math.sin(since * hz * 2 * Math.PI) * sm(since / 0.6); o[key + 'V'] = amp * hz * 2 * Math.PI * Math.cos(since * hz * 2 * Math.PI) * sm(since / 0.6); }
     if (b.rock) o.ail = Math.sin(since * 2.4) * sm(since / 0.6) * (b.rockFade ? 1 - sm((since - b.rockFade[0]) / b.rockFade[1]) : 1);
     if (b.view === 'H' && b.o && b.o.lit && b.o.lit.trim) o.trimSpin = since * 3;
+    if (b.view === 'L' && b.o && b.o.lit && b.o.lit.jack) o.trimSpin = since * 3;
     if (b.spoilAt !== undefined) o.spoiler = sm((since - b.spoilAt) / 0.5);
     // fuse plugs (view B): melt ramps over the line; the tyre warms with it
     if (b.melt !== undefined) o.melt = ramp(b.melt, b, since);
@@ -187,7 +191,7 @@ const client = () => {
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
-  await pg.addScriptTag({ path: PLANE_JS }); await pg.addScriptTag({ path: ENGINE_JS }); await pg.addScriptTag({ path: path.join(here, 'story.js') });
+  await pg.addScriptTag({ path: PLANE_JS }); await pg.addScriptTag({ path: ENGINE_JS }); await pg.addScriptTag({ path: PARTS_JS }); await pg.addScriptTag({ path: path.join(here, 'story.js') });
   await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, VIEWS }]);
   await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(() => document.fonts.ready);
   const stills = arg('--stills');
