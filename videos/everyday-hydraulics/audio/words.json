@@ -1,0 +1,5054 @@
+[
+{
+"w": "You",
+"line": 0,
+"start": 0.0,
+"end": 0.72
+},
+{
+"w": "use",
+"line": 0,
+"start": 0.72,
+"end": 0.98
+},
+{
+"w": "hydraulics",
+"line": 0,
+"start": 0.98,
+"end": 1.62
+},
+{
+"w": "every",
+"line": 0,
+"start": 1.62,
+"end": 1.96
+},
+{
+"w": "single",
+"line": 0,
+"start": 1.96,
+"end": 2.28
+},
+{
+"w": "day,",
+"line": 0,
+"start": 2.28,
+"end": 2.62
+},
+{
+"w": "mostly",
+"line": 0,
+"start": 2.84,
+"end": 3.04
+},
+{
+"w": "without",
+"line": 0,
+"start": 3.04,
+"end": 3.42
+},
+{
+"w": "noticing.",
+"line": 0,
+"start": 3.42,
+"end": 3.86
+},
+{
+"w": "Not",
+"line": 1,
+"start": 4.64,
+"end": 4.78
+},
+{
+"w": "just",
+"line": 1,
+"start": 4.78,
+"end": 5.0
+},
+{
+"w": "in",
+"line": 1,
+"start": 5.0,
+"end": 5.18
+},
+{
+"w": "big",
+"line": 1,
+"start": 5.18,
+"end": 5.34
+},
+{
+"w": "machines,",
+"line": 1,
+"start": 5.34,
+"end": 5.76
+},
+{
+"w": "but",
+"line": 1,
+"start": 5.98,
+"end": 6.08
+},
+{
+"w": "in",
+"line": 1,
+"start": 6.08,
+"end": 6.18
+},
+{
+"w": "the",
+"line": 1,
+"start": 6.18,
+"end": 6.28
+},
+{
+"w": "bathroom,",
+"line": 1,
+"start": 6.28,
+"end": 6.68
+},
+{
+"w": "at",
+"line": 1,
+"start": 7.06,
+"end": 7.24
+},
+{
+"w": "your",
+"line": 1,
+"start": 7.24,
+"end": 7.4
+},
+{
+"w": "desk,",
+"line": 1,
+"start": 7.4,
+"end": 7.74
+},
+{
+"w": "on",
+"line": 1,
+"start": 8.06,
+"end": 8.2
+},
+{
+"w": "the",
+"line": 1,
+"start": 8.2,
+"end": 8.32
+},
+{
+"w": "street,",
+"line": 1,
+"start": 8.32,
+"end": 8.64
+},
+{
+"w": "and",
+"line": 1,
+"start": 9.08,
+"end": 9.4
+},
+{
+"w": "in",
+"line": 1,
+"start": 9.4,
+"end": 9.56
+},
+{
+"w": "the",
+"line": 1,
+"start": 9.56,
+"end": 9.66
+},
+{
+"w": "lift",
+"line": 1,
+"start": 9.66,
+"end": 9.86
+},
+{
+"w": "home.",
+"line": 1,
+"start": 9.86,
+"end": 10.22
+},
+{
+"w": "Today",
+"line": 2,
+"start": 11.2,
+"end": 11.44
+},
+{
+"w": "we",
+"line": 2,
+"start": 11.44,
+"end": 11.66
+},
+{
+"w": "follow",
+"line": 2,
+"start": 11.66,
+"end": 11.98
+},
+{
+"w": "one",
+"line": 2,
+"start": 11.98,
+"end": 12.38
+},
+{
+"w": "ordinary",
+"line": 2,
+"start": 12.38,
+"end": 12.96
+},
+{
+"w": "day",
+"line": 2,
+"start": 12.96,
+"end": 13.42
+},
+{
+"w": "and",
+"line": 2,
+"start": 13.42,
+"end": 13.86
+},
+{
+"w": "cut",
+"line": 2,
+"start": 13.86,
+"end": 14.12
+},
+{
+"w": "open",
+"line": 2,
+"start": 14.12,
+"end": 14.48
+},
+{
+"w": "every",
+"line": 2,
+"start": 14.48,
+"end": 15.04
+},
+{
+"w": "oil-filled",
+"line": 2,
+"start": 15.04,
+"end": 15.72
+},
+{
+"w": "machine",
+"line": 2,
+"start": 15.72,
+"end": 16.2
+},
+{
+"w": "we",
+"line": 2,
+"start": 16.2,
+"end": 16.46
+},
+{
+"w": "meet.",
+"line": 2,
+"start": 16.46,
+"end": 16.74
+},
+{
+"w": "First,",
+"line": 3,
+"start": 17.84,
+"end": 18.06
+},
+{
+"w": "the",
+"line": 3,
+"start": 18.46,
+"end": 18.56
+},
+{
+"w": "trick",
+"line": 3,
+"start": 18.56,
+"end": 18.74
+},
+{
+"w": "they",
+"line": 3,
+"start": 18.74,
+"end": 18.94
+},
+{
+"w": "all",
+"line": 3,
+"start": 18.94,
+"end": 19.14
+},
+{
+"w": "share.",
+"line": 3,
+"start": 19.14,
+"end": 19.48
+},
+{
+"w": "Oil",
+"line": 4,
+"start": 20.4,
+"end": 20.5
+},
+{
+"w": "barely",
+"line": 4,
+"start": 20.5,
+"end": 21.06
+},
+{
+"w": "squeezes,",
+"line": 4,
+"start": 21.06,
+"end": 21.72
+},
+{
+"w": "so",
+"line": 4,
+"start": 22.04,
+"end": 22.26
+},
+{
+"w": "if",
+"line": 4,
+"start": 22.26,
+"end": 22.38
+},
+{
+"w": "you",
+"line": 4,
+"start": 22.38,
+"end": 22.52
+},
+{
+"w": "push",
+"line": 4,
+"start": 22.52,
+"end": 22.7
+},
+{
+"w": "on",
+"line": 4,
+"start": 22.7,
+"end": 22.92
+},
+{
+"w": "it",
+"line": 4,
+"start": 22.92,
+"end": 23.04
+},
+{
+"w": "in",
+"line": 4,
+"start": 23.04,
+"end": 23.16
+},
+{
+"w": "one",
+"line": 4,
+"start": 23.16,
+"end": 23.36
+},
+{
+"w": "place,",
+"line": 4,
+"start": 23.36,
+"end": 23.74
+},
+{
+"w": "that",
+"line": 4,
+"start": 23.98,
+"end": 24.18
+},
+{
+"w": "pressure",
+"line": 4,
+"start": 24.18,
+"end": 24.56
+},
+{
+"w": "turns",
+"line": 4,
+"start": 24.56,
+"end": 24.96
+},
+{
+"w": "up",
+"line": 4,
+"start": 24.96,
+"end": 25.3
+},
+{
+"w": "everywhere",
+"line": 4,
+"start": 25.3,
+"end": 25.82
+},
+{
+"w": "inside.",
+"line": 4,
+"start": 25.82,
+"end": 26.54
+},
+{
+"w": "Push",
+"line": 5,
+"start": 26.54,
+"end": 27.38
+},
+{
+"w": "a",
+"line": 5,
+"start": 27.38,
+"end": 27.66
+},
+{
+"w": "thin",
+"line": 5,
+"start": 27.66,
+"end": 27.9
+},
+{
+"w": "piston,",
+"line": 5,
+"start": 27.9,
+"end": 28.3
+},
+{
+"w": "and",
+"line": 5,
+"start": 28.66,
+"end": 28.72
+},
+{
+"w": "a",
+"line": 5,
+"start": 28.72,
+"end": 28.86
+},
+{
+"w": "fat",
+"line": 5,
+"start": 28.86,
+"end": 29.1
+},
+{
+"w": "piston",
+"line": 5,
+"start": 29.1,
+"end": 29.48
+},
+{
+"w": "pushes",
+"line": 5,
+"start": 29.48,
+"end": 29.8
+},
+{
+"w": "back",
+"line": 5,
+"start": 29.8,
+"end": 30.06
+},
+{
+"w": "harder,",
+"line": 5,
+"start": 30.06,
+"end": 30.46
+},
+{
+"w": "by",
+"line": 5,
+"start": 30.76,
+"end": 31.0
+},
+{
+"w": "exactly",
+"line": 5,
+"start": 31.0,
+"end": 31.36
+},
+{
+"w": "as",
+"line": 5,
+"start": 31.36,
+"end": 31.68
+},
+{
+"w": "much",
+"line": 5,
+"start": 31.68,
+"end": 31.86
+},
+{
+"w": "as",
+"line": 5,
+"start": 31.86,
+"end": 32.04
+},
+{
+"w": "it's",
+"line": 5,
+"start": 32.04,
+"end": 32.22
+},
+{
+"w": "bigger.",
+"line": 5,
+"start": 32.22,
+"end": 32.46
+},
+{
+"w": "And",
+"line": 6,
+"start": 33.04,
+"end": 33.16
+},
+{
+"w": "if",
+"line": 6,
+"start": 33.16,
+"end": 33.28
+},
+{
+"w": "you",
+"line": 6,
+"start": 33.28,
+"end": 33.48
+},
+{
+"w": "squeeze",
+"line": 6,
+"start": 33.48,
+"end": 33.74
+},
+{
+"w": "oil",
+"line": 6,
+"start": 33.74,
+"end": 34.1
+},
+{
+"w": "through",
+"line": 6,
+"start": 34.1,
+"end": 34.34
+},
+{
+"w": "a",
+"line": 6,
+"start": 34.34,
+"end": 34.5
+},
+{
+"w": "tiny",
+"line": 6,
+"start": 34.5,
+"end": 34.74
+},
+{
+"w": "hole",
+"line": 6,
+"start": 34.74,
+"end": 35.02
+},
+{
+"w": "instead,",
+"line": 6,
+"start": 35.02,
+"end": 35.42
+},
+{
+"w": "it",
+"line": 6,
+"start": 35.72,
+"end": 35.88
+},
+{
+"w": "fights",
+"line": 6,
+"start": 35.88,
+"end": 36.16
+},
+{
+"w": "back,",
+"line": 6,
+"start": 36.16,
+"end": 36.56
+},
+{
+"w": "and",
+"line": 6,
+"start": 36.86,
+"end": 36.98
+},
+{
+"w": "the",
+"line": 6,
+"start": 36.98,
+"end": 37.12
+},
+{
+"w": "faster",
+"line": 6,
+"start": 37.12,
+"end": 37.38
+},
+{
+"w": "you",
+"line": 6,
+"start": 37.38,
+"end": 37.64
+},
+{
+"w": "push,",
+"line": 6,
+"start": 37.64,
+"end": 37.94
+},
+{
+"w": "the",
+"line": 6,
+"start": 38.28,
+"end": 38.38
+},
+{
+"w": "harder",
+"line": 6,
+"start": 38.38,
+"end": 38.62
+},
+{
+"w": "it",
+"line": 6,
+"start": 38.62,
+"end": 38.86
+},
+{
+"w": "fights.",
+"line": 6,
+"start": 38.86,
+"end": 39.14
+},
+{
+"w": "Every",
+"line": 7,
+"start": 40.32,
+"end": 40.62
+},
+{
+"w": "machine",
+"line": 7,
+"start": 40.62,
+"end": 40.94
+},
+{
+"w": "today",
+"line": 7,
+"start": 40.94,
+"end": 41.3
+},
+{
+"w": "uses",
+"line": 7,
+"start": 41.3,
+"end": 41.68
+},
+{
+"w": "one",
+"line": 7,
+"start": 41.68,
+"end": 41.9
+},
+{
+"w": "of",
+"line": 7,
+"start": 41.9,
+"end": 42.06
+},
+{
+"w": "those",
+"line": 7,
+"start": 42.06,
+"end": 42.22
+},
+{
+"w": "two",
+"line": 7,
+"start": 42.22,
+"end": 42.44
+},
+{
+"w": "ideas:",
+"line": 7,
+"start": 42.44,
+"end": 42.98
+},
+{
+"w": "oil",
+"line": 7,
+"start": 43.58,
+"end": 43.74
+},
+{
+"w": "that",
+"line": 7,
+"start": 43.74,
+"end": 43.96
+},
+{
+"w": "multiplies",
+"line": 7,
+"start": 43.96,
+"end": 44.6
+},
+{
+"w": "a",
+"line": 7,
+"start": 44.6,
+"end": 44.76
+},
+{
+"w": "force,",
+"line": 7,
+"start": 44.76,
+"end": 45.02
+},
+{
+"w": "or",
+"line": 7,
+"start": 45.3,
+"end": 45.4
+},
+{
+"w": "oil",
+"line": 7,
+"start": 45.4,
+"end": 45.68
+},
+{
+"w": "that",
+"line": 7,
+"start": 45.68,
+"end": 45.92
+},
+{
+"w": "slows",
+"line": 7,
+"start": 45.92,
+"end": 46.14
+},
+{
+"w": "things",
+"line": 7,
+"start": 46.14,
+"end": 46.46
+},
+{
+"w": "down.",
+"line": 7,
+"start": 46.46,
+"end": 46.84
+},
+{
+"w": "Seven",
+"line": 8,
+"start": 47.82,
+"end": 48.18
+},
+{
+"w": "in",
+"line": 8,
+"start": 48.18,
+"end": 48.3
+},
+{
+"w": "the",
+"line": 8,
+"start": 48.3,
+"end": 48.4
+},
+{
+"w": "morning,",
+"line": 8,
+"start": 48.4,
+"end": 48.6
+},
+{
+"w": "and",
+"line": 8,
+"start": 49.12,
+"end": 49.24
+},
+{
+"w": "the",
+"line": 8,
+"start": 49.24,
+"end": 49.36
+},
+{
+"w": "first",
+"line": 8,
+"start": 49.36,
+"end": 49.58
+},
+{
+"w": "one",
+"line": 8,
+"start": 49.58,
+"end": 49.9
+},
+{
+"w": "is",
+"line": 8,
+"start": 49.9,
+"end": 50.22
+},
+{
+"w": "in",
+"line": 8,
+"start": 50.22,
+"end": 50.34
+},
+{
+"w": "the",
+"line": 8,
+"start": 50.34,
+"end": 50.42
+},
+{
+"w": "bathroom.",
+"line": 8,
+"start": 50.42,
+"end": 50.84
+},
+{
+"w": "Let",
+"line": 9,
+"start": 51.44,
+"end": 51.64
+},
+{
+"w": "go",
+"line": 9,
+"start": 51.64,
+"end": 51.82
+},
+{
+"w": "of",
+"line": 9,
+"start": 51.82,
+"end": 51.98
+},
+{
+"w": "a",
+"line": 9,
+"start": 51.98,
+"end": 52.08
+},
+{
+"w": "soft-close",
+"line": 9,
+"start": 52.08,
+"end": 52.72
+},
+{
+"w": "toilet",
+"line": 9,
+"start": 52.72,
+"end": 53.08
+},
+{
+"w": "seat,",
+"line": 9,
+"start": 53.08,
+"end": 53.42
+},
+{
+"w": "and",
+"line": 9,
+"start": 53.64,
+"end": 53.78
+},
+{
+"w": "it",
+"line": 9,
+"start": 53.78,
+"end": 53.9
+},
+{
+"w": "sinks",
+"line": 9,
+"start": 53.9,
+"end": 54.2
+},
+{
+"w": "shut",
+"line": 9,
+"start": 54.2,
+"end": 54.6
+},
+{
+"w": "instead",
+"line": 9,
+"start": 54.6,
+"end": 54.92
+},
+{
+"w": "of",
+"line": 9,
+"start": 54.92,
+"end": 55.1
+},
+{
+"w": "slamming.",
+"line": 9,
+"start": 55.1,
+"end": 55.4
+},
+{
+"w": "Inside",
+"line": 10,
+"start": 55.94,
+"end": 56.42
+},
+{
+"w": "the",
+"line": 10,
+"start": 56.42,
+"end": 56.74
+},
+{
+"w": "hinge",
+"line": 10,
+"start": 56.74,
+"end": 56.98
+},
+{
+"w": "is",
+"line": 10,
+"start": 56.98,
+"end": 57.16
+},
+{
+"w": "a",
+"line": 10,
+"start": 57.16,
+"end": 57.32
+},
+{
+"w": "sealed",
+"line": 10,
+"start": 57.32,
+"end": 57.58
+},
+{
+"w": "little",
+"line": 10,
+"start": 57.58,
+"end": 57.86
+},
+{
+"w": "drum",
+"line": 10,
+"start": 57.86,
+"end": 58.22
+},
+{
+"w": "full",
+"line": 10,
+"start": 58.22,
+"end": 58.5
+},
+{
+"w": "of",
+"line": 10,
+"start": 58.5,
+"end": 58.68
+},
+{
+"w": "thick",
+"line": 10,
+"start": 58.68,
+"end": 58.92
+},
+{
+"w": "silicone",
+"line": 10,
+"start": 58.92,
+"end": 59.4
+},
+{
+"w": "oil.",
+"line": 10,
+"start": 59.4,
+"end": 59.88
+},
+{
+"w": "As",
+"line": 11,
+"start": 60.7,
+"end": 60.74
+},
+{
+"w": "the",
+"line": 11,
+"start": 60.74,
+"end": 60.94
+},
+{
+"w": "seat",
+"line": 11,
+"start": 60.94,
+"end": 61.14
+},
+{
+"w": "falls,",
+"line": 11,
+"start": 61.14,
+"end": 61.5
+},
+{
+"w": "a",
+"line": 11,
+"start": 61.76,
+"end": 61.78
+},
+{
+"w": "vane",
+"line": 11,
+"start": 61.78,
+"end": 62.02
+},
+{
+"w": "on",
+"line": 11,
+"start": 62.02,
+"end": 62.22
+},
+{
+"w": "the",
+"line": 11,
+"start": 62.22,
+"end": 62.32
+},
+{
+"w": "hinge",
+"line": 11,
+"start": 62.32,
+"end": 62.58
+},
+{
+"w": "shaft",
+"line": 11,
+"start": 62.58,
+"end": 62.9
+},
+{
+"w": "turns",
+"line": 11,
+"start": 62.9,
+"end": 63.38
+},
+{
+"w": "and",
+"line": 11,
+"start": 63.88,
+"end": 63.96
+},
+{
+"w": "has",
+"line": 11,
+"start": 63.96,
+"end": 64.1
+},
+{
+"w": "to",
+"line": 11,
+"start": 64.1,
+"end": 64.3
+},
+{
+"w": "shove",
+"line": 11,
+"start": 64.3,
+"end": 64.56
+},
+{
+"w": "that",
+"line": 11,
+"start": 64.56,
+"end": 64.78
+},
+{
+"w": "oil",
+"line": 11,
+"start": 64.78,
+"end": 65.12
+},
+{
+"w": "through",
+"line": 11,
+"start": 65.12,
+"end": 65.42
+},
+{
+"w": "narrow",
+"line": 11,
+"start": 65.42,
+"end": 65.7
+},
+{
+"w": "gaps",
+"line": 11,
+"start": 65.7,
+"end": 66.16
+},
+{
+"w": "around",
+"line": 11,
+"start": 66.16,
+"end": 66.5
+},
+{
+"w": "it.",
+"line": 11,
+"start": 66.5,
+"end": 66.78
+},
+{
+"w": "The",
+"line": 12,
+"start": 67.26,
+"end": 67.44
+},
+{
+"w": "faster",
+"line": 12,
+"start": 67.44,
+"end": 67.72
+},
+{
+"w": "the",
+"line": 12,
+"start": 67.72,
+"end": 67.94
+},
+{
+"w": "seat",
+"line": 12,
+"start": 67.94,
+"end": 68.14
+},
+{
+"w": "tries",
+"line": 12,
+"start": 68.14,
+"end": 68.38
+},
+{
+"w": "to",
+"line": 12,
+"start": 68.38,
+"end": 68.58
+},
+{
+"w": "fall,",
+"line": 12,
+"start": 68.58,
+"end": 68.9
+},
+{
+"w": "the",
+"line": 12,
+"start": 69.2,
+"end": 69.28
+},
+{
+"w": "harder",
+"line": 12,
+"start": 69.28,
+"end": 69.52
+},
+{
+"w": "the",
+"line": 12,
+"start": 69.52,
+"end": 69.7
+},
+{
+"w": "oil",
+"line": 12,
+"start": 69.7,
+"end": 69.94
+},
+{
+"w": "resists,",
+"line": 12,
+"start": 69.94,
+"end": 70.3
+},
+{
+"w": "so",
+"line": 12,
+"start": 70.78,
+"end": 70.96
+},
+{
+"w": "it",
+"line": 12,
+"start": 70.96,
+"end": 71.06
+},
+{
+"w": "always",
+"line": 12,
+"start": 71.06,
+"end": 71.38
+},
+{
+"w": "lands",
+"line": 12,
+"start": 71.38,
+"end": 71.78
+},
+{
+"w": "gently.",
+"line": 12,
+"start": 71.78,
+"end": 72.26
+},
+{
+"w": "In",
+"line": 13,
+"start": 73.14,
+"end": 73.24
+},
+{
+"w": "a",
+"line": 13,
+"start": 73.24,
+"end": 73.32
+},
+{
+"w": "cold",
+"line": 13,
+"start": 73.32,
+"end": 73.5
+},
+{
+"w": "bathroom",
+"line": 13,
+"start": 73.5,
+"end": 73.94
+},
+{
+"w": "the",
+"line": 13,
+"start": 74.1,
+"end": 74.18
+},
+{
+"w": "oil",
+"line": 13,
+"start": 74.18,
+"end": 74.4
+},
+{
+"w": "gets",
+"line": 13,
+"start": 74.4,
+"end": 74.64
+},
+{
+"w": "thicker,",
+"line": 13,
+"start": 74.64,
+"end": 75.0
+},
+{
+"w": "and",
+"line": 13,
+"start": 75.26,
+"end": 75.38
+},
+{
+"w": "the",
+"line": 13,
+"start": 75.38,
+"end": 75.5
+},
+{
+"w": "seat",
+"line": 13,
+"start": 75.5,
+"end": 75.72
+},
+{
+"w": "closes",
+"line": 13,
+"start": 75.72,
+"end": 76.04
+},
+{
+"w": "even",
+"line": 13,
+"start": 76.04,
+"end": 76.42
+},
+{
+"w": "slower.",
+"line": 13,
+"start": 76.42,
+"end": 76.84
+},
+{
+"w": "Nine",
+"line": 14,
+"start": 78.0,
+"end": 78.14
+},
+{
+"w": "o'clock,",
+"line": 14,
+"start": 78.14,
+"end": 78.5
+},
+{
+"w": "and",
+"line": 14,
+"start": 79.12,
+"end": 79.3
+},
+{
+"w": "you",
+"line": 14,
+"start": 79.3,
+"end": 79.42
+},
+{
+"w": "sit",
+"line": 14,
+"start": 79.42,
+"end": 79.56
+},
+{
+"w": "down",
+"line": 14,
+"start": 79.56,
+"end": 79.84
+},
+{
+"w": "at",
+"line": 14,
+"start": 79.84,
+"end": 79.98
+},
+{
+"w": "your",
+"line": 14,
+"start": 79.98,
+"end": 80.12
+},
+{
+"w": "desk.",
+"line": 14,
+"start": 80.12,
+"end": 80.46
+},
+{
+"w": "People",
+"line": 15,
+"start": 81.12,
+"end": 81.32
+},
+{
+"w": "call",
+"line": 15,
+"start": 81.32,
+"end": 81.56
+},
+{
+"w": "this",
+"line": 15,
+"start": 81.56,
+"end": 81.78
+},
+{
+"w": "a",
+"line": 15,
+"start": 81.78,
+"end": 81.9
+},
+{
+"w": "hydraulic",
+"line": 15,
+"start": 81.9,
+"end": 82.3
+},
+{
+"w": "chair,",
+"line": 15,
+"start": 82.3,
+"end": 82.7
+},
+{
+"w": "but",
+"line": 15,
+"start": 82.94,
+"end": 83.06
+},
+{
+"w": "it's",
+"line": 15,
+"start": 83.06,
+"end": 83.24
+},
+{
+"w": "not.",
+"line": 15,
+"start": 83.24,
+"end": 83.48
+},
+{
+"w": "The",
+"line": 16,
+"start": 83.48,
+"end": 84.4
+},
+{
+"w": "tube",
+"line": 16,
+"start": 84.4,
+"end": 84.66
+},
+{
+"w": "under",
+"line": 16,
+"start": 84.66,
+"end": 84.9
+},
+{
+"w": "the",
+"line": 16,
+"start": 84.9,
+"end": 85.06
+},
+{
+"w": "seat",
+"line": 16,
+"start": 85.06,
+"end": 85.26
+},
+{
+"w": "is",
+"line": 16,
+"start": 85.26,
+"end": 85.44
+},
+{
+"w": "full",
+"line": 16,
+"start": 85.44,
+"end": 85.64
+},
+{
+"w": "of",
+"line": 16,
+"start": 85.64,
+"end": 85.8
+},
+{
+"w": "nitrogen",
+"line": 16,
+"start": 85.8,
+"end": 86.14
+},
+{
+"w": "gas,",
+"line": 16,
+"start": 86.14,
+"end": 86.64
+},
+{
+"w": "squeezed",
+"line": 16,
+"start": 87.04,
+"end": 87.24
+},
+{
+"w": "to",
+"line": 16,
+"start": 87.24,
+"end": 87.46
+},
+{
+"w": "many",
+"line": 16,
+"start": 87.46,
+"end": 87.6
+},
+{
+"w": "times",
+"line": 16,
+"start": 87.6,
+"end": 87.96
+},
+{
+"w": "normal",
+"line": 16,
+"start": 87.96,
+"end": 88.28
+},
+{
+"w": "air",
+"line": 16,
+"start": 88.28,
+"end": 88.62
+},
+{
+"w": "pressure.",
+"line": 16,
+"start": 88.62,
+"end": 88.98
+},
+{
+"w": "Pull",
+"line": 17,
+"start": 89.62,
+"end": 89.8
+},
+{
+"w": "the",
+"line": 17,
+"start": 89.8,
+"end": 89.96
+},
+{
+"w": "lever,",
+"line": 17,
+"start": 89.96,
+"end": 90.2
+},
+{
+"w": "and",
+"line": 17,
+"start": 90.62,
+"end": 90.7
+},
+{
+"w": "it",
+"line": 17,
+"start": 90.7,
+"end": 90.8
+},
+{
+"w": "opens",
+"line": 17,
+"start": 90.8,
+"end": 91.04
+},
+{
+"w": "a",
+"line": 17,
+"start": 91.04,
+"end": 91.26
+},
+{
+"w": "small",
+"line": 17,
+"start": 91.26,
+"end": 91.58
+},
+{
+"w": "valve,",
+"line": 17,
+"start": 91.58,
+"end": 91.96
+},
+{
+"w": "so",
+"line": 17,
+"start": 92.46,
+"end": 92.7
+},
+{
+"w": "gas",
+"line": 17,
+"start": 92.7,
+"end": 93.08
+},
+{
+"w": "can",
+"line": 17,
+"start": 93.08,
+"end": 93.36
+},
+{
+"w": "move",
+"line": 17,
+"start": 93.36,
+"end": 93.62
+},
+{
+"w": "from",
+"line": 17,
+"start": 93.62,
+"end": 94.0
+},
+{
+"w": "one",
+"line": 17,
+"start": 94.0,
+"end": 94.28
+},
+{
+"w": "side",
+"line": 17,
+"start": 94.28,
+"end": 94.52
+},
+{
+"w": "of",
+"line": 17,
+"start": 94.52,
+"end": 94.62
+},
+{
+"w": "the",
+"line": 17,
+"start": 94.62,
+"end": 94.74
+},
+{
+"w": "piston",
+"line": 17,
+"start": 94.74,
+"end": 95.06
+},
+{
+"w": "to",
+"line": 17,
+"start": 95.06,
+"end": 95.4
+},
+{
+"w": "the",
+"line": 17,
+"start": 95.4,
+"end": 95.54
+},
+{
+"w": "other.",
+"line": 17,
+"start": 95.54,
+"end": 95.8
+},
+{
+"w": "Lift",
+"line": 18,
+"start": 96.52,
+"end": 96.64
+},
+{
+"w": "your",
+"line": 18,
+"start": 96.64,
+"end": 96.82
+},
+{
+"w": "weight,",
+"line": 18,
+"start": 96.82,
+"end": 97.06
+},
+{
+"w": "and",
+"line": 18,
+"start": 97.34,
+"end": 97.42
+},
+{
+"w": "the",
+"line": 18,
+"start": 97.42,
+"end": 97.52
+},
+{
+"w": "gas",
+"line": 18,
+"start": 97.52,
+"end": 97.76
+},
+{
+"w": "pushes",
+"line": 18,
+"start": 97.76,
+"end": 98.14
+},
+{
+"w": "the",
+"line": 18,
+"start": 98.14,
+"end": 98.38
+},
+{
+"w": "seat",
+"line": 18,
+"start": 98.38,
+"end": 98.56
+},
+{
+"w": "up;",
+"line": 18,
+"start": 98.56,
+"end": 98.8
+},
+{
+"w": "sit",
+"line": 18,
+"start": 99.22,
+"end": 99.42
+},
+{
+"w": "down,",
+"line": 18,
+"start": 99.42,
+"end": 99.82
+},
+{
+"w": "and",
+"line": 18,
+"start": 100.1,
+"end": 100.22
+},
+{
+"w": "you",
+"line": 18,
+"start": 100.22,
+"end": 100.36
+},
+{
+"w": "push",
+"line": 18,
+"start": 100.36,
+"end": 100.56
+},
+{
+"w": "the",
+"line": 18,
+"start": 100.56,
+"end": 100.76
+},
+{
+"w": "gas",
+"line": 18,
+"start": 100.76,
+"end": 101.0
+},
+{
+"w": "back.",
+"line": 18,
+"start": 101.0,
+"end": 101.32
+},
+{
+"w": "Let",
+"line": 19,
+"start": 101.9,
+"end": 102.06
+},
+{
+"w": "go,",
+"line": 19,
+"start": 102.06,
+"end": 102.4
+},
+{
+"w": "and",
+"line": 19,
+"start": 102.66,
+"end": 102.86
+},
+{
+"w": "the",
+"line": 19,
+"start": 102.86,
+"end": 102.98
+},
+{
+"w": "valve",
+"line": 19,
+"start": 102.98,
+"end": 103.26
+},
+{
+"w": "shuts,",
+"line": 19,
+"start": 103.26,
+"end": 103.58
+},
+{
+"w": "locking",
+"line": 19,
+"start": 104.0,
+"end": 104.24
+},
+{
+"w": "the",
+"line": 19,
+"start": 104.24,
+"end": 104.48
+},
+{
+"w": "seat",
+"line": 19,
+"start": 104.48,
+"end": 104.72
+},
+{
+"w": "where",
+"line": 19,
+"start": 104.72,
+"end": 104.92
+},
+{
+"w": "it",
+"line": 19,
+"start": 104.92,
+"end": 105.06
+},
+{
+"w": "is.",
+"line": 19,
+"start": 105.06,
+"end": 105.38
+},
+{
+"w": "So",
+"line": 20,
+"start": 106.08,
+"end": 106.34
+},
+{
+"w": "it's",
+"line": 20,
+"start": 106.34,
+"end": 106.5
+},
+{
+"w": "a",
+"line": 20,
+"start": 106.5,
+"end": 106.62
+},
+{
+"w": "gas",
+"line": 20,
+"start": 106.62,
+"end": 106.9
+},
+{
+"w": "spring,",
+"line": 20,
+"start": 106.9,
+"end": 107.36
+},
+{
+"w": "and",
+"line": 20,
+"start": 107.8,
+"end": 107.94
+},
+{
+"w": "when",
+"line": 20,
+"start": 107.94,
+"end": 108.06
+},
+{
+"w": "a",
+"line": 20,
+"start": 108.06,
+"end": 108.24
+},
+{
+"w": "chair",
+"line": 20,
+"start": 108.24,
+"end": 108.4
+},
+{
+"w": "slowly",
+"line": 20,
+"start": 108.4,
+"end": 108.96
+},
+{
+"w": "sinks,",
+"line": 20,
+"start": 108.96,
+"end": 109.3
+},
+{
+"w": "the",
+"line": 20,
+"start": 109.52,
+"end": 109.62
+},
+{
+"w": "seal",
+"line": 20,
+"start": 109.62,
+"end": 109.88
+},
+{
+"w": "holding",
+"line": 20,
+"start": 109.88,
+"end": 110.18
+},
+{
+"w": "that",
+"line": 20,
+"start": 110.18,
+"end": 110.42
+},
+{
+"w": "gas",
+"line": 20,
+"start": 110.42,
+"end": 110.78
+},
+{
+"w": "has",
+"line": 20,
+"start": 110.78,
+"end": 110.96
+},
+{
+"w": "worn",
+"line": 20,
+"start": 110.96,
+"end": 111.2
+},
+{
+"w": "out.",
+"line": 20,
+"start": 111.2,
+"end": 111.48
+},
+{
+"w": "Now",
+"line": 21,
+"start": 112.32,
+"end": 112.86
+},
+{
+"w": "the",
+"line": 21,
+"start": 112.86,
+"end": 113.06
+},
+{
+"w": "office",
+"line": 21,
+"start": 113.06,
+"end": 113.36
+},
+{
+"w": "door.",
+"line": 21,
+"start": 113.36,
+"end": 113.68
+},
+{
+"w": "That",
+"line": 22,
+"start": 114.58,
+"end": 114.72
+},
+{
+"w": "box",
+"line": 22,
+"start": 114.72,
+"end": 114.96
+},
+{
+"w": "at",
+"line": 22,
+"start": 114.96,
+"end": 115.14
+},
+{
+"w": "the",
+"line": 22,
+"start": 115.14,
+"end": 115.28
+},
+{
+"w": "top",
+"line": 22,
+"start": 115.28,
+"end": 115.5
+},
+{
+"w": "is",
+"line": 22,
+"start": 115.5,
+"end": 115.76
+},
+{
+"w": "a",
+"line": 22,
+"start": 115.76,
+"end": 115.9
+},
+{
+"w": "real",
+"line": 22,
+"start": 115.9,
+"end": 116.18
+},
+{
+"w": "hydraulic",
+"line": 22,
+"start": 116.18,
+"end": 116.7
+},
+{
+"w": "machine.",
+"line": 22,
+"start": 116.7,
+"end": 117.0
+},
+{
+"w": "Inside,",
+"line": 23,
+"start": 117.54,
+"end": 117.94
+},
+{
+"w": "the",
+"line": 23,
+"start": 118.12,
+"end": 118.2
+},
+{
+"w": "arm",
+"line": 23,
+"start": 118.2,
+"end": 118.46
+},
+{
+"w": "turns",
+"line": 23,
+"start": 118.46,
+"end": 118.7
+},
+{
+"w": "a",
+"line": 23,
+"start": 118.7,
+"end": 118.88
+},
+{
+"w": "gear",
+"line": 23,
+"start": 118.88,
+"end": 119.08
+},
+{
+"w": "that",
+"line": 23,
+"start": 119.08,
+"end": 119.32
+},
+{
+"w": "drives",
+"line": 23,
+"start": 119.32,
+"end": 119.66
+},
+{
+"w": "a",
+"line": 23,
+"start": 119.66,
+"end": 119.86
+},
+{
+"w": "toothed",
+"line": 23,
+"start": 119.86,
+"end": 120.26
+},
+{
+"w": "piston",
+"line": 23,
+"start": 120.26,
+"end": 120.62
+},
+{
+"w": "along",
+"line": 23,
+"start": 120.62,
+"end": 121.0
+},
+{
+"w": "a",
+"line": 23,
+"start": 121.0,
+"end": 121.16
+},
+{
+"w": "cylinder",
+"line": 23,
+"start": 121.16,
+"end": 121.46
+},
+{
+"w": "of",
+"line": 23,
+"start": 121.46,
+"end": 121.74
+},
+{
+"w": "oil.",
+"line": 23,
+"start": 121.74,
+"end": 122.08
+},
+{
+"w": "Opening",
+"line": 24,
+"start": 123.04,
+"end": 123.34
+},
+{
+"w": "the",
+"line": 24,
+"start": 123.34,
+"end": 123.58
+},
+{
+"w": "door",
+"line": 24,
+"start": 123.58,
+"end": 123.8
+},
+{
+"w": "squeezes",
+"line": 24,
+"start": 123.8,
+"end": 124.38
+},
+{
+"w": "a",
+"line": 24,
+"start": 124.38,
+"end": 124.58
+},
+{
+"w": "strong",
+"line": 24,
+"start": 124.58,
+"end": 124.94
+},
+{
+"w": "spring",
+"line": 24,
+"start": 124.94,
+"end": 125.32
+},
+{
+"w": "behind",
+"line": 24,
+"start": 125.32,
+"end": 125.72
+},
+{
+"w": "the",
+"line": 24,
+"start": 125.72,
+"end": 125.9
+},
+{
+"w": "piston.",
+"line": 24,
+"start": 125.9,
+"end": 126.22
+},
+{
+"w": "Let",
+"line": 25,
+"start": 126.96,
+"end": 127.14
+},
+{
+"w": "go,",
+"line": 25,
+"start": 127.14,
+"end": 127.48
+},
+{
+"w": "and",
+"line": 25,
+"start": 127.7,
+"end": 127.88
+},
+{
+"w": "the",
+"line": 25,
+"start": 127.88,
+"end": 127.98
+},
+{
+"w": "spring",
+"line": 25,
+"start": 127.98,
+"end": 128.3
+},
+{
+"w": "pushes",
+"line": 25,
+"start": 128.3,
+"end": 128.6
+},
+{
+"w": "the",
+"line": 25,
+"start": 128.6,
+"end": 128.84
+},
+{
+"w": "piston",
+"line": 25,
+"start": 128.84,
+"end": 129.1
+},
+{
+"w": "back,",
+"line": 25,
+"start": 129.1,
+"end": 129.48
+},
+{
+"w": "but",
+"line": 25,
+"start": 129.9,
+"end": 130.12
+},
+{
+"w": "first",
+"line": 25,
+"start": 130.12,
+"end": 130.42
+},
+{
+"w": "it",
+"line": 25,
+"start": 130.42,
+"end": 130.62
+},
+{
+"w": "has",
+"line": 25,
+"start": 130.62,
+"end": 130.76
+},
+{
+"w": "to",
+"line": 25,
+"start": 130.76,
+"end": 130.96
+},
+{
+"w": "force",
+"line": 25,
+"start": 130.96,
+"end": 131.2
+},
+{
+"w": "the",
+"line": 25,
+"start": 131.2,
+"end": 131.4
+},
+{
+"w": "oil",
+"line": 25,
+"start": 131.4,
+"end": 131.7
+},
+{
+"w": "through",
+"line": 25,
+"start": 131.7,
+"end": 131.94
+},
+{
+"w": "a",
+"line": 25,
+"start": 131.94,
+"end": 132.12
+},
+{
+"w": "small",
+"line": 25,
+"start": 132.12,
+"end": 132.42
+},
+{
+"w": "valve.",
+"line": 25,
+"start": 132.42,
+"end": 132.82
+},
+{
+"w": "That",
+"line": 26,
+"start": 133.74,
+"end": 134.16
+},
+{
+"w": "valve",
+"line": 26,
+"start": 134.16,
+"end": 134.48
+},
+{
+"w": "sets",
+"line": 26,
+"start": 134.48,
+"end": 134.72
+},
+{
+"w": "the",
+"line": 26,
+"start": 134.72,
+"end": 134.94
+},
+{
+"w": "swing",
+"line": 26,
+"start": 134.94,
+"end": 135.18
+},
+{
+"w": "speed.",
+"line": 26,
+"start": 135.18,
+"end": 135.54
+},
+{
+"w": "For",
+"line": 27,
+"start": 135.54,
+"end": 136.44
+},
+{
+"w": "the",
+"line": 27,
+"start": 136.44,
+"end": 136.56
+},
+{
+"w": "last",
+"line": 27,
+"start": 136.56,
+"end": 136.8
+},
+{
+"w": "few",
+"line": 27,
+"start": 136.8,
+"end": 137.08
+},
+{
+"w": "degrees,",
+"line": 27,
+"start": 137.08,
+"end": 137.44
+},
+{
+"w": "the",
+"line": 27,
+"start": 137.72,
+"end": 137.74
+},
+{
+"w": "piston",
+"line": 27,
+"start": 137.74,
+"end": 138.06
+},
+{
+"w": "covers",
+"line": 27,
+"start": 138.06,
+"end": 138.44
+},
+{
+"w": "that",
+"line": 27,
+"start": 138.44,
+"end": 138.74
+},
+{
+"w": "port,",
+"line": 27,
+"start": 138.74,
+"end": 138.98
+},
+{
+"w": "and",
+"line": 27,
+"start": 139.4,
+"end": 139.42
+},
+{
+"w": "the",
+"line": 27,
+"start": 139.42,
+"end": 139.54
+},
+{
+"w": "oil",
+"line": 27,
+"start": 139.54,
+"end": 139.86
+},
+{
+"w": "has",
+"line": 27,
+"start": 139.86,
+"end": 140.06
+},
+{
+"w": "to",
+"line": 27,
+"start": 140.06,
+"end": 140.24
+},
+{
+"w": "find",
+"line": 27,
+"start": 140.24,
+"end": 140.44
+},
+{
+"w": "a",
+"line": 27,
+"start": 140.44,
+"end": 140.6
+},
+{
+"w": "second",
+"line": 27,
+"start": 140.6,
+"end": 140.94
+},
+{
+"w": "valve,",
+"line": 27,
+"start": 140.94,
+"end": 141.3
+},
+{
+"w": "the",
+"line": 27,
+"start": 141.86,
+"end": 141.98
+},
+{
+"w": "latch",
+"line": 27,
+"start": 141.98,
+"end": 142.26
+},
+{
+"w": "valve.",
+"line": 27,
+"start": 142.26,
+"end": 142.78
+},
+{
+"w": "That",
+"line": 28,
+"start": 143.52,
+"end": 143.72
+},
+{
+"w": "gives",
+"line": 28,
+"start": 143.72,
+"end": 143.92
+},
+{
+"w": "the",
+"line": 28,
+"start": 143.92,
+"end": 144.12
+},
+{
+"w": "door",
+"line": 28,
+"start": 144.12,
+"end": 144.34
+},
+{
+"w": "a",
+"line": 28,
+"start": 144.34,
+"end": 144.52
+},
+{
+"w": "final",
+"line": 28,
+"start": 144.52,
+"end": 144.78
+},
+{
+"w": "push",
+"line": 28,
+"start": 144.78,
+"end": 145.06
+},
+{
+"w": "to",
+"line": 28,
+"start": 145.06,
+"end": 145.3
+},
+{
+"w": "click",
+"line": 28,
+"start": 145.3,
+"end": 145.5
+},
+{
+"w": "the",
+"line": 28,
+"start": 145.5,
+"end": 145.7
+},
+{
+"w": "latch,",
+"line": 28,
+"start": 145.7,
+"end": 146.02
+},
+{
+"w": "without",
+"line": 28,
+"start": 146.02,
+"end": 146.36
+},
+{
+"w": "slamming.",
+"line": 28,
+"start": 146.36,
+"end": 146.84
+},
+{
+"w": "And",
+"line": 29,
+"start": 147.64,
+"end": 147.78
+},
+{
+"w": "if",
+"line": 29,
+"start": 147.78,
+"end": 147.9
+},
+{
+"w": "you",
+"line": 29,
+"start": 147.9,
+"end": 148.04
+},
+{
+"w": "fling",
+"line": 29,
+"start": 148.04,
+"end": 148.32
+},
+{
+"w": "the",
+"line": 29,
+"start": 148.32,
+"end": 148.48
+},
+{
+"w": "door",
+"line": 29,
+"start": 148.48,
+"end": 148.7
+},
+{
+"w": "open,",
+"line": 29,
+"start": 148.7,
+"end": 149.06
+},
+{
+"w": "a",
+"line": 29,
+"start": 149.44,
+"end": 149.6
+},
+{
+"w": "third",
+"line": 29,
+"start": 149.6,
+"end": 149.9
+},
+{
+"w": "valve",
+"line": 29,
+"start": 149.9,
+"end": 150.28
+},
+{
+"w": "stops",
+"line": 29,
+"start": 150.28,
+"end": 150.58
+},
+{
+"w": "it",
+"line": 29,
+"start": 150.58,
+"end": 150.86
+},
+{
+"w": "from",
+"line": 29,
+"start": 150.86,
+"end": 151.02
+},
+{
+"w": "hitting",
+"line": 29,
+"start": 151.02,
+"end": 151.24
+},
+{
+"w": "the",
+"line": 29,
+"start": 151.24,
+"end": 151.46
+},
+{
+"w": "wall.",
+"line": 29,
+"start": 151.46,
+"end": 151.78
+},
+{
+"w": "Time",
+"line": 30,
+"start": 152.56,
+"end": 152.7
+},
+{
+"w": "to",
+"line": 30,
+"start": 152.7,
+"end": 152.84
+},
+{
+"w": "drive.",
+"line": 30,
+"start": 152.84,
+"end": 153.12
+},
+{
+"w": "Press",
+"line": 31,
+"start": 153.94,
+"end": 154.06
+},
+{
+"w": "the",
+"line": 31,
+"start": 154.06,
+"end": 154.26
+},
+{
+"w": "brake",
+"line": 31,
+"start": 154.26,
+"end": 154.48
+},
+{
+"w": "pedal,",
+"line": 31,
+"start": 154.48,
+"end": 154.78
+},
+{
+"w": "and",
+"line": 31,
+"start": 155.04,
+"end": 155.2
+},
+{
+"w": "fluid",
+"line": 31,
+"start": 155.2,
+"end": 155.5
+},
+{
+"w": "carries",
+"line": 31,
+"start": 155.5,
+"end": 155.84
+},
+{
+"w": "your",
+"line": 31,
+"start": 155.84,
+"end": 156.06
+},
+{
+"w": "push",
+"line": 31,
+"start": 156.06,
+"end": 156.26
+},
+{
+"w": "to",
+"line": 31,
+"start": 156.26,
+"end": 156.46
+},
+{
+"w": "all",
+"line": 31,
+"start": 156.46,
+"end": 156.7
+},
+{
+"w": "four",
+"line": 31,
+"start": 156.7,
+"end": 156.96
+},
+{
+"w": "wheels,",
+"line": 31,
+"start": 156.96,
+"end": 157.36
+},
+{
+"w": "multiplying",
+"line": 31,
+"start": 157.76,
+"end": 158.2
+},
+{
+"w": "it",
+"line": 31,
+"start": 158.2,
+"end": 158.44
+},
+{
+"w": "on",
+"line": 31,
+"start": 158.44,
+"end": 158.64
+},
+{
+"w": "the",
+"line": 31,
+"start": 158.64,
+"end": 158.78
+},
+{
+"w": "way.",
+"line": 31,
+"start": 158.78,
+"end": 159.0
+},
+{
+"w": "We",
+"line": 32,
+"start": 159.64,
+"end": 159.86
+},
+{
+"w": "cut",
+"line": 32,
+"start": 159.86,
+"end": 160.08
+},
+{
+"w": "that",
+"line": 32,
+"start": 160.08,
+"end": 160.32
+},
+{
+"w": "whole",
+"line": 32,
+"start": 160.32,
+"end": 160.6
+},
+{
+"w": "system",
+"line": 32,
+"start": 160.6,
+"end": 161.04
+},
+{
+"w": "in",
+"line": 32,
+"start": 161.04,
+"end": 161.26
+},
+{
+"w": "half",
+"line": 32,
+"start": 161.26,
+"end": 161.54
+},
+{
+"w": "in",
+"line": 32,
+"start": 161.54,
+"end": 161.74
+},
+{
+"w": "our",
+"line": 32,
+"start": 161.74,
+"end": 161.92
+},
+{
+"w": "car",
+"line": 32,
+"start": 161.92,
+"end": 162.16
+},
+{
+"w": "brakes",
+"line": 32,
+"start": 162.16,
+"end": 162.48
+},
+{
+"w": "video.",
+"line": 32,
+"start": 162.48,
+"end": 162.76
+},
+{
+"w": "But",
+"line": 33,
+"start": 162.76,
+"end": 163.48
+},
+{
+"w": "there",
+"line": 33,
+"start": 163.48,
+"end": 163.62
+},
+{
+"w": "are",
+"line": 33,
+"start": 163.62,
+"end": 163.78
+},
+{
+"w": "four",
+"line": 33,
+"start": 163.78,
+"end": 164.06
+},
+{
+"w": "more",
+"line": 33,
+"start": 164.06,
+"end": 164.32
+},
+{
+"w": "hydraulic",
+"line": 33,
+"start": 164.32,
+"end": 164.84
+},
+{
+"w": "machines",
+"line": 33,
+"start": 164.84,
+"end": 165.24
+},
+{
+"w": "in",
+"line": 33,
+"start": 165.24,
+"end": 165.48
+},
+{
+"w": "every",
+"line": 33,
+"start": 165.48,
+"end": 165.76
+},
+{
+"w": "corner",
+"line": 33,
+"start": 165.76,
+"end": 166.04
+},
+{
+"w": "of",
+"line": 33,
+"start": 166.04,
+"end": 166.28
+},
+{
+"w": "the",
+"line": 33,
+"start": 166.28,
+"end": 166.38
+},
+{
+"w": "car:",
+"line": 33,
+"start": 166.38,
+"end": 166.68
+},
+{
+"w": "the",
+"line": 33,
+"start": 167.02,
+"end": 167.26
+},
+{
+"w": "shock",
+"line": 33,
+"start": 167.26,
+"end": 167.5
+},
+{
+"w": "absorbers.",
+"line": 33,
+"start": 167.5,
+"end": 168.12
+},
+{
+"w": "The",
+"line": 34,
+"start": 168.78,
+"end": 169.0
+},
+{
+"w": "spring",
+"line": 34,
+"start": 169.0,
+"end": 169.34
+},
+{
+"w": "holds",
+"line": 34,
+"start": 169.34,
+"end": 169.64
+},
+{
+"w": "the",
+"line": 34,
+"start": 169.64,
+"end": 169.86
+},
+{
+"w": "car",
+"line": 34,
+"start": 169.86,
+"end": 170.1
+},
+{
+"w": "up,",
+"line": 34,
+"start": 170.1,
+"end": 170.36
+},
+{
+"w": "but",
+"line": 34,
+"start": 170.62,
+"end": 170.78
+},
+{
+"w": "a",
+"line": 34,
+"start": 170.78,
+"end": 170.9
+},
+{
+"w": "spring",
+"line": 34,
+"start": 170.9,
+"end": 171.16
+},
+{
+"w": "on",
+"line": 34,
+"start": 171.16,
+"end": 171.34
+},
+{
+"w": "its",
+"line": 34,
+"start": 171.34,
+"end": 171.5
+},
+{
+"w": "own",
+"line": 34,
+"start": 171.5,
+"end": 171.82
+},
+{
+"w": "would",
+"line": 34,
+"start": 171.82,
+"end": 172.02
+},
+{
+"w": "bounce",
+"line": 34,
+"start": 172.02,
+"end": 172.32
+},
+{
+"w": "for",
+"line": 34,
+"start": 172.32,
+"end": 172.58
+},
+{
+"w": "ages.",
+"line": 34,
+"start": 172.58,
+"end": 172.9
+},
+{
+"w": "So",
+"line": 35,
+"start": 173.74,
+"end": 173.9
+},
+{
+"w": "next",
+"line": 35,
+"start": 173.9,
+"end": 174.1
+},
+{
+"w": "to",
+"line": 35,
+"start": 174.1,
+"end": 174.32
+},
+{
+"w": "it",
+"line": 35,
+"start": 174.32,
+"end": 174.48
+},
+{
+"w": "sits",
+"line": 35,
+"start": 174.48,
+"end": 174.76
+},
+{
+"w": "a",
+"line": 35,
+"start": 174.76,
+"end": 174.94
+},
+{
+"w": "tube",
+"line": 35,
+"start": 174.94,
+"end": 175.16
+},
+{
+"w": "of",
+"line": 35,
+"start": 175.16,
+"end": 175.34
+},
+{
+"w": "oil",
+"line": 35,
+"start": 175.34,
+"end": 175.7
+},
+{
+"w": "with",
+"line": 35,
+"start": 175.7,
+"end": 175.98
+},
+{
+"w": "a",
+"line": 35,
+"start": 175.98,
+"end": 176.12
+},
+{
+"w": "piston",
+"line": 35,
+"start": 176.12,
+"end": 176.44
+},
+{
+"w": "inside,",
+"line": 35,
+"start": 176.44,
+"end": 176.98
+},
+{
+"w": "full",
+"line": 35,
+"start": 177.38,
+"end": 177.64
+},
+{
+"w": "of",
+"line": 35,
+"start": 177.64,
+"end": 177.82
+},
+{
+"w": "tiny",
+"line": 35,
+"start": 177.82,
+"end": 178.08
+},
+{
+"w": "valves.",
+"line": 35,
+"start": 178.08,
+"end": 178.52
+},
+{
+"w": "Hit",
+"line": 36,
+"start": 179.24,
+"end": 179.42
+},
+{
+"w": "a",
+"line": 36,
+"start": 179.42,
+"end": 179.54
+},
+{
+"w": "bump,",
+"line": 36,
+"start": 179.54,
+"end": 179.72
+},
+{
+"w": "and",
+"line": 36,
+"start": 180.06,
+"end": 180.16
+},
+{
+"w": "the",
+"line": 36,
+"start": 180.16,
+"end": 180.26
+},
+{
+"w": "piston",
+"line": 36,
+"start": 180.26,
+"end": 180.58
+},
+{
+"w": "forces",
+"line": 36,
+"start": 180.58,
+"end": 180.94
+},
+{
+"w": "oil",
+"line": 36,
+"start": 180.94,
+"end": 181.3
+},
+{
+"w": "through",
+"line": 36,
+"start": 181.3,
+"end": 181.6
+},
+{
+"w": "those",
+"line": 36,
+"start": 181.6,
+"end": 181.84
+},
+{
+"w": "valves,",
+"line": 36,
+"start": 181.84,
+"end": 182.3
+},
+{
+"w": "which",
+"line": 36,
+"start": 182.48,
+"end": 182.72
+},
+{
+"w": "turns",
+"line": 36,
+"start": 182.72,
+"end": 182.96
+},
+{
+"w": "the",
+"line": 36,
+"start": 182.96,
+"end": 183.14
+},
+{
+"w": "bounce",
+"line": 36,
+"start": 183.14,
+"end": 183.38
+},
+{
+"w": "into",
+"line": 36,
+"start": 183.38,
+"end": 183.62
+},
+{
+"w": "heat.",
+"line": 36,
+"start": 183.62,
+"end": 183.9
+},
+{
+"w": "That's",
+"line": 37,
+"start": 184.96,
+"end": 185.28
+},
+{
+"w": "why",
+"line": 37,
+"start": 185.28,
+"end": 185.44
+},
+{
+"w": "shock",
+"line": 37,
+"start": 185.44,
+"end": 185.78
+},
+{
+"w": "absorbers",
+"line": 37,
+"start": 185.78,
+"end": 186.32
+},
+{
+"w": "come",
+"line": 37,
+"start": 186.32,
+"end": 186.52
+},
+{
+"w": "out",
+"line": 37,
+"start": 186.52,
+"end": 186.68
+},
+{
+"w": "of",
+"line": 37,
+"start": 186.68,
+"end": 186.76
+},
+{
+"w": "a",
+"line": 37,
+"start": 186.76,
+"end": 186.9
+},
+{
+"w": "hard",
+"line": 37,
+"start": 186.9,
+"end": 187.18
+},
+{
+"w": "drive",
+"line": 37,
+"start": 187.18,
+"end": 187.48
+},
+{
+"w": "on",
+"line": 37,
+"start": 187.48,
+"end": 187.7
+},
+{
+"w": "a",
+"line": 37,
+"start": 187.7,
+"end": 187.86
+},
+{
+"w": "rough",
+"line": 37,
+"start": 187.86,
+"end": 188.04
+},
+{
+"w": "road",
+"line": 37,
+"start": 188.04,
+"end": 188.44
+},
+{
+"w": "warm",
+"line": 37,
+"start": 188.44,
+"end": 188.78
+},
+{
+"w": "to",
+"line": 37,
+"start": 188.78,
+"end": 189.0
+},
+{
+"w": "the",
+"line": 37,
+"start": 189.0,
+"end": 189.14
+},
+{
+"w": "touch.",
+"line": 37,
+"start": 189.14,
+"end": 189.42
+},
+{
+"w": "On",
+"line": 38,
+"start": 190.26,
+"end": 190.78
+},
+{
+"w": "the",
+"line": 38,
+"start": 190.78,
+"end": 190.94
+},
+{
+"w": "way,",
+"line": 38,
+"start": 190.94,
+"end": 191.18
+},
+{
+"w": "you",
+"line": 38,
+"start": 191.3,
+"end": 191.4
+},
+{
+"w": "pass",
+"line": 38,
+"start": 191.4,
+"end": 191.62
+},
+{
+"w": "the",
+"line": 38,
+"start": 191.62,
+"end": 191.8
+},
+{
+"w": "garbage",
+"line": 38,
+"start": 191.8,
+"end": 192.06
+},
+{
+"w": "truck.",
+"line": 38,
+"start": 192.06,
+"end": 192.52
+},
+{
+"w": "Its",
+"line": 39,
+"start": 193.18,
+"end": 193.28
+},
+{
+"w": "engine",
+"line": 39,
+"start": 193.28,
+"end": 193.54
+},
+{
+"w": "also",
+"line": 39,
+"start": 193.54,
+"end": 193.82
+},
+{
+"w": "drives",
+"line": 39,
+"start": 193.82,
+"end": 194.22
+},
+{
+"w": "a",
+"line": 39,
+"start": 194.22,
+"end": 194.36
+},
+{
+"w": "hydraulic",
+"line": 39,
+"start": 194.36,
+"end": 194.74
+},
+{
+"w": "pump,",
+"line": 39,
+"start": 194.74,
+"end": 195.06
+},
+{
+"w": "sending",
+"line": 39,
+"start": 195.42,
+"end": 195.62
+},
+{
+"w": "oil",
+"line": 39,
+"start": 195.62,
+"end": 196.0
+},
+{
+"w": "at",
+"line": 39,
+"start": 196.0,
+"end": 196.2
+},
+{
+"w": "thousands",
+"line": 39,
+"start": 196.2,
+"end": 196.6
+},
+{
+"w": "of",
+"line": 39,
+"start": 196.6,
+"end": 196.92
+},
+{
+"w": "psi",
+"line": 39,
+"start": 196.92,
+"end": 197.54
+},
+{
+"w": "to",
+"line": 39,
+"start": 197.54,
+"end": 197.7
+},
+{
+"w": "the",
+"line": 39,
+"start": 197.7,
+"end": 197.82
+},
+{
+"w": "back.",
+"line": 39,
+"start": 197.82,
+"end": 198.1
+},
+{
+"w": "Cylinders",
+"line": 40,
+"start": 198.96,
+"end": 199.26
+},
+{
+"w": "tip",
+"line": 40,
+"start": 199.26,
+"end": 199.54
+},
+{
+"w": "the",
+"line": 40,
+"start": 199.54,
+"end": 199.74
+},
+{
+"w": "bins,",
+"line": 40,
+"start": 199.74,
+"end": 200.06
+},
+{
+"w": "then",
+"line": 40,
+"start": 200.46,
+"end": 200.54
+},
+{
+"w": "two",
+"line": 40,
+"start": 200.54,
+"end": 200.8
+},
+{
+"w": "pairs",
+"line": 40,
+"start": 200.8,
+"end": 201.1
+},
+{
+"w": "of",
+"line": 40,
+"start": 201.1,
+"end": 201.24
+},
+{
+"w": "cylinders",
+"line": 40,
+"start": 201.24,
+"end": 201.64
+},
+{
+"w": "swing",
+"line": 40,
+"start": 201.64,
+"end": 202.02
+},
+{
+"w": "and",
+"line": 40,
+"start": 202.02,
+"end": 202.28
+},
+{
+"w": "drag",
+"line": 40,
+"start": 202.28,
+"end": 202.56
+},
+{
+"w": "the",
+"line": 40,
+"start": 202.56,
+"end": 202.74
+},
+{
+"w": "packer",
+"line": 40,
+"start": 202.74,
+"end": 203.1
+},
+{
+"w": "blade",
+"line": 40,
+"start": 203.1,
+"end": 203.34
+},
+{
+"w": "through",
+"line": 40,
+"start": 203.34,
+"end": 203.6
+},
+{
+"w": "the",
+"line": 40,
+"start": 203.6,
+"end": 203.76
+},
+{
+"w": "hopper.",
+"line": 40,
+"start": 203.76,
+"end": 204.06
+},
+{
+"w": "It",
+"line": 41,
+"start": 204.72,
+"end": 204.88
+},
+{
+"w": "scoops",
+"line": 41,
+"start": 204.88,
+"end": 205.22
+},
+{
+"w": "the",
+"line": 41,
+"start": 205.22,
+"end": 205.4
+},
+{
+"w": "rubbish",
+"line": 41,
+"start": 205.4,
+"end": 205.6
+},
+{
+"w": "up",
+"line": 41,
+"start": 205.6,
+"end": 205.84
+},
+{
+"w": "and",
+"line": 41,
+"start": 205.84,
+"end": 206.02
+},
+{
+"w": "crushes",
+"line": 41,
+"start": 206.02,
+"end": 206.32
+},
+{
+"w": "it",
+"line": 41,
+"start": 206.32,
+"end": 206.48
+},
+{
+"w": "into",
+"line": 41,
+"start": 206.48,
+"end": 206.64
+},
+{
+"w": "the",
+"line": 41,
+"start": 206.64,
+"end": 206.8
+},
+{
+"w": "body,",
+"line": 41,
+"start": 206.8,
+"end": 207.14
+},
+{
+"w": "over",
+"line": 41,
+"start": 207.54,
+"end": 207.86
+},
+{
+"w": "and",
+"line": 41,
+"start": 207.86,
+"end": 208.14
+},
+{
+"w": "over,",
+"line": 41,
+"start": 208.14,
+"end": 208.6
+},
+{
+"w": "until",
+"line": 41,
+"start": 208.8,
+"end": 209.06
+},
+{
+"w": "the",
+"line": 41,
+"start": 209.06,
+"end": 209.24
+},
+{
+"w": "truck",
+"line": 41,
+"start": 209.24,
+"end": 209.44
+},
+{
+"w": "is",
+"line": 41,
+"start": 209.44,
+"end": 209.64
+},
+{
+"w": "full.",
+"line": 41,
+"start": 209.64,
+"end": 209.94
+},
+{
+"w": "If",
+"line": 42,
+"start": 210.72,
+"end": 211.0
+},
+{
+"w": "the",
+"line": 42,
+"start": 211.0,
+"end": 211.16
+},
+{
+"w": "blade",
+"line": 42,
+"start": 211.16,
+"end": 211.36
+},
+{
+"w": "meets",
+"line": 42,
+"start": 211.36,
+"end": 211.56
+},
+{
+"w": "something",
+"line": 42,
+"start": 211.56,
+"end": 211.88
+},
+{
+"w": "it",
+"line": 42,
+"start": 211.88,
+"end": 212.04
+},
+{
+"w": "can't",
+"line": 42,
+"start": 212.04,
+"end": 212.36
+},
+{
+"w": "crush,",
+"line": 42,
+"start": 212.36,
+"end": 212.56
+},
+{
+"w": "the",
+"line": 42,
+"start": 212.86,
+"end": 213.02
+},
+{
+"w": "pressure",
+"line": 42,
+"start": 213.02,
+"end": 213.26
+},
+{
+"w": "climbs",
+"line": 42,
+"start": 213.26,
+"end": 213.68
+},
+{
+"w": "and",
+"line": 42,
+"start": 214.1,
+"end": 214.22
+},
+{
+"w": "a",
+"line": 42,
+"start": 214.22,
+"end": 214.32
+},
+{
+"w": "valve",
+"line": 42,
+"start": 214.32,
+"end": 214.56
+},
+{
+"w": "stops",
+"line": 42,
+"start": 214.56,
+"end": 214.88
+},
+{
+"w": "it.",
+"line": 42,
+"start": 214.88,
+"end": 215.18
+},
+{
+"w": "Then",
+"line": 43,
+"start": 215.18,
+"end": 215.96
+},
+{
+"w": "a",
+"line": 43,
+"start": 215.96,
+"end": 216.12
+},
+{
+"w": "big",
+"line": 43,
+"start": 216.12,
+"end": 216.3
+},
+{
+"w": "cylinder",
+"line": 43,
+"start": 216.3,
+"end": 216.74
+},
+{
+"w": "lifts",
+"line": 43,
+"start": 216.74,
+"end": 216.96
+},
+{
+"w": "the",
+"line": 43,
+"start": 216.96,
+"end": 217.16
+},
+{
+"w": "tailgate,",
+"line": 43,
+"start": 217.16,
+"end": 217.56
+},
+{
+"w": "and",
+"line": 43,
+"start": 217.98,
+"end": 218.0
+},
+{
+"w": "a",
+"line": 43,
+"start": 218.0,
+"end": 218.12
+},
+{
+"w": "blade",
+"line": 43,
+"start": 218.12,
+"end": 218.34
+},
+{
+"w": "pushes",
+"line": 43,
+"start": 218.34,
+"end": 218.7
+},
+{
+"w": "the",
+"line": 43,
+"start": 218.7,
+"end": 218.98
+},
+{
+"w": "whole",
+"line": 43,
+"start": 218.98,
+"end": 219.24
+},
+{
+"w": "load",
+"line": 43,
+"start": 219.24,
+"end": 219.52
+},
+{
+"w": "out.",
+"line": 43,
+"start": 219.52,
+"end": 219.88
+},
+{
+"w": "After",
+"line": 44,
+"start": 220.86,
+"end": 221.06
+},
+{
+"w": "work,",
+"line": 44,
+"start": 221.06,
+"end": 221.32
+},
+{
+"w": "a",
+"line": 44,
+"start": 221.74,
+"end": 221.88
+},
+{
+"w": "haircut.",
+"line": 44,
+"start": 221.88,
+"end": 222.2
+},
+{
+"w": "The",
+"line": 45,
+"start": 223.34,
+"end": 223.46
+},
+{
+"w": "barber",
+"line": 45,
+"start": 223.46,
+"end": 223.82
+},
+{
+"w": "pumps",
+"line": 45,
+"start": 223.82,
+"end": 224.08
+},
+{
+"w": "the",
+"line": 45,
+"start": 224.08,
+"end": 224.28
+},
+{
+"w": "chair",
+"line": 45,
+"start": 224.28,
+"end": 224.52
+},
+{
+"w": "up",
+"line": 45,
+"start": 224.52,
+"end": 224.8
+},
+{
+"w": "with",
+"line": 45,
+"start": 224.8,
+"end": 224.96
+},
+{
+"w": "a",
+"line": 45,
+"start": 224.96,
+"end": 225.08
+},
+{
+"w": "foot",
+"line": 45,
+"start": 225.08,
+"end": 225.3
+},
+{
+"w": "pedal,",
+"line": 45,
+"start": 225.3,
+"end": 225.62
+},
+{
+"w": "and",
+"line": 45,
+"start": 226.0,
+"end": 226.08
+},
+{
+"w": "this",
+"line": 45,
+"start": 226.08,
+"end": 226.26
+},
+{
+"w": "one",
+"line": 45,
+"start": 226.26,
+"end": 226.48
+},
+{
+"w": "really",
+"line": 45,
+"start": 226.48,
+"end": 226.78
+},
+{
+"w": "is",
+"line": 45,
+"start": 226.78,
+"end": 227.14
+},
+{
+"w": "hydraulic.",
+"line": 45,
+"start": 227.14,
+"end": 227.58
+},
+{
+"w": "Each",
+"line": 46,
+"start": 228.48,
+"end": 228.7
+},
+{
+"w": "stroke",
+"line": 46,
+"start": 228.7,
+"end": 229.04
+},
+{
+"w": "of",
+"line": 46,
+"start": 229.04,
+"end": 229.24
+},
+{
+"w": "the",
+"line": 46,
+"start": 229.24,
+"end": 229.36
+},
+{
+"w": "pedal",
+"line": 46,
+"start": 229.36,
+"end": 229.6
+},
+{
+"w": "works",
+"line": 46,
+"start": 229.6,
+"end": 229.86
+},
+{
+"w": "a",
+"line": 46,
+"start": 229.86,
+"end": 230.12
+},
+{
+"w": "small",
+"line": 46,
+"start": 230.12,
+"end": 230.42
+},
+{
+"w": "pump,",
+"line": 46,
+"start": 230.42,
+"end": 230.82
+},
+{
+"w": "moving",
+"line": 46,
+"start": 231.12,
+"end": 231.36
+},
+{
+"w": "a",
+"line": 46,
+"start": 231.36,
+"end": 231.54
+},
+{
+"w": "little",
+"line": 46,
+"start": 231.54,
+"end": 231.68
+},
+{
+"w": "oil",
+"line": 46,
+"start": 231.68,
+"end": 232.08
+},
+{
+"w": "under",
+"line": 46,
+"start": 232.08,
+"end": 232.36
+},
+{
+"w": "a",
+"line": 46,
+"start": 232.36,
+"end": 232.54
+},
+{
+"w": "big",
+"line": 46,
+"start": 232.54,
+"end": 232.74
+},
+{
+"w": "piston,",
+"line": 46,
+"start": 232.74,
+"end": 233.16
+},
+{
+"w": "just",
+"line": 46,
+"start": 233.64,
+"end": 233.82
+},
+{
+"w": "like",
+"line": 46,
+"start": 233.82,
+"end": 233.98
+},
+{
+"w": "the",
+"line": 46,
+"start": 233.98,
+"end": 234.12
+},
+{
+"w": "hydraulic",
+"line": 46,
+"start": 234.12,
+"end": 234.54
+},
+{
+"w": "press.",
+"line": 46,
+"start": 234.54,
+"end": 234.88
+},
+{
+"w": "And",
+"line": 47,
+"start": 235.94,
+"end": 236.06
+},
+{
+"w": "to",
+"line": 47,
+"start": 236.06,
+"end": 236.2
+},
+{
+"w": "lower",
+"line": 47,
+"start": 236.2,
+"end": 236.4
+},
+{
+"w": "you,",
+"line": 47,
+"start": 236.4,
+"end": 236.68
+},
+{
+"w": "the",
+"line": 47,
+"start": 236.96,
+"end": 237.12
+},
+{
+"w": "barber",
+"line": 47,
+"start": 237.12,
+"end": 237.46
+},
+{
+"w": "opens",
+"line": 47,
+"start": 237.46,
+"end": 237.78
+},
+{
+"w": "a",
+"line": 47,
+"start": 237.78,
+"end": 237.96
+},
+{
+"w": "release",
+"line": 47,
+"start": 237.96,
+"end": 238.24
+},
+{
+"w": "valve,",
+"line": 47,
+"start": 238.24,
+"end": 238.62
+},
+{
+"w": "and",
+"line": 47,
+"start": 239.04,
+"end": 239.2
+},
+{
+"w": "your",
+"line": 47,
+"start": 239.2,
+"end": 239.32
+},
+{
+"w": "own",
+"line": 47,
+"start": 239.32,
+"end": 239.6
+},
+{
+"w": "weight",
+"line": 47,
+"start": 239.6,
+"end": 239.82
+},
+{
+"w": "sends",
+"line": 47,
+"start": 239.82,
+"end": 240.08
+},
+{
+"w": "the",
+"line": 47,
+"start": 240.08,
+"end": 240.3
+},
+{
+"w": "oil",
+"line": 47,
+"start": 240.3,
+"end": 240.52
+},
+{
+"w": "home.",
+"line": 47,
+"start": 240.52,
+"end": 240.86
+},
+{
+"w": "Last",
+"line": 48,
+"start": 242.02,
+"end": 242.24
+},
+{
+"w": "stop:",
+"line": 48,
+"start": 242.24,
+"end": 242.58
+},
+{
+"w": "the",
+"line": 48,
+"start": 242.88,
+"end": 243.08
+},
+{
+"w": "lift",
+"line": 48,
+"start": 243.08,
+"end": 243.26
+},
+{
+"w": "up",
+"line": 48,
+"start": 243.26,
+"end": 243.42
+},
+{
+"w": "to",
+"line": 48,
+"start": 243.42,
+"end": 243.58
+},
+{
+"w": "your",
+"line": 48,
+"start": 243.58,
+"end": 243.7
+},
+{
+"w": "flat.",
+"line": 48,
+"start": 243.7,
+"end": 243.98
+},
+{
+"w": "In",
+"line": 49,
+"start": 243.98,
+"end": 244.76
+},
+{
+"w": "many",
+"line": 49,
+"start": 244.76,
+"end": 244.98
+},
+{
+"w": "low",
+"line": 49,
+"start": 244.98,
+"end": 245.24
+},
+{
+"w": "buildings,",
+"line": 49,
+"start": 245.24,
+"end": 245.64
+},
+{
+"w": "it's",
+"line": 49,
+"start": 246.0,
+"end": 246.1
+},
+{
+"w": "not",
+"line": 49,
+"start": 246.1,
+"end": 246.24
+},
+{
+"w": "hanging",
+"line": 49,
+"start": 246.24,
+"end": 246.54
+},
+{
+"w": "from",
+"line": 49,
+"start": 246.54,
+"end": 246.8
+},
+{
+"w": "cables",
+"line": 49,
+"start": 246.8,
+"end": 247.12
+},
+{
+"w": "at",
+"line": 49,
+"start": 247.12,
+"end": 247.3
+},
+{
+"w": "all.",
+"line": 49,
+"start": 247.3,
+"end": 247.6
+},
+{
+"w": "It's",
+"line": 50,
+"start": 248.16,
+"end": 248.26
+},
+{
+"w": "sitting",
+"line": 50,
+"start": 248.26,
+"end": 248.4
+},
+{
+"w": "on",
+"line": 50,
+"start": 248.4,
+"end": 248.58
+},
+{
+"w": "a",
+"line": 50,
+"start": 248.58,
+"end": 248.72
+},
+{
+"w": "giant",
+"line": 50,
+"start": 248.72,
+"end": 248.98
+},
+{
+"w": "hydraulic",
+"line": 50,
+"start": 248.98,
+"end": 249.5
+},
+{
+"w": "piston.",
+"line": 50,
+"start": 249.5,
+"end": 249.9
+},
+{
+"w": "An",
+"line": 51,
+"start": 250.54,
+"end": 250.64
+},
+{
+"w": "electric",
+"line": 51,
+"start": 250.64,
+"end": 250.98
+},
+{
+"w": "pump",
+"line": 51,
+"start": 250.98,
+"end": 251.3
+},
+{
+"w": "pushes",
+"line": 51,
+"start": 251.3,
+"end": 251.64
+},
+{
+"w": "oil",
+"line": 51,
+"start": 251.64,
+"end": 251.98
+},
+{
+"w": "into",
+"line": 51,
+"start": 251.98,
+"end": 252.3
+},
+{
+"w": "the",
+"line": 51,
+"start": 252.3,
+"end": 252.44
+},
+{
+"w": "cylinder,",
+"line": 51,
+"start": 252.44,
+"end": 252.82
+},
+{
+"w": "and",
+"line": 51,
+"start": 253.2,
+"end": 253.34
+},
+{
+"w": "the",
+"line": 51,
+"start": 253.34,
+"end": 253.46
+},
+{
+"w": "car",
+"line": 51,
+"start": 253.46,
+"end": 253.72
+},
+{
+"w": "rises.",
+"line": 51,
+"start": 253.72,
+"end": 254.16
+},
+{
+"w": "Going",
+"line": 52,
+"start": 254.94,
+"end": 255.1
+},
+{
+"w": "down,",
+"line": 52,
+"start": 255.1,
+"end": 255.44
+},
+{
+"w": "the",
+"line": 52,
+"start": 255.74,
+"end": 255.86
+},
+{
+"w": "pump",
+"line": 52,
+"start": 255.86,
+"end": 256.06
+},
+{
+"w": "stays",
+"line": 52,
+"start": 256.06,
+"end": 256.34
+},
+{
+"w": "off:",
+"line": 52,
+"start": 256.34,
+"end": 256.66
+},
+{
+"w": "a",
+"line": 52,
+"start": 257.1,
+"end": 257.2
+},
+{
+"w": "valve",
+"line": 52,
+"start": 257.2,
+"end": 257.46
+},
+{
+"w": "opens,",
+"line": 52,
+"start": 257.46,
+"end": 257.82
+},
+{
+"w": "and",
+"line": 52,
+"start": 258.18,
+"end": 258.3
+},
+{
+"w": "the",
+"line": 52,
+"start": 258.3,
+"end": 258.42
+},
+{
+"w": "car's",
+"line": 52,
+"start": 258.42,
+"end": 258.72
+},
+{
+"w": "own",
+"line": 52,
+"start": 258.72,
+"end": 258.92
+},
+{
+"w": "weight",
+"line": 52,
+"start": 258.92,
+"end": 259.16
+},
+{
+"w": "pushes",
+"line": 52,
+"start": 259.16,
+"end": 259.5
+},
+{
+"w": "the",
+"line": 52,
+"start": 259.5,
+"end": 259.7
+},
+{
+"w": "oil",
+"line": 52,
+"start": 259.7,
+"end": 259.92
+},
+{
+"w": "back",
+"line": 52,
+"start": 259.92,
+"end": 260.2
+},
+{
+"w": "into",
+"line": 52,
+"start": 260.2,
+"end": 260.44
+},
+{
+"w": "the",
+"line": 52,
+"start": 260.44,
+"end": 260.58
+},
+{
+"w": "tank.",
+"line": 52,
+"start": 260.58,
+"end": 260.82
+},
+{
+"w": "That",
+"line": 53,
+"start": 262.08,
+"end": 262.38
+},
+{
+"w": "only",
+"line": 53,
+"start": 262.38,
+"end": 262.58
+},
+{
+"w": "works",
+"line": 53,
+"start": 262.58,
+"end": 262.84
+},
+{
+"w": "up",
+"line": 53,
+"start": 262.84,
+"end": 263.02
+},
+{
+"w": "to",
+"line": 53,
+"start": 263.02,
+"end": 263.16
+},
+{
+"w": "about",
+"line": 53,
+"start": 263.16,
+"end": 263.42
+},
+{
+"w": "eighteen",
+"line": 53,
+"start": 263.42,
+"end": 263.82
+},
+{
+"w": "metres,",
+"line": 53,
+"start": 263.82,
+"end": 264.14
+},
+{
+"w": "five",
+"line": 53,
+"start": 264.68,
+"end": 264.82
+},
+{
+"w": "or",
+"line": 53,
+"start": 264.82,
+"end": 264.96
+},
+{
+"w": "six",
+"line": 53,
+"start": 264.96,
+"end": 265.14
+},
+{
+"w": "floors,",
+"line": 53,
+"start": 265.14,
+"end": 265.52
+},
+{
+"w": "so",
+"line": 53,
+"start": 265.88,
+"end": 266.12
+},
+{
+"w": "tall",
+"line": 53,
+"start": 266.12,
+"end": 266.42
+},
+{
+"w": "buildings",
+"line": 53,
+"start": 266.42,
+"end": 266.76
+},
+{
+"w": "use",
+"line": 53,
+"start": 266.76,
+"end": 267.06
+},
+{
+"w": "cables",
+"line": 53,
+"start": 267.06,
+"end": 267.38
+},
+{
+"w": "instead.",
+"line": 53,
+"start": 267.38,
+"end": 267.88
+},
+{
+"w": "Seat,",
+"line": 54,
+"start": 268.62,
+"end": 269.1
+},
+{
+"w": "door,",
+"line": 54,
+"start": 269.6,
+"end": 269.94
+},
+{
+"w": "brakes,",
+"line": 54,
+"start": 270.16,
+"end": 270.46
+},
+{
+"w": "shocks,",
+"line": 54,
+"start": 270.64,
+"end": 270.96
+},
+{
+"w": "garbage",
+"line": 54,
+"start": 271.32,
+"end": 271.48
+},
+{
+"w": "truck,",
+"line": 54,
+"start": 271.48,
+"end": 271.86
+},
+{
+"w": "chair",
+"line": 54,
+"start": 272.14,
+"end": 272.22
+},
+{
+"w": "and",
+"line": 54,
+"start": 272.22,
+"end": 272.42
+},
+{
+"w": "lift,",
+"line": 54,
+"start": 272.42,
+"end": 272.64
+},
+{
+"w": "all",
+"line": 54,
+"start": 273.2,
+"end": 273.28
+},
+{
+"w": "running",
+"line": 54,
+"start": 273.28,
+"end": 273.54
+},
+{
+"w": "on",
+"line": 54,
+"start": 273.54,
+"end": 273.72
+},
+{
+"w": "the",
+"line": 54,
+"start": 273.72,
+"end": 273.86
+},
+{
+"w": "same",
+"line": 54,
+"start": 273.86,
+"end": 274.1
+},
+{
+"w": "trick:",
+"line": 54,
+"start": 274.1,
+"end": 274.42
+},
+{
+"w": "oil",
+"line": 54,
+"start": 274.9,
+"end": 275.08
+},
+{
+"w": "that",
+"line": 54,
+"start": 275.08,
+"end": 275.32
+},
+{
+"w": "won't",
+"line": 54,
+"start": 275.32,
+"end": 275.68
+},
+{
+"w": "squeeze.",
+"line": 54,
+"start": 275.68,
+"end": 276.0
+},
+{
+"w": "And",
+"line": 55,
+"start": 276.8,
+"end": 276.88
+},
+{
+"w": "the",
+"line": 55,
+"start": 276.88,
+"end": 277.0
+},
+{
+"w": "same",
+"line": 55,
+"start": 277.0,
+"end": 277.22
+},
+{
+"w": "idea",
+"line": 55,
+"start": 277.22,
+"end": 277.6
+},
+{
+"w": "lifts",
+"line": 55,
+"start": 277.6,
+"end": 277.88
+},
+{
+"w": "eighteen",
+"line": 55,
+"start": 277.88,
+"end": 278.44
+},
+{
+"w": "tonnes",
+"line": 55,
+"start": 278.44,
+"end": 278.74
+},
+{
+"w": "in",
+"line": 55,
+"start": 278.74,
+"end": 278.98
+},
+{
+"w": "a",
+"line": 55,
+"start": 278.98,
+"end": 279.1
+},
+{
+"w": "shop",
+"line": 55,
+"start": 279.1,
+"end": 279.32
+},
+{
+"w": "press,",
+"line": 55,
+"start": 279.32,
+"end": 279.64
+},
+{
+"w": "and",
+"line": 55,
+"start": 280.14,
+"end": 280.16
+},
+{
+"w": "lowers",
+"line": 55,
+"start": 280.16,
+"end": 280.42
+},
+{
+"w": "the",
+"line": 55,
+"start": 280.42,
+"end": 280.62
+},
+{
+"w": "landing",
+"line": 55,
+"start": 280.62,
+"end": 280.88
+},
+{
+"w": "gear",
+"line": 55,
+"start": 280.88,
+"end": 281.22
+},
+{
+"w": "on",
+"line": 55,
+"start": 281.22,
+"end": 281.4
+},
+{
+"w": "a",
+"line": 55,
+"start": 281.4,
+"end": 281.54
+},
+{
+"w": "jet.",
+"line": 55,
+"start": 281.54,
+"end": 281.76
+},
+{
+"w": "If",
+"line": 56,
+"start": 282.74,
+"end": 282.84
+},
+{
+"w": "you",
+"line": 56,
+"start": 282.84,
+"end": 282.98
+},
+{
+"w": "learned",
+"line": 56,
+"start": 282.98,
+"end": 283.22
+},
+{
+"w": "something,",
+"line": 56,
+"start": 283.22,
+"end": 283.64
+},
+{
+"w": "hit",
+"line": 56,
+"start": 283.76,
+"end": 283.86
+},
+{
+"w": "like",
+"line": 56,
+"start": 283.86,
+"end": 284.14
+},
+{
+"w": "and",
+"line": 56,
+"start": 284.14,
+"end": 284.46
+},
+{
+"w": "subscribe,",
+"line": 56,
+"start": 284.46,
+"end": 284.92
+},
+{
+"w": "and",
+"line": 56,
+"start": 285.42,
+"end": 285.56
+},
+{
+"w": "see",
+"line": 56,
+"start": 285.56,
+"end": 285.76
+},
+{
+"w": "you",
+"line": 56,
+"start": 285.76,
+"end": 285.88
+},
+{
+"w": "in",
+"line": 56,
+"start": 285.88,
+"end": 286.0
+},
+{
+"w": "the",
+"line": 56,
+"start": 286.0,
+"end": 286.08
+},
+{
+"w": "next",
+"line": 56,
+"start": 286.08,
+"end": 286.28
+},
+{
+"w": "one.",
+"line": 56,
+"start": 286.28,
+"end": 286.48
+}
+]

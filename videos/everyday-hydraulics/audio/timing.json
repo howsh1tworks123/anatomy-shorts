@@ -1,0 +1,344 @@
+[
+ {
+  "i": 0,
+  "text": "You use hydraulics every single day, mostly without noticing.",
+  "start": 0.0,
+  "end": 4.0
+ },
+ {
+  "i": 1,
+  "text": "Not just in big machines, but in the bathroom, at your desk, on the street, and in the lift home.",
+  "start": 4.25,
+  "end": 10.41
+ },
+ {
+  "i": 2,
+  "text": "Today we follow one ordinary day and cut open every oil-filled machine we meet.",
+  "start": 10.66,
+  "end": 16.82
+ },
+ {
+  "i": 3,
+  "text": "First, the trick they all share.",
+  "start": 17.37,
+  "end": 19.61
+ },
+ {
+  "i": 4,
+  "text": "Oil barely squeezes, so if you push on it in one place, that pressure turns up everywhere inside.",
+  "start": 19.86,
+  "end": 26.74
+ },
+ {
+  "i": 5,
+  "text": "Push a thin piston, and a fat piston pushes back harder, by exactly as much as it's bigger.",
+  "start": 26.99,
+  "end": 32.59
+ },
+ {
+  "i": 6,
+  "text": "And if you squeeze oil through a tiny hole instead, it fights back, and the faster you push, the harder it fights.",
+  "start": 32.84,
+  "end": 39.4
+ },
+ {
+  "i": 7,
+  "text": "Every machine today uses one of those two ideas: oil that multiplies a force, or oil that slows things down.",
+  "start": 39.65,
+  "end": 46.93
+ },
+ {
+  "i": 8,
+  "text": "Seven in the morning, and the first one is in the bathroom.",
+  "start": 47.48,
+  "end": 50.966
+ },
+ {
+  "i": 9,
+  "text": "Let go of a soft-close toilet seat, and it sinks shut instead of slamming.",
+  "start": 51.216,
+  "end": 55.616
+ },
+ {
+  "i": 10,
+  "text": "Inside the hinge is a sealed little drum full of thick silicone oil.",
+  "start": 55.866,
+  "end": 60.026
+ },
+ {
+  "i": 11,
+  "text": "As the seat falls, a vane on the hinge shaft turns and has to shove that oil through narrow gaps around it.",
+  "start": 60.276,
+  "end": 66.756
+ },
+ {
+  "i": 12,
+  "text": "The faster the seat tries to fall, the harder the oil resists, so it always lands gently.",
+  "start": 67.006,
+  "end": 72.446
+ },
+ {
+  "i": 13,
+  "text": "In a cold bathroom the oil gets thicker, and the seat closes even slower.",
+  "start": 72.696,
+  "end": 77.016
+ },
+ {
+  "i": 14,
+  "text": "Nine o'clock, and you sit down at your desk.",
+  "start": 77.566,
+  "end": 80.526
+ },
+ {
+  "i": 15,
+  "text": "People call this a hydraulic chair, but it's not.",
+  "start": 80.776,
+  "end": 83.656
+ },
+ {
+  "i": 16,
+  "text": "The tube under the seat is full of nitrogen gas, squeezed to many times normal air pressure.",
+  "start": 83.906,
+  "end": 89.026
+ },
+ {
+  "i": 17,
+  "text": "Pull the lever, and it opens a small valve, so gas can move from one side of the piston to the other.",
+  "start": 89.276,
+  "end": 95.916
+ },
+ {
+  "i": 18,
+  "text": "Lift your weight, and the gas pushes the seat up; sit down, and you push the gas back.",
+  "start": 96.166,
+  "end": 101.366
+ },
+ {
+  "i": 19,
+  "text": "Let go, and the valve shuts, locking the seat where it is.",
+  "start": 101.616,
+  "end": 105.456
+ },
+ {
+  "i": 20,
+  "text": "So it's a gas spring, and when a chair slowly sinks, the seal holding that gas has worn out.",
+  "start": 105.706,
+  "end": 111.706
+ },
+ {
+  "i": 21,
+  "text": "Now the office door.",
+  "start": 112.256,
+  "end": 113.776
+ },
+ {
+  "i": 22,
+  "text": "That box at the top is a real hydraulic machine.",
+  "start": 114.026,
+  "end": 117.066
+ },
+ {
+  "i": 23,
+  "text": "Inside, the arm turns a gear that drives a toothed piston along a cylinder of oil.",
+  "start": 117.316,
+  "end": 122.276
+ },
+ {
+  "i": 24,
+  "text": "Opening the door squeezes a strong spring behind the piston.",
+  "start": 122.526,
+  "end": 126.366
+ },
+ {
+  "i": 25,
+  "text": "Let go, and the spring pushes the piston back, but first it has to force the oil through a small valve.",
+  "start": 126.616,
+  "end": 133.096
+ },
+ {
+  "i": 26,
+  "text": "That valve sets the swing speed.",
+  "start": 133.346,
+  "end": 135.666
+ },
+ {
+  "i": 27,
+  "text": "For the last few degrees, the piston covers that port, and the oil has to find a second valve, the latch valve.",
+  "start": 135.916,
+  "end": 142.876
+ },
+ {
+  "i": 28,
+  "text": "That gives the door a final push to click the latch, without slamming.",
+  "start": 143.126,
+  "end": 146.966
+ },
+ {
+  "i": 29,
+  "text": "And if you fling the door open, a third valve stops it from hitting the wall.",
+  "start": 147.216,
+  "end": 151.882
+ },
+ {
+  "i": 30,
+  "text": "Time to drive.",
+  "start": 152.432,
+  "end": 153.312
+ },
+ {
+  "i": 31,
+  "text": "Press the brake pedal, and fluid carries your push to all four wheels, multiplying it on the way.",
+  "start": 153.562,
+  "end": 159.082
+ },
+ {
+  "i": 32,
+  "text": "We cut that whole system in half in our car brakes video.",
+  "start": 159.332,
+  "end": 162.821
+ },
+ {
+  "i": 33,
+  "text": "But there are four more hydraulic machines in every corner of the car: the shock absorbers.",
+  "start": 163.071,
+  "end": 168.191
+ },
+ {
+  "i": 34,
+  "text": "The spring holds the car up, but a spring on its own would bounce for ages.",
+  "start": 168.441,
+  "end": 173.081
+ },
+ {
+  "i": 35,
+  "text": "So next to it sits a tube of oil with a piston inside, full of tiny valves.",
+  "start": 173.331,
+  "end": 178.771
+ },
+ {
+  "i": 36,
+  "text": "Hit a bump, and the piston forces oil through those valves, which turns the bounce into heat.",
+  "start": 179.021,
+  "end": 184.141
+ },
+ {
+  "i": 37,
+  "text": "That's why shock absorbers come out of a hard drive on a rough road warm to the touch.",
+  "start": 184.391,
+  "end": 189.64
+ },
+ {
+  "i": 38,
+  "text": "On the way, you pass the garbage truck.",
+  "start": 190.19,
+  "end": 192.51
+ },
+ {
+  "i": 39,
+  "text": "Its engine also drives a hydraulic pump, sending oil at thousands of psi to the back.",
+  "start": 192.76,
+  "end": 198.12
+ },
+ {
+  "i": 40,
+  "text": "Cylinders tip the bins, then two pairs of cylinders swing and drag the packer blade through the hopper.",
+  "start": 198.37,
+  "end": 204.13
+ },
+ {
+  "i": 41,
+  "text": "It scoops the rubbish up and crushes it into the body, over and over, until the truck is full.",
+  "start": 204.38,
+  "end": 210.06
+ },
+ {
+  "i": 42,
+  "text": "If the blade meets something it can't crush, the pressure climbs and a valve stops it.",
+  "start": 210.31,
+  "end": 215.19
+ },
+ {
+  "i": 43,
+  "text": "Then a big cylinder lifts the tailgate, and a blade pushes the whole load out.",
+  "start": 215.44,
+  "end": 219.92
+ },
+ {
+  "i": 44,
+  "text": "After work, a haircut.",
+  "start": 220.47,
+  "end": 222.39
+ },
+ {
+  "i": 45,
+  "text": "The barber pumps the chair up with a foot pedal, and this one really is hydraulic.",
+  "start": 222.64,
+  "end": 228.0
+ },
+ {
+  "i": 46,
+  "text": "Each stroke of the pedal works a small pump, moving a little oil under a big piston, just like the hydraulic press.",
+  "start": 228.25,
+  "end": 235.13
+ },
+ {
+  "i": 47,
+  "text": "And to lower you, the barber opens a release valve, and your own weight sends the oil home.",
+  "start": 235.38,
+  "end": 240.98
+ },
+ {
+  "i": 48,
+  "text": "Last stop: the lift up to your flat.",
+  "start": 241.53,
+  "end": 244.09
+ },
+ {
+  "i": 49,
+  "text": "In many low buildings, it's not hanging from cables at all.",
+  "start": 244.34,
+  "end": 247.62
+ },
+ {
+  "i": 50,
+  "text": "It's sitting on a giant hydraulic piston.",
+  "start": 247.87,
+  "end": 250.03
+ },
+ {
+  "i": 51,
+  "text": "An electric pump pushes oil into the cylinder, and the car rises.",
+  "start": 250.28,
+  "end": 254.44
+ },
+ {
+  "i": 52,
+  "text": "Going down, the pump stays off: a valve opens, and the car's own weight pushes the oil back into the tank.",
+  "start": 254.69,
+  "end": 261.49
+ },
+ {
+  "i": 53,
+  "text": "That only works up to about eighteen metres, five or six floors, so tall buildings use cables instead.",
+  "start": 261.74,
+  "end": 268.06
+ },
+ {
+  "i": 54,
+  "text": "Seat, door, brakes, shocks, garbage truck, chair and lift, all running on the same trick: oil that won't squeeze.",
+  "start": 268.61,
+  "end": 276.21
+ },
+ {
+  "i": 55,
+  "text": "And the same idea lifts eighteen tonnes in a shop press, and lowers the landing gear on a jet.",
+  "start": 276.46,
+  "end": 281.98
+ },
+ {
+  "i": 56,
+  "text": "If you learned something, hit like and subscribe, and see you in the next one.",
+  "start": 282.23,
+  "end": 286.595
+ }
+]
