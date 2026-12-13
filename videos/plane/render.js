@@ -8,7 +8,8 @@ const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); retu
 const FPS = 30, TAIL = 4, DUR = timing[timing.length - 1].end + TAIL;
 const W = 1920, H = 1080, FX = 40, FY = 128, FW = 1840, FH = 808;
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
-const VIEWS = ['A', 'B', 'C', 'D', 'E', 'G', 'H'];
+const VIEWS = ['A', 'B', 'C', 'D', 'E', 'G', 'H', 'J'];
+const ENGINE_JS = path.join(here, '..', 'jet-engine', 'engine.js');  // the detailed turbofan from the jet engine Short (view J)
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=block" rel="stylesheet">
 <style>html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#1c4286}svg{display:block;position:absolute;left:0;top:0}text{font-family:'Barlow Condensed'}</style></head>
@@ -37,28 +38,36 @@ const client = () => {
   // a value over a beat: a number, or [from, to] eased over the beat's spoken line
   const ramp = (v, b, since) => { if (v === undefined) return undefined; if (!Array.isArray(v)) return v; const d = Math.max(0.6, L[b.line].end - L[b.line].start); return lerp(v[0], v[1], ease(since / d)); };
   // runway travel, wheel angle and fan angle, integrated once so every render is identical; roll, spin and fan are targets
-  const N = Math.ceil(DUR * FPS) + 2, ROLL = new Float64Array(N), SPIN = new Float64Array(N), FAN = new Float64Array(N);
-  { let roll = 0, v = B[0].roll || 0, sp = 0, w = 0, fa = 0, fv = 0;
+  const N = Math.ceil(DUR * FPS) + 2, ROLL = new Float64Array(N), SPIN = new Float64Array(N), FAN = new Float64Array(N), ENG = new Float64Array(N);
+  { let roll = 0, v = B[0].roll || 0, sp = 0, w = 0, fa = 0, fv = 0, ea = 0, ev = 1;
     const tgt = (key, t, k, dflt) => { for (let j = k; j >= 0; j--) if (B[j][key] !== undefined) { const x = B[j][key]; return j === k ? ramp(x, B[j], t - beatStart(B[j])) : (Array.isArray(x) ? x[1] : x); } return dflt; };
     for (let n = 0; n < N; n++) { const t = n / FPS, k = beatAt(t), b = B[k];
       v = lerp(v, tgt('roll', t, k, 0), 1 - Math.exp(-1.2 / FPS)); roll += v / FPS; ROLL[n] = roll;
       w = lerp(w, b.spin || 0, 1 - Math.exp(-2 / FPS)); sp += w / FPS; SPIN[n] = sp;
-      fv = lerp(fv, tgt('fan', t, k, 9), 1 - Math.exp(-1.5 / FPS)); fa += fv / FPS; FAN[n] = fa; } }
+      fv = lerp(fv, tgt('fan', t, k, 9), 1 - Math.exp(-1.5 / FPS)); fa += fv / FPS; FAN[n] = fa;
+      ev = lerp(ev, tgt('espd', t, k, 1), 1 - Math.exp(-3 / FPS)); ea += ev / FPS; ENG[n] = ea; } }
   const at = (arr, t) => arr[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
-  const K = { A: E.KA, B: E.KB, C: E.KC, D: E.KD, E: E.KE, G: E.KG, H: E.KH };
+  const JE = window.Engine, K = { A: E.KA, B: E.KB, C: E.KC, D: E.KD, E: E.KE, G: E.KG, H: E.KH, J: { P: q => JE.P(...q) } };
+  // view J: the jet engine Short's turbofan. o.et is engine time (spools and air), o.lit uses the plane's keys
+  E.viewJ = (t, o) => { const l = o.lit || {}, lit = {};
+    for (const key of ['fan', 'comp', 'comb', 'hpt', 'lpt', 'shaft', 'nozzle']) if (l[key]) lit[key] = 1;
+    if (l.turb) lit.hpt = lit.lpt = 1; if (l.core) lit.comp = lit.hpt = lit.lpt = lit.shaft = 1;
+    const sp = Math.min(1, o.espdNow === undefined ? 1 : o.espdNow);
+    return JE.render(o.et, { lit, bypassOp: (o.jby ?? 0.7) * sp, coreOp: (o.jco ?? 0.8) * sp, flame: o.jfl ?? 0.45, cooling: o.jcool ?? 0, hotBypass: o.hotBypass || 0, dash: 1.2 }); };
   let FIT = null;
   const fitBox = () => { if (FIT) return FIT; const g = document.getElementById('gA'); g.innerHTML = E.viewA(0, {}); const q = g.getBBox(); g.innerHTML = '';
     const pad = 200, w = Math.max(q.width + 2 * pad, (q.height + 2 * pad) * FW / FH), h = w * FH / FW; return FIT = [q.x + q.width / 2 - w / 2, q.y + q.height / 2 - h / 2, w, h]; };
-  const camBox = c => { if (c.fit) return fitBox().slice(); const w = c.w, h = w * FH / FW; return [c.p[0] - w / 2, c.p[1] - h / 2, w, h]; };
+  const camBox = c => { if (c.fit) return fitBox().slice(); if (c.js !== undefined) { const a = JE.P(c.js, 0, 0); c = { p: [a[0] + (c.dx || 0), a[1] + (c.dy || 0)], w: c.w }; } const w = c.w, h = w * FH / FW; return [c.p[0] - w / 2, c.p[1] - h / 2, w, h]; };
   const T = (x, y, size, txt, { w = 600, fill = '#a7d4e4', anchor = 'start', ls = 0.06, op = 1, stroke = false } = {}) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-weight="${w}" font-size="${size}" fill="${fill}" fill-opacity="${op}" letter-spacing="${(size * ls).toFixed(2)}"${stroke ? ` stroke="#1c4286" stroke-width="${size * 0.18}" stroke-linejoin="round" paint-order="stroke"` : ''}>${txt}</text>`;
   const chunks = []; let cur = [];
   Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === 6 || end) { chunks.push(cur); cur = []; } });
   // the state of one beat at time t
-  const CARRY = ['slat', 'flap', 'spoiler', 'rev', 'blast', 'flow', 'alpha', 'fuel', 'pressure', 'lift', 'gear', 'pitch', 'alt', 'trim', 'elev', 'rud', 'squeeze', 'wear', 'vortex', 'fuelLevel', 'comp', 'retract', 'knee', 'jet', 'thr', 'flapL', 'sbk', 'bank', 'pitch2', 'aoa', 'hdg', 'alt2', 'spd'];
+  const CARRY = ['slat', 'flap', 'spoiler', 'rev', 'blast', 'flow', 'alpha', 'fuel', 'pressure', 'lift', 'gear', 'pitch', 'alt', 'trim', 'elev', 'rud', 'squeeze', 'wear', 'vortex', 'fuelLevel', 'comp', 'retract', 'knee', 'jet', 'thr', 'flapL', 'sbk', 'bank', 'pitch2', 'aoa', 'hdg', 'alt2', 'spd', 'jby', 'jco', 'jfl', 'jcool'];
   const optsOf = (k, t) => {
     const b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b), o = Object.assign({}, b.o || {}); o.lit = Object.assign({}, (b.o || {}).lit || {});
     o.t = t; o.roll = at(ROLL, t); o.spin = at(SPIN, t); if (o.fanSpin) o.fanSpin = at(FAN, t);
+    if (b.view === 'J') { o.et = at(ENG, t); const n = Math.round(t * FPS); o.espdNow = n > 0 ? (at(ENG, t) - at(ENG, t - 1 / FPS)) * FPS : 1; }
     for (const key of CARRY) { for (let j = k; j >= 0; j--) if (B[j][key] !== undefined) { const v = B[j][key]; o[key] = j === k ? ramp(v, b, since) : (Array.isArray(v) ? v[1] : v); break; } }
     // the gear only exists on the ground or below a beat that lowers it; o.air drops the runway, so keep gear 0 there unless set
     if (o.gear !== undefined) delete o.gearUp;
@@ -178,7 +187,7 @@ const client = () => {
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
-  await pg.addScriptTag({ path: PLANE_JS }); await pg.addScriptTag({ path: path.join(here, 'story.js') });
+  await pg.addScriptTag({ path: PLANE_JS }); await pg.addScriptTag({ path: ENGINE_JS }); await pg.addScriptTag({ path: path.join(here, 'story.js') });
   await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, VIEWS }]);
   await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(() => document.fonts.ready);
   const stills = arg('--stills');

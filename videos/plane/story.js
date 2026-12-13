@@ -10,6 +10,8 @@
   const GEAR = { p: [15000, -2700], w: 15000 }, CLIMB = { p: [16500, -7600], w: 42000 };
   // view D, E, C, B
   const HIGH = { p: [18000, -11000], w: 56000 }, WINGD = { p: [21000, -2500], w: 24000 };
+  const deg = Math.PI / 180, TOP = 90 * deg, BOT = 270 * deg;
+  const JFULL = { js: 132, w: 540, dx: -10, dy: 22 }, JFAN = { js: 40, w: 380, dx: 30, dy: -24 }, JBYP = { js: 110, w: 480, dx: -10, dy: 20 }, JCOMP = { js: 108, w: 300 }, JCOMB = { js: 166, w: 220 }, JHPT = { js: 186, w: 170, dy: -6 }, JNOZ = { js: 250, w: 300, dx: -70, dy: 10 };
   const SEC = { p: [2300, -100], w: 6600 }, WSEC = { p: [2000, -900], w: 7600 }, WSEC2 = { p: [2300, -1000], w: 9000 }, WHEEL = { p: [-100, -60], w: 2600 };
   const CH = ['BOEING 737-800', 'THE PLANE', 'AT THE GATE', 'THE FUEL', 'THE ENGINES', 'TAKEOFF', 'THE WINGS', 'FLYING IT', 'THE COCKPIT', 'AUTOPILOT', 'CRUISE', 'LANDING', 'LANDING GEAR', 'THRUST REVERSERS', 'BRAKES', 'BACKUPS'];
   const air = { air: 1, gearUp: 1, fanSpin: 1 }, ground = { fanSpin: 1 };
@@ -71,30 +73,31 @@
       labels: [{ at: [14300, -4900, 1650], text: 'ENGINE PUMP', sub: 'DRIVEN BY THE ENGINE', dx: 60, dy: 200 }] },
     { line: 22, view: 'A', cam: ENG, o: ground,
       labels: [{ at: P.engNear, text: 'FUEL-OIL COOLER', sub: 'COLD FUEL COOLS THE ENGINE OIL', dx: -200, dy: 230 }] },
-    { line: 23, ch: 4, view: 'A', cam: ENG, o: ground, readout: 'ENGINE START: AIR FROM THE APU',
+    { line: 23, ch: 4, view: 'A', cam: ENG, espd: 0, o: ground, readout: 'ENGINE START: AIR FROM THE APU',
       labels: [{ at: P.engNear, text: 'STARTER', sub: 'TURNED BY COMPRESSED AIR', dx: -200, dy: 230 }] },
-    { line: 24, view: 'E', cam: SEC, fan: [0, 9], flow: 0, rev: 0, o: { fanSpin: 1, lit: { core: 1 } }, readout: 'ENGINE CUT IN HALF  /  STARTING',
-      labels: [{ at: [2200, 0, -330], text: 'CORE', sub: 'SPUN UP UNTIL THE FUEL CAN LIGHT', dx: -300, dy: 230 }] },
-    // CH3 the engines: suck, squeeze, bang, blow
-    { line: 25, view: 'E', cam: SEC, fan: 9, flow: 1, o: { fanSpin: 1 }, stamp: 'SUCK, SQUEEZE, BANG, BLOW', readout: 'ENGINE CUT IN HALF' },
-    { line: 26, view: 'E', cam: SEC, o: { fanSpin: 1, lit: { fan: 1 } }, stamp: 'SUCK', readout: 'ENGINE CUT IN HALF',
-      labels: [{ at: [600, 0, 700], text: 'FAN', sub: 'PULLS IN THE AIR', dx: -200, dy: -230 }] },
-    { line: 27, view: 'E', cam: SEC, o: { fanSpin: 1, lit: { flow: 1 } }, stamp: '5 : 1', readout: 'ENGINE CUT IN HALF',
-      labels: [{ at: [2900, 0, 640], text: 'BYPASS DUCT', sub: '5x MORE AIR GOES AROUND', dx: 60, dy: -260 }, { at: [2200, 0, -330], text: 'CORE', dx: -300, dy: 230 }] },
-    { line: 28, view: 'E', cam: SEC, o: { fanSpin: 1, lit: { comp: 1 } }, stamp: 'SQUEEZE', readout: 'ENGINE CUT IN HALF',
-      labels: [{ at: [1400, 0, 330], text: 'COMPRESSOR', sub: 'ABOUT 30x NORMAL PRESSURE', dx: -420, dy: -300 }] },
-    { line: 29, view: 'E', cam: SEC, o: { fanSpin: 1, lit: { comb: 1 } }, stamp: 'BANG', readout: 'ENGINE CUT IN HALF',
-      labels: [{ at: [2150, 0, 330], text: 'COMBUSTOR', sub: 'FUEL BURNS NONSTOP', dx: -200, dy: -300 }] },
-    { line: 30, view: 'E', cam: SEC, o: { fanSpin: 1, lit: { turb: 1 } }, readout: 'ENGINE CUT IN HALF',
-      labels: [{ at: [2620, 0, 350], text: 'TURBINE BLADES', sub: 'COOLED THROUGH TINY HOLES', dx: 40, dy: -300 }] },
-    { line: 31, view: 'E', cam: SEC, o: { fanSpin: 1, lit: { turb: 1, shaft: 1 } }, stamp: 'BLOW', readout: 'ENGINE CUT IN HALF',
-      labels: [{ at: [2000, 0, -90], text: 'SHAFTS', sub: 'TURBINE TURNS THE FAN AND COMPRESSOR', dx: -360, dy: 300 }] },
-    { line: 32, view: 'E', cam: SEC, o: { fanSpin: 1, lit: { nozzle: 1 } }, readout: 'ENGINE CUT IN HALF',
-      labels: [{ at: [3900, 0, -250], text: 'NOZZLE', sub: 'HOT GAS OUT THE BACK', dx: -100, dy: 260 }] },
+    { line: 24, view: 'J', cam: JFULL, espd: [0, 1], jby: 0.5, jco: 0.8, jfl: [0, 0.35], o: { lit: { core: 1 } }, readout: 'CFM56-7B ENGINE, CUT IN HALF  /  STARTING',
+      labels: [{ at: [120, 22, BOT], text: 'CORE', sub: 'SPUN UP UNTIL THE FUEL CAN LIGHT', dx: -380, dy: 150 }] },
+    // CH4 the engines: suck, squeeze, bang, blow, on the jet engine Short's detailed turbofan
+    { line: 25, view: 'J', cam: JFULL, espd: 1, jby: 0.7, jco: 0.8, jfl: 0.45, o: {}, stamp: 'SUCK, SQUEEZE, BANG, BLOW', readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [38, 79, TOP], text: '1 SUCK', dx: -260, dy: -110 }, { at: [110, 32, TOP], text: '2 SQUEEZE', dx: -60, dy: -230 }, { at: [168, 36, BOT], text: '3 BANG', dx: -60, dy: 170 }, { at: [215, 40, TOP], text: '4 BLOW', dx: 60, dy: -200 }] },
+    { line: 26, view: 'J', cam: JFAN, jby: 1, jco: 0.5, o: { lit: { fan: 1 } }, stamp: 'SUCK', readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [40, 79, TOP], text: 'FAN / 24 BLADES', sub: '1.55 M ACROSS, PULLS IN THE AIR', dx: 60, dy: -120 }] },
+    { line: 27, view: 'J', cam: JBYP, jby: 1, jco: 0.3, o: { hotBypass: 1 }, stamp: '5 : 1', readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [140, 64, TOP], text: 'BYPASS DUCT', sub: '5x MORE AIR GOES AROUND', dx: 60, dy: -150 }, { at: [120, 30, BOT], text: 'CORE', dx: -300, dy: 150 }] },
+    { line: 28, view: 'J', cam: JCOMP, jby: 0.25, jco: 1, o: { lit: { comp: 1 } }, stamp: 'SQUEEZE', readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [70, 41, TOP], text: 'COMPRESSOR / 3 + 9 STAGES', dx: -200, dy: -150 }, { at: [148, 27, BOT], text: 'ABOUT 30x', sub: 'NORMAL AIR PRESSURE', dx: 80, dy: 140 }] },
+    { line: 29, view: 'J', cam: JCOMB, jby: 0.15, jco: 1, jfl: 1, o: { lit: { comb: 1 } }, stamp: 'BANG', readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [152, 40, TOP], text: '20 FUEL NOZZLES', dx: -320, dy: -140 }, { at: [168, 28, BOT], text: 'COMBUSTOR', sub: 'FUEL BURNS NONSTOP', dx: 120, dy: 140 }] },
+    { line: 30, view: 'J', cam: JHPT, jby: 0.1, jco: 1, jfl: 0.8, jcool: 1, o: { lit: { hpt: 1 } }, readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [186, 30, TOP + 0.5], text: 'TURBINE BLADES', sub: 'COOLED THROUGH TINY HOLES', dx: 80, dy: -170 }] },
+    { line: 31, view: 'J', cam: JFULL, jby: 0.4, jco: 0.8, jfl: 0.6, jcool: 0, o: { lit: { turb: 1, shaft: 1, fan: 1, comp: 1 } }, stamp: 'BLOW', readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [120, 4, TOP], text: 'SHAFTS', sub: 'TURBINE TURNS THE FAN AND COMPRESSOR', dx: -60, dy: -260 }] },
+    { line: 32, view: 'J', cam: JNOZ, jby: 0.5, jco: 1, o: { lit: { nozzle: 1 } }, readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [249, 39.5, TOP], text: 'NOZZLE', sub: 'HOT GAS OUT THE BACK', dx: -80, dy: -170 }] },
     { line: 33, view: 'A', cam: ENG, o: ground, stamp: '27,000 LBF',
       labels: [{ at: P.engNear, text: 'UP TO 27,000 LB', sub: 'OF THRUST, EACH ENGINE', dx: -200, dy: 230 }] },
-    { line: 34, view: 'E', cam: SEC, o: { fanSpin: 1, lit: { flow: 1 } }, stamp: '≈ 80% FROM BYPASS AIR', readout: 'ENGINE CUT IN HALF',
-      labels: [{ at: [3300, 0, 640], text: 'BYPASS AIR', sub: 'MAKES MOST OF THE THRUST', dx: -100, dy: -260 }] },
+    { line: 34, view: 'J', cam: JFULL, jby: 1, jco: 0.6, jfl: 0.45, o: { hotBypass: 1 }, stamp: '≈ 80% FROM BYPASS AIR', readout: 'CFM56-7B ENGINE, CUT IN HALF',
+      labels: [{ at: [140, 64, TOP], text: 'BYPASS AIR', sub: 'MAKES MOST OF THE THRUST', dx: 60, dy: -150 }] },
     // CH4 takeoff
     { line: 35, ch: 5, view: 'D', cam: WINGD, slat: [0, 1], flap: [0, 0.3], o: { fanSpin: 1, lit: { slat: 1, flap: 1 } },
       labels: [{ at: [18300, -11000, 2900], text: 'SLATS', dx: -330, dy: 230 }, { at: [21300, -8000, 2500], text: 'FLAPS', sub: 'A LITTLE, FOR TAKEOFF', dx: 40, dy: -300 }] },
