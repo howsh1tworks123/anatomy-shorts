@@ -1,6 +1,6 @@
 // YouTube thumbnail for the long video: node thumbnail.js out.png [theta]
 const { chromium } = require('playwright'), path = require('path');
-const [out = path.join(__dirname, 'thumbnail.png'), th = '8'] = process.argv.slice(2);
+const [out = path.join(__dirname, 'thumbnail-v1.png'), th = '8'] = process.argv.slice(2);
 const W = 1920, H = 1080;
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
