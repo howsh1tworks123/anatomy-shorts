@@ -630,16 +630,16 @@ function viewE(t, o = {}) {
   part([[1600, 975], [2250, 975], [2250, 885], [1600, 885]], Lt('cascade') ? 'lit' : 'hi', { arcs: rv > 0.05 });
   part([[900, 520], [1600, 562], [2600, 545], [3150, 470], [3700, 392], [3700, 352], [3150, 380], [2600, 430], [1600, 440], [1000, 430], [900, 470]], T('core'));
   part([[1000, 330], [3700, 330], [3700, 300], [2600, 270], [1600, 220], [1000, 250]], 'mid');
-  part([[3700, 330], [4000, 250], [4300, 120], [4420, 40], [4420, 0], [3700, 0]], 'mid', { arcs: true });
-  part([[420, 0], [430, 120], [500, 230], [620, 260], [3700, 120], [3700, 60], [620, 60], [420, 0]], 'mid', { arcs: false });
+  part([[3700, 330], [4000, 250], [4300, 120], [4420, 40], [4420, 0], [3700, 0]], Lt('nozzle') ? 'lit' : 'mid', { arcs: true });
+  part([[420, 0], [430, 120], [500, 230], [620, 260], [3700, 120], [3700, 60], [620, 60], [420, 0]], Lt('shaft') ? 'lit' : 'mid', { arcs: false });
   // spinner and fan blades (cut silhouettes top and bottom)
   part([[0, 0], [60, 90], [200, 190], [420, 255], [560, 262], [560, 0]], 'mid', { arcs: false });
   part([[440, 262], [640, 262], [700, 785], [520, 785]], Lt('fan') ? 'lit' : 'hi', { arcs: false });
   // compressor and turbine stages inside the core: rows of short blades
   for (const [x, r0, r1] of [[1100, 260, 420], [1220, 255, 415], [1340, 245, 410], [1460, 235, 400], [1580, 225, 395], [1700, 218, 390], [2600, 270, 430], [2760, 275, 425], [2920, 285, 420], [3080, 300, 410]])
-    for (const sg of [1, -1]) cuts += K.line([W3(x, r0, sg * H), W3(x + 40, r1, sg * H)], ST('lo', 1.2, 0.9));
+    for (const sg of [1, -1]) { const on = Lt(x < 2000 ? 'comp' : 'turb'); cuts += K.line([W3(x, r0, sg * H), W3(x + 40, r1, sg * H)], on ? ST('lit', 2.2) : ST('lo', 1.2, 0.9)); }
   // combustor: a hot band in the core
-  for (const sg of [1, -1]) cuts += K.poly([[1900, 260], [2400, 260], [2400, 400], [1900, 400]].map(([x, r]) => W3(x, r, sg * H)), PAL.ground, ST('lo', 1, 0.8)) + K.poly([[1980, 300], [2330, 300], [2330, 360], [1980, 360]].map(([x, r]) => W3(x, r, sg * H)), PAL.ground, ST('lit', 1.4));
+  for (const sg of [1, -1]) cuts += K.poly([[1900, 260], [2400, 260], [2400, 400], [1900, 400]].map(([x, r]) => W3(x, r, sg * H)), PAL.ground, Lt('comb') ? ST('lit', 2.2) : ST('lo', 1, 0.8)) + K.poly([[1980, 300], [2330, 300], [2330, 360], [1980, 360]].map(([x, r]) => W3(x, r, sg * H)), PAL.ground, ST('lit', 1.4));
   // fan blades in the back half, turning (the fan keeps its direction)
   for (let k = 0; k < 24; k++) { const a = ((spin + k * 2 * Math.PI / 24) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; if (Math.abs(a) > H) continue;
     back += K.line([W3(560, 265, a), W3(600, 780, a)], ST(Lt('fan') ? 'lit' : 'lo', 1, 0.6)); }

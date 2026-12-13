@@ -55,7 +55,7 @@ const client = () => {
   const chunks = []; let cur = [];
   Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === 6 || end) { chunks.push(cur); cur = []; } });
   // the state of one beat at time t
-  const CARRY = ['slat', 'flap', 'spoiler', 'rev', 'blast', 'flow', 'alpha', 'fuel', 'pressure', 'lift', 'gear', 'pitch', 'alt', 'trim', 'elev', 'rud', 'squeeze'];
+  const CARRY = ['slat', 'flap', 'spoiler', 'rev', 'blast', 'flow', 'alpha', 'fuel', 'pressure', 'lift', 'gear', 'pitch', 'alt', 'trim', 'elev', 'rud', 'squeeze', 'wear', 'vortex'];
   const optsOf = (k, t) => {
     const b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b), o = Object.assign({}, b.o || {}); o.lit = Object.assign({}, (b.o || {}).lit || {});
     o.t = t; o.roll = at(ROLL, t); o.spin = at(SPIN, t); if (o.fanSpin) o.fanSpin = at(FAN, t);
@@ -64,12 +64,16 @@ const client = () => {
     if (o.gear !== undefined) delete o.gearUp;
     // surfaces that wiggle: {key: [amplitude degrees, cycles per second]}
     if (b.wig) for (const [key, [amp, hz]] of Object.entries(b.wig)) o[key] = amp * Math.sin(since * hz * 2 * Math.PI) * sm(since / 0.6);
-    if (b.rock) o.ail = Math.sin(since * 2.4) * sm(since / 0.6);
+    if (b.rock) o.ail = Math.sin(since * 2.4) * sm(since / 0.6) * (b.rockFade ? 1 - sm((since - b.rockFade[0]) / b.rockFade[1]) : 1);
+    if (b.spoilAt !== undefined) o.spoiler = sm((since - b.spoilAt) / 0.5);
+    // fuse plugs (view B): melt ramps over the line; the tyre warms with it
+    if (b.melt !== undefined) o.melt = ramp(b.melt, b, since);
+    if (b.tyreHot) o.tyreHot = sm(since / 2);
     // brakes (view B): heat ramps within a beat and cools after; anti-skid lets go and grabs again
     o.heat = b.view === 'B' ? (b.heat === undefined ? 0 : ramp(b.heat, b, since)) : 0;
     if (b.heat === undefined && pb.heat !== undefined && b.view === 'B') o.heat = Math.max(0, (Array.isArray(pb.heat) ? pb.heat[1] : pb.heat) * (1 - since / 1.2));
     if (b.skid) { const ph = (since * 2.2) % 1; o.squeeze = ph < 0.35 ? 1 - sm(ph / 0.12) : sm((ph - 0.35) / 0.15); o.release = ph < 0.35; }
-    for (const key of ['flow', 'pressure', 'lift', 'blast']) if (o[key] !== undefined && o[key] <= 0.001) delete o[key];
+    for (const key of ['flow', 'pressure', 'lift', 'blast', 'vortex']) if (o[key] !== undefined && o[key] <= 0.001) delete o[key];
     if (b.view === 'D') o.high = 1;
     return o;
   };
@@ -136,6 +140,10 @@ const client = () => {
     { const rv = b.readout ? b : out > 0 && pb.readout ? pb : null, rop = rv === b ? 0.9 * Math.min(1, since / 0.3) : 0.9 * out;
       if (rv) ui += T(FX + 24, FY + FH - 22, 28, rv.readout, { ls: 0.1, op: rop, stroke: true }); }
     // anti-skid state
+    // brake temperature: counts up over the line, top right of the frame, and fades with the cut
+    const tempPanel = (n, a) => `<g opacity="${a.toFixed(3)}">` + T(FX + FW - 40, FY + 120, 120, `${n.toLocaleString('en-US')}°C`, { w: 800, fill: '#f3a257', anchor: 'end', stroke: true }) + T(FX + FW - 44, FY + 170, 30, 'ABORTED TAKEOFF, FULL WEIGHT', { anchor: 'end', ls: 0.1, stroke: true }) + `</g>`;
+    if (b.panel === 'temp') ui += tempPanel(Math.round(300 + 1100 * sm(since / Math.max(1, L[b.line].end - L[b.line].start))), sm(since / 0.4));
+    else if (pb.panel === 'temp' && out > 0) ui += tempPanel(1400, out);
     if (b.skid) { const on = !o.release; ui += `<g transform="translate(${FX + FW - 330} ${FY + 40})"><rect width="290" height="70" rx="8" fill="${on ? '#f3a257' : '#1c4286'}" stroke="#f3a257" stroke-width="3"/>` + T(145, 50, 44, on ? 'GRAB' : 'LET GO', { w: 800, fill: on ? '#1c4286' : '#f3a257', anchor: 'middle' }) + `</g>`; }
     else if (pb.skid && out > 0) ui += `<g opacity="${out.toFixed(3)}" transform="translate(${FX + FW - 330} ${FY + 40})"><rect width="290" height="70" rx="8" fill="#f3a257" stroke="#f3a257" stroke-width="3"/>` + T(145, 50, 44, 'GRAB', { w: 800, fill: '#1c4286', anchor: 'middle' }) + `</g>`;
     // callouts; the beat before fades its own out instead of cutting
