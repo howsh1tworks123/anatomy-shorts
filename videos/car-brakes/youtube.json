@@ -1,0 +1,25 @@
+{
+  "file": "car-brakes.mp4",
+  "title": "How One Foot Stops a 1.5-Tonne Car (Hydraulic Brakes, Cut in Half)",
+  "description": "Your foot pushes the brake pedal with maybe 20 kg. By the time that push reaches the wheels, it can be a tonne or more. Here's how it gets there.\n\nThe pedal is a lever, about 4 to 1. Behind it, the vacuum booster is a drum split by a rubber diaphragm, with engine vacuum on both sides. When you press the pedal, a valve lets outside air into the back half, and that air pushes on the whole diaphragm to add several times more force.\n\nThe booster drives a tandem master cylinder: two pistons, one behind the other, each feeding its own circuit. On most front-drive cars the split is diagonal, front left with rear right and front right with rear left, so a leak in one line still leaves half the brakes working. In a hard stop the fluid reaches about 1,500 psi (around 100 bar).\n\nAt the wheel, that pressure pushes a caliper piston with about six times the area of the master cylinder piston, so the force multiplies again. The piston presses the inner pad onto the disc, and the whole floating caliper slides on its pins to pull the outer pad in from the other side. The disc turns the car's speed into heat. When you let go, the square-cut seal that twisted with the piston springs back and pulls the piston off the disc.\n\nIf a wheel starts to lock, the ABS unit takes over that wheel. Its inlet valve holds the pressure, its outlet valve dumps some into a small tank, and a pump pushes it back, up to about 15 times a second. That's the buzzing you feel in the pedal. (We show the valves slowed right down.)\n\nDuesenberg's Model A was the first production car with hydraulic brakes on all four wheels, in 1921.\n\nIf you learned something, hit like and subscribe.\n\n#hydraulics #carbrakes #engineering #howitworks #shorts",
+  "tags": [
+    "car brakes",
+    "how brakes work",
+    "hydraulic brakes",
+    "disc brakes",
+    "brake caliper",
+    "master cylinder",
+    "brake booster",
+    "abs",
+    "anti-lock brakes",
+    "hydraulics",
+    "engineering",
+    "how it works",
+    "how sht works",
+    "shorts"
+  ],
+  "categoryId": "28",
+  "privacy": "private",
+  "madeForKids": false,
+  "containsSyntheticMedia": false
+}
