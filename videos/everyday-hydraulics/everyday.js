@@ -336,7 +336,8 @@ function viewR(t, o = {}) {
   s += S.half([0, 0, 0], [0, 0, 40], 320, 'lo', { cap: true }) + S.half([0, 0, 40], [0, 0, 470], 140, 'mid', { cap: false });
   // reservoir (annulus), the cylinder bore, oil
   s += Q.poly(Q.rect(-134, 134, 60, 400), INNER, '') + Q.poly(Q.rect(-134, -74, 60, 300 - 60 * h), LO, '') + Q.poly(Q.rect(110, 134, 60, 300 - 60 * h), LO, '');
-  s += Q.poly(Q.rect(-68, 68, 60, zr - 180), (up || h > 0.02) && !dn ? HI : LO, '');
+  { const hot = clamp(h / 0.06) * (1 - rel);           // pressure in the ram: drains away downward as the release valve opens
+    s += Q.poly(Q.rect(-68, 68, 60, zr - 180), LO, ''); if (hot > 0.001) s += Q.poly(Q.rect(-68, 68, 60, 60 + (zr - 240) * hot), HI, ''); }
   s += Q.cutR(-140, -134, 40, 470) + Q.cutR(134, 140, 40, 470) + Q.cutR(-140, 140, 40, 60) + Q.cutR(-74, -68, 60, 470) + Q.cutR(68, 74, 60, 470) + Q.cutR(-140, 140, 460, 470).replace(/^/, '');
   // the ram (seat column) and its seal
   s += Q.round(-66, 66, zr - 180, zr + 120, lit('ram'));
