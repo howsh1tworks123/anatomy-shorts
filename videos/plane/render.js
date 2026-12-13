@@ -121,7 +121,7 @@ const client = () => {
   window.frame = t => {
     const k = beatAt(t), b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b);
     const out = k > 0 && since < 0.35 ? 1 - sm(since / 0.35) : 0;
-    const airOf = bb => !!(bb.o || {}).air, sameCut = k > 0 && pb.view === b.view && airOf(pb) !== airOf(b);
+    const airOf = bb => !!(bb.o || {}).air, hideOf = bb => JSON.stringify((bb.o || {}).hide || {}), sameCut = k > 0 && pb.view === b.view && (airOf(pb) !== airOf(b) || hideOf(pb) !== hideOf(b));
     const switching = k > 0 && (pb.view !== b.view || sameCut), x = switching ? sm(since / 0.7) : 1;
     const u = ease(since / (b.camT || 1.4));
     const pushed = (q, z) => [q[0] + q[2] * (1 - z) / 2, q[1] + q[3] * (1 - z) / 2, q[2] * z, q[3] * z];
