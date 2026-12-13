@@ -60,3 +60,8 @@ Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 32  2.40s So how does a wing hold up all that weight?
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+33  3.52s From the side, the wing is curved and tilted slightly up.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+34  3.68s As it moves, it bends the air flowing past it downward.
+35  4.96s Pushing the air down pushes the wing up, and it leaves lower pressure on top than underneath.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
