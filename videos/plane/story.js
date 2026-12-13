@@ -112,7 +112,7 @@
     { line: 45, view: 'A', cam: TAIL, wig: { rud: [10, 0.8], elev: [8, 0.7] }, o: air, stamp: 'HYDRAULICS' },
     { line: 46, view: 'A', cam: TAIL, wig: { rud: [10, 0.8], elev: [8, 0.7] }, o: { air: 1, gearUp: 1, fanSpin: 1, lit: { rudder: 1, elevator: 1 } }, readout: 'CONTROLS  →  CABLES  →  HYDRAULIC ACTUATORS  →  SURFACES' },
     { line: 47, view: 'A', cam: SIDE, o: air, stamp: 'SYSTEMS A + B', readout: 'EITHER HYDRAULIC SYSTEM CAN FLY THE PLANE ALONE' },
-    { line: 48, view: 'A', cam: TAIL, wig: { rud: [10, 0.8] }, o: { air: 1, gearUp: 1, fanSpin: 1, lit: { rudder: 1 } }, readout: 'BOTH FAIL: STANDBY POWERS THE RUDDER  /  AILERONS AND ELEVATORS BY CABLE' },
+    { line: 48, popup: 1, view: 'A', cam: TAIL, wig: { rud: [10, 0.8] }, o: { air: 1, gearUp: 1, fanSpin: 1, lit: { rudder: 1 } }, readout: 'BOTH FAIL: STANDBY POWERS THE RUDDER  /  AILERONS AND ELEVATORS BY CABLE' },
     { line: 49, view: 'A', cam: TAIL, trim: [0, 4], o: { air: 1, gearUp: 1, fanSpin: 1, lit: { trim: 1 } },
       labels: [{ at: P.stab, text: 'STABILIZER', sub: 'THE WHOLE TAIL TILTS', dx: -560, dy: 200 }] },
     { line: 50, view: 'A', cam: TAIL, trim: [4, 1], o: { air: 1, gearUp: 1, fanSpin: 1, lit: { trim: 1 } }, stamp: 'TRIM', readout: 'TRIM WHEELS IN THE COCKPIT SPIN AS IT MOVES' },
