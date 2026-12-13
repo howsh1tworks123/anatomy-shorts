@@ -13,133 +13,50 @@ SoX could not be found!
     If you do (or think that you should) have SoX, double-check your
     path variables.
     
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1902.18it/s]
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1489.32it/s]
 00  5.44s Ever wonder how a seventy-nine tonne airplane gets off the ground, and how it gets back down again?
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 01  5.44s This is a Boeing 737 eight hundred, one of the most common airliners in the sky.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-02  4.88s In our last three Shorts we took apart its brakes, its wings and its thrust reversers.
+02  5.04s Today we're taking the whole thing apart, its engines, its wings, its brakes and more.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-03  5.12s Now we'll put the whole plane together and fly it, from the gate, up to cruise, and back down.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+03  4.24s Then we'll fly it, from the gate, up to cruise, and back down.
 04  5.20s From nose to tail it's about forty meters long, and its wings span about thirty-six meters.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 05  5.92s The body is a long aluminum tube, built from rings called frames with thin skin riveted over them.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 06  1.76s A floor splits it in two.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 07  5.20s Up to a hundred and eighty-nine passengers sit on top, and bags and cargo ride underneath.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 08  5.52s The wings double as fuel tanks, and together with a tank in the middle they hold about twenty-six thousand liters.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 09  3.68s Hanging under the wings are the two engines, and at the back sits the tail.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 10  6.40s The tall fin keeps the nose pointing straight ahead, and the small wings at the back keep it from bobbing up and down.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 11  4.16s And tucked into the very tip of the tail is a third, much smaller engine.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 12  5.04s That little engine is called the APU, and it does the work while the main engines are off.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 13  3.68s It makes electricity for the cabin and blows compressed air through the plane.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 14  2.88s That air is also what starts the main engines.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 15  5.28s It spins each engine's core faster and faster, until it's turning quickly enough to light the fuel.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-16  3.68s Each engine is the same kind we took apart in our very first video.
+16  4.24s Each engine works in four steps: suck, squeeze, bang, blow.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-17  6.08s The big fan pulls in air, and most of that air flows around the core, down a duct behind the fan.
+17  5.44s Suck: the big fan at the front pulls in air, and most of it never goes inside the engine.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-18  5.68s The rest gets squeezed, mixed with fuel and burned, and the hot gas spins the turbines that turn the fan.
+18  4.96s About five times more air flows around the core than through it, down a duct behind the fan.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-19  2.64s Suck, squeeze, bang, blow.
+19  7.20s Squeeze: the rest goes into the compressor, rows of small spinning blades that crush it to about thirty times normal pressure.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-20  4.32s On this plane, each engine can push with up to about twenty-seven thousand pounds of force.
+20  3.36s Bang: fuel sprays into that air and burns nonstop.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-21  4.88s And most of that push comes from the cool air going around the core, not from the fire.
+21  8.24s The gas comes out hotter than the melting point of the first turbine blades, so cool air blows out of tiny holes in each blade to keep it alive.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-22  5.28s To take off, the pilots set a little flap and slat, which makes the wing bigger and more curved.
+22  6.80s Blow: on its way out, the hot gas spins the turbine, and shafts carry that spin forward to the fan and compressor.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-23  3.92s Then they push the thrust levers forward, and the plane starts rolling.
+23  2.24s Then it leaves through the nozzle at the back.
+24  4.32s On this plane, each engine can push with up to about twenty-seven thousand pounds of force.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-24  5.92s On a typical day, at around two hundred and seventy kilometers an hour, the pilot gently pulls back.
+25  5.60s And about eighty percent of that push comes from the cool air going around the core, not from the fire.
+26  5.28s To take off, the pilots set a little flap and slat, which makes the wing bigger and more curved.
+27  3.92s Then they push the thrust levers forward, and the plane starts rolling.
+28  5.92s On a typical day, at around two hundred and seventy kilometers an hour, the pilot gently pulls back.
+29  4.32s The elevators on the tail tilt up, pushing the tail down and the nose up.
+30  6.40s Now the wing meets the air at a steeper angle, it makes more lift than the plane weighs, and the plane climbs.
+31  4.72s A few seconds later the wheels fold up into the belly, so they don't drag through the air.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-25  4.32s The elevators on the tail tilt up, pushing the tail down and the nose up.
+32  2.40s So how does a wing hold up all that weight?
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-26  6.40s Now the wing meets the air at a steeper angle, it makes more lift than the plane weighs, and the plane climbs.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-27  4.72s A few seconds later the wheels fold up into the belly, so they don't drag through the air.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-28  1.44s Remember how the wing does it.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-29  4.16s It's curved and tilted, so it bends the air flowing past it downward.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-30  4.96s Pushing the air down pushes the wing up, and it leaves lower pressure on top than underneath.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-31  5.92s As the plane speeds up, the slats and flaps slide back in, and the wing goes back to its slim cruise shape.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-32  3.04s To steer, the pilots have three sets of moving surfaces.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-33  6.24s Ailerons near the wingtips tilt in opposite directions, so one wing rises and the plane rolls into a turn.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-34  2.88s The elevators on the tail tip the nose up or down.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-35  3.28s And the rudder on the fin swings the nose left or right.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-36  2.48s None of them move by muscle power alone.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-37  6.96s The pilots' controls pull cables that run back to hydraulic actuators, pistons that push each surface with fluid at high pressure.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-38  4.48s There are two main hydraulic systems, and either one can fly the plane by itself.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-39  7.44s If both fail, a backup system still powers the rudder, and the pilots can move the ailerons and elevators through the cables by hand.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-40  5.92s To hold a steady climb without pushing on the controls, the whole horizontal tail slowly tilts.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-41  4.48s That's called trim, and two big wheels in the cockpit spin whenever it moves.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-42  4.40s Eventually the plane levels off, usually between ten and twelve kilometers up.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-43  4.88s It's allowed to go as high as forty-one thousand feet, about twelve and a half kilometers.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-44  3.60s Up there it cruises at around eight hundred and forty kilometers an hour.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-45  4.40s The air outside is far too thin to breathe, and around minus fifty degrees.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-46  2.24s So the cabin is pumped up like a balloon.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-47  6.16s Air squeezed by the engines is cooled and blown in, and a valve near the tail lets just enough of it back out.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-48  4.96s That keeps the air inside like being on a mountain no higher than about two and a half kilometers.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-49  5.04s The extra pressure pushes out on every part of the body, and that's one reason the tube is round.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-50  3.04s Coming down, the wing changes shape again.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-51  7.28s Slats slide out of the front, and flaps roll out the back and droop down, so the plane can fly slowly without stalling.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-52  1.84s The wheels unfold and lock.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-53  3.12s It touches down at about two hundred and sixty kilometers an hour.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-54  6.96s The instant the wheels touch, the spoilers on top of the wings pop up and dump the lift, so the weight lands on the tires.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-55  6.72s The pilots pull the reverse levers, sleeves on the engines slide back, and curved vanes throw the air forward.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-56  5.84s Inside each main wheel, a stack of carbon discs squeezes together, turning all that speed into heat.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-57  4.08s A computer lets go of any wheel that starts to skid, then grabs again.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-58  5.28s As the plane slows, the reversers are throttled back, and it rolls off the runway toward the gate.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-59  2.48s Almost everything you've seen has a backup.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-60  4.08s There are two engines, and the plane can keep flying on either one alone.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-61  6.72s There are two hydraulic systems plus a standby, cables if all of them fail, and brakes that are tested worn down to their limit.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-62  5.84s The jet engine, the brakes, the wings and the thrust reversers each have their own video on our channel.
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-63  5.28s If you learned something, hit like and subscribe, and tell us in the comments what we should take apart next.
-{'before_lufs': -21.41, 'target_lufs': -15.0} total 317.36
