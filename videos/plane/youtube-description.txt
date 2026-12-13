@@ -1,0 +1,26 @@
+How a Plane Works: Every Part of a Boeing 737, Gate to Gate
+
+How does a 79-tonne airplane get off the ground, and how does it get back down again? We take apart a Boeing 737-800, one of the most common airliners in the sky, and then fly it from the gate up to cruise and back down.
+
+You'll see the fuselage cut open, the three fuel tanks and their pumps, the little APU engine in the tail, and a CFM56 jet engine cut in half: suck, squeeze, bang, blow. Then we take off and look at how the wing makes lift, how the slats and flaps change its shape, and how cables and hydraulic actuators move the ailerons, elevators and rudder. Inside the cockpit we cover the controls, the screens, the sensors on the nose and the autopilot. On the way down we drop the landing gear, open the thrust reversers and stop on carbon brakes that can glow past 1,400 °C. We finish with all the backups that keep it flying when something fails.
+
+Chapters
+0:00 Intro
+0:23 The plane
+1:03 At the gate: APU and fuel
+1:55 The engines
+2:59 Takeoff
+3:31 How the wings lift
+4:09 Flying it: controls and hydraulics
+5:02 The cockpit
+5:51 Autopilot
+6:19 Cruise and cabin pressure
+7:00 Landing
+7:18 Landing gear
+8:12 Thrust reversers
+9:08 Brakes
+10:24 Backups
+
+If you learned something, hit like and subscribe, and tell us in the comments what we should take apart next.
+
+#howitworks #airplane #boeing737 #aviation #engineering
