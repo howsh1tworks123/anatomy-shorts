@@ -167,14 +167,14 @@ function slab(K, top, thick, { tone = 'mid', op = 0.5, sw = 1.3 } = {}) {
   return s + K.poly(top, fl, `fill-opacity="${f(op)}" ${ST(tone, sw)}`);
 }
 // a cone frustum (variable-radius cylinder) between two centres
-function cone(K, C, c0, c1, r0, r1, tone, { n = 40, sw = 1.2, op = 1, capTone } = {}) {
+function cone(K, C, c0, c1, r0, r1, tone, { n = 40, sw = 1.2, op = 1, capTone, solid } = {}) {
   const ax = norm(sub(c1, c0)), t1 = norm(Math.abs(ax[2]) < 0.9 ? cross(ax, [0, 0, 1]) : cross(ax, [1, 0, 0])), t2 = cross(ax, t1);
   const ring = (c, r) => range(0, 2 * Math.PI, n).slice(0, n).map(a => add(c, add(scl(t1, r * Math.cos(a)), scl(t2, r * Math.sin(a)))));
   const R0 = ring(c0, r0), R1 = ring(c1, r1), sp = R0.concat(R1).map(p => C.P(p)), h = hull(sp);
   const sideN = norm(sub(C.d, ax.map(c => c * dot(C.d, ax))));
-  const band = `<polygon points="${h.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${fillFor(tone, 0.35 + 0.65 * lam(sideN))}" fill-opacity="${f(op)}" ${ST(tone, sw)}/>`;
+  const band = `<polygon points="${h.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="${solid ? mix(solid, PAL.ground, 0.25 * (1 - lam(sideN))) : fillFor(tone, 0.35 + 0.65 * lam(sideN))}" fill-opacity="${f(op)}" ${solid ? `stroke="${PAL.ground}" stroke-width="1.2" vector-effect="non-scaling-stroke"` : ST(tone, sw)}/>`;
   const front = dot(ax, C.d) < 0, cap = front ? R0 : R1, capN = front ? ax.map(c => -c) : ax;
-  return band + K.poly(cap, fillFor(capTone || tone, lam(capN)), `fill-opacity="${f(op)}" ${ST(capTone || tone, sw)}`);
+  return band + K.poly(cap, solid ? mix(solid, '#ffffff', 0.15) : fillFor(capTone || tone, lam(capN)), `fill-opacity="${f(op)}" ${solid ? `stroke="${PAL.ground}" stroke-width="1.2" vector-effect="non-scaling-stroke"` : ST(capTone || tone, sw)}`);
 }
 
 // ---- the airplane (view A) -------------------------------------------------------------------------
@@ -314,7 +314,7 @@ function runway(K, C, o) {
   s += K.poly(range(0, 2 * Math.PI, 40).map(a => [19500 + 20000 * Math.cos(a), 6000 * Math.sin(a), 0]), PAL.ground, 'fill-opacity="0.35"');
   return s;
 }
-function fuselageDetail(K, C, op) {
+function fuselageDetail(K, C, op, o = {}) {
   // windows, doors and cockpit glass on the near (left, y < 0) side; frames come from the shell
   const nearS = dot([0, -1, 0], C.d) > 0 ? -1 : 1, onSkin = (x, th) => { const r = rf(x); return [x, nearS * r * Math.cos(th), zc(x) + r * Math.sin(th)]; };
   let s = '';
@@ -329,6 +329,20 @@ function fuselageDetail(K, C, op) {
   for (let k = 0; k < 4; k++) { const x0 = cw[k] + 30, x1 = cw[k + 1] - 30, xs = range(x0, x1, 6);
     s += K.poly(xs.map(x => onSkin(x, sill(x))).concat(xs.slice().reverse().map(x => onSkin(x, brow(x) - (k === 3 ? 0.12 * (x - x0) / (x1 - x0) : 0)))), fillFor('deep', 0.4), ST('mid', 1, 0.9)); }
   s += K.line(range(800, 39000, 60).map(x => onSkin(x, -0.08)), ST('lo', 0.8, 0.45)); // cheat line
+  // air data sensors on the nose: pitot probes (L-shaped, pointing forward), angle-of-attack vanes, flush static ports
+  const Lt = k => o.lit && o.lit[k], nrm = (x, th) => norm([0, nearS * Math.cos(th), Math.sin(th)]);
+  for (const [x, th] of [[2450, 0.05], [2650, -0.25]]) { const b = onSkin(x, th), n = nrm(x, th), e = add(b, scl(n, 260)), tip = add(e, [-420, 0, 0]), tn = Lt('pitot') ? 'lit' : 'hi';
+    s += K.line([b, e, tip], `stroke="${tn === 'lit' ? PAL.lit : PAL.line}" stroke-width="${tn === 'lit' ? 7 : 4}" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"`); }
+  { const x = 3300, th = -0.45, b = onSkin(x, th), n = nrm(x, th), tn = Lt('aoa') ? 'lit' : 'hi', a = (o.aoa || 0) * deg;
+    const vane = [b, add(b, scl(n, 220)), add(add(b, scl(n, 220)), [380 * Math.cos(a), 0, 380 * Math.sin(a)]), add(b, [440 * Math.cos(a), 0, 440 * Math.sin(a)])];
+    s += K.poly(vane, tn === 'lit' ? PAL.lit : fillFor('hi', 0.8), tn === 'lit' ? `stroke="${PAL.ground}" stroke-width="1" vector-effect="non-scaling-stroke"` : ST('hi', 1.2)); }
+  for (const [x, th] of [[5300, 0.12], [5300, -0.02]]) { const b = onSkin(x, th), tn = Lt('static') ? 'lit' : 'hi', q = K.P(b);
+    s += K.poly(range(0, 2 * Math.PI, 16).map(a => add(b, [110 * Math.cos(a), 0, 110 * Math.sin(a)])), tn === 'lit' ? PAL.lit : PAL.ground, ST(tn, 1.4)); }
+  // electronics bay under the flight deck: the inertial reference units, each with a ring laser gyro (a triangle)
+  if (o.ebay || Lt('adiru')) { const tn = Lt('adiru') ? 'lit' : 'mid';
+    for (const y of [-500, 500]) { const c = [4300, y, 1700]; s += K.poly([[4050, y - 250, 1500], [4550, y - 250, 1500], [4550, y + 250, 1500], [4050, y + 250, 1500]], fillFor('mid', 0.6), ST(tn, 1.3)) +
+      K.poly([[4050, y - 250, 1500], [4550, y - 250, 1500], [4550, y - 250, 1900], [4050, y - 250, 1900]], tn === 'lit' ? PAL.lit : fillFor('mid', 0.6), tn === 'lit' ? `stroke="${PAL.ground}" stroke-width="1.2" vector-effect="non-scaling-stroke"` : ST(tn, 1.3)) +
+      K.poly([[4170, y - 252, 1580], [4430, y - 252, 1580], [4300, y - 252, 1820]], 'none', tn === 'lit' ? `stroke="${PAL.ground}" stroke-width="3" vector-effect="non-scaling-stroke"` : ST('lo', 2)); } }
   return s;
 }
 function cabinSvg(K, C, o) {
@@ -403,14 +417,66 @@ function viewA(t, o = {}) {
   put(tailH(K, far, o, op * 0.8), [37000, far * 4000, 4500]);
   if (g > 0.001) noseGear().forEach(i => it.push(i));
   put(F.fill + F.frames + cabinSvg(K, C, o), [20000, 0, 3000]);
-  put(fuselageDetail(K, C, op) + F.outline, [20000, near * 1500, 3000]);
+  put(fuselageDetail(K, C, op, o) + F.outline, [20000, near * 1500, 3000]);
   put(finSvg(K, o, op), [36000, 0, 8000]);
   put(tailH(K, near, o, op), [37000, near * 4000, 4500]);
   if (g > 0.001) mainGear(near).forEach(i => { i.d += o.high ? -2e4 : 2e4; it.push(i); });
   put(wingSvg(K, C, near, o, op), [19000, near * 9000, 2500]);
   const eN = engineSvg(K, C, near, o, op, t); put(eN.back + eN.front, [13000, near * 4900, 1500]);
   it.sort((a, b) => a.d - b.d);
-  return s + it.map(i => i.svg).join('');
+  return s + it.map(i => i.svg).join('') + (o.fuelSys ? fuelSvg(K, C, o) : '');
+}
+// ---- fuel system, drawn over the plane like an x-ray (view D) -----------------------------------------------------
+// Three tanks: main 1 (left wing), main 2 (right wing) between the spars out to about 70% span, the centre tank in the
+// wing box under the cabin floor. Two pumps per tank, a feed line along each front spar to the engine, a crossfeed pipe
+// with its valve between the two sides, and the single-point refuelling panel under the right wing.
+// o.fuelSys: 1 to draw; o.lit: tankL, tankC, tankR, pumps, xfeed, refuel, engPump; o.fuelFlow: 'center' | 'main' | 'cross' |
+// 'suction' | 'refuel'; o.fuelLevel 0..1 fills the tanks (default 1)
+const wAt = (s, u, v) => { const y = lerp(AP.R, 17150, u), le = lerp(13600, 21300, u), te = y < 5800 ? lerp(20900, 21500, (y - AP.R) / (5800 - AP.R)) : lerp(21500, 22600, (y - 5800) / (17150 - 5800));
+  return [lerp(le, te, v), s * y, wz(y) + 40]; };
+function fuelSvg(K, C, o) {
+  const lit = k => o.lit && o.lit[k], lv = o.fuelLevel === undefined ? 1 : clamp(o.fuelLevel), t = o.t || 0, UM = 0.695;
+  const fuelC = mix(PAL.ground, PAL.dim, 0.34), emptyC = mix(PAL.ground, PAL.dim, 0.1);
+  let s = '';
+  const tank = (outline, filled, on) => K.poly(outline, emptyC, ST(on ? 'lit' : 'lo', on ? 2.4 : 1.2)) + (filled ? K.poly(filled, fuelC, '') + K.poly(outline, 'none', ST(on ? 'lit' : 'lo', on ? 2.4 : 1.2)) : '');
+  for (const sd of [-1, 1]) { const band = (u0, u1) => range(u0, u1, 8).map(u => wAt(sd, u, 0.16)).concat(range(u1, u0, 8).map(u => wAt(sd, u, 0.64)));
+    s += tank(band(0.005, UM), lv > 0.01 ? band(0.005, 0.005 + (UM - 0.005) * lv) : null, lit(sd < 0 ? 'tankL' : 'tankR'));
+    s += K.poly(range(0.8, 0.93, 4).map(u => wAt(sd, u, 0.2)).concat(range(0.93, 0.8, 4).map(u => wAt(sd, u, 0.6))), 'none', ST('lo', 1, 0.7)); }   // surge tank at the tip
+  const zc0 = AP.ZW + 60, cx0 = 14700, cx1 = 18350, cy = AP.R - 60;
+  const ctr = [[cx0, -cy, zc0], [cx1, -cy, zc0], [cx1, cy, zc0], [cx0, cy, zc0]];
+  s += tank(ctr, lv > 0.01 ? [[cx1 - (cx1 - cx0) * lv, -cy, zc0], [cx1, -cy, zc0], [cx1, cy, zc0], [cx1 - (cx1 - cx0) * lv, cy, zc0]] : null, lit('tankC'));
+  // pipes: main pumps -> M, centre pumps -> N (wing root), N -> M -> J (engine pylon) -> engine; crossfeed N(-1) -> valve -> N(+1)
+  const N = sd => [14550, sd * (AP.R + 40), zc0], M = sd => wAt(sd, 0.07, 0.1), J = sd => wAt(sd, 0.198, 0.1), ENGP = sd => [14300, sd * 4900, 1650];
+  const pumpM = sd => [wAt(sd, 0.07, 0.3), wAt(sd, 0.07, 0.5)], pumpC = sd => [16800 + 900 * 0, sd * 900, zc0];
+  const pipe = (P, on) => K.line(P, ST(on ? 'lit' : 'hi', on ? 2.2 : 1.4, on ? 1 : 0.8));
+  const flow = (P, col = PAL.lit) => `<polyline points="${K.pts(P)}" fill="none" stroke="${col}" stroke-width="5" vector-effect="non-scaling-stroke" stroke-dasharray="14 22" stroke-dashoffset="${f(-(t * 70) % 36)}" stroke-linecap="round"/>`;
+  const ff = o.fuelFlow, feedOn = ff && ff !== 'refuel';
+  for (const sd of [-1, 1]) {
+    const [p1, p2] = pumpM(sd);
+    s += pipe([p1, M(sd)], 0) + pipe([p2, p1], 0) + pipe([pumpC(sd), [14550, sd * 900, zc0], N(sd)], 0) + pipe([N(sd), M(sd), J(sd), [J(sd)[0] + 200, J(sd)[1], 1900], ENGP(sd)], feedOn);
+  }
+  // crossfeed pipe and valve: the valve turns open (a bar across the pipe when shut, along it when open)
+  const xo = ff === 'cross' ? 1 : 0, vC = [14550, 0, zc0];
+  s += pipe([N(-1), N(1)], lit('xfeed'));
+  { const q = K.P(vC), a = xo ? 0 : Math.PI / 2, d = K.P([14550, 300, zc0]), ang = Math.atan2(d[1] - q[1], d[0] - q[0]) + a, L = 240;
+    s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="230" fill="${PAL.ground}" ${ST(lit('xfeed') ? 'lit' : 'hi', 2)}/>` +
+      `<line x1="${f(q[0] - L * Math.cos(ang))}" y1="${f(q[1] - L * Math.sin(ang))}" x2="${f(q[0] + L * Math.cos(ang))}" y2="${f(q[1] + L * Math.sin(ang))}" ${ST(lit('xfeed') ? 'lit' : 'hi', 3)}/>`; }
+  // flowing fuel
+  if (ff === 'center') for (const sd of [-1, 1]) s += flow([pumpC(sd), [14550, sd * 900, zc0], N(sd), M(sd), J(sd), [J(sd)[0] + 200, J(sd)[1], 1900], ENGP(sd)]);
+  if (ff === 'main' || ff === 'suction') for (const sd of [-1, 1]) { const [p1, p2] = pumpM(sd); s += flow([p2, p1, M(sd), J(sd), [J(sd)[0] + 200, J(sd)[1], 1900], ENGP(sd)], ff === 'suction' ? PAL.dim : PAL.lit); }
+  if (ff === 'cross') { const [p1, p2] = pumpM(-1); s += flow([p2, p1, M(-1), J(-1), [J(-1)[0] + 200, J(-1)[1], 1900], ENGP(-1)]) + flow([M(-1), N(-1), N(1), M(1), J(1), [J(1)[0] + 200, J(1)[1], 1900], ENGP(1)]); }
+  // refuelling: the panel under the right wing, a gallery along the rear spar out to every tank
+  const R = wAt(1, 0.42, 0.06), g = sd => wAt(sd, 0.02, 0.6), ge = sd => wAt(sd, 0.6, 0.6);
+  s += pipe([R, wAt(1, 0.42, 0.6), ge(1), g(1), [17800, 0, zc0], g(-1), ge(-1)], lit('refuel') ? 1 : 0);
+  { const q = R; s += K.poly([add(q, [-350, -350, 0]), add(q, [350, -350, 0]), add(q, [350, 350, 0]), add(q, [-350, 350, 0])], lit('refuel') ? PAL.lit : fillFor('hi', 0.8), ST(lit('refuel') ? 'lit' : 'hi', 1.6)); }
+  if (ff === 'refuel') s += flow([R, wAt(1, 0.42, 0.6), ge(1)]) + flow([wAt(1, 0.42, 0.6), g(1), [17800, 0, zc0], g(-1), ge(-1)]);
+  // pumps: small cans, lit when on
+  const pumpOn = lit('pumps');
+  const can = (p, on) => { const q = K.P(p); return `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="210" fill="${on ? PAL.lit : PAL.ground}" ${ST(on ? 'lit' : 'hi', 2)}/>`; };
+  for (const sd of [-1, 1]) { for (const p of pumpM(sd)) s += can(p, pumpOn && ff !== 'suction' && ff !== 'center'); s += can(pumpC(sd), pumpOn && ff !== 'main' && ff !== 'suction'); }
+  // the engine's own pump on the gearbox
+  for (const sd of [-1, 1]) s += can(ENGP(sd), lit('engPump'));
+  return s;
 }
 
 // ---- the wheel and brake, cut in half through the axle (view B) -----------------------------------
@@ -672,6 +738,215 @@ function viewE(t, o = {}) {
   return back + cuts + air;
 }
 const viewD = (t, o = {}) => viewA(t, Object.assign({}, o, { high: 1 }));
-const api = { camFor, rotCam, viewA, viewB, viewC, viewD, viewE, KE, CAM_E, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
+
+// ---- one main landing gear leg, close up (view G) ----------------------------------------------------------------------
+// Local frame: origin on the trunnion axis, x forward-aft along that axis, +y inboard, z up. The oleo strut is cut open on
+// its front half: nitrogen above, oil below, the orifice plate between them, the chrome piston sliding up into it.
+// o.comp 0..1 strut compressed; o.retract 0..1 leg swung inboard into the belly (88 deg); o.knee 0..1 side brace folded;
+// o.jet 0..1 oil spurting through the orifice; o.lit: oil, gas, piston, links, brace, actuator, seal, orifice, hyd, wheels
+const CAM_G = camera(-42, 14), KG = kit(CAM_G);
+function viewG(t, o = {}) {
+  const C0 = CAM_G, comp = clamp(o.comp || 0), rt = clamp(o.retract || 0), th = rt * 88 * deg, lit = k => o.lit && o.lit[k];
+  const E = 330 * (1 - comp), P0 = -470 - E, zA = P0 - 700, gland = -1000;
+  const C = rotCam(C0, [1, 0, 0], th, [0, 0, 0]), K = C === C0 ? KG : kit(C);
+  const hv = norm([C0.d[0], C0.d[1], 0]), e1 = norm(cross([0, 0, 1], hv));          // toward the viewer, and across the screen
+  const it = [], put = (svg, p, Ck = C) => it.push({ svg, d: Ck.D(p) });
+  // fixed structure (camera C0): wing lower skin and the belly panel with the wheel well opening, trunnion fittings
+  const KF = KG;
+  { const skin = [[-1500, -2600, 380], [1500, -2600, 380], [1500, 900, 380], [-1500, 900, 380]], web = [[560, -2600, 380], [560, 900, 380], [560, 900, 1150], [560, -2600, 1150]];
+    put(KF.poly(web, fillFor('mid', 0.6), `fill-opacity="0.3" ${ST('lo', 1.1)}`) + KF.poly(skin, fillFor('mid', 0.6), `fill-opacity="0.3" ${ST('mid', 1.2)}`), [0, -900, 900], C0);
+    // belly skin with the round opening the outer tyre fills when the gear is up
+    const zb = -690, hc = [0, 1480, zb], hole = range(0, 2 * Math.PI, 48).map(a => add(hc, [590 * Math.cos(a), 590 * Math.sin(a), 0]));
+    const pan = [[-1500, 820, zb], [1500, 820, zb], [1500, 2700, zb + 120], [-1500, 2700, zb + 120]];
+    put(KF.poly(pan, fillFor('mid', 0.6), `fill-opacity="0.45" ${ST('mid', 1.3)}`) + KF.poly(hole, PAL.ground, ST(lit('seal') ? 'lit' : 'hi', lit('seal') ? 3 : 1.6)) +
+      KF.line(range(0, 2 * Math.PI, 48).map(a => add(hc, [640 * Math.cos(a), 640 * Math.sin(a), 0])), ST(lit('seal') ? 'lit' : 'lo', lit('seal') ? 2.2 : 1, 0.9)), [0, 1600, zb], C0);
+    for (const x of [-420, 420]) put(KF.prism([[-140, -110], [140, -110], [140, 250], [-140, 250]], (u, v, w) => [x + w, u, v], -90, 90, 'mid'), [x, 0, 60], C0); }
+  // the leg (camera C, turned with the retraction)
+  const W3 = (z, r, a) => add(add(scl(e1, r * Math.cos(a)), scl(hv, -r * Math.sin(a))), [0, 0, z]);   // a in [0, pi]: the back half
+  const BK = [], CT = [];
+  const part = (prof, tone, { fill = null, arcs = true } = {}) => { let back = '', cut = '';
+    if (arcs) { const rs = prof.map(p => p[1]), rmax = Math.max(...rs); for (const [z, r] of prof) if (r === rmax) back += K.line(range(0, Math.PI, 24).map(a => W3(z, r, a)), ST('lo', 0.8, 0.5));
+      const zs = prof.filter(p => p[1] === rmax).map(p => p[0]); if (zs.length >= 2) { const z0 = Math.min(...zs), z1 = Math.max(...zs), A = range(0, Math.PI, 24);
+        back = K.poly(A.map(a => W3(z0, rmax, a)).concat(A.slice().reverse().map(a => W3(z1, rmax, a))), tone === 'lit' ? mix(PAL.ground, PAL.lit, 0.6) : fillFor('mid', 0.45), tone === 'lit' ? ST('lit', 1) : `fill-opacity="0.7" ${ST(tone, 0.8, 0.6)}`) + back; } }
+    for (const a of [0, Math.PI]) { const q = prof.map(([z, r]) => W3(z, r, a)); cut += fill ? K.poly(q, fill, ST(tone, 1.4)) : K.cut(q, tone, 1.5); }
+    BK.push(back); CT.push(cut); return ''; };
+  const T = k => lit(k) ? 'lit' : 'hi';
+  // inside first: gas, oil, then the walls cut over them
+  const zOil = -360 + 150 * comp, oilC = lit('oil') ? PAL.lit : mix(PAL.ground, PAL.dim, 0.38), gasC = lit('gas') ? mix(PAL.ground, PAL.dim, 0.62) : mix(PAL.ground, PAL.dim, 0.14);
+  const slabIn = (z0, z1, r, col) => { let s = ''; const A = range(0, Math.PI, 24);
+    s += K.poly(A.map(a => W3(z0, r, a)).concat(A.slice().reverse().map(a => W3(z1, r, a))), col, '');        // back wall of the volume
+    s += K.poly([W3(z0, r, 0), W3(z1, r, 0), W3(z1, r, Math.PI), W3(z0, r, Math.PI)], col, ''); return s; };  // the cut plane
+  // walls: outer cylinder with its top cap and gland nut, the orifice plate on its support tube, the piston tube
+  part([[-60, 0], [-60, 128], [gland + 40, 128], [gland + 40, 100], [-105, 100], [-105, 0]], T('cylinder'));
+  part([[gland + 40, 88], [gland + 40, 128], [gland, 128], [gland, 88]], 'hi', { arcs: false });
+  part([[-420, 22], [-420, 100], [-445, 100], [-445, 22]], T('orifice'), { arcs: false });
+  part([[-445, 30], [-445, 42], [P0 + 10, 42], [P0 + 10, 30]], 'mid', { arcs: false });     // orifice support tube
+  part([[P0, 70], [P0, 96], [zA + 60, 96], [zA + 60, 70]], T('piston'));
+  part([[P0, 30], [P0, 96], [P0 - 30, 96], [P0 - 30, 30]], T('piston'), { arcs: false });   // piston head
+  // back walls, then the gas and oil inside, then the cut faces over them
+  let leg = BK.join('') + slabIn(-105, zOil, 100, gasC) + slabIn(zOil, P0, 100, oilC) + slabIn(P0 - 30, zA + 80, 70, oilC);
+  // nitrogen: a few small rings in the gas space
+  for (let k = 0; k < 8; k++) { const z = -140 - (k % 4) / 4 * Math.max(0, -110 - zOil - 30) - 15, q = K.P(W3(z, 22 + (k * 23) % 62, Math.PI * (0.15 + 0.7 * ((k * 0.37) % 1))));
+    leg += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="11" fill="none" ${ST(lit('gas') ? 'hi' : 'lo', 1, 0.8)}/>`; }
+  leg += CT.join('');
+  // oil spurting up through the orifice as the strut closes
+  if (o.jet) { const j = clamp(o.jet); for (let k = 0; k < 7; k++) { const u = ((t * 2.2 + k / 7) % 1), q = K.P(W3(-445 + 40 + 160 * u, 12 * Math.sin(k * 2.1), Math.PI / 2));
+    leg += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="11" ry="${f(26 * (1 - u) + 6)}" fill="${PAL.lit}" opacity="${f(j * (1 - u))}"/>`; } }
+  put(leg, [0, 0, -600]);
+  // axle, two wheels with brakes
+  const axL = 430 + 210 + 40;
+  put(cone(K, C, [0, -axL, zA], [0, axL, zA], 70, 70, T('piston'), {}), [0, 0, zA]);
+  for (const sg of [-1, 1]) { const c = [0, sg * 430, zA]; if (o.noNear && sg === -1) continue;
+    put(tyre(K, C, c, 565, 420, lit('wheels') ? 'lit' : 'hi', -(o.roll || 0) / 565, {}) + cone(K, C, add(c, [0, -sg * 220, 0]), add(c, [0, -sg * 260, 0]), 250, 250, lit('hyd') ? 'lit' : 'mid', { sw: 1 }), c); }
+  // torque links on the front of the strut: upper on the cylinder, lower on the piston, hinged at an apex pointing forward
+  { const fx = [-1, 0, 0], yv = [0, 1, 0], U = [-140, 0, gland - 10], Lw = [-105, 0, zA + 210], m = scl(add(U, Lw), 0.5), dd = Math.hypot(...sub(U, Lw)), Ll = 390;
+    const off = Math.sqrt(Math.max(0, Ll * Ll - dd * dd / 4)), Ap = add(m, scl(fx, off));
+    const lt = lit('links') ? 'lit' : 'hi'; let s = '';
+    const bar = (a, b, w, y) => { const dv = norm(sub(b, a)), nv = norm(cross(dv, yv)); return [add(a, scl(nv, w)), add(b, scl(nv, w)), add(b, scl(nv, -w)), add(a, scl(nv, -w))].map(p => add(p, [0, y, 0])); };
+    const ys = [-75, 75].sort((p, q) => C.D([0, p, 0]) - C.D([0, q, 0]));
+    const pf = lt === 'lit' ? [PAL.lit, `stroke="${PAL.ground}" stroke-width="1.4" vector-effect="non-scaling-stroke"`] : [fillFor('hi', 0.8), ST('hi', 1.5)];
+    for (const y of ys) s += K.poly(bar(U, Ap, 46, y), pf[0], pf[1]) + K.poly(bar(Ap, Lw, 46, y), pf[0], pf[1]);
+    for (const p of [U, Ap, Lw]) s += cone(K, C, add(p, [0, -115, 0]), add(p, [0, 115, 0]), 34, 34, lt, { sw: 1.2, solid: lt === 'lit' ? PAL.lit : undefined });
+    put(s, add(Ap, [-300, 0, 0])); }
+  // brake hydraulic line down the back of the leg
+  put(K.line([W3(-300, 150, Math.PI / 2), W3(gland, 150, Math.PI / 2), W3(zA + 300, 120, Math.PI / 2), [0, 200, zA + 120]], ST(lit('hyd') ? 'lit' : 'lo', lit('hyd') ? 2.4 : 1.2)), [0, 0, -900]);
+  // side brace: from the leg up to the wing, folding at a knee; actuator from the body to an arm on the leg
+  const legPt = p => C.T ? rotV(p, [1, 0, 0], th) : p;            // a leg point in fixed coordinates
+  { const A0 = legPt([0, 140, -560]), B0 = [0, 1200, 300], L1 = 760, L2 = 760, d = Math.hypot(...sub(B0, A0)), mid = scl(add(A0, B0), 0.5);
+    const kOff = Math.sqrt(Math.max(0, L1 * L1 - d * d / 4)) + 0, dirN = norm(cross(sub(B0, A0), [1, 0, 0]));
+    const Kn = add(mid, scl(dirN, -Math.max(kOff, 40 + 500 * clamp(o.knee || 0))));
+    const bt = lit('brace') ? 'lit' : 'mid';
+    const bs = { solid: bt === 'lit' ? PAL.lit : undefined };
+    put(cone(KG, C0, A0, Kn, 55, 55, bt, bs) + cone(KG, C0, Kn, B0, 55, 55, bt, bs) + cone(KG, C0, add(Kn, [-120, 0, 0]), add(Kn, [120, 0, 0]), 45, 45, bt, bs), [0, 700, 0], C0);
+    const R0 = legPt([0, 230, -150]), R1 = [0, 1000, 520], at = lit('actuator') ? 'lit' : 'mid', mR = add(R1, scl(norm(sub(R0, R1)), 520));
+    const as = { solid: at === 'lit' ? PAL.lit : undefined };
+    put(cone(KG, C0, R1, mR, 75, 75, at, as) + cone(KG, C0, mR, R0, 40, 40, at, as), [0, 800, 300], C0); }
+  // trunnion pin through the fittings
+  put(cone(K, C, [-620, 0, 0], [620, 0, 0], 85, 85, T('piston'), {}), [0, 0, 0]);
+  it.sort((a, b) => a.d - b.d);
+  return it.map(i => i.svg).join('');
+}
+// ---- the flight deck (view H) ------------------------------------------------------------------------------------------
+// Local frame: x to the right (captain on the left, x < 0), y forward toward the windscreen, z up from the floor. Seen from
+// behind and above the seats. Screens draw live content in their own plane: PFD (horizon, speed and altitude tapes), ND
+// (route map), engine display (two N1 dials). o.pitchIn / o.rollIn move the yokes (-1..1); o.thr 0..1 thrust levers (idle to
+// takeoff); o.rev reverse levers up; o.flapL 0..1 flap lever; o.sbk 0..1 speedbrake lever; o.trimSpin wheel angle;
+// o.bank (deg), o.pitch2 (deg) for the PFD; o.ap 1 autopilot engaged; o.spd, o.alt, o.hdg for the MCP windows.
+// o.lit: yokes, levers, thrust, flapL, sbk, screens, pfd, nd, eng, mcp, cdu, trim, tiller, pedals, overhead
+const CAM_H = camera(-14, 27), KH = kit(CAM_H);
+function clipRect(P, x0, y0, x1, y1) {          // Sutherland-Hodgman against an axis-aligned box, 2D
+  const edge = (P, inside, cut) => { const out = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], ia = inside(a), ib = inside(b);
+    if (ia) out.push(a); if (ia !== ib) out.push(cut(a, b)); } return out; };
+  const lx = (a, b, x) => [x, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])], ly = (a, b, y) => [a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y];
+  P = edge(P, p => p[0] >= x0, (a, b) => lx(a, b, x0)); if (!P.length) return P; P = edge(P, p => p[0] <= x1, (a, b) => lx(a, b, x1)); if (!P.length) return P;
+  P = edge(P, p => p[1] >= y0, (a, b) => ly(a, b, y0)); if (!P.length) return P; return edge(P, p => p[1] <= y1, (a, b) => ly(a, b, y1));
+}
+function viewH(t, o = {}) {
+  const K = KH, C = CAM_H, lit = k => o.lit && o.lit[k], it = [], put = (svg, p) => it.push({ svg, d: C.D(p) });
+  const SOL = col => `fill="${col}" stroke="${PAL.ground}" stroke-width="1.2" vector-effect="non-scaling-stroke"`;
+  // a flat face: centre c, unit axes u (right) and v (up on the face); F(x, y) is a point on it in mm
+  const face = (c, u, v) => (x, y) => add(c, add(scl(u, x), scl(v, y)));
+  const quad = (F, x0, y0, x1, y1) => [F(x0, y0), F(x1, y0), F(x1, y1), F(x0, y1)];
+  // text drawn in a face's own plane
+  const txt = (F, x, y, size, str, { fill = PAL.line, anchor = 'middle', w = 700 } = {}) => { const O = K.P(F(x, y)), U = sub(K.P(F(x + 1, y)), O), V = sub(K.P(F(x, y - 1)), O);
+    return `<text transform="matrix(${f(U[0])} ${f(U[1])} ${f(V[0])} ${f(V[1])} ${f(O[0])} ${f(O[1])})" font-size="${size}" font-weight="${w}" text-anchor="${anchor}" fill="${fill}" font-family="Barlow Condensed">${str}</text>`; };
+  const pl = (F, P2, fill, st = '') => K.poly(P2.map(([x, y]) => F(x, y)), fill, st);
+  const ln = (F, P2, st) => K.line(P2.map(([x, y]) => F(x, y)), st);
+  const tilt = (a) => [0, Math.cos(a), Math.sin(a)];          // a unit vector in the y-z plane, a from the floor
+  // floor and side walls
+  put(K.poly([[-1150, -700, 0], [1150, -700, 0], [1150, 1500, 0], [-1150, 1500, 0]], fillFor('deep', 0.5), `fill-opacity="0.5" ${ST('lo', 1)}`), [0, 0, -500]);
+  for (const sx of [-1, 1]) { const x = sx * 1150; put(K.poly([[x, -700, 0], [x, 1500, 0], [x, 1500, 1350], [x, 1150, 1750], [x, -700, 1900]], fillFor('lo', 0.5), `fill-opacity="0.35" ${ST('lo', 1)}`) +
+    K.poly([[x, 350, 1150], [x, 1100, 1150], [x, 1050, 1560], [x, 350, 1640]], PAL.ground, ST('mid', 1.2)) + K.poly([[x, -350, 1150], [x, 250, 1150], [x, 250, 1650], [x, -350, 1700]], PAL.ground, ST('mid', 1.2)), [x, 400, -2e4]); }
+  // windscreen: two front panes each side of the centre post, leaning back, with a frame
+  const wsB = 1460, wsT = 1240;
+  put([[-1150, -560], [-560, -40], [40, 560], [560, 1150]].map(([x0, x1]) => K.poly([[x0, wsB, 1260], [x1, wsB, 1260], [x1, wsT, 1700], [x0, wsT, 1700]], mix(PAL.ground, PAL.dim, 0.12), ST('mid', 1.4))).join(''), [0, wsB, 1500]);
+  // main instrument panel, leaning back 12 degrees, and the glareshield above it
+  const pa = (90 - 12) * deg, pv = tilt(pa), pu = [1, 0, 0], PF = face([0, 1330, 930], pu, pv);
+  put(K.poly(quad(PF, -1080, -330, 1080, 270), fillFor('mid', 0.5), `fill-opacity="0.85" ${ST('mid', 1.4)}`) + K.poly([PF(-260, -330), PF(260, -330), PF(260, -600), PF(-260, -600)], fillFor('mid', 0.45), `fill-opacity="0.85" ${ST('mid', 1.2)}`), [0, 1400, 900]);
+  // six screens
+  const scr = (cx, cy, key) => { const on = lit('screens') || lit(key), F2 = (x, y) => PF(cx + x, cy + y);
+    return K.poly(quad(F2, -112, -112, 112, 112), fillFor('hi', 0.7), ST(on ? 'lit' : 'hi', on ? 2.6 : 1.4)) + K.poly(quad(F2, -100, -100, 100, 100), '#0d2350', ''); };
+  const pfd = (cx, cy) => { const F2 = (x, y) => PF(cx + x, cy + y), b = (o.bank || 0) * deg, p = (o.pitch2 || 0) * 4;
+    const d = [Math.cos(b), -Math.sin(b)], n = [Math.sin(b), Math.cos(b)], c0 = [-p * n[0], -p * n[1]], L = 400;
+    const half = sg => [add2(c0, scl2(d, -L)), add2(c0, scl2(d, L)), add2(add2(c0, scl2(d, L)), scl2(n, sg * L)), add2(add2(c0, scl2(d, -L)), scl2(n, sg * L))];
+    let s = pl(F2, clipRect(half(1), -62, -82, 62, 82), mix(PAL.ground, PAL.dim, 0.55)) + pl(F2, clipRect(half(-1), -62, -82, 62, 82), '#2a2440');
+    for (const k of [-2, -1, 1, 2]) { const q = add2(c0, scl2(n, k * 20)); const a = clipRect([add2(q, scl2(d, -14 - 6 * (k % 2 === 0))), add2(q, scl2(d, 14 + 6 * (k % 2 === 0))), add2(q, scl2(d, 14 + 6 * (k % 2 === 0)))], -62, -82, 62, 82); if (a.length > 1) s += ln(F2, a.slice(0, 2), ST('hi', 1)); }
+    s += ln(F2, [[-36, 0], [-12, 0], [-12, -7]], `stroke="${PAL.lit}" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"`) + ln(F2, [[36, 0], [12, 0], [12, -7]], `stroke="${PAL.lit}" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"`);
+    s += pl(F2, [[-98, -82], [-66, -82], [-66, 82], [-98, 82]], '#0d2350', ST('lo', 1)) + pl(F2, [[66, -82], [98, -82], [98, 82], [66, 82]], '#0d2350', ST('lo', 1));
+    s += txt(F2, -82, -4, 15, String(Math.round(o.spd || 250))) + txt(F2, 82, -4, 13, String(Math.round(o.alt || 36000)));
+    return s; };
+  const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]], scl2 = (a, k) => [a[0] * k, a[1] * k];
+  const nd = (cx, cy) => { const F2 = (x, y) => PF(cx + x, cy + y); let s = ln(F2, range(Math.PI * 0.2, Math.PI * 0.8, 24).map(a => [80 * Math.cos(a), -70 + 120 * Math.sin(a) * 0.9]), ST('hi', 1.2));
+    for (let k = 0; k < 13; k++) { const a = Math.PI * (0.2 + 0.6 * k / 12); s += ln(F2, [[80 * Math.cos(a), -70 + 108 * Math.sin(a)], [86 * Math.cos(a), -70 + 116 * Math.sin(a)]], ST('hi', 1)); }
+    const sh = ((t * 6) % 40); s += ln(F2, [[0, -70], [0, -40 + 0], [20, 10], [-10, 70]], `stroke="${PAL.lit}" stroke-width="2.6" fill="none" vector-effect="non-scaling-stroke"`);
+    for (const q of [[20, 10], [-10, 70]]) s += pl(F2, [[q[0], q[1] + 7], [q[0] + 6, q[1] - 5], [q[0] - 6, q[1] - 5]], 'none', ST('hi', 1.2));
+    s += pl(F2, [[0, -62], [-9, -78], [9, -78]], PAL.line, '') + txt(F2, 0, 80, 13, `HDG ${String(Math.round(o.hdg === undefined ? 90 : o.hdg)).padStart(3, '0')}`); return s; };
+  const eng = (cx, cy) => { const F2 = (x, y) => PF(cx + x, cy + y); let s = '';
+    for (const gx of [-45, 45]) { const a0 = Math.PI * 1.15, a1 = Math.PI * -0.15, n1 = clamp(o.thr === undefined ? 0.2 : o.thr) * 0.8 + 0.18;
+      s += ln(F2, range(a0, a1, 20).map(a => [gx + 34 * Math.cos(a), 35 + 34 * Math.sin(a)]), ST('hi', 1.2));
+      s += pl(F2, [[gx, 35], [gx + 34 * Math.cos(lerp(a0, a1, n1)) + 2, 35 + 34 * Math.sin(lerp(a0, a1, n1))], [gx + 34 * Math.cos(lerp(a0, a1, n1)) - 2, 35 + 34 * Math.sin(lerp(a0, a1, n1)) - 2]], PAL.lit, ST('lit', 1.6));
+      s += txt(F2, gx, -14, 13, (n1 * 105).toFixed(1)); }
+    s += txt(F2, 0, 85, 12, 'N1') + ln(F2, [[-80, -40], [80, -40]], ST('lo', 1)); for (let k = 0; k < 4; k++) s += pl(F2, [[-80, -55 - k * 10], [-80 + 40 + 30 * ((k * 7) % 3), -55 - k * 10], [-80 + 40 + 30 * ((k * 7) % 3), -60 - k * 10], [-80, -60 - k * 10]], PAL.dim, '');
+    return s; };
+  let scrS = '';
+  for (const [cx, key, fn] of [[-830, 'pfd', pfd], [-570, 'nd', nd], [0, 'eng', eng], [570, 'nd', nd], [830, 'pfd', pfd]]) scrS += scr(cx, -10, key) + fn(cx, -10);
+  scrS += scr(0, -250 + 0, 'eng') + (() => { const F2 = (x, y) => PF(x, -250 + y); let s = ''; for (let k = 0; k < 6; k++) s += pl(F2, [[-80, 60 - k * 22], [40 - (k * 13) % 50, 60 - k * 22], [40 - (k * 13) % 50, 52 - k * 22], [-80, 52 - k * 22]], PAL.dim, ''); return s; })();
+  put(scrS, [0, 1350, 950]);
+  // glareshield with the mode control panel (autopilot) on its face
+  { const gF = face([0, 1250, 1275], [1, 0, 0], norm([0, -0.25, 1])), mF = face([0, 1185, 1222], [1, 0, 0], norm([0, 0.45, 1]));
+    let s = K.poly(quad(gF, -1100, -90, 1100, 90), fillFor('mid', 0.6), `fill-opacity="0.9" ${ST('mid', 1.3)}`) + K.poly(quad(mF, -620, -50, 620, 50), fillFor('hi', 0.6), ST(lit('mcp') ? 'lit' : 'hi', lit('mcp') ? 2.4 : 1.3));
+    const win = (x, w, str) => K.poly(quad(mF, x - w / 2, -2, x + w / 2, 30), '#0d2350', ST('lo', 1)) + txt(mF, x, 6, 26, str, { fill: lit('mcp') ? PAL.lit : PAL.line });
+    s += win(-420, 120, String(Math.round(o.spd || 250))) + win(-150, 110, String(Math.round(o.hdg === undefined ? 90 : o.hdg)).padStart(3, '0')) + win(130, 160, String(Math.round(o.alt || 36000))) + win(380, 120, '0');
+    for (const x of [-540, -330, -60, 230, 470]) { const q = K.P(mF(x, -26)); s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="20" fill="${fillFor('hi', 0.9)}" ${ST('hi', 1.2)}/>`; }
+    const ap = !!o.ap; s += K.poly(quad(mF, 520, -40, 600, 0), ap ? PAL.lit : PAL.ground, ST(ap ? 'lit' : 'hi', 1.4)) + txt(mF, 560, -27, 16, 'CMD A', { fill: ap ? PAL.ground : PAL.line });
+    for (const x of [-560, -500]) s += K.poly(quad(mF, x, -40, x + 50, 0), ap && x === -560 ? PAL.lit : PAL.ground, ST('hi', 1.1));
+    put(s, [0, 1200, 1260]); }
+  // pedestal between the seats: throttle quadrant on top, CDUs behind it, trim wheels on its sides
+  const pz = 720;
+  put(K.prism([[-230, 0], [230, 0], [230, pz], [-230, pz]], (u, v, w) => [u, w, v], 420, 1300, 'mid').replace(/<polygon/g, '<polygon fill-opacity="0.6"'), [0, 400, 300]);
+  { const top = face([0, 860, pz], [1, 0, 0], [0, 1, 0]); let s = K.poly(quad(top, -230, -440, 230, 440), fillFor('mid', 0.7), ST('mid', 1.2));
+    for (const x of [-170, -60, 60, 170]) s += ln(top, [[x, 0], [x, 380]], ST('deep', 3));
+    // CDUs: keypad and screen, sloping toward the pilots
+    for (const sx of [-1, 1]) { const cF = face([sx * 115, 560, pz + 10], [1, 0, 0], norm([0, 1, 0.55]));
+      s += K.poly(quad(cF, -100, -150, 100, 150), fillFor('hi', 0.6), ST(lit('cdu') ? 'lit' : 'hi', lit('cdu') ? 2.2 : 1.2)) + K.poly(quad(cF, -80, 30, 80, 135), '#0d2350', '');
+      for (let r = 0; r < 6; r++) s += ln(cF, [[-70, 120 - r * 16], [-70 + 60 + ((r * 37) % 70), 120 - r * 16]], `stroke="${lit('cdu') ? PAL.lit : PAL.dim}" stroke-width="2" vector-effect="non-scaling-stroke"`);
+      for (let r = 0; r < 5; r++) for (let k = 0; k < 5; k++) { const q = K.P(cF(-64 + k * 32, 0 - r * 28)); s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="9" fill="${fillFor('hi', 0.9)}" ${ST('lo', 0.8)}/>`; } }
+    put(s, [0, 860, pz + 1]); }
+  // levers: pivots under the quadrant top, handles on arms
+  const lever = (x, ang, len, knob, tone, w = 90, py = 1050, pzz = pz - 120) => { const pv0 = [x, py, pzz], a = ang * deg, tip = add(pv0, [0, len * Math.sin(a), len * Math.cos(a)]);
+    return cone(K, C, pv0, tip, 14, 14, tone, { solid: tone === 'lit' ? PAL.lit : undefined }) + cone(K, C, add(tip, [-w / 2, 0, 0]), add(tip, [w / 2, 0, 0]), knob, knob, tone, { solid: tone === 'lit' ? PAL.lit : undefined }); };
+  const thrA = lerp(-38, 24, clamp(o.thr === undefined ? 0 : o.thr)), lv = k => (lit('levers') || lit(k)) ? 'lit' : 'hi';
+  let lev = lever(-60, thrA, 300, 34, lv('thrust'), 110) + lever(60, thrA, 300, 34, lv('thrust'), 110);
+  for (const x of [-60, 60]) { const a = thrA * deg, base = add([x, 1050, pz - 120], [0, 250 * Math.sin(a), 250 * Math.cos(a)]), r = clamp(o.rev || 0);
+    lev += cone(K, C, add(base, [0, 50, 0]), add(base, [0, 50 - 60 * r, 70 + 60 * r]), 9, 9, lv('rev'), { solid: lv('rev') === 'lit' ? PAL.lit : undefined }); }
+  lev += lever(-175, lerp(-28, 12, clamp(o.sbk || 0)), 230, 30, lv('sbk'), 70, 980, pz - 30) + lever(175, lerp(-25, 25, clamp(o.flapL || 0)), 220, 34, lv('flapL'), 80, 980, pz - 30);
+  put(lev, [0, 1000, pz + 200]);
+  // trim wheels on the sides of the pedestal, a white stripe turning
+  for (const sx of [-1, 1]) { const c = [sx * 240, 880, 420], tt = lit('trim') ? 'lit' : 'hi', sp = o.trimSpin || 0;
+    let s = cone(K, C, add(c, [-sx * 10, 0, 0]), add(c, [sx * 30, 0, 0]), 165, 165, tt, { solid: tt === 'lit' ? PAL.lit : undefined });
+    for (let k = 0; k < 3; k++) { const a = sp + k * 2 * Math.PI / 3; s += K.line([add(c, [sx * 32, 40 * Math.cos(a), 40 * Math.sin(a)]), add(c, [sx * 32, 150 * Math.cos(a), 150 * Math.sin(a)])], `stroke="${tt === 'lit' ? PAL.ground : PAL.line}" stroke-width="${k === 0 ? 5 : 2}" vector-effect="non-scaling-stroke"`); }
+    put(s, add(c, [sx * 100, 0, 0])); }
+  // rudder pedals and control columns with yokes, one set per pilot
+  for (const sx of [-1, 1]) { const cx = sx * 560, pt = lit('pedals') ? 'lit' : 'mid';
+    for (const dx of [-120, 120]) put(K.prism([[-45, 0], [45, 0], [45, 260], [-45, 260]], (u, v, w) => [cx + dx + u, 1180 - v * 0.35 + w, 90 + v], 0, 30, pt), [cx + dx, 1150, 200]);
+    const tl = lit('yokes') ? 'lit' : 'hi', so = tl === 'lit' ? { solid: PAL.lit } : {}, pi = (o.pitchIn || 0) * 9 * deg, ro = (o.rollIn || 0) * 35 * deg;
+    const base = [cx, 980, 40], top = add(base, [0, -720 * Math.sin(-0.12 + pi), 720 * Math.cos(-0.12 + pi)]);
+    let s = cone(K, C, base, top, 42, 34, tl, so);
+    const hub = add(top, [0, -70, 30]), arm = a => [Math.cos(a), 0, Math.sin(a)];
+    s += cone(K, C, top, hub, 30, 30, tl, so);
+    const L = add(hub, scl(arm(Math.PI + ro), 190)), R = add(hub, scl(arm(ro), 190));
+    s += cone(K, C, L, R, 26, 26, tl, so) + cone(K, C, L, add(L, scl(arm(Math.PI / 2 + ro), 130)), 30, 30, tl, so) + cone(K, C, R, add(R, scl(arm(Math.PI / 2 + ro), 130)), 30, 30, tl, so);
+    put(s, [cx, 900, 600]);
+    // seat: cushion and back, translucent so the controls show through
+    const st = ST('lo', 1.1, 0.9);
+    put(K.poly([[cx - 260, 150, 470], [cx + 260, 150, 470], [cx + 260, -350, 470], [cx - 260, -350, 470]], fillFor('lo', 0.6), `fill-opacity="0.45" ${st}`) +
+      K.poly([[cx - 250, -350, 480], [cx + 250, -350, 480], [cx + 230, -470, 1280], [cx - 230, -470, 1280]], fillFor('lo', 0.6), `fill-opacity="0.4" ${st}`) + K.line([[cx, -360, 120], [cx, -200, 460]], ST('lo', 3, 0.7)), [cx, -300, 700]); }
+  // nose wheel steering tiller by the captain's left knee
+  { const c = [-1000, 760, 760], tt = lit('tiller') ? 'lit' : 'hi';
+    put(cone(K, C, add(c, [0, 0, -30]), add(c, [0, 0, 10]), 120, 120, tt, { solid: tt === 'lit' ? PAL.lit : undefined }) + cone(K, C, add(c, [60, 60, 10]), add(c, [60, 60, 90]), 22, 22, tt, { solid: tt === 'lit' ? PAL.lit : undefined }), [-1000, 760, 800]); }
+  it.sort((a, b) => a.d - b.d);
+  return it.map(i => i.svg).join('');
+}
+const api = { camFor, rotCam, viewA, viewB, viewC, viewD, viewE, viewG, viewH, KG, CAM_G, KH, CAM_H, KE, CAM_E, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
 if (typeof module !== 'undefined') module.exports = api; else root.Plane = api;
 })(typeof window !== 'undefined' ? window : globalThis);
