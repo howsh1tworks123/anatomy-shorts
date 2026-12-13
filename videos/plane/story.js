@@ -140,7 +140,7 @@
       labels: [{ at: P.stab, text: 'STABILIZER', sub: 'THE WHOLE TAIL TILTS', dx: -560, dy: 200 }] },
     { line: 59, view: 'A', cam: TAIL, trim: [4, 1], o: { air: 1, gearUp: 1, fanSpin: 1, lit: { trim: 1 } }, stamp: 'TRIM', readout: 'TRIM WHEELS IN THE COCKPIT SPIN AS IT MOVES' },
     // CH8 the cockpit
-    { line: 60, ch: 8, view: 'H', cam: HFULL, thr: 0.5, flapL: 0, sbk: 0, bank: 0, pitch2: 2, o: {} },
+    { line: 60, ch: 8, popup: 2, view: 'H', cam: HFULL, thr: 0.5, flapL: 0, sbk: 0, bank: 0, pitch2: 2, o: {} },
     { line: 61, view: 'H', cam: HFULL, wig: { rollIn: [0.8, 0.5], pitchIn: [0.7, 0.35] }, o: { lit: { yokes: 1, pedals: 1 } },
       labels: [{ at: [-560, 900, 820], text: 'CONTROL COLUMN', sub: 'TURN: AILERONS  /  PUSH, PULL: ELEVATORS', dx: -420, dy: -330 }, { at: [560, 1180, 260], text: 'RUDDER PEDALS', dx: 80, dy: 200 }] },
     { line: 62, view: 'H', cam: HPED, flapL: [0, 0.4], sbk: 0, o: { lit: { thrust: 1, flapL: 1, sbk: 1 } },

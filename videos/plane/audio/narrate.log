@@ -106,3 +106,98 @@ Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 69  7.52s The pilots dial in a speed, a height and a heading on a panel under the windscreen, or load the whole route into the flight computer.
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+70  6.24s Two flight computers read the sensors many times a second and move the same hydraulic actuators the pilots would.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+71  5.76s The autothrottle even moves the thrust levers by itself, so the pilots can see exactly what it's doing.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+72  4.08s In thick fog, it can fly the whole approach and land the plane by itself.
+73  4.40s Eventually the plane levels off, usually between ten and twelve kilometers up.
+74  4.88s It's allowed to go as high as forty-one thousand feet, about twelve and a half kilometers.
+75  3.60s Up there it cruises at around eight hundred and forty kilometers an hour.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+76  3.92s At that speed the plane burns about two and a half tonnes of fuel an hour.
+77  4.40s The air outside is far too thin to breathe, and around minus fifty degrees.
+78  2.24s So the cabin is pumped up like a balloon.
+79  6.16s Air squeezed by the engines is cooled and blown in, and a valve near the tail lets just enough of it back out.
+80  4.96s That keeps the air inside like being on a mountain no higher than about two and a half kilometers.
+81  5.04s The extra pressure pushes out on every part of the body, and that's one reason the tube is round.
+82  3.04s Coming down, the wing changes shape again.
+83  4.08s Slats slide out of the front, and flaps roll out the back and droop down.
+84  5.04s The wing gets bigger and more curved, so it lifts enough at a much lower speed without stalling.
+85  4.72s Gaps between the pieces let fast air from underneath keep the flow stuck to the top.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+86  2.08s Then the landing gear comes down.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+87  6.80s Each main leg swings out of the belly, pushed by a hydraulic actuator, and a folding brace on the side locks it straight.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+88  6.72s The 737 has no doors over its main wheels: in flight, the tires themselves fill the holes in the belly.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+89  6.80s If the hydraulics fail, the pilots pull handles that unlock the gear, and it simply falls down under its own weight.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+90  3.92s The leg itself is a giant shock absorber, called an oleo strut.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+91  5.36s Inside, a piston slides into a cylinder of oil, with compressed nitrogen gas on top.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+92  4.40s Two hinged arms, called torque links, keep the wheels from twisting around the leg.
+93  3.12s It touches down at about two hundred and sixty kilometers an hour.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+94  6.72s As the wheels hit, the piston forces oil through small holes, which soaks up the blow, while the gas squeezes like a spring.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+95  5.28s At the same moment, the spoilers pop up and dump the lift, so the weight lands on the tires and the brakes can grip.
+96  2.48s Then the pilots pull the reverse levers.
+97  4.08s The engines don't run backwards, the fan keeps spinning the same way.
+98  3.36s Instead, a sleeve on the back of each engine slides backward.
+99  3.76s Blocker doors fold down into the duct behind the fan and close it off.
+100  4.80s Now the air can only escape through rows of curved vanes, called cascades.
+101  3.76s They throw it outward and forward, so it pushes against the plane's motion.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+102  5.36s On a dry runway they only add a little, and the certified landing distance doesn't count on them at all.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+103  4.56s But on wet or icy runways, where the tires can't grip as well, they really help.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+104  5.92s As the plane slows down, they're throttled back, so the blast doesn't kick dirt back into the engines.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+105  2.80s Opening one in the air is extremely dangerous.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+106  5.12s In 1991, a reverser that opened in flight brought down a Boeing 767.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+107  6.80s So on the 737, they only unlock when the plane senses it's on the ground, and extra locks hold them shut in the air.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+108  2.24s Most of the stopping is done by the brakes.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+109  3.44s Inside each main wheel is a stack of carbon discs.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+110  1.76s The rotors spin with the wheel.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+111  3.68s The stators sit on a tube bolted to the landing gear, so they never turn.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+112  6.24s Press the pedals, and hydraulic pistons squeeze the whole stack together at up to three thousand psi.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+113  2.64s The friction turns the plane's speed into heat.
+114  4.08s A computer lets go of any wheel that starts to skid, then grabs again.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+115  5.20s And if the pilots abort a takeoff, the autobrake slams on full braking by itself.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+116  2.80s Every stop grinds a little carbon away.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+117  5.12s A steel pin gets shorter as the stack wears, and when it's flush, the brake gets replaced.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+118  2.08s The real danger is heat.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+119  6.08s In an aborted takeoff at full weight, carbon brakes can glow past fourteen hundred degrees Celsius.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+120  5.60s That heat pushes the tire pressure up, so plugs in the wheel melt and let the gas out before the tire can burst.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+121  6.00s To get certified, a fully loaded plane is stopped from takeoff speed on brakes ground down to their wear limit.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+122  4.48s Then the firefighters have to hold back, because the plane has to survive on its own.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+123  4.40s Finally, the plane slows to a walk and rolls off the runway toward the gate.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+124  6.40s To steer it there, the captain turns the nose wheels with a small handle by the seat, and the rudder pedals nudge them a little.
+125  2.48s Almost everything you've seen has a backup.
+126  4.08s There are two engines, and the plane can keep flying on either one alone.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+127  9.52s There are two hydraulic systems plus a standby, cables if all of them fail, gear that falls down on its own, and reversers that can't open in the air.
+128  5.28s If you learned something, hit like and subscribe, and tell us in the comments what we should take apart next.
+{'before_lufs': -21.49, 'target_lufs': -15.0} total 647.21
