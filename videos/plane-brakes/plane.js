@@ -947,6 +947,7 @@ function viewH(t, o = {}) {
   it.sort((a, b) => a.d - b.d);
   return it.map(i => i.svg).join('');
 }
-const api = { camFor, rotCam, viewA, viewB, viewC, viewD, viewE, viewG, viewH, KG, CAM_G, KH, CAM_H, KE, CAM_E, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
+const lib = { kit, camera, rotV, rotCam, fillFor, ST, PAL, mix, range, circ, hull, lam, norm, cross, dot, sub, add, scl, lerp, clamp, f, deg, shell, cone, slab, tyre };
+const api = { lib, camFor, rotCam, viewA, viewB, viewC, viewD, viewE, viewG, viewH, KG, CAM_G, KH, CAM_H, KE, CAM_E, KC, KD, CAM_C, CAM_D, WC, stack, KA, KB, AP, CAM_A, CAM_B };
 if (typeof module !== 'undefined') module.exports = api; else root.Plane = api;
 })(typeof window !== 'undefined' ? window : globalThis);
