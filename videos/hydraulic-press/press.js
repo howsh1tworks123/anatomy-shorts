@@ -424,6 +424,6 @@ function viewE(t, o = {}) {
   return s;
 }
 
-const api = { viewA, viewB, viewC, viewD, viewE, KA, KB, KC, KD, KE, CAM_A, CAM_B, CAM_C, CAM_D, CAM_E, RAM_HIT, RAMC, pipeH, pumpState, PUMP };
+const api = { solids, section, viewA, viewB, viewC, viewD, viewE, KA, KB, KC, KD, KE, CAM_A, CAM_B, CAM_C, CAM_D, CAM_E, RAM_HIT, RAMC, pipeH, pumpState, PUMP };
 if (typeof module !== 'undefined') module.exports = api; else root.Press = api;
 })(typeof window !== 'undefined' ? window : this);
