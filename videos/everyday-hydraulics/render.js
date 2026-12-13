@@ -14,14 +14,14 @@ const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#1c4286}svg{display:block;position:absolute;left:0;top:0}text{font-family:'Barlow Condensed'}</style></head>
 <body><svg id="draw" width="${W}" height="${H}"><defs>
 <clipPath id="area"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}"/></clipPath>
-${VIEWS.map(v => hatch('hatch' + v)).join('')}
+${VIEWS.concat('Z').map(v => hatch('hatch' + v)).join('')}
 <radialGradient id="flameG"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.95"/><stop offset="0.35" stop-color="#f3a257" stop-opacity="0.8"/><stop offset="1" stop-color="#f3a257" stop-opacity="0"/></radialGradient>
 <radialGradient id="puff"><stop offset="0" stop-opacity="0.9" stop-color="#fff"/><stop offset="1" stop-opacity="0" stop-color="#fff"/></radialGradient>
 <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a7d4e4" stroke-opacity="0.08" stroke-width="1"/></pattern>
 <pattern id="grid5" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#a7d4e4" stroke-opacity="0.16" stroke-width="1"/></pattern>
 </defs><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#grid)"/><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#grid5)"/>
 <g clip-path="url(#area)">
-${VIEWS.map(v => `<svg id="w${v}" x="${FX}" y="${FY}" width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice"><g id="g${v}"></g></svg>`).join('\n')}
+${VIEWS.concat('Z').map(v => `<svg id="w${v}" x="${FX}" y="${FY}" width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice"><g id="g${v}"></g></svg>`).join('\n')}
 </g></svg>
 <svg id="ui" width="${W}" height="${H}"></svg></body></html>`;
 const client = () => {
@@ -76,11 +76,11 @@ const client = () => {
     for (const key of ['lid', 'h', 'door', 'stroke', 'bh', 'car']) o[key + 'V'] = (ST8[key][n + 1] - ST8[key][n - 1]) * FPS / 2;
     return o;
   };
-  const render = (v, t, o, vb) => {
-    const g = document.getElementById('g' + v), w = document.getElementById('w' + v);
+  const render = (v, t, o, vb, id = v) => {
+    const g = document.getElementById('g' + id), w = document.getElementById('w' + id);
     w.setAttribute('viewBox', vb.map(x => x.toFixed(3)).join(' '));
-    const hs = 7 * vb[2] / FW, hp = document.getElementById('hatch' + v); hp.setAttribute('width', hs); hp.setAttribute('height', hs); hp.firstElementChild.setAttribute('y2', hs);
-    g.innerHTML = VIEW[v](t, o).replace(/url\(#hatch\)/g, `url(#hatch${v})`);
+    const hs = 7 * vb[2] / FW, hp = document.getElementById('hatch' + id); hp.setAttribute('width', hs); hp.setAttribute('height', hs); hp.firstElementChild.setAttribute('y2', hs);
+    g.innerHTML = VIEW[v](t, o).replace(/url\(#hatch\)/g, `url(#hatch${id})`);
   };
   // like / subscribe buttons. press runs 0..1 and crossfades the idle state into the pressed one, so nothing snaps;
   // the thumb gives one small bounce as it fills
@@ -117,6 +117,12 @@ const client = () => {
     document.getElementById('w' + b.view).setAttribute('opacity', x.toFixed(3));
     const prevV = switching && x < 1 ? pb.view : null;
     if (prevV) { render(prevV, t, optsOf(k - 1, t), vbPrev); document.getElementById('w' + prevV).setAttribute('opacity', (1 - x).toFixed(3)); }
+    // same shot, new beat: what the beat before lit (and its other drawing switches) fades out on top, so nothing snaps on or off
+    { const gz = document.getElementById('gZ'), wz = document.getElementById('wZ'), po = k > 0 && !switching && since < 0.35 ? optsOf(k - 1, t) : null;
+      const keys = po ? [...new Set(Object.keys(pb.o || {}).concat(Object.keys(b.o || {}), ['pump']))] : [], o2 = po ? Object.assign({}, o) : null;
+      keys.forEach(key => { o2[key] = po[key]; });
+      if (po && keys.length && JSON.stringify(keys.map(key => o[key])) !== JSON.stringify(keys.map(key => po[key]))) { render(b.view, t, o2, vb, 'Z'); wz.setAttribute('opacity', (1 - sm(since / 0.35)).toFixed(3)); }
+      else { wz.setAttribute('opacity', '0'); gz.innerHTML = ''; } }
     for (const v of VIEWS) if (v !== b.view && v !== prevV) { document.getElementById('w' + v).setAttribute('opacity', '0'); document.getElementById('g' + v).innerHTML = ''; }
     const scr = (v, lb, box) => { const q = lb.proj ? lb.at : K[v].P(lb.at); return [FX + (q[0] - box[0]) / box[2] * FW, FY + (q[1] - box[1]) / box[3] * FH]; };
     let ui = `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="none" stroke="#a7d4e4" stroke-opacity="0.45" stroke-width="2"/>`;
