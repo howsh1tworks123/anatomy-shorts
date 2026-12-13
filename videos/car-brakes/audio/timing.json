@@ -3,108 +3,108 @@
   "i": 0,
   "text": "How does one foot stop a car that weighs a tonne and a half?",
   "start": 0.0,
-  "end": 3.2
+  "end": 3.52
  },
  {
   "i": 1,
   "text": "With fluid, and the same trick as our hydraulic press.",
-  "start": 3.45,
-  "end": 6.65
+  "start": 3.77,
+  "end": 6.97
  },
  {
   "i": 2,
   "text": "The pedal is a lever that multiplies your push about four times.",
-  "start": 6.9,
-  "end": 10.18
+  "start": 7.22,
+  "end": 10.5
  },
  {
   "i": 3,
   "text": "Behind it sits the booster: a drum split by a rubber diaphragm, with engine vacuum on both sides.",
-  "start": 10.43,
-  "end": 17.15
+  "start": 10.75,
+  "end": 17.47
  },
  {
   "i": 4,
   "text": "Press the pedal, and a valve lets outside air into the back half, so the air itself shoves the diaphragm and multiplies your push several times more.",
-  "start": 17.4,
-  "end": 26.04
+  "start": 17.72,
+  "end": 26.36
  },
  {
   "i": 5,
   "text": "That drives two pistons in the master cylinder, one behind the other.",
-  "start": 26.29,
-  "end": 29.97
+  "start": 26.61,
+  "end": 30.29
  },
  {
   "i": 6,
   "text": "Each one feeds its own circuit: one front wheel, and the rear wheel diagonally across.",
-  "start": 30.22,
-  "end": 35.02
+  "start": 30.54,
+  "end": 35.34
  },
  {
   "i": 7,
   "text": "So if one line leaks, the other half still stops the car.",
-  "start": 35.27,
-  "end": 38.31
+  "start": 35.59,
+  "end": 39.35
  },
  {
   "i": 8,
   "text": "In a hard stop, the fluid reaches about fifteen hundred psi.",
-  "start": 38.56,
-  "end": 42.8
+  "start": 39.6,
+  "end": 43.84
  },
  {
   "i": 9,
   "text": "At each front wheel, that pressure pushes a caliper piston six times bigger in area, so the force grows again.",
-  "start": 43.05,
-  "end": 49.45
+  "start": 44.09,
+  "end": 50.49
  },
  {
   "i": 10,
   "text": "The piston squeezes the inner pad onto the disc, and the whole caliper slides on pins to pull the outer pad in from the other side.",
-  "start": 49.7,
-  "end": 56.5
+  "start": 50.74,
+  "end": 58.02
  },
  {
   "i": 11,
   "text": "The pads barely move, but they turn the car's speed into heat in the disc.",
-  "start": 56.75,
-  "end": 60.99
+  "start": 58.27,
+  "end": 62.51
  },
  {
   "i": 12,
   "text": "Let go, and a square rubber seal that twisted with the piston springs back and pulls it off the disc.",
-  "start": 61.24,
-  "end": 66.36
+  "start": 62.76,
+  "end": 68.68
  },
  {
   "i": 13,
   "text": "Stamp too hard, and a wheel can lock and skid, so the A B S steps in.",
-  "start": 66.61,
-  "end": 71.41
+  "start": 68.93,
+  "end": 73.73
  },
  {
   "i": 14,
   "text": "Valves for that wheel hold the pressure, dump some into a small tank, and a pump pushes it back, up to fifteen times a second.",
-  "start": 71.66,
-  "end": 78.86
+  "start": 73.98,
+  "end": 81.18
  },
  {
   "i": 15,
   "text": "That's the buzzing you feel in the pedal.",
-  "start": 79.11,
-  "end": 81.03
+  "start": 81.43,
+  "end": 83.75
  },
  {
   "i": 16,
   "text": "Duesenberg put hydraulic brakes on all four wheels of a production car in 1921, and nearly every car today stops the same way.",
-  "start": 81.28,
-  "end": 89.76
+  "start": 84.0,
+  "end": 92.48
  },
  {
   "i": 17,
   "text": "Like and subscribe for more hydraulics.",
-  "start": 90.01,
-  "end": 92.65
+  "start": 92.73,
+  "end": 95.37
  }
 ]
