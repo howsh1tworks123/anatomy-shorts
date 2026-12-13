@@ -873,7 +873,7 @@ function viewH(t, o = {}) {
     for (const k of [-2, -1, 1, 2]) { const q = add2(c0, scl2(n, k * 20)); const a = clipRect([add2(q, scl2(d, -14 - 6 * (k % 2 === 0))), add2(q, scl2(d, 14 + 6 * (k % 2 === 0))), add2(q, scl2(d, 14 + 6 * (k % 2 === 0)))], -62, -82, 62, 82); if (a.length > 1) s += ln(F2, a.slice(0, 2), ST('hi', 1)); }
     s += ln(F2, [[-36, 0], [-12, 0], [-12, -7]], `stroke="${PAL.lit}" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"`) + ln(F2, [[36, 0], [12, 0], [12, -7]], `stroke="${PAL.lit}" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"`);
     s += pl(F2, [[-98, -82], [-66, -82], [-66, 82], [-98, 82]], '#0d2350', ST('lo', 1)) + pl(F2, [[66, -82], [98, -82], [98, 82], [66, 82]], '#0d2350', ST('lo', 1));
-    s += txt(F2, -82, -4, 15, String(Math.round(o.spd || 250))) + txt(F2, 82, -4, 13, String(Math.round(o.alt || 36000)));
+    s += txt(F2, -82, -4, 15, String(Math.round(o.spd || 250))) + txt(F2, 82, -4, 13, String(Math.round(o.alt2 || 36000)));
     return s; };
   const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]], scl2 = (a, k) => [a[0] * k, a[1] * k];
   const nd = (cx, cy) => { const F2 = (x, y) => PF(cx + x, cy + y); let s = ln(F2, range(Math.PI * 0.2, Math.PI * 0.8, 24).map(a => [80 * Math.cos(a), -70 + 120 * Math.sin(a) * 0.9]), ST('hi', 1.2));
@@ -896,7 +896,7 @@ function viewH(t, o = {}) {
   { const gF = face([0, 1250, 1275], [1, 0, 0], norm([0, -0.25, 1])), mF = face([0, 1185, 1222], [1, 0, 0], norm([0, 0.45, 1]));
     let s = K.poly(quad(gF, -1100, -90, 1100, 90), fillFor('mid', 0.6), `fill-opacity="0.9" ${ST('mid', 1.3)}`) + K.poly(quad(mF, -620, -50, 620, 50), fillFor('hi', 0.6), ST(lit('mcp') ? 'lit' : 'hi', lit('mcp') ? 2.4 : 1.3));
     const win = (x, w, str) => K.poly(quad(mF, x - w / 2, -2, x + w / 2, 30), '#0d2350', ST('lo', 1)) + txt(mF, x, 6, 26, str, { fill: lit('mcp') ? PAL.lit : PAL.line });
-    s += win(-420, 120, String(Math.round(o.spd || 250))) + win(-150, 110, String(Math.round(o.hdg === undefined ? 90 : o.hdg)).padStart(3, '0')) + win(130, 160, String(Math.round(o.alt || 36000))) + win(380, 120, '0');
+    s += win(-420, 120, String(Math.round(o.spd || 250))) + win(-150, 110, String(Math.round(o.hdg === undefined ? 90 : o.hdg)).padStart(3, '0')) + win(130, 160, String(Math.round(o.alt2 || 36000))) + win(380, 120, '0');
     for (const x of [-540, -330, -60, 230, 470]) { const q = K.P(mF(x, -26)); s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="20" fill="${fillFor('hi', 0.9)}" ${ST('hi', 1.2)}/>`; }
     const ap = !!o.ap; s += K.poly(quad(mF, 520, -40, 600, 0), ap ? PAL.lit : PAL.ground, ST(ap ? 'lit' : 'hi', 1.4)) + txt(mF, 560, -27, 16, 'CMD A', { fill: ap ? PAL.ground : PAL.line });
     for (const x of [-560, -500]) s += K.poly(quad(mF, x, -40, x + 50, 0), ap && x === -560 ? PAL.lit : PAL.ground, ST('hi', 1.1));

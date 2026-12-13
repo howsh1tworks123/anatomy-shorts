@@ -8,7 +8,7 @@ const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); retu
 const FPS = 30, TAIL = 4, DUR = timing[timing.length - 1].end + TAIL;
 const W = 1920, H = 1080, FX = 40, FY = 128, FW = 1840, FH = 808;
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
-const VIEWS = ['A', 'B', 'C', 'D', 'E'];
+const VIEWS = ['A', 'B', 'C', 'D', 'E', 'G', 'H'];
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=block" rel="stylesheet">
 <style>html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#1c4286}svg{display:block;position:absolute;left:0;top:0}text{font-family:'Barlow Condensed'}</style></head>
@@ -45,7 +45,7 @@ const client = () => {
       w = lerp(w, b.spin || 0, 1 - Math.exp(-2 / FPS)); sp += w / FPS; SPIN[n] = sp;
       fv = lerp(fv, tgt('fan', t, k, 9), 1 - Math.exp(-1.5 / FPS)); fa += fv / FPS; FAN[n] = fa; } }
   const at = (arr, t) => arr[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
-  const K = { A: E.KA, B: E.KB, C: E.KC, D: E.KD, E: E.KE };
+  const K = { A: E.KA, B: E.KB, C: E.KC, D: E.KD, E: E.KE, G: E.KG, H: E.KH };
   let FIT = null;
   const fitBox = () => { if (FIT) return FIT; const g = document.getElementById('gA'); g.innerHTML = E.viewA(0, {}); const q = g.getBBox(); g.innerHTML = '';
     const pad = 200, w = Math.max(q.width + 2 * pad, (q.height + 2 * pad) * FW / FH), h = w * FH / FW; return FIT = [q.x + q.width / 2 - w / 2, q.y + q.height / 2 - h / 2, w, h]; };
@@ -55,7 +55,7 @@ const client = () => {
   const chunks = []; let cur = [];
   Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === 6 || end) { chunks.push(cur); cur = []; } });
   // the state of one beat at time t
-  const CARRY = ['slat', 'flap', 'spoiler', 'rev', 'blast', 'flow', 'alpha', 'fuel', 'pressure', 'lift', 'gear', 'pitch', 'alt', 'trim', 'elev', 'rud', 'squeeze', 'wear', 'vortex'];
+  const CARRY = ['slat', 'flap', 'spoiler', 'rev', 'blast', 'flow', 'alpha', 'fuel', 'pressure', 'lift', 'gear', 'pitch', 'alt', 'trim', 'elev', 'rud', 'squeeze', 'wear', 'vortex', 'fuelLevel', 'comp', 'retract', 'knee', 'jet', 'thr', 'flapL', 'sbk', 'bank', 'pitch2', 'aoa', 'hdg', 'alt2', 'spd'];
   const optsOf = (k, t) => {
     const b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b), o = Object.assign({}, b.o || {}); o.lit = Object.assign({}, (b.o || {}).lit || {});
     o.t = t; o.roll = at(ROLL, t); o.spin = at(SPIN, t); if (o.fanSpin) o.fanSpin = at(FAN, t);
@@ -65,6 +65,7 @@ const client = () => {
     // surfaces that wiggle: {key: [amplitude degrees, cycles per second]}
     if (b.wig) for (const [key, [amp, hz]] of Object.entries(b.wig)) o[key] = amp * Math.sin(since * hz * 2 * Math.PI) * sm(since / 0.6);
     if (b.rock) o.ail = Math.sin(since * 2.4) * sm(since / 0.6) * (b.rockFade ? 1 - sm((since - b.rockFade[0]) / b.rockFade[1]) : 1);
+    if (b.view === 'H' && b.o && b.o.lit && b.o.lit.trim) o.trimSpin = since * 3;
     if (b.spoilAt !== undefined) o.spoiler = sm((since - b.spoilAt) / 0.5);
     // fuse plugs (view B): melt ramps over the line; the tyre warms with it
     if (b.melt !== undefined) o.melt = ramp(b.melt, b, since);
@@ -73,7 +74,7 @@ const client = () => {
     o.heat = b.view === 'B' ? (b.heat === undefined ? 0 : ramp(b.heat, b, since)) : 0;
     if (b.heat === undefined && pb.heat !== undefined && b.view === 'B') o.heat = Math.max(0, (Array.isArray(pb.heat) ? pb.heat[1] : pb.heat) * (1 - since / 1.2));
     if (b.skid) { const ph = (since * 2.2) % 1; o.squeeze = ph < 0.35 ? 1 - sm(ph / 0.12) : sm((ph - 0.35) / 0.15); o.release = ph < 0.35; }
-    for (const key of ['flow', 'pressure', 'lift', 'blast', 'vortex']) if (o[key] !== undefined && o[key] <= 0.001) delete o[key];
+    for (const key of ['flow', 'pressure', 'lift', 'blast', 'vortex', 'jet']) if (o[key] !== undefined && o[key] <= 0.001) delete o[key];
     if (b.view === 'D') o.high = 1;
     return o;
   };
