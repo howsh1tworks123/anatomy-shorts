@@ -1,0 +1,404 @@
+[
+ {
+  "i": 0,
+  "text": "How does a tower crane work?",
+  "start": 0.0,
+  "end": 2.0
+ },
+ {
+  "i": 1,
+  "text": "It stands taller than a twenty storey building, on a base no bigger than a living room.",
+  "start": 2.25,
+  "end": 6.97
+ },
+ {
+  "i": 2,
+  "text": "It lifts tonnes of steel over people's heads, all day, and it doesn't fall over.",
+  "start": 7.22,
+  "end": 12.18
+ },
+ {
+  "i": 3,
+  "text": "And when the building gets taller, the crane lifts itself up too.",
+  "start": 12.43,
+  "end": 16.19
+ },
+ {
+  "i": 4,
+  "text": "Let's take one apart.",
+  "start": 16.44,
+  "end": 17.8
+ },
+ {
+  "i": 5,
+  "text": "This is a tower crane, the kind that grows with a skyscraper.",
+  "start": 18.35,
+  "end": 22.35
+ },
+ {
+  "i": 6,
+  "text": "The tall part is the mast, a stack of steel lattice sections bolted together.",
+  "start": 22.6,
+  "end": 27.0
+ },
+ {
+  "i": 7,
+  "text": "On top sits a giant ball bearing called the slewing ring, so everything above it can spin all the way round.",
+  "start": 27.25,
+  "end": 33.41
+ },
+ {
+  "i": 8,
+  "text": "Next to it is the operator's cab.",
+  "start": 33.66,
+  "end": 35.74
+ },
+ {
+  "i": 9,
+  "text": "The long arm is the jib, and it can reach out about sixty metres.",
+  "start": 35.99,
+  "end": 39.59
+ },
+ {
+  "i": 10,
+  "text": "The short arm behind is the counter jib, loaded with concrete blocks.",
+  "start": 39.84,
+  "end": 44.16
+ },
+ {
+  "i": 11,
+  "text": "And the pointed tower in the middle is the tower head, holding both arms up with steel ties.",
+  "start": 44.41,
+  "end": 49.13
+ },
+ {
+  "i": 12,
+  "text": "On its tip, a little spinning cup measures the wind, and a red light warns low flying aircraft.",
+  "start": 49.38,
+  "end": 55.14
+ },
+ {
+  "i": 13,
+  "text": "A tower crane is a giant lever.",
+  "start": 55.69,
+  "end": 57.93
+ },
+ {
+  "i": 14,
+  "text": "The mast is the pivot.",
+  "start": 58.18,
+  "end": 59.7
+ },
+ {
+  "i": 15,
+  "text": "The load hangs out on the jib, and the concrete blocks hang on the other side.",
+  "start": 59.95,
+  "end": 63.71
+ },
+ {
+  "i": 16,
+  "text": "Those blocks never move.",
+  "start": 63.96,
+  "end": 65.64
+ },
+ {
+  "i": 17,
+  "text": "With no load on the hook, they actually pull the crane backwards, so the mast is built to bend both ways.",
+  "start": 65.89,
+  "end": 71.81
+ },
+ {
+  "i": 18,
+  "text": "So when the load moves out along the jib, it pulls harder and harder on the lever.",
+  "start": 72.06,
+  "end": 76.94
+ },
+ {
+  "i": 19,
+  "text": "That's why a crane lifts its heaviest loads close to the mast.",
+  "start": 77.19,
+  "end": 80.47
+ },
+ {
+  "i": 20,
+  "text": "Right next to the mast, this crane can lift about twelve tonnes.",
+  "start": 80.72,
+  "end": 84.64
+ },
+ {
+  "i": 21,
+  "text": "Out at the tip, only about two and a half.",
+  "start": 84.89,
+  "end": 87.53
+ },
+ {
+  "i": 22,
+  "text": "Each load gets a number: its weight times how far out it hangs.",
+  "start": 87.78,
+  "end": 91.62
+ },
+ {
+  "i": 23,
+  "text": "That's called the load moment, and the crane must never go over it.",
+  "start": 91.87,
+  "end": 95.55
+ },
+ {
+  "i": 24,
+  "text": "So how does the load go up?",
+  "start": 96.1,
+  "end": 97.7
+ },
+ {
+  "i": 25,
+  "text": "At the back of the counter jib is a big drum, the hoist winch, turned by an electric motor.",
+  "start": 97.95,
+  "end": 103.87
+ },
+ {
+  "i": 26,
+  "text": "The rope is steel, about as thick as your finger, twisted from hundreds of thin wires.",
+  "start": 104.12,
+  "end": 108.92
+ },
+ {
+  "i": 27,
+  "text": "And a brake on the winch clamps shut the moment the power goes off, so the load can't drop.",
+  "start": 109.17,
+  "end": 114.13
+ },
+ {
+  "i": 28,
+  "text": "The hoist rope runs off the drum, all the way along the jib, and around pulleys on a little carriage called the trolley.",
+  "start": 114.38,
+  "end": 120.78
+ },
+ {
+  "i": 29,
+  "text": "From the trolley it drops down to the hook block, wraps around a pulley, and goes back up.",
+  "start": 121.03,
+  "end": 126.15
+ },
+ {
+  "i": 30,
+  "text": "So the hook hangs on two falls of rope, and each one carries half the load.",
+  "start": 126.4,
+  "end": 131.04
+ },
+ {
+  "i": 31,
+  "text": "For heavier loads, the crew can reeve it with four falls.",
+  "start": 131.29,
+  "end": 134.57
+ },
+ {
+  "i": 32,
+  "text": "That doubles what the hook can lift, but the hook moves half as fast.",
+  "start": 134.82,
+  "end": 138.9
+ },
+ {
+  "i": 33,
+  "text": "The trolley has its own winch, pulling it in and out along the bottom of the jib.",
+  "start": 139.15,
+  "end": 143.31
+ },
+ {
+  "i": 34,
+  "text": "And a slewing motor, with a small gear on a big ring, turns the whole top of the crane.",
+  "start": 143.56,
+  "end": 148.36
+ },
+ {
+  "i": 35,
+  "text": "Three motors, three moves: up and down, in and out, and round.",
+  "start": 148.61,
+  "end": 152.13
+ },
+ {
+  "i": 36,
+  "text": "Inside the crane, a computer watches every lift.",
+  "start": 152.68,
+  "end": 155.72
+ },
+ {
+  "i": 37,
+  "text": "A load cell feels the pull on the rope, and a sensor knows where the trolley is.",
+  "start": 155.97,
+  "end": 160.29
+ },
+ {
+  "i": 38,
+  "text": "If the load is too heavy for where it hangs, the crane stops hoisting up and stops the trolley going out.",
+  "start": 160.54,
+  "end": 166.22
+ },
+ {
+  "i": 39,
+  "text": "The only moves left are the ones that make it safer: down, and in.",
+  "start": 166.47,
+  "end": 170.79
+ },
+ {
+  "i": 40,
+  "text": "Limit switches also stop the hook before it hits the trolley, and stop the trolley before it reaches the end of the jib.",
+  "start": 171.04,
+  "end": 177.28
+ },
+ {
+  "i": 41,
+  "text": "Wind is the other enemy.",
+  "start": 177.53,
+  "end": 179.13
+ },
+ {
+  "i": 42,
+  "text": "In a strong wind the crane stops work, often at around seventy kilometres an hour.",
+  "start": 179.38,
+  "end": 183.94
+ },
+ {
+  "i": 43,
+  "text": "Then the operator does something surprising.",
+  "start": 184.19,
+  "end": 186.67
+ },
+ {
+  "i": 44,
+  "text": "They let the brake off, and leave the jib free to spin.",
+  "start": 186.92,
+  "end": 190.2
+ },
+ {
+  "i": 45,
+  "text": "Like a weathervane, it swings round to point downwind.",
+  "start": 190.45,
+  "end": 193.97
+ },
+ {
+  "i": 46,
+  "text": "That way the wind always hits it from behind, instead of pushing on its whole side.",
+  "start": 194.22,
+  "end": 198.78
+ },
+ {
+  "i": 47,
+  "text": "So how does a crane get taller?",
+  "start": 199.33,
+  "end": 200.93
+ },
+ {
+  "i": 48,
+  "text": "It climbs.",
+  "start": 201.48,
+  "end": 202.52
+ },
+ {
+  "i": 49,
+  "text": "Around the top of the mast sits a climbing frame, with a big hydraulic ram inside.",
+  "start": 203.07,
+  "end": 207.95
+ },
+ {
+  "i": 50,
+  "text": "First, the crane lifts a new mast section and hangs it on a rail beside the frame.",
+  "start": 208.2,
+  "end": 212.68
+ },
+ {
+  "i": 51,
+  "text": "It moves the trolley until the crane is perfectly balanced, and locks the slewing.",
+  "start": 212.93,
+  "end": 217.73
+ },
+ {
+  "i": 52,
+  "text": "Then the ram pushes, and lifts the entire top of the crane, about one section's height.",
+  "start": 217.98,
+  "end": 222.78
+ },
+ {
+  "i": 53,
+  "text": "That leaves a gap in the mast.",
+  "start": 223.03,
+  "end": 224.71
+ },
+ {
+  "i": 54,
+  "text": "The new section rolls into the gap, and it's bolted in place.",
+  "start": 224.96,
+  "end": 228.88
+ },
+ {
+  "i": 55,
+  "text": "Repeat, and the crane grows, section by section, as the building rises.",
+  "start": 229.13,
+  "end": 233.85
+ },
+ {
+  "i": 56,
+  "text": "When it gets really tall, it's tied to the building itself with steel collars.",
+  "start": 234.1,
+  "end": 238.5
+ },
+ {
+  "i": 57,
+  "text": "All of that stands on the base.",
+  "start": 239.05,
+  "end": 240.81
+ },
+ {
+  "i": 58,
+  "text": "Under the mast is a block of concrete, cast deep into the ground.",
+  "start": 241.06,
+  "end": 244.66
+ },
+ {
+  "i": 59,
+  "text": "Steel anchors set into the concrete hold the first section of mast.",
+  "start": 244.91,
+  "end": 248.99
+ },
+ {
+  "i": 60,
+  "text": "And when the building is finished, the crane goes back down the same way, one section at a time.",
+  "start": 249.24,
+  "end": 254.52
+ },
+ {
+  "i": 61,
+  "text": "At the bottom, a mobile crane takes the rest apart.",
+  "start": 254.77,
+  "end": 257.81
+ },
+ {
+  "i": 62,
+  "text": "So that's a tower crane.",
+  "start": 258.36,
+  "end": 259.64
+ },
+ {
+  "i": 63,
+  "text": "A lever on a stick, with three winches and a ring that spins.",
+  "start": 259.89,
+  "end": 263.41
+ },
+ {
+  "i": 64,
+  "text": "It climbs up its own mast, and it lets the wind turn it rather than fight it.",
+  "start": 263.66,
+  "end": 267.26
+ },
+ {
+  "i": 65,
+  "text": "Next time you see one over a building site, look for the concrete blocks at the back.",
+  "start": 267.51,
+  "end": 272.31
+ },
+ {
+  "i": 66,
+  "text": "If you learned something, like and subscribe for more machines, cut in half.",
+  "start": 272.56,
+  "end": 275.76
+ }
+]
