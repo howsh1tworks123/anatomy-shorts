@@ -2,7 +2,7 @@
 # working tube, outer tube as reservoir, base valve; motion becomes heat in the oil; the spring holds the car up). Dec 2026.
 # CH0
 Every car has four of these, and most people think they hold the car up.
-They don't.
+Nope, they don't.
 This is a shock absorber and its spring, cut in half.
 # CH1 THE SPRING
 The coil spring holds the car up.
