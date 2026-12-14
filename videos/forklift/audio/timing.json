@@ -1,0 +1,476 @@
+[
+ {
+  "i": 0,
+  "text": "How does a forklift work?",
+  "start": 0.0,
+  "end": 1.84
+ },
+ {
+  "i": 1,
+  "text": "It picks up two and a half tonnes, lifts it up to the top shelf, and somehow doesn't fall over.",
+  "start": 2.09,
+  "end": 7.37
+ },
+ {
+  "i": 2,
+  "text": "There's no magic in it, just a seesaw, some chains and a lot of oil.",
+  "start": 7.62,
+  "end": 11.54
+ },
+ {
+  "i": 3,
+  "text": "In the next few minutes we'll cut one in half and see every part.",
+  "start": 11.79,
+  "end": 15.23
+ },
+ {
+  "i": 4,
+  "text": "This is a counterbalance forklift, the kind you see in every warehouse.",
+  "start": 15.78,
+  "end": 19.86
+ },
+ {
+  "i": 5,
+  "text": "At the front is the mast, the tall frame the forks ride up and down.",
+  "start": 20.11,
+  "end": 24.11
+ },
+ {
+  "i": 6,
+  "text": "The forks hang on a carriage, and the carriage rolls up the mast on steel rollers.",
+  "start": 24.36,
+  "end": 29.0
+ },
+ {
+  "i": 7,
+  "text": "The driver sits under a steel roof called the overhead guard.",
+  "start": 29.25,
+  "end": 32.69
+ },
+ {
+  "i": 8,
+  "text": "Under the seat is a small engine that runs on propane, from that tank on the back.",
+  "start": 32.94,
+  "end": 37.82
+ },
+ {
+  "i": 9,
+  "text": "And the whole back end is one huge lump of cast iron.",
+  "start": 38.07,
+  "end": 40.95
+ },
+ {
+  "i": 10,
+  "text": "That's the counterweight, and it's the secret of the whole machine.",
+  "start": 41.2,
+  "end": 44.8
+ },
+ {
+  "i": 11,
+  "text": "A forklift is really a seesaw.",
+  "start": 45.35,
+  "end": 47.43
+ },
+ {
+  "i": 12,
+  "text": "The front wheels are the pivot.",
+  "start": 47.68,
+  "end": 49.44
+ },
+ {
+  "i": 13,
+  "text": "The load sits out in front of them, and the counterweight sits behind.",
+  "start": 49.69,
+  "end": 52.97
+ },
+ {
+  "i": 14,
+  "text": "As long as the back pushes down harder than the front, the truck stays on all four wheels.",
+  "start": 53.22,
+  "end": 58.66
+ },
+ {
+  "i": 15,
+  "text": "What matters isn't just weight.",
+  "start": 58.91,
+  "end": 60.91
+ },
+ {
+  "i": 16,
+  "text": "It's weight times distance from the front wheels.",
+  "start": 61.16,
+  "end": 63.8
+ },
+ {
+  "i": 17,
+  "text": "That's why this truck weighs about eight thousand pounds, to lift five thousand.",
+  "start": 64.05,
+  "end": 68.21
+ },
+ {
+  "i": 18,
+  "text": "The plate on the dash says five thousand pounds at a twenty four inch load centre.",
+  "start": 68.46,
+  "end": 72.78
+ },
+ {
+  "i": 19,
+  "text": "That means the middle of the load sits twenty four inches from the back of the forks.",
+  "start": 73.03,
+  "end": 76.95
+ },
+ {
+  "i": 20,
+  "text": "Push the same load further out, and the seesaw tips sooner.",
+  "start": 77.2,
+  "end": 80.48
+ },
+ {
+  "i": 21,
+  "text": "So a long load has to be lighter.",
+  "start": 80.73,
+  "end": 83.21
+ },
+ {
+  "i": 22,
+  "text": "Pick up too much, and the back wheels lift off the floor, and you lose your steering.",
+  "start": 83.46,
+  "end": 88.26
+ },
+ {
+  "i": 23,
+  "text": "Now the mast.",
+  "start": 88.81,
+  "end": 89.93
+ },
+ {
+  "i": 24,
+  "text": "It's made of steel channels that slide inside each other, like a telescope.",
+  "start": 90.18,
+  "end": 94.02
+ },
+ {
+  "i": 25,
+  "text": "This one has three, so it's called a triplex.",
+  "start": 94.27,
+  "end": 97.07
+ },
+ {
+  "i": 26,
+  "text": "Each channel runs on rollers, so the stages glide instead of scrape.",
+  "start": 97.32,
+  "end": 101.32
+ },
+ {
+  "i": 27,
+  "text": "In the middle stands a hydraulic cylinder.",
+  "start": 101.57,
+  "end": 103.73
+ },
+ {
+  "i": 28,
+  "text": "Push oil in, and the piston rod rises.",
+  "start": 103.98,
+  "end": 106.94
+ },
+ {
+  "i": 29,
+  "text": "On top of the rod is a pulley, and a heavy chain runs over it.",
+  "start": 107.19,
+  "end": 111.03
+ },
+ {
+  "i": 30,
+  "text": "One end of the chain is bolted to the mast.",
+  "start": 111.28,
+  "end": 113.92
+ },
+ {
+  "i": 31,
+  "text": "The other end holds the carriage.",
+  "start": 114.17,
+  "end": 116.33
+ },
+ {
+  "i": 32,
+  "text": "So when the rod rises one foot, the forks rise two.",
+  "start": 116.58,
+  "end": 120.26
+ },
+ {
+  "i": 33,
+  "text": "The chain doubles the distance and the speed, at the cost of double the force on the cylinder.",
+  "start": 120.51,
+  "end": 125.23
+ },
+ {
+  "i": 34,
+  "text": "At first only the forks go up, and the mast stays short.",
+  "start": 125.48,
+  "end": 128.76
+ },
+ {
+  "i": 35,
+  "text": "That's called free lift, and it lets you stack inside a truck or under a low door.",
+  "start": 129.01,
+  "end": 133.65
+ },
+ {
+  "i": 36,
+  "text": "When the free lift cylinder runs out of stroke, two more cylinders take over.",
+  "start": 133.9,
+  "end": 138.22
+ },
+ {
+  "i": 37,
+  "text": "They push the inner channels up, and the chains carry the carriage with them.",
+  "start": 138.47,
+  "end": 142.23
+ },
+ {
+  "i": 38,
+  "text": "Fully stretched out, the forks can reach about five metres.",
+  "start": 142.48,
+  "end": 146.08
+ },
+ {
+  "i": 39,
+  "text": "Folded down, the mast is barely taller than the roof.",
+  "start": 146.33,
+  "end": 149.93
+ },
+ {
+  "i": 40,
+  "text": "All of that lifting is done with oil.",
+  "start": 150.48,
+  "end": 152.96
+ },
+ {
+  "i": 41,
+  "text": "The engine turns a pump that pushes oil from a tank under the floor.",
+  "start": 153.21,
+  "end": 156.57
+ },
+ {
+  "i": 42,
+  "text": "Pull the lift lever, and a spool inside the control valve slides over.",
+  "start": 156.82,
+  "end": 160.26
+ },
+ {
+  "i": 43,
+  "text": "It sends the oil into the lift cylinders, at a couple of thousand psi.",
+  "start": 160.51,
+  "end": 164.67
+ },
+ {
+  "i": 44,
+  "text": "Press the gas pedal, and the pump spins faster, so the forks rise faster too.",
+  "start": 164.92,
+  "end": 169.96
+ },
+ {
+  "i": 45,
+  "text": "If the load is too heavy, a relief valve opens and sends the oil straight back to the tank.",
+  "start": 170.21,
+  "end": 174.85
+ },
+ {
+  "i": 46,
+  "text": "To lower, the pump doesn't work at all.",
+  "start": 175.1,
+  "end": 177.74
+ },
+ {
+  "i": 47,
+  "text": "The valve just opens a path back to the tank, and the load's own weight pushes the oil out.",
+  "start": 177.99,
+  "end": 182.95
+ },
+ {
+  "i": 48,
+  "text": "A flow regulator keeps that path narrow, so even a heavy load comes down slowly.",
+  "start": 183.2,
+  "end": 187.84
+ },
+ {
+  "i": 49,
+  "text": "And if a hose bursts, a fuse in the cylinder slams shut, so the forks can't drop.",
+  "start": 188.09,
+  "end": 193.37
+ },
+ {
+  "i": 50,
+  "text": "Two more cylinders sit at the bottom of the mast.",
+  "start": 193.62,
+  "end": 196.42
+ },
+ {
+  "i": 51,
+  "text": "These tilt the whole mast, a few degrees forward to slide in, and about ten back to cradle the load.",
+  "start": 196.67,
+  "end": 202.51
+ },
+ {
+  "i": 52,
+  "text": "Many trucks add a side shifter, a small cylinder that slides the forks left and right.",
+  "start": 202.76,
+  "end": 207.48
+ },
+ {
+  "i": 53,
+  "text": "So one pump, one valve block, and about six cylinders do every move.",
+  "start": 207.73,
+  "end": 212.37
+ },
+ {
+  "i": 54,
+  "text": "Now the trickiest part.",
+  "start": 212.92,
+  "end": 214.44
+ },
+ {
+  "i": 55,
+  "text": "The front axle is bolted solid to the frame.",
+  "start": 214.69,
+  "end": 217.25
+ },
+ {
+  "i": 56,
+  "text": "But the back axle only touches the frame at one pin, right in the middle.",
+  "start": 217.5,
+  "end": 221.5
+ },
+ {
+  "i": 57,
+  "text": "So the truck really stands on three points: the two front wheels, and that pin.",
+  "start": 221.75,
+  "end": 226.55
+ },
+ {
+  "i": 58,
+  "text": "Join them up, and you get a triangle.",
+  "start": 226.8,
+  "end": 229.2
+ },
+ {
+  "i": 59,
+  "text": "The truck and its load have one combined centre of gravity.",
+  "start": 229.45,
+  "end": 232.89
+ },
+ {
+  "i": 60,
+  "text": "As long as that point stays inside the triangle, the truck stays upright.",
+  "start": 233.14,
+  "end": 236.66
+ },
+ {
+  "i": 61,
+  "text": "With no load, it sits near the back.",
+  "start": 236.91,
+  "end": 239.47
+ },
+ {
+  "i": 62,
+  "text": "Pick up a pallet, and it slides forward.",
+  "start": 239.72,
+  "end": 242.04
+ },
+ {
+  "i": 63,
+  "text": "Raise the load high, and the point climbs, and a small lean or a fast turn can swing it out the side.",
+  "start": 242.29,
+  "end": 248.37
+ },
+ {
+  "i": 64,
+  "text": "That's why you drive with the forks low and the mast tilted back.",
+  "start": 248.62,
+  "end": 252.14
+ },
+ {
+  "i": 65,
+  "text": "The engine drives the front wheels, through a torque converter and a gearbox.",
+  "start": 252.69,
+  "end": 257.17
+ },
+ {
+  "i": 66,
+  "text": "The back wheels do all the steering.",
+  "start": 257.42,
+  "end": 259.58
+ },
+ {
+  "i": 67,
+  "text": "That lets the forklift turn almost on the spot, and put the forks exactly where they need to be.",
+  "start": 259.83,
+  "end": 264.39
+ },
+ {
+  "i": 68,
+  "text": "But it also means the back end swings out wide on every turn.",
+  "start": 264.64,
+  "end": 268.08
+ },
+ {
+  "i": 69,
+  "text": "There are no springs either.",
+  "start": 268.33,
+  "end": 269.85
+ },
+ {
+  "i": 70,
+  "text": "On a warehouse truck, the tyres are solid rubber pressed onto steel rims, so a heavy load can't bounce.",
+  "start": 270.1,
+  "end": 276.42
+ },
+ {
+  "i": 71,
+  "text": "Next to the brake is a second pedal, called the inching pedal.",
+  "start": 276.67,
+  "end": 279.71
+ },
+ {
+  "i": 72,
+  "text": "It lets the wheels slip, so the truck creeps forward an inch at a time.",
+  "start": 279.96,
+  "end": 283.88
+ },
+ {
+  "i": 73,
+  "text": "Meanwhile the engine can rev to keep the pump spinning and the forks moving.",
+  "start": 284.13,
+  "end": 288.13
+ },
+ {
+  "i": 74,
+  "text": "So that's a forklift.",
+  "start": 288.68,
+  "end": 289.96
+ },
+ {
+  "i": 75,
+  "text": "A seesaw with a counterweight, a telescope of steel channels, chains that double every move, and one pump of oil that does all the lifting.",
+  "start": 290.21,
+  "end": 297.81
+ },
+ {
+  "i": 76,
+  "text": "Next time one beeps past you, look at the back.",
+  "start": 298.06,
+  "end": 301.18
+ },
+ {
+  "i": 77,
+  "text": "That big lump of iron is doing half the work.",
+  "start": 301.43,
+  "end": 303.91
+ },
+ {
+  "i": 78,
+  "text": "If you learned something, like and subscribe for more machines, cut in half.",
+  "start": 304.16,
+  "end": 307.52
+ }
+]
