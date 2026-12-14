@@ -1,6 +1,6 @@
 // Door closer Short (vertical): one beat per narration line of scripts/everyday-shorts/door.md. View D from everyday.js.
 (function (root) {
-  const DF = { p: [-10, -90], w: 340 }, DL = { p: [-115, 30], w: 190 };
+  const DF = { p: [-10, -45], w: 340 }, DL = { p: [-115, 30], w: 190 };
   const CH = ['DOOR CLOSER', 'THE SPRING', 'THREE VALVES'];
   const META = { tag: 'HYDRAULICS  /  DOOR CLOSER', title: 'DOOR CLOSER', big1: 'DOOR', big2: 'CLOSER', sub: 'THE BOX AT THE TOP OF THE DOOR', titleBeats: 2 };
   const BEATS = [
