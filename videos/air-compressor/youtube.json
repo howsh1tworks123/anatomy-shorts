@@ -1,0 +1,24 @@
+{
+  "file": "air-compressor.mp4",
+  "title": "How an Air Compressor Works (Garage Compressor, Cut in Half)",
+  "description": "Oil won't squeeze into a smaller space. Air will, and a garage air compressor is built around that.\n\nA motor turns a crank, and the crank drives a piston up and down in a finned cylinder. On the way down, a thin steel reed under the valve plate bends open and outside air comes in through the filter. On the way up, that reed is pushed shut and the air is squeezed into less and less room. Once it is squeezed harder than the air already in the tank, a second reed on top of the plate lifts and the air goes out. The fuller the tank, the later in the stroke that happens. (We show the pump slowed right down. A small direct-drive pump makes dozens of strokes a second.)\n\nA check valve at the tank lets air in but never back out, so stroke by stroke the tank fills to around 150 psi, about ten times the pressure of the air around you. Squeezing air heats it, which is why the tube from the pump gets too hot to touch. As the air cools in the tank, water condenses out and collects at the bottom, so you open the drain valve after each use.\n\nA pressure switch watches the tank. At the cut-out pressure (150 psi on many garage compressors) the air pushes a diaphragm up against a spring, the contacts snap open and the motor stops. The hiss you hear is the unloader valve venting the air trapped between the pump and the check valve, so the motor never has to restart against full pressure. Use some air, and at the cut-in pressure (around 120 psi) the spring wins and the motor starts again. If the switch ever sticks, a spring-loaded safety valve opens above the cut-out. A regulator then drops the pressure to whatever your tool needs.\n\nFridges and jet engines use the same idea: squeeze a gas, and it gets hot and takes up less room.\n\nIf you learned something, hit like and subscribe.\n\n#aircompressor #pneumatics #engineering #howitworks #shorts",
+  "tags": [
+    "air compressor",
+    "how an air compressor works",
+    "piston compressor",
+    "reed valve",
+    "pressure switch",
+    "unloader valve",
+    "check valve",
+    "pneumatics",
+    "garage tools",
+    "engineering",
+    "how it works",
+    "how sht works",
+    "shorts"
+  ],
+  "categoryId": "28",
+  "privacy": "private",
+  "madeForKids": false,
+  "containsSyntheticMedia": false
+}
