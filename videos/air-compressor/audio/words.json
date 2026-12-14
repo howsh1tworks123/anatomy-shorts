@@ -74,7 +74,7 @@
 {
 "w": "This",
 "line": 2,
-"start": 5.36,
+"start": 5.38,
 "end": 5.54
 },
 {
@@ -93,12 +93,12 @@
 "w": "air",
 "line": 2,
 "start": 5.82,
-"end": 6.02
+"end": 6.04
 },
 {
 "w": "compressor",
 "line": 2,
-"start": 6.02,
+"start": 6.04,
 "end": 6.42
 },
 {
@@ -140,1339 +140,1339 @@
 {
 "w": "A",
 "line": 3,
-"start": 9.14,
-"end": 9.38
+"start": 9.08,
+"end": 9.4
 },
 {
 "w": "motor",
 "line": 3,
-"start": 9.38,
-"end": 9.66
+"start": 9.4,
+"end": 9.7
 },
 {
 "w": "spins",
 "line": 3,
-"start": 9.66,
-"end": 10.0
+"start": 9.7,
+"end": 10.06
 },
 {
 "w": "a",
 "line": 3,
-"start": 10.0,
-"end": 10.2
+"start": 10.06,
+"end": 10.28
 },
 {
 "w": "crank,",
 "line": 3,
-"start": 10.2,
-"end": 10.46
+"start": 10.28,
+"end": 10.56
 },
 {
 "w": "and",
 "line": 3,
-"start": 10.46,
-"end": 10.84
+"start": 10.56,
+"end": 10.98
 },
 {
 "w": "the",
 "line": 3,
-"start": 10.84,
-"end": 10.96
+"start": 10.98,
+"end": 11.1
 },
 {
 "w": "crank",
 "line": 3,
-"start": 10.96,
-"end": 11.2
+"start": 11.1,
+"end": 11.36
 },
 {
 "w": "drives",
 "line": 3,
-"start": 11.2,
-"end": 11.56
+"start": 11.36,
+"end": 11.74
 },
 {
 "w": "a",
 "line": 3,
-"start": 11.56,
-"end": 11.76
+"start": 11.74,
+"end": 11.96
 },
 {
 "w": "piston",
 "line": 3,
-"start": 11.76,
-"end": 12.1
+"start": 11.96,
+"end": 12.3
 },
 {
 "w": "up",
 "line": 3,
-"start": 12.1,
-"end": 12.42
+"start": 12.3,
+"end": 12.66
 },
 {
 "w": "and",
 "line": 3,
-"start": 12.42,
-"end": 12.6
+"start": 12.66,
+"end": 12.86
 },
 {
 "w": "down.",
 "line": 3,
-"start": 12.6,
-"end": 12.92
+"start": 12.86,
+"end": 13.18
 },
 {
 "w": "As",
 "line": 4,
-"start": 13.44,
-"end": 13.7
+"start": 13.68,
+"end": 14.0
 },
 {
 "w": "the",
 "line": 4,
-"start": 13.7,
-"end": 13.86
+"start": 14.0,
+"end": 14.16
 },
 {
 "w": "piston",
 "line": 4,
-"start": 13.86,
-"end": 14.12
+"start": 14.16,
+"end": 14.42
 },
 {
 "w": "drops,",
 "line": 4,
-"start": 14.12,
-"end": 14.56
+"start": 14.42,
+"end": 14.82
 },
 {
 "w": "a",
 "line": 4,
-"start": 14.88,
-"end": 15.08
+"start": 15.22,
+"end": 15.38
 },
 {
 "w": "thin",
 "line": 4,
-"start": 15.08,
-"end": 15.3
+"start": 15.38,
+"end": 15.58
 },
 {
 "w": "steel",
 "line": 4,
-"start": 15.3,
-"end": 15.68
+"start": 15.58,
+"end": 15.98
 },
 {
 "w": "flap",
 "line": 4,
-"start": 15.68,
-"end": 16.04
+"start": 15.98,
+"end": 16.32
 },
 {
 "w": "bends",
 "line": 4,
-"start": 16.04,
-"end": 16.38
+"start": 16.32,
+"end": 16.66
 },
 {
 "w": "open",
 "line": 4,
-"start": 16.38,
-"end": 16.72
+"start": 16.66,
+"end": 17.02
 },
 {
 "w": "and",
 "line": 4,
-"start": 16.72,
-"end": 17.04
+"start": 17.02,
+"end": 17.34
 },
 {
 "w": "air",
 "line": 4,
-"start": 17.04,
-"end": 17.3
+"start": 17.34,
+"end": 17.6
 },
 {
 "w": "rushes",
 "line": 4,
-"start": 17.3,
-"end": 17.62
+"start": 17.6,
+"end": 17.94
 },
 {
 "w": "in.",
 "line": 4,
-"start": 17.62,
-"end": 17.94
+"start": 17.94,
+"end": 18.24
 },
 {
 "w": "As",
 "line": 5,
-"start": 18.46,
-"end": 18.72
+"start": 18.76,
+"end": 19.0
 },
 {
 "w": "it",
 "line": 5,
-"start": 18.72,
-"end": 18.82
+"start": 19.0,
+"end": 19.12
 },
 {
 "w": "rises,",
 "line": 5,
-"start": 18.82,
-"end": 19.18
+"start": 19.12,
+"end": 19.46
 },
 {
 "w": "that",
 "line": 5,
-"start": 19.36,
-"end": 19.52
+"start": 19.66,
+"end": 19.82
 },
 {
 "w": "flap",
 "line": 5,
-"start": 19.52,
-"end": 19.8
+"start": 19.82,
+"end": 20.1
 },
 {
 "w": "snaps",
 "line": 5,
-"start": 19.8,
-"end": 20.18
+"start": 20.1,
+"end": 20.46
 },
 {
 "w": "shut,",
 "line": 5,
-"start": 20.18,
-"end": 20.56
+"start": 20.46,
+"end": 20.84
 },
 {
 "w": "and",
 "line": 5,
-"start": 20.56,
-"end": 21.04
+"start": 20.84,
+"end": 21.34
 },
 {
 "w": "the",
 "line": 5,
-"start": 21.04,
-"end": 21.14
+"start": 21.34,
+"end": 21.44
 },
 {
 "w": "air",
 "line": 5,
-"start": 21.14,
-"end": 21.36
+"start": 21.44,
+"end": 21.66
 },
 {
 "w": "is",
 "line": 5,
-"start": 21.36,
-"end": 21.54
+"start": 21.66,
+"end": 21.84
 },
 {
 "w": "crushed",
 "line": 5,
-"start": 21.54,
-"end": 21.84
+"start": 21.84,
+"end": 22.14
 },
 {
 "w": "into",
 "line": 5,
-"start": 21.84,
-"end": 22.1
+"start": 22.14,
+"end": 22.4
 },
 {
 "w": "a",
 "line": 5,
-"start": 22.1,
-"end": 22.28
+"start": 22.4,
+"end": 22.56
 },
 {
 "w": "smaller",
 "line": 5,
-"start": 22.28,
-"end": 22.66
+"start": 22.56,
+"end": 22.94
 },
 {
 "w": "and",
 "line": 5,
-"start": 22.66,
-"end": 22.94
+"start": 22.94,
+"end": 23.24
 },
 {
 "w": "smaller",
 "line": 5,
-"start": 22.94,
-"end": 23.32
+"start": 23.24,
+"end": 23.62
 },
 {
 "w": "space.",
 "line": 5,
-"start": 23.32,
-"end": 23.76
+"start": 23.62,
+"end": 24.04
 },
 {
 "w": "Once",
 "line": 6,
-"start": 24.62,
-"end": 24.86
+"start": 24.74,
+"end": 25.26
 },
 {
 "w": "it's",
 "line": 6,
-"start": 24.86,
-"end": 25.1
+"start": 25.26,
+"end": 25.54
 },
 {
 "w": "squeezed",
 "line": 6,
-"start": 25.1,
-"end": 25.42
+"start": 25.54,
+"end": 25.82
 },
 {
 "w": "harder",
 "line": 6,
-"start": 25.42,
-"end": 25.72
+"start": 25.82,
+"end": 26.14
 },
 {
 "w": "than",
 "line": 6,
-"start": 25.72,
-"end": 25.94
+"start": 26.14,
+"end": 26.34
 },
 {
 "w": "the",
 "line": 6,
-"start": 25.94,
-"end": 26.06
+"start": 26.34,
+"end": 26.48
 },
 {
 "w": "air",
 "line": 6,
-"start": 26.06,
-"end": 26.24
+"start": 26.48,
+"end": 26.7
 },
 {
 "w": "in",
 "line": 6,
-"start": 26.24,
-"end": 26.36
+"start": 26.7,
+"end": 26.84
 },
 {
 "w": "the",
 "line": 6,
-"start": 26.36,
-"end": 26.48
+"start": 26.84,
+"end": 26.96
 },
 {
 "w": "tank,",
 "line": 6,
-"start": 26.48,
-"end": 26.74
+"start": 26.96,
+"end": 27.24
 },
 {
 "w": "a",
 "line": 6,
-"start": 26.96,
-"end": 27.22
+"start": 27.64,
+"end": 27.74
 },
 {
 "w": "second",
 "line": 6,
-"start": 27.22,
-"end": 27.48
+"start": 27.74,
+"end": 28.1
 },
 {
 "w": "flap",
 "line": 6,
-"start": 27.48,
-"end": 27.86
+"start": 28.1,
+"end": 28.4
 },
 {
 "w": "opens",
 "line": 6,
-"start": 27.86,
-"end": 28.26
+"start": 28.4,
+"end": 28.82
 },
 {
 "w": "and",
 "line": 6,
-"start": 28.26,
-"end": 28.48
+"start": 28.82,
+"end": 29.02
 },
 {
 "w": "it",
 "line": 6,
-"start": 28.48,
-"end": 28.62
+"start": 29.02,
+"end": 29.18
 },
 {
 "w": "pushes",
 "line": 6,
-"start": 28.62,
-"end": 28.8
+"start": 29.18,
+"end": 29.4
 },
 {
 "w": "through.",
 "line": 6,
-"start": 28.8,
-"end": 29.22
+"start": 29.4,
+"end": 29.88
 },
 {
 "w": "A",
 "line": 7,
-"start": 30.0,
-"end": 30.36
+"start": 31.12,
+"end": 31.16
 },
 {
 "w": "check",
 "line": 7,
-"start": 30.36,
-"end": 30.58
+"start": 31.16,
+"end": 31.36
 },
 {
 "w": "valve",
 "line": 7,
-"start": 30.58,
-"end": 30.9
+"start": 31.36,
+"end": 31.66
 },
 {
 "w": "lets",
 "line": 7,
-"start": 30.9,
-"end": 31.14
+"start": 31.66,
+"end": 31.9
 },
 {
 "w": "air",
 "line": 7,
-"start": 31.14,
-"end": 31.46
+"start": 31.9,
+"end": 32.26
 },
 {
 "w": "into",
 "line": 7,
-"start": 31.46,
-"end": 31.66
+"start": 32.26,
+"end": 32.48
 },
 {
 "w": "the",
 "line": 7,
-"start": 31.66,
-"end": 31.8
+"start": 32.48,
+"end": 32.62
 },
 {
 "w": "tank",
 "line": 7,
-"start": 31.8,
-"end": 32.02
+"start": 32.62,
+"end": 32.92
 },
 {
 "w": "but",
 "line": 7,
-"start": 32.02,
-"end": 32.18
+"start": 33.1,
+"end": 33.16
 },
 {
 "w": "never",
 "line": 7,
-"start": 32.18,
-"end": 32.44
+"start": 33.16,
+"end": 33.38
 },
 {
 "w": "back",
 "line": 7,
-"start": 32.44,
-"end": 32.7
+"start": 33.38,
+"end": 33.64
 },
 {
 "w": "out.",
 "line": 7,
-"start": 32.7,
-"end": 33.18
+"start": 33.64,
+"end": 33.98
 },
 {
 "w": "Dozens",
 "line": 8,
-"start": 33.88,
-"end": 33.98
+"start": 35.04,
+"end": 35.04
 },
 {
 "w": "of",
 "line": 8,
-"start": 33.98,
-"end": 34.3
+"start": 35.04,
+"end": 35.3
 },
 {
 "w": "strokes",
 "line": 8,
-"start": 34.3,
-"end": 34.62
+"start": 35.3,
+"end": 35.64
 },
 {
 "w": "a",
 "line": 8,
-"start": 34.62,
-"end": 34.82
+"start": 35.64,
+"end": 35.84
 },
 {
 "w": "second,",
 "line": 8,
-"start": 34.82,
-"end": 35.12
+"start": 35.84,
+"end": 36.12
 },
 {
 "w": "the",
 "line": 8,
-"start": 35.54,
-"end": 35.68
+"start": 36.58,
+"end": 36.68
 },
 {
 "w": "tank",
 "line": 8,
-"start": 35.68,
-"end": 35.92
+"start": 36.68,
+"end": 36.92
 },
 {
 "w": "fills",
 "line": 8,
-"start": 35.92,
-"end": 36.2
+"start": 36.92,
+"end": 37.2
 },
 {
 "w": "to",
 "line": 8,
-"start": 36.2,
-"end": 36.44
+"start": 37.2,
+"end": 37.46
 },
 {
 "w": "about",
 "line": 8,
-"start": 36.44,
-"end": 36.66
+"start": 37.46,
+"end": 37.68
 },
 {
 "w": "ten",
 "line": 8,
-"start": 36.66,
-"end": 37.0
+"start": 37.68,
+"end": 38.0
 },
 {
 "w": "times",
 "line": 8,
-"start": 37.0,
-"end": 37.4
+"start": 38.0,
+"end": 38.4
 },
 {
 "w": "normal",
 "line": 8,
-"start": 37.4,
-"end": 37.66
+"start": 38.4,
+"end": 38.7
 },
 {
 "w": "air",
 "line": 8,
-"start": 37.66,
-"end": 37.94
+"start": 38.7,
+"end": 38.98
 },
 {
 "w": "pressure.",
 "line": 8,
-"start": 37.94,
-"end": 38.32
+"start": 38.98,
+"end": 39.32
 },
 {
 "w": "Squeezing",
 "line": 9,
-"start": 39.28,
-"end": 39.5
+"start": 40.4,
+"end": 40.7
 },
 {
 "w": "air",
 "line": 9,
-"start": 39.5,
-"end": 39.76
+"start": 40.7,
+"end": 41.04
 },
 {
 "w": "heats",
 "line": 9,
-"start": 39.76,
-"end": 40.02
+"start": 41.04,
+"end": 41.34
 },
 {
 "w": "it",
 "line": 9,
-"start": 40.02,
-"end": 40.18
+"start": 41.34,
+"end": 41.5
 },
 {
 "w": "up,",
 "line": 9,
-"start": 40.18,
-"end": 40.34
+"start": 41.5,
+"end": 41.72
 },
 {
 "w": "so",
 "line": 9,
-"start": 40.34,
-"end": 40.56
+"start": 41.96,
+"end": 42.18
 },
 {
 "w": "the",
 "line": 9,
-"start": 40.56,
-"end": 40.7
+"start": 42.18,
+"end": 42.36
 },
 {
 "w": "tube",
 "line": 9,
-"start": 40.7,
-"end": 40.94
+"start": 42.36,
+"end": 42.58
 },
 {
 "w": "from",
 "line": 9,
-"start": 40.94,
-"end": 41.14
+"start": 42.58,
+"end": 42.76
 },
 {
 "w": "the",
 "line": 9,
-"start": 41.14,
-"end": 41.28
+"start": 42.76,
+"end": 42.92
 },
 {
 "w": "pump",
 "line": 9,
-"start": 41.28,
-"end": 41.48
+"start": 42.92,
+"end": 43.14
 },
 {
 "w": "gets",
 "line": 9,
-"start": 41.48,
-"end": 41.66
+"start": 43.14,
+"end": 43.36
 },
 {
 "w": "hot",
 "line": 9,
-"start": 41.66,
-"end": 41.88
+"start": 43.36,
+"end": 43.66
 },
 {
 "w": "enough",
 "line": 9,
-"start": 41.88,
-"end": 42.08
+"start": 43.66,
+"end": 43.88
 },
 {
 "w": "to",
 "line": 9,
-"start": 42.08,
-"end": 42.3
+"start": 43.88,
+"end": 44.08
 },
 {
 "w": "burn",
 "line": 9,
-"start": 42.3,
-"end": 42.46
+"start": 44.08,
+"end": 44.36
 },
 {
 "w": "you.",
 "line": 9,
-"start": 42.46,
-"end": 42.84
+"start": 44.36,
+"end": 44.72
 },
 {
 "w": "And",
 "line": 10,
-"start": 43.36,
-"end": 43.54
+"start": 45.28,
+"end": 45.8
 },
 {
 "w": "as",
 "line": 10,
-"start": 43.54,
-"end": 43.7
+"start": 45.8,
+"end": 46.02
 },
 {
 "w": "that",
 "line": 10,
-"start": 43.7,
-"end": 43.9
+"start": 46.02,
+"end": 46.26
 },
 {
 "w": "air",
 "line": 10,
-"start": 43.9,
-"end": 44.14
+"start": 46.26,
+"end": 46.52
 },
 {
 "w": "cools,",
 "line": 10,
-"start": 44.14,
-"end": 44.6
+"start": 46.52,
+"end": 47.08
 },
 {
 "w": "water",
 "line": 10,
-"start": 44.9,
-"end": 45.04
+"start": 47.4,
+"end": 47.56
 },
 {
 "w": "drops",
 "line": 10,
-"start": 45.04,
-"end": 45.34
+"start": 47.56,
+"end": 47.94
 },
 {
 "w": "out",
 "line": 10,
-"start": 45.34,
-"end": 45.6
+"start": 47.94,
+"end": 48.26
 },
 {
 "w": "of",
 "line": 10,
-"start": 45.6,
-"end": 45.7
+"start": 48.26,
+"end": 48.36
 },
 {
 "w": "it,",
 "line": 10,
-"start": 45.7,
-"end": 45.9
+"start": 48.36,
+"end": 48.6
 },
 {
 "w": "so",
 "line": 10,
-"start": 45.9,
-"end": 46.28
+"start": 48.76,
+"end": 48.98
 },
 {
 "w": "you",
 "line": 10,
-"start": 46.28,
-"end": 46.46
+"start": 48.98,
+"end": 49.18
 },
 {
 "w": "drain",
 "line": 10,
-"start": 46.46,
-"end": 46.64
+"start": 49.18,
+"end": 49.44
 },
 {
 "w": "the",
 "line": 10,
-"start": 46.64,
-"end": 46.82
+"start": 49.44,
+"end": 49.64
 },
 {
 "w": "tank",
 "line": 10,
-"start": 46.82,
-"end": 47.08
+"start": 49.64,
+"end": 49.92
 },
 {
 "w": "from",
 "line": 10,
-"start": 47.08,
-"end": 47.28
+"start": 49.92,
+"end": 50.12
 },
 {
 "w": "the",
 "line": 10,
-"start": 47.28,
-"end": 47.42
+"start": 50.12,
+"end": 50.28
 },
 {
 "w": "bottom.",
 "line": 10,
-"start": 47.42,
-"end": 47.7
+"start": 50.28,
+"end": 50.56
 },
 {
 "w": "When",
 "line": 11,
-"start": 48.68,
-"end": 48.84
+"start": 51.18,
+"end": 51.72
 },
 {
 "w": "the",
 "line": 11,
-"start": 48.84,
-"end": 48.98
+"start": 51.72,
+"end": 51.88
 },
 {
 "w": "gauge",
 "line": 11,
-"start": 48.98,
-"end": 49.2
+"start": 51.88,
+"end": 52.1
 },
 {
 "w": "hits",
 "line": 11,
-"start": 49.2,
-"end": 49.46
+"start": 52.1,
+"end": 52.38
 },
 {
 "w": "a",
 "line": 11,
-"start": 49.46,
-"end": 49.58
+"start": 52.38,
+"end": 52.55
 },
 {
 "w": "hundred",
 "line": 11,
-"start": 49.58,
-"end": 49.7
+"start": 52.55,
+"end": 52.72
 },
 {
 "w": "and",
 "line": 11,
-"start": 49.7,
-"end": 49.82
+"start": 52.72,
+"end": 52.89
 },
 {
 "w": "fifty,",
 "line": 11,
-"start": 49.82,
-"end": 49.94
+"start": 52.89,
+"end": 53.06
 },
 {
 "w": "a",
 "line": 11,
-"start": 50.6,
-"end": 50.8
+"start": 53.6,
+"end": 53.84
 },
 {
 "w": "pressure",
 "line": 11,
-"start": 50.8,
-"end": 51.08
+"start": 53.84,
+"end": 54.18
 },
 {
 "w": "switch",
 "line": 11,
-"start": 51.08,
-"end": 51.46
+"start": 54.18,
+"end": 54.58
 },
 {
 "w": "cuts",
 "line": 11,
-"start": 51.46,
-"end": 51.74
+"start": 54.58,
+"end": 54.84
 },
 {
 "w": "the",
 "line": 11,
-"start": 51.74,
-"end": 51.94
+"start": 54.84,
+"end": 55.06
 },
 {
 "w": "motor.",
 "line": 11,
-"start": 51.94,
-"end": 52.24
+"start": 55.06,
+"end": 55.38
 },
 {
 "w": "That",
 "line": 12,
-"start": 52.82,
-"end": 53.14
+"start": 56.38,
+"end": 56.56
 },
 {
 "w": "hiss",
 "line": 12,
-"start": 53.14,
-"end": 53.52
+"start": 56.56,
+"end": 56.88
 },
 {
 "w": "is",
 "line": 12,
-"start": 53.52,
-"end": 53.66
+"start": 56.88,
+"end": 57.02
 },
 {
 "w": "the",
 "line": 12,
-"start": 53.66,
-"end": 53.84
+"start": 57.02,
+"end": 57.18
 },
 {
 "w": "unloader,",
 "line": 12,
-"start": 53.84,
-"end": 54.34
+"start": 57.18,
+"end": 57.7
 },
 {
 "w": "letting",
 "line": 12,
-"start": 54.7,
-"end": 54.94
+"start": 58.32,
+"end": 58.48
 },
 {
 "w": "the",
 "line": 12,
-"start": 54.94,
-"end": 55.14
+"start": 58.48,
+"end": 58.7
 },
 {
 "w": "trapped",
 "line": 12,
-"start": 55.14,
-"end": 55.4
+"start": 58.7,
+"end": 58.98
 },
 {
 "w": "air",
 "line": 12,
-"start": 55.4,
-"end": 55.62
+"start": 58.98,
+"end": 59.28
 },
 {
 "w": "out",
 "line": 12,
-"start": 55.62,
-"end": 55.8
+"start": 59.28,
+"end": 59.48
 },
 {
 "w": "of",
 "line": 12,
-"start": 55.8,
-"end": 55.9
+"start": 59.48,
+"end": 59.6
 },
 {
 "w": "the",
 "line": 12,
-"start": 55.9,
-"end": 56.04
+"start": 59.6,
+"end": 59.72
 },
 {
 "w": "pump",
 "line": 12,
-"start": 56.04,
-"end": 56.24
+"start": 59.72,
+"end": 59.94
 },
 {
 "w": "so",
 "line": 12,
-"start": 56.24,
-"end": 56.46
+"start": 59.94,
+"end": 60.18
 },
 {
 "w": "the",
 "line": 12,
-"start": 56.46,
-"end": 56.58
+"start": 60.18,
+"end": 60.34
 },
 {
 "w": "motor",
 "line": 12,
-"start": 56.58,
-"end": 56.78
+"start": 60.34,
+"end": 60.6
 },
 {
 "w": "can",
 "line": 12,
-"start": 56.78,
-"end": 56.96
+"start": 60.6,
+"end": 60.82
 },
 {
 "w": "start",
 "line": 12,
-"start": 56.96,
-"end": 57.22
+"start": 60.82,
+"end": 61.12
 },
 {
 "w": "again.",
 "line": 12,
-"start": 57.22,
-"end": 57.6
+"start": 61.12,
+"end": 61.5
 },
 {
 "w": "Use",
 "line": 13,
-"start": 57.6,
-"end": 58.38
+"start": 62.12,
+"end": 62.24
 },
 {
 "w": "some",
 "line": 13,
-"start": 58.38,
-"end": 58.62
+"start": 62.24,
+"end": 62.48
 },
 {
 "w": "air,",
 "line": 13,
-"start": 58.62,
-"end": 59.0
+"start": 62.48,
+"end": 62.84
 },
 {
 "w": "and",
 "line": 13,
-"start": 59.72,
-"end": 59.72
+"start": 63.5,
+"end": 63.58
 },
 {
 "w": "at",
 "line": 13,
-"start": 59.72,
-"end": 59.84
+"start": 63.58,
+"end": 63.68
 },
 {
 "w": "a",
 "line": 13,
-"start": 59.84,
-"end": 60.005
+"start": 63.68,
+"end": 63.85
 },
 {
 "w": "hundred",
 "line": 13,
-"start": 60.005,
-"end": 60.17
+"start": 63.85,
+"end": 64.02
 },
 {
 "w": "and",
 "line": 13,
-"start": 60.17,
-"end": 60.335
+"start": 64.02,
+"end": 64.19
 },
 {
 "w": "twenty,",
 "line": 13,
-"start": 60.335,
-"end": 60.5
+"start": 64.19,
+"end": 64.36
 },
 {
 "w": "the",
 "line": 13,
-"start": 60.68,
-"end": 60.84
+"start": 64.56,
+"end": 64.72
 },
 {
 "w": "switch",
 "line": 13,
-"start": 60.84,
-"end": 61.1
+"start": 64.72,
+"end": 64.96
 },
 {
 "w": "clicks",
 "line": 13,
-"start": 61.1,
-"end": 61.4
+"start": 64.96,
+"end": 65.26
 },
 {
 "w": "back",
 "line": 13,
-"start": 61.4,
-"end": 61.7
+"start": 65.26,
+"end": 65.54
 },
 {
 "w": "on.",
 "line": 13,
-"start": 61.7,
-"end": 62.04
+"start": 65.54,
+"end": 65.9
 },
 {
 "w": "If",
 "line": 14,
-"start": 62.66,
-"end": 62.76
+"start": 66.46,
+"end": 66.6
 },
 {
 "w": "the",
 "line": 14,
-"start": 62.76,
-"end": 62.88
+"start": 66.6,
+"end": 66.74
 },
 {
 "w": "switch",
 "line": 14,
-"start": 62.88,
-"end": 63.08
+"start": 66.74,
+"end": 66.94
 },
 {
 "w": "ever",
 "line": 14,
-"start": 63.08,
-"end": 63.28
+"start": 66.94,
+"end": 67.16
 },
 {
 "w": "fails,",
 "line": 14,
-"start": 63.28,
-"end": 63.66
+"start": 67.16,
+"end": 67.5
 },
 {
 "w": "a",
 "line": 14,
-"start": 64.06,
-"end": 64.14
+"start": 67.88,
+"end": 68.04
 },
 {
 "w": "safety",
 "line": 14,
-"start": 64.14,
-"end": 64.5
+"start": 68.04,
+"end": 68.38
 },
 {
 "w": "valve",
 "line": 14,
-"start": 64.5,
-"end": 64.82
+"start": 68.38,
+"end": 68.68
 },
 {
 "w": "pops",
 "line": 14,
-"start": 64.82,
-"end": 65.1
+"start": 68.68,
+"end": 68.98
 },
 {
 "w": "open",
 "line": 14,
-"start": 65.1,
-"end": 65.5
+"start": 68.98,
+"end": 69.36
 },
 {
 "w": "long",
 "line": 14,
-"start": 65.5,
-"end": 65.8
+"start": 69.36,
+"end": 69.66
 },
 {
 "w": "before",
 "line": 14,
-"start": 65.8,
-"end": 66.14
+"start": 69.66,
+"end": 69.98
 },
 {
 "w": "the",
 "line": 14,
-"start": 66.14,
-"end": 66.3
+"start": 69.98,
+"end": 70.16
 },
 {
 "w": "tank",
 "line": 14,
-"start": 66.3,
-"end": 66.52
+"start": 70.16,
+"end": 70.36
 },
 {
 "w": "could",
 "line": 14,
-"start": 66.52,
-"end": 66.74
+"start": 70.36,
+"end": 70.6
 },
 {
 "w": "burst.",
 "line": 14,
-"start": 66.74,
-"end": 67.14
+"start": 70.6,
+"end": 70.96
 },
 {
 "w": "And",
 "line": 15,
-"start": 67.84,
-"end": 68.0
+"start": 71.56,
+"end": 71.84
 },
 {
 "w": "a",
 "line": 15,
-"start": 68.0,
-"end": 68.1
+"start": 71.84,
+"end": 71.96
 },
 {
 "w": "regulator",
 "line": 15,
-"start": 68.1,
-"end": 68.42
+"start": 71.96,
+"end": 72.28
 },
 {
 "w": "drops",
 "line": 15,
-"start": 68.42,
-"end": 68.84
+"start": 72.28,
+"end": 72.68
 },
 {
 "w": "the",
 "line": 15,
-"start": 68.84,
-"end": 69.06
+"start": 72.68,
+"end": 72.92
 },
 {
 "w": "pressure",
 "line": 15,
-"start": 69.06,
-"end": 69.3
+"start": 72.92,
+"end": 73.18
 },
 {
 "w": "to",
 "line": 15,
-"start": 69.3,
-"end": 69.54
+"start": 73.18,
+"end": 73.4
 },
 {
 "w": "whatever",
 "line": 15,
-"start": 69.54,
-"end": 69.7
+"start": 73.4,
+"end": 73.56
 },
 {
 "w": "your",
 "line": 15,
-"start": 69.7,
-"end": 69.98
+"start": 73.56,
+"end": 73.84
 },
 {
 "w": "tool",
 "line": 15,
-"start": 69.98,
-"end": 70.2
+"start": 73.84,
+"end": 74.06
 },
 {
 "w": "needs.",
 "line": 15,
-"start": 70.2,
-"end": 70.5
+"start": 74.06,
+"end": 74.38
 },
 {
 "w": "The",
 "line": 16,
-"start": 71.54,
-"end": 71.64
+"start": 75.4,
+"end": 75.56
 },
 {
 "w": "same",
 "line": 16,
-"start": 71.64,
-"end": 71.88
+"start": 75.56,
+"end": 75.82
 },
 {
 "w": "trick",
 "line": 16,
-"start": 71.88,
-"end": 72.16
+"start": 75.82,
+"end": 76.1
 },
 {
 "w": "cools",
 "line": 16,
-"start": 72.16,
-"end": 72.64
+"start": 76.1,
+"end": 76.56
 },
 {
 "w": "your",
 "line": 16,
-"start": 72.64,
-"end": 72.78
+"start": 76.56,
+"end": 76.68
 },
 {
 "w": "fridge",
 "line": 16,
-"start": 72.78,
-"end": 73.04
+"start": 76.68,
+"end": 77.0
 },
 {
 "w": "and",
 "line": 16,
-"start": 73.04,
-"end": 73.26
+"start": 77.0,
+"end": 77.34
 },
 {
 "w": "feeds",
 "line": 16,
-"start": 73.26,
-"end": 73.48
+"start": 77.34,
+"end": 77.66
 },
 {
 "w": "the",
 "line": 16,
-"start": 73.48,
-"end": 73.68
+"start": 77.66,
+"end": 77.88
 },
 {
 "w": "fire",
 "line": 16,
-"start": 73.68,
-"end": 73.94
+"start": 77.88,
+"end": 78.24
 },
 {
 "w": "in",
 "line": 16,
-"start": 73.94,
-"end": 74.1
+"start": 78.24,
+"end": 78.46
 },
 {
 "w": "a",
 "line": 16,
-"start": 74.1,
-"end": 74.2
+"start": 78.46,
+"end": 78.64
 },
 {
 "w": "jet",
 "line": 16,
-"start": 74.2,
-"end": 74.36
+"start": 78.64,
+"end": 78.82
 },
 {
 "w": "engine.",
 "line": 16,
-"start": 74.36,
-"end": 74.7
+"start": 78.82,
+"end": 79.32
 },
 {
 "w": "Like",
 "line": 17,
-"start": 75.56,
-"end": 75.68
+"start": 79.8,
+"end": 80.28
 },
 {
 "w": "and",
 "line": 17,
-"start": 75.68,
-"end": 75.86
+"start": 80.28,
+"end": 80.48
 },
 {
 "w": "subscribe",
 "line": 17,
-"start": 75.86,
-"end": 76.24
+"start": 80.48,
+"end": 80.86
 },
 {
 "w": "for",
 "line": 17,
-"start": 76.24,
-"end": 76.48
+"start": 80.86,
+"end": 81.1
 },
 {
 "w": "more",
 "line": 17,
-"start": 76.48,
-"end": 76.62
+"start": 81.1,
+"end": 81.24
 },
 {
 "w": "machines,",
 "line": 17,
-"start": 76.62,
-"end": 77.04
+"start": 81.24,
+"end": 81.68
 },
 {
 "w": "cut",
 "line": 17,
-"start": 77.04,
-"end": 77.36
+"start": 81.68,
+"end": 81.98
 },
 {
 "w": "in",
 "line": 17,
-"start": 77.36,
-"end": 77.5
+"start": 81.98,
+"end": 82.12
 },
 {
 "w": "half.",
 "line": 17,
-"start": 77.5,
-"end": 77.76
+"start": 82.12,
+"end": 82.36
 }
 ]

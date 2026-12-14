@@ -6,7 +6,7 @@
 (function (root) {
   const FULL = { fit: 'C' }, CYL = { p: [56, -964], w: 165 }, PUMPW = { p: [110, -880], w: 440 }, CHECK = { p: [228, -608], w: 250 };
   const SW = { p: [262, -592], w: 210 }, TANK = { p: [10, -560], w: 820 }, DRAIN = { p: [0, -150], w: 420 }, TUBE = { p: [170, -800], w: 380 };
-  const MANI = { p: [-276, -420], w: 300 }, SAFE = { p: [-232, -470], w: 220 }, REG = { p: [-262, -380], w: 240 }, JET = { fit: 'J' };
+  const MANI = { p: [-290, -350], w: 310 }, SAFE = { p: [-232, -470], w: 220 }, REG = { p: [-262, -380], w: 240 }, JET = { fit: 'J' };
   const CH = ['AIR COMPRESSOR', 'THE PUMP', 'THE TANK', 'THE SWITCH', 'SAME IDEA'];
   const X = (x, z, y = 0) => [x, y, z];
   const BEATS = [
@@ -38,7 +38,7 @@
     { line: 12, view: 'C', cam: SW, unload: [1, 0], rampD: 3, o: { lit: { unloader: 1 } }, readout: 'MOTORS CAN\'T START AGAINST A FULL CYLINDER',
       labels: [{ at: X(313, 615), text: 'UNLOADER', sub: 'VENTS THE PUMP SIDE ONLY', dx: -300, dy: -330 }] },
     { line: 13, view: 'C', cam: MANI, unload: 0, use: 1, psi: [150, 120], rampD: 2.6, readout: 'AIR OUT TO THE HOSE',
-      labels: [{ at: X(-418, 245), text: 'HOSE', sub: 'TO THE TOOL', dx: -60, dy: 200 }] },
+      labels: [{ at: X(-360, 300), text: 'COUPLER', sub: 'HOSE OUT TO THE TOOL', dx: 40, dy: 150 }] },
     { line: 13, word: 'switch', view: 'C', cam: SW, psi: 120, use: 1, sw: 0, run: 1, spd: 2.5, stamp: '120 PSI', o: { lit: { switch: 1, power: 1 } }, readout: 'CUT-IN: 120 PSI',
       labels: [{ at: X(285, 610), text: 'SPRING', sub: 'WINS BELOW 120: CONTACTS CLOSE', dx: -440, dy: 230 }] },
     { line: 14, view: 'C', cam: SAFE, use: 0, run: 1, psi: [130, 165], pop: [0, 1], rampD: 2.4, o: { lit: { safety: 1 } }, readout: 'SWITCH STUCK: THE SAFETY VALVE LETS GO',

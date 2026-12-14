@@ -70,6 +70,8 @@ function viewC(t, o = {}) {
   const S = solids(K, CAM), Q = plane(K, XZ), QF = plane(K, (x, z) => [x, -14, z]), lit = k => !!(o.lit && o.lit[k]);
   const psi = clamp(o.psi === undefined ? 90 : o.psi, 0, 200), pt = 1 + psi / 14.7, run = clamp(o.run === undefined ? 1 : o.run);
   const ps = pumpState(o.th || 0, psi), flowing = run > 0.5;
+  // the outlet chamber goes solid accent while air is pushed out, only when the pump is drawn slow enough to see each stroke
+  const disc = flowing && (o.spd === undefined || o.spd < 1.2) && ps.outL > 0.05;
   const sw = clamp(o.sw || 0), unload = clamp(o.unload || 0), pop = clamp(o.pop || 0), use = clamp(o.use || 0);
   const water = clamp(o.water || 0), drain = clamp(o.drain || 0), heat = clamp(o.heat || 0), reg = o.reg === undefined ? 90 : o.reg;
   let s = '';
@@ -139,8 +141,8 @@ function viewC(t, o = {}) {
     for (const sd of [-8.5, 8.5]) s += Q.dotAt(px + nx * sd, pz + nz * sd, 1.8, rl ? PAL.ground : PAL.line);
     s += Q.dotAt(px, pz, 5.5, PAL.ground, ST('hi', 1.3)) + Q.dotAt(px, pz, 2.2, STEEL); }
   // cylinder: the air in it, denser as it is squeezed, solid accent while it is being pushed out
-  s += Q.poly(Q.rect(36, 84, ps.top, PU.deck), ps.outL > 0.05 && flowing ? HI : GAS, '');
-  if (!(ps.outL > 0.05 && flowing)) s += dots(Q, () => true, [37, 83, ps.top + 0.6, PU.deck - 0.6], Math.round(ps.p * ps.V * 1.3), t, 2, PAL.dim, 1);
+  s += Q.poly(Q.rect(36, 84, ps.top, PU.deck), disc ? HI : GAS, '');
+  if (!(disc)) s += dots(Q, () => true, [37, 83, ps.top + 0.6, PU.deck - 0.6], Math.round(ps.p * ps.V * 1.3), t, 2, PAL.dim, 1);
   // piston: crown, two ring grooves with their rings, a skirt cut away round the wrist pin and its clips
   { const pl = lit('piston'), F = pl ? HI : MV(1.2), st = pl ? LITS : ST('hi', 1.3), z0 = ps.top;
     s += Q.poly([[37.5, z0], [82.5, z0], [82.5, z0 - 26], [74, z0 - 26], [70, z0 - 20], [50, z0 - 20], [46, z0 - 26], [37.5, z0 - 26]], F, st);
@@ -156,11 +158,11 @@ function viewC(t, o = {}) {
   s += Q.line([[30, 925], [90, 925]], PAL.dim, 1);
   // valve plate with its two ports
   s += Q.cutR(22, 40, PU.deck, PU.deck + 6) + Q.cutR(46, 74, PU.deck, PU.deck + 6) + Q.cutR(80, 98, PU.deck, PU.deck + 6);
-  s += Q.poly(Q.rect(40, 46, PU.deck, PU.deck + 6), ps.inL > 0.05 && flowing ? PAL.dim : INNER, '') + Q.poly(Q.rect(74, 80, PU.deck, PU.deck + 6), ps.outL > 0.05 && flowing ? HI : INNER, '');
+  s += Q.poly(Q.rect(40, 46, PU.deck, PU.deck + 6), ps.inL > 0.05 && flowing ? PAL.dim : INNER, '') + Q.poly(Q.rect(74, 80, PU.deck, PU.deck + 6), disc ? HI : INNER, '');
   // head: intake chamber (left, outside air), discharge chamber (right, tank air)
   s += Q.poly(Q.rect(30, 58, PU.deck + 6, 1026), GAS, '') + dots(Q, () => true, [31, 57, PU.deck + 7, 1025], 14, t, 3, PAL.dim, 1);
-  s += Q.poly(Q.rect(62, 90, PU.deck + 6, 1026), ps.outL > 0.05 && flowing ? HI : LO, '');
-  if (!(ps.outL > 0.05 && flowing)) s += dots(Q, () => true, [63, 89, PU.deck + 7, 1025], Math.round(4 * pt), t, 4, PAL.dim, 1);
+  s += Q.poly(Q.rect(62, 90, PU.deck + 6, 1026), disc ? HI : LO, '');
+  if (!(disc)) s += dots(Q, () => true, [63, 89, PU.deck + 7, 1025], Math.round(4 * pt), t, 4, PAL.dim, 1);
   // gaskets either side of the valve plate; the head bolts' heads on top
   s += Q.line([[22, PU.deck], [98, PU.deck]], PAL.dim, 1.2) + Q.line([[22, PU.deck + 6], [98, PU.deck + 6]], PAL.dim, 1.2);
   for (const x of [27, 93]) s += hexR(Q, x - 6, x + 6, 1033.4, 1040) + Q.poly(Q.rect(x - 7, x + 7, 1032, 1033.4), STEEL, ST('hi', 0.8));
@@ -182,21 +184,21 @@ function viewC(t, o = {}) {
   if (flowing && ps.inL > 0.1) s += Q.flow([[-40, 1005], [-6, 1005], [44, 1005], [43, PU.deck - 4]], PAL.line, t, 2.4, 1, 50);
   // ---- discharge tube down to the check valve; it runs hot
   const tube = [[96, 1005], [200, 1005], [200, 672]], tubeHot = flowing && ps.outL > 0.05;
-  s += Q.chan(tube, 6, tubeHot || lit('tube') ? HI : LO);
-  if (flowing) s += Q.flow([[66, 1015], ...tube], tubeHot ? PAL.ground : PAL.line, t, 2.2, 1, 90);
+  s += Q.chan(tube, 6, lit('tube') ? HI : LO);
+  if (flowing) s += Q.flow([[66, 1015], ...tube], lit('tube') ? PAL.ground : PAL.line, t, 2.2, 1, 90);
   s += hexR(Q, 96, 108, 998, 1012, 'u') + hexR(Q, 193, 207, 672, 684, 'v') + hexR(Q, 193, 207, 684, 690, 'v');
   s += Q.poly(Q.rect(146, 194, 806, 812), STEEL, ST('hi', 1)) + Q.line(Q.circ(200, 809, 8, 16, Math.PI * 0.5, Math.PI * 1.5), STEEL, 2.4) + screw(Q, 152, 809, 1.6) + Q.line([[146, 812], [146, 746]], STEEL, 3);
   if (heat > 0.02) for (let k = 0; k < 5; k++) { const z0 = 740 + k * 50, ph = (t * 0.7 + k * 0.37) % 1;
     s += Q.line(range(0, 1, 8).map(u => [214 + 3 * Math.sin(u * 7 + t * 3 + k), z0 + 18 * u + 26 * ph]), PAL.dim, 1.6, `opacity="${f(heat * Math.sin(Math.PI * ph))}"`); }
   // ---- check valve: poppet over a seat, pushed open by the pump, shut by the tank and its spring
-  const pop2 = ps.outL > 0.05 && flowing ? 5 : 0;
-  s += Q.poly(Q.rect(188, 212, 606, 666), LO, '') + Q.poly(Q.rect(188, 212, 646, 666), tubeHot ? HI : LO, '');
+  const pop2 = flowing ? 5 * ps.outL : 0;
+  s += Q.poly(Q.rect(188, 212, 606, 666), LO, '') + Q.poly(Q.rect(188, 212, 646, 666), LO, '');
   s += Q.poly(Q.rect(190, 210, 632 - pop2, 640 - pop2), lit('check') ? HI : MV(1.2), lit('check') ? LITS : ST('hi', 1.2));
   s += Q.springV(200, 610, 632 - pop2, 6, 4, 2.2, false);
   s += Q.cut([[182, 600], [218, 600], [218, 672], [206, 672], [206, 666], [212, 666], [212, 606], [188, 606], [188, 610], [182, 610]]) + Q.cut([[182, 622], [188, 622], [188, 643], [194, 643], [194, 646], [188, 646], [188, 666], [194, 666], [194, 672], [182, 672]]);
   s += Q.cutR(206, 212, 643, 646) + hexR(Q, 212, 222, 650, 662, 'u') + hexR(Q, 180, 188, 609, 621, 'u');
   s += Q.chan([[188, 615], [168, 615]], 5, LO);
-  if (tubeHot) s += Q.flow([[200, 660], [200, 620], [176, 615], [140, 600]], PAL.ground, t, 2.2, 1, 70);
+  if (flowing) s += Q.flow([[200, 660], [200, 620], [176, 615], [140, 600]], PAL.line, t, 2.2, 1, 70);
   // ---- pressure switch (cut): tank pressure lifts a diaphragm against a spring; past the cut-out it snaps the contacts
   // open and the lever opens the unloader, which vents the pump side of the check valve
   s += Q.chan([[170, 540], [250, 540], [250, 526]], 5, LO);
@@ -222,7 +224,7 @@ function viewC(t, o = {}) {
   for (const x of [262, 298]) s += screw(Q, x, 636, 2);
   s += hexR(Q, 240, 260, 490, 500, 'u');
   // the unloader line from the check valve, and the vent
-  s += Q.chan([[212, 656], [313, 656], [313, 630]], 3, unload > 0.05 ? HI : tubeHot ? HI : LO);
+  s += Q.chan([[212, 656], [313, 656], [313, 630]], 3, unload > 0.05 ? HI : LO);
   if (unload > 0.05) for (let k = 0; k < 6; k++) { const ph = (t * 2.2 + k / 6) % 1; s += Q.dotAt(340 + 70 * ph, 618 + 8 * Math.sin(k * 2 + t * 5) * ph, 2.4 + 3 * ph, PAL.line, `opacity="${f(unload * (1 - ph))}"`); }
   // power: the cord from the switch up to the motor
   { const cord = [[251, 646], [251, 690], [236, 700], [236, 860], [152, 860]], col = lit('power') ? HI : run > 0.5 ? PAL.dim : STEEL;
