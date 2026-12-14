@@ -2,8 +2,8 @@
 # the car; going down, a valve lets the car's weight push oil back to the tank; used to about 18 m, five or six
 # floors; TK Elevator, Otis, HowStuffWorks). Dec 2026.
 # CH0
-Not every lift hangs from cables.
-In many low buildings, the lift is sitting on top of a giant piston.
+How does a lift work with no cables?
+It sits on top of a giant piston.
 This is a hydraulic lift, cut in half.
 # CH1 GOING UP
 In a room next to the shaft are a tank of oil, an electric motor and a pump.

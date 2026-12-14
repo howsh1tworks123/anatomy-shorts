@@ -2,7 +2,7 @@
 (function (root) {
   const LF = { p: [300, -3000], w: 15000 }, LP = { p: [2600, -800], w: 5200 }, LC = { p: [600, 1500], w: 12000 }, LW = { p: [0, -1100], w: 21000 };
   const CH = ['HYDRAULIC LIFT', 'GOING UP', 'GOING DOWN', 'THE CATCH'];
-  const META = { tag: 'HYDRAULICS  /  LIFT', title: 'HYDRAULIC LIFT', big1: 'HYDRAULIC', big2: 'LIFT', sub: 'NO CABLES, NO COUNTERWEIGHT', titleBeats: 2 };
+  const META = { tag: 'HYDRAULICS  /  LIFT', title: 'HYDRAULIC LIFT', q: 'HOW DOES A', big1: 'HYDRAULIC LIFT', big2: 'WORK?', sub: '', titleBeats: 1 };
   const BEATS = [
     { line: 0, ch: 0, view: 'L', cam: LF, car: 0 },
     { line: 1, view: 'L', cam: LC, car: 0, o: { lit: { plunger: 1 } },

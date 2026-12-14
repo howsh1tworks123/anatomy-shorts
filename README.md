@@ -33,3 +33,14 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 - `banner.png`: 2560×1440, with the name inside YouTube's 1546×423 safe area, a plan view of the gears on the left and an iso detail on the right (`banner-mobile-crop.png` shows what phones see).
 - `profile-cog.png`: 800×800, the iso cog figure (`preview-small.png` shows it at YouTube's sizes).
 - Rebuild with `node build.js && node render.js` from `branding/`.
+
+## Shorts: the first two seconds
+
+People swipe away in the first two seconds, so every Short opens straight on the question:
+
+- Frame 0 already shows the big title question in full ("HOW DOES A / SHOCK ABSORBER / WORK?"), with no fade-in.
+  It is also the frame the loop returns to. In everyday-shorts this is `META.q` + `big1` + `big2`.
+- The first spoken line is that question, about one second long ("How does a shock absorber work?"), and the
+  next line goes straight into the machine. No scene-setting, no "every car has four of these".
+- Narration is never time-stretched: a fast line gets a re-recorded take or is split into two sentences.
+  Pitch per line stays in one band (about 145 to 195 Hz) so it sounds like one narrator.

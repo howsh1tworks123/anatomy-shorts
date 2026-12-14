@@ -1,9 +1,9 @@
 # Short: barber chair. Sources as scripts/everyday-hydraulics.md (hydraulic base: the foot pedal works a small pump
 # with check balls, the release side opens a valve) and the hydraulic press Short. Dec 2026.
 # CH0
-A barber can lift you and the chair with a few taps of one foot.
-No motor, no electricity, just a pedal and some oil.
-This is a hydraulic barber chair base, cut in half.
+How does a barber chair lift you with one foot?
+No motor, just a pedal and some oil.
+Here's the base, cut in half.
 # CH1 THE PUMP
 The pedal works a small pump in the base.
 Each stroke pushes a little oil out of a thin pump cylinder.

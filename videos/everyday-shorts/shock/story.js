@@ -2,10 +2,10 @@
 (function (root) {
   const KF = { p: [-90, -260], w: 600 }, KP = { p: [0, -200], w: 400 };
   const CH = ['SHOCK ABSORBER', 'THE SPRING', 'THE DAMPER', 'HEAT'];
-  const META = { tag: 'HYDRAULICS  /  SHOCK ABSORBER', title: 'SHOCK ABSORBER', big1: 'SHOCK', big2: 'ABSORBER', sub: 'IT DOESN\'T HOLD YOUR CAR UP', titleBeats: 2 };
+  const META = { tag: 'HYDRAULICS  /  SHOCK ABSORBER', title: 'SHOCK ABSORBER', q: 'HOW DOES A', big1: 'SHOCK ABSORBER', big2: 'WORK?', sub: '', titleBeats: 1 };
   const BEATS = [
     { line: 0, ch: 0, view: 'K', cam: KF, bumps: 0, kheat: 0 },
-    { line: 1, view: 'K', cam: KF, bumps: 0, stamp: 'NOPE' },
+    { line: 1, view: 'K', cam: KF, bumps: 0, stamp: 'NOT THE SPRING' },
     { line: 2, view: 'K', cam: KF, bumps: 1, readout: 'SHOCK ABSORBER AND SPRING, CUT IN HALF' },
     { line: 3, ch: 1, view: 'K', cam: KF, bumps: 1, o: { lit: { spring: 1 } },
       labels: [{ at: [62, 0, 330], text: 'SPRING', sub: 'HOLDS THE CAR UP', dx: 60, dy: -240 }] },

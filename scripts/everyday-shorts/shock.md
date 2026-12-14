@@ -1,9 +1,9 @@
 # Short: shock absorber. Sources as scripts/everyday-hydraulics.md (twin-tube damper: piston with valves in an inner
 # working tube, outer tube as reservoir, base valve; motion becomes heat in the oil; the spring holds the car up). Dec 2026.
 # CH0
-Every car has four of these, and most people think they hold the car up.
-Nope, they don't.
-This is a shock absorber and its spring, cut in half.
+How does a shock absorber work?
+First, it doesn't hold your car up.
+Here it is with its spring, cut in half.
 # CH1 THE SPRING
 The coil spring holds the car up.
 But a spring on its own would bounce for ages after every bump, like a car on a trampoline.

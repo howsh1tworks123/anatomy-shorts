@@ -137,8 +137,10 @@ const client = () => {
     if (b.stamp) { const a = Math.min(1, since / 0.25), tw = title.length * 25.5 + 36; ui += T(FX + tw, 290, 54, b.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
     else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) { const tw = title.length * 25.5 + 36; ui += T(FX + tw, 290, 54, pb.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: 1 - since / 0.25 }); }
     // big title over the opening shot
-    if (k <= M.titleBeats) { const a = k < M.titleBeats ? sm((t - 0.3) / 0.6) : 1 - sm(since / 0.6);
-      if (a > 0.01) ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 40, FY + 150, 120, M.big1, { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 40, FY + 265, 120, M.big2, { w: 800, fill: '#f3a257', ls: 0.02, stroke: true }) + T(FX + 44, FY + 320, 32, M.sub, { w: 600, ls: 0.1, stroke: true }) + `</g>`; }
+    // with M.q the hook is a question, fully on screen from frame 0 (people decide in the first two seconds)
+    if (k <= M.titleBeats) { const a = k < M.titleBeats ? (M.q ? 1 : sm((t - 0.3) / 0.6)) : 1 - sm(since / 0.6);
+      if (a > 0.01 && M.q) ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 40, FY + 95, 64, M.q, { w: 800, fill: '#f5ecc2', ls: 0.04, stroke: true }) + T(FX + 40, FY + 215, 124, M.big1, { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 40, FY + 335, 124, M.big2, { w: 800, fill: '#f3a257', ls: 0.02, stroke: true }) + `</g>`;
+      else if (a > 0.01) ui += `<g opacity="${a.toFixed(3)}">` + T(FX + 40, FY + 150, 120, M.big1, { w: 800, fill: '#f5ecc2', ls: 0.02, stroke: true }) + T(FX + 40, FY + 265, 120, M.big2, { w: 800, fill: '#f3a257', ls: 0.02, stroke: true }) + T(FX + 44, FY + 320, 32, M.sub, { w: 600, ls: 0.1, stroke: true }) + `</g>`; }
     // readouts at the bottom of the frame
     { const rv = b.readout ? b : out > 0 && pb.readout ? pb : null, rop = rv === b ? 0.9 : 0.9 * out;
       if (rv) ui += T(FX + 24, FY + FH - 22, 28, rv.readout, { ls: 0.1, op: rop, stroke: true }); }

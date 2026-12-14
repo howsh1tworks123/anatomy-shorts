@@ -2,7 +2,7 @@
 (function (root) {
   const RF = { p: [40, -700], w: 1500 }, RP = { p: [40, -200], w: 720 }, PF = { p: [290, -1208], w: 3000 };
   const CH = ['BARBER CHAIR', 'THE PUMP', 'THE RAM', 'GOING DOWN'];
-  const META = { tag: 'HYDRAULICS  /  BARBER CHAIR', title: 'BARBER CHAIR', big1: 'BARBER', big2: 'CHAIR', sub: 'LIFTED BY ONE FOOT', titleBeats: 2 };
+  const META = { tag: 'HYDRAULICS  /  BARBER CHAIR', title: 'BARBER CHAIR', q: 'HOW DOES A', big1: 'BARBER CHAIR', big2: 'WORK?', sub: '', titleBeats: 1 };
   const BEATS = [
     { line: 0, ch: 0, view: 'R', cam: RF, bpump: 1, bh: [0, 0.3], rampD: 4, release: 0 },
     { line: 1, view: 'R', cam: RF, bpump: 1, bh: 0.3, stamp: 'NO MOTOR' },
