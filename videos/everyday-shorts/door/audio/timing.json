@@ -3,90 +3,90 @@
   "i": 0,
   "text": "That metal box at the top of an office door is a real hydraulic machine.",
   "start": 0.0,
-  "end": 4.16
+  "end": 4.24
  },
  {
   "i": 1,
   "text": "It closes the door every time, gently, and then clicks it shut.",
-  "start": 4.41,
-  "end": 8.33
+  "start": 4.49,
+  "end": 8.17
  },
  {
   "i": 2,
   "text": "This is a door closer, cut open and seen from above.",
-  "start": 8.58,
-  "end": 12.34
+  "start": 8.42,
+  "end": 11.86
  },
  {
   "i": 3,
   "text": "The arm on the door turns a small gear inside the box.",
-  "start": 12.59,
-  "end": 15.63
+  "start": 12.11,
+  "end": 15.31
  },
  {
   "i": 4,
   "text": "The gear drives a toothed piston along a cylinder full of oil.",
-  "start": 15.88,
-  "end": 19.32
+  "start": 15.56,
+  "end": 18.68
  },
  {
   "i": 5,
   "text": "Opening the door pushes that piston along and squeezes a strong spring behind it.",
-  "start": 19.57,
-  "end": 24.13
+  "start": 18.93,
+  "end": 23.49
  },
  {
   "i": 6,
   "text": "Let go, and the spring pushes the piston back to close the door.",
-  "start": 24.38,
-  "end": 28.22
+  "start": 23.74,
+  "end": 27.58
  },
  {
   "i": 7,
   "text": "But first the oil in front has to squeeze through a small valve.",
-  "start": 28.47,
-  "end": 32.07
+  "start": 27.83,
+  "end": 31.19
  },
  {
   "i": 8,
   "text": "That valve sets how fast the door swings, and a screw on the side adjusts it.",
-  "start": 32.32,
-  "end": 36.64
+  "start": 31.44,
+  "end": 36.32
  },
  {
   "i": 9,
   "text": "For the last few degrees, the piston covers that port.",
-  "start": 36.89,
-  "end": 39.93
+  "start": 36.57,
+  "end": 39.61
  },
  {
   "i": 10,
   "text": "Now the oil has to find a second valve, the latch valve.",
-  "start": 40.18,
-  "end": 43.22
+  "start": 39.86,
+  "end": 43.62
  },
  {
   "i": 11,
   "text": "That gives the door a final little push to click the latch, without slamming.",
-  "start": 43.47,
-  "end": 46.91
+  "start": 43.87,
+  "end": 47.39
  },
  {
   "i": 12,
   "text": "And if someone flings the door open, a third valve chokes the oil and stops it hitting the wall.",
-  "start": 47.16,
-  "end": 52.28
+  "start": 47.64,
+  "end": 53.08
  },
  {
   "i": 13,
   "text": "Three valves, one spring, and some oil, and the door behaves itself all day.",
-  "start": 52.53,
-  "end": 57.57
+  "start": 53.33,
+  "end": 58.37
  },
  {
   "i": 14,
   "text": "Like and subscribe for more everyday machines, cut in half.",
-  "start": 57.82,
-  "end": 61.26
+  "start": 58.62,
+  "end": 62.06
  }
 ]
