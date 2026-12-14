@@ -17,8 +17,12 @@ for l in src.read_text().splitlines():
     mark = False
 if os.environ.get("CHGAP") != "1": chstart = set()
 here = pathlib.Path(__file__).parent
-m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
-p = m.create_voice_clone_prompt(ref_audio=str(here/"voices/anatomy-male-a.wav"),
+m = p = None
+def load():   # the model is loaded only when a line has to be recorded
+    global m, p
+    if m is not None: return
+    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
+    p = m.create_voice_clone_prompt(ref_audio=str(here/"voices/anatomy-male-a.wav"),
       ref_text=(here/"voices/anatomy-male-a.txt").read_text().strip(), x_vector_only_mode=False)
 gap = {"short":0.25, "long":0.55}
 parts, timing, t = [], [], 0.0
@@ -27,7 +31,7 @@ for i, line in enumerate(lines):
     if not f.exists() and (out/f"line-{i:02d}.wav").exists(): f = out/f"line-{i:02d}.wav"
     if f.exists(): w, sr = sf.read(f, dtype="float32")
     else:
-        ws, sr = m.generate_voice_clone(text=line, language="English", voice_clone_prompt=p)
+        load(); ws, sr = m.generate_voice_clone(text=line, language="English", voice_clone_prompt=p)
         w = np.asarray(ws[0], dtype=np.float32); sf.write(f, w, sr)
     d = len(w)/sr
     pause = gap["long"] if i+1 in chstart or len(line.split()) <= 2 or i+1 < len(lines) and len(lines[i+1].split()) <= 2 else gap["short"]
