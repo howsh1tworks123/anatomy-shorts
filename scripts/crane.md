@@ -26,11 +26,13 @@ Next to it is the operator's cab.
 The long arm is the jib, and it can reach out about sixty metres.
 The short arm behind is the counter jib, loaded with concrete blocks.
 And the pointed tower in the middle is the tower head, holding both arms up with steel ties.
+On its tip, a little spinning cup measures the wind, and a red light warns low flying aircraft.
 # CH2 the lever
 A tower crane is a giant lever.
 The mast is the pivot.
 The load hangs out on the jib, and the concrete blocks hang on the other side.
 Those blocks never move.
+With no load on the hook, they actually pull the crane backwards, so the mast is built to bend both ways.
 So when the load moves out along the jib, it pulls harder and harder on the lever.
 That's why a crane lifts its heaviest loads close to the mast.
 Right next to the mast, this crane can lift about twelve tonnes.
@@ -40,6 +42,8 @@ That's called the load moment, and the crane must never go over it.
 # CH3 the rope
 So how does the load go up?
 At the back of the counter jib is a big drum, the hoist winch, turned by an electric motor.
+The rope is steel, about as thick as your finger, twisted from hundreds of thin wires.
+And a brake on the winch clamps shut the moment the power goes off, so the load can't drop.
 The hoist rope runs off the drum, all the way along the jib, and around pulleys on a little carriage called the trolley.
 From the trolley it drops down to the hook block, wraps around a pulley, and goes back up.
 So the hook hangs on two falls of rope, and each one carries half the load.
@@ -53,6 +57,7 @@ Inside the crane, a computer watches every lift.
 A load cell feels the pull on the rope, and a sensor knows where the trolley is.
 If the load is too heavy for where it hangs, the crane stops hoisting up and stops the trolley going out.
 The only moves left are the ones that make it safer: down, and in.
+Limit switches also stop the hook before it hits the trolley, and stop the trolley before it reaches the end of the jib.
 Wind is the other enemy.
 In a strong wind the crane stops work, often at around seventy kilometres an hour.
 Then the operator does something surprising.
