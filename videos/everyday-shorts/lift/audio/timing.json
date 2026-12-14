@@ -1,98 +1,98 @@
 [
  {
   "i": 0,
-  "text": "Not every lift hangs from cables.",
+  "text": "How does a lift work with no cables?",
   "start": 0.0,
-  "end": 2.48
+  "end": 2.08
  },
  {
   "i": 1,
-  "text": "In many low buildings, the lift is sitting on top of a giant piston.",
-  "start": 2.73,
-  "end": 6.57
+  "text": "It sits on top of a giant piston.",
+  "start": 2.33,
+  "end": 4.41
  },
  {
   "i": 2,
   "text": "This is a hydraulic lift, cut in half.",
-  "start": 6.82,
-  "end": 9.38
+  "start": 4.66,
+  "end": 7.22
  },
  {
   "i": 3,
   "text": "In a room next to the shaft are a tank of oil, an electric motor and a pump.",
-  "start": 9.63,
-  "end": 14.35
+  "start": 7.47,
+  "end": 12.11
  },
  {
   "i": 4,
   "text": "Press a button, and the pump pushes oil down a pipe into a long cylinder under the lift.",
-  "start": 14.6,
-  "end": 19.48
+  "start": 12.36,
+  "end": 17.24
  },
  {
   "i": 5,
   "text": "The oil pushes the piston up, and the whole car rises with it.",
-  "start": 19.73,
-  "end": 23.65
+  "start": 17.49,
+  "end": 21.09
  },
  {
   "i": 6,
   "text": "There's no motor on the roof, and nothing above the car at all.",
-  "start": 23.9,
-  "end": 27.02
+  "start": 21.34,
+  "end": 24.7
  },
  {
   "i": 7,
   "text": "Going down, the pump doesn't even run.",
-  "start": 27.27,
-  "end": 29.27
+  "start": 24.95,
+  "end": 27.35
  },
  {
   "i": 8,
   "text": "A valve opens, and the car's own weight pushes the oil back up the pipe and into the tank.",
-  "start": 29.52,
-  "end": 34.16
+  "start": 27.6,
+  "end": 32.96
  },
  {
   "i": 9,
   "text": "The valve sets the speed, so the car glides down instead of dropping.",
-  "start": 34.41,
-  "end": 38.41
+  "start": 33.21,
+  "end": 37.21
  },
  {
   "i": 10,
   "text": "The whole trip down uses no power at all.",
-  "start": 38.66,
-  "end": 41.46
+  "start": 37.46,
+  "end": 40.26
  },
  {
   "i": 11,
   "text": "The catch is the piston itself.",
-  "start": 41.71,
-  "end": 43.55
+  "start": 40.51,
+  "end": 42.43
  },
  {
   "i": 12,
   "text": "For a building of five or six floors, it has to be almost as long as the building is tall.",
-  "start": 43.8,
-  "end": 48.36
+  "start": 42.68,
+  "end": 47.64
  },
  {
   "i": 13,
   "text": "That's also a lot of oil to heat up and pump.",
-  "start": 48.61,
-  "end": 51.09
+  "start": 47.89,
+  "end": 50.69
  },
  {
   "i": 14,
   "text": "So above about eighteen metres, lifts switch to cables and counterweights instead.",
-  "start": 51.34,
-  "end": 55.74
+  "start": 50.94,
+  "end": 55.34
  },
  {
   "i": 15,
   "text": "Like and subscribe for more everyday machines, cut in half.",
-  "start": 55.99,
-  "end": 59.99
+  "start": 55.59,
+  "end": 58.63
  }
 ]
