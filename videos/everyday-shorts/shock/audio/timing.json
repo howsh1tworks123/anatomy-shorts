@@ -1,98 +1,98 @@
 [
  {
   "i": 0,
-  "text": "Every car has four of these, and most people think they hold the car up.",
+  "text": "How does a shock absorber work?",
   "start": 0.0,
-  "end": 3.84
+  "end": 1.76
  },
  {
   "i": 1,
-  "text": "They don't.",
-  "start": 4.39,
-  "end": 5.27
+  "text": "First, it doesn't hold your car up.",
+  "start": 2.01,
+  "end": 4.17
  },
  {
   "i": 2,
-  "text": "This is a shock absorber and its spring, cut in half.",
-  "start": 5.82,
-  "end": 9.02
+  "text": "Here it is with its spring, cut in half.",
+  "start": 4.42,
+  "end": 7.54
  },
  {
   "i": 3,
   "text": "The coil spring holds the car up.",
-  "start": 9.27,
-  "end": 11.35
+  "start": 7.79,
+  "end": 9.87
  },
  {
   "i": 4,
   "text": "But a spring on its own would bounce for ages after every bump, like a car on a trampoline.",
-  "start": 11.6,
-  "end": 17.04
+  "start": 10.12,
+  "end": 15.56
  },
  {
   "i": 5,
   "text": "So inside the spring sits a tube of oil, with a piston on a rod.",
-  "start": 17.29,
-  "end": 21.85
+  "start": 15.81,
+  "end": 20.37
  },
  {
   "i": 6,
   "text": "The piston is full of tiny valves.",
-  "start": 22.1,
-  "end": 24.34
+  "start": 20.62,
+  "end": 22.86
  },
  {
   "i": 7,
   "text": "Hit a bump, and the rod drives the piston through the oil, forcing it through those valves.",
-  "start": 24.59,
-  "end": 29.63
+  "start": 23.11,
+  "end": 28.15
  },
  {
   "i": 8,
   "text": "The oil fights back, so each bounce dies away instead of carrying on.",
-  "start": 29.88,
-  "end": 33.96
+  "start": 28.4,
+  "end": 32.48
  },
  {
   "i": 9,
   "text": "The valves let it through faster one way than the other, so the car settles quickly without feeling harsh.",
-  "start": 34.21,
-  "end": 39.65
+  "start": 32.73,
+  "end": 38.17
  },
  {
   "i": 10,
   "text": "As the rod slides in, it takes up room, so some oil has to go somewhere.",
-  "start": 39.9,
-  "end": 44.86
+  "start": 38.42,
+  "end": 43.38
  },
  {
   "i": 11,
   "text": "It passes a valve at the bottom into an outer tube, and flows back as the rod comes out.",
-  "start": 45.11,
-  "end": 50.39
+  "start": 43.63,
+  "end": 48.91
  },
  {
   "i": 12,
   "text": "All that squeezing turns the bounce into heat.",
-  "start": 50.64,
-  "end": 53.04
+  "start": 49.16,
+  "end": 51.56
  },
  {
   "i": 13,
   "text": "That's why shocks come off a rough road warm to the touch.",
-  "start": 53.29,
-  "end": 57.05
+  "start": 51.81,
+  "end": 55.57
  },
  {
   "i": 14,
   "text": "And when the oil leaks out, the car starts to wallow and bounce again.",
-  "start": 57.3,
-  "end": 61.38
+  "start": 55.82,
+  "end": 59.9
  },
  {
   "i": 15,
   "text": "Like and subscribe for more everyday machines, cut in half.",
-  "start": 61.63,
-  "end": 64.99
+  "start": 60.15,
+  "end": 63.51
  }
 ]
