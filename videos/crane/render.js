@@ -37,7 +37,7 @@ const client = () => {
   const beatAt = t => { let k = 0; for (let i = 0; i < B.length; i++) if (t >= beatStart(B[i])) k = i; return k; };
   let chNow = 0; B.forEach(b => { if (b.ch !== undefined) chNow = b.ch; b.chapter = chNow; });
   // the press state, integrated once so every render is identical: each key follows its beat's target smoothly
-  const SM = { sl: 0.9, r: 0.9, hk: 1.1, ld: 3, lever: 3, wind: 2, windV: 2, grow: 1.2, tie: 2, tieZ: 50, bld: 1, mom: 3, zone: 3 };
+  const SM = { sl: 0.9, r: 0.9, hk: 1.1, ld: 3, lever: 3, wind: 2, windV: 2, grow: 1.2, tie: 2, tieZ: 50, bld: 1, mom: 3, zone: 3, oc: 3 };
   const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N), PK = new Float64Array(N); let th = 0, pk = 0; const DEF = { r: 2500, hk: 1500, ld: 4, bld: 4, windV: 1, tieZ: 3500 }; const clamp = (x, a, b) => Math.max(a, Math.min(b, x)); for (const k in SM) ST8[k] = new Float64Array(N);
   { const v = {}; const tgt = (b, k, t) => { const since = t - beatStart(b);
       let j = B.indexOf(b); for (; j >= 0; j--) if (B[j][k] !== undefined) break; if (j < 0) return DEF[k] !== undefined ? DEF[k] : 0;

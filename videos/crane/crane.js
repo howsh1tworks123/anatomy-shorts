@@ -335,7 +335,7 @@ const viewV = (t, o = {}) => drawCrane(CAM_V, t, o);
 // A plate, x = radius (cm, 0 .. 60 m), z = tonnes x 400. Two curves (2 and 4 falls), the forbidden zone above, the dot.
 const CAM_G = camera(0, 0), KG = kit(CAM_G);
 function viewG(t, o = {}) {
-  const K = KG, Y = 400, X1 = 6200, Zt = 13 * Y, r = clamp(o.r === undefined ? 2500 : o.r, 300, 6000), ld = o.ld || 0, f4 = o.f4 === undefined ? 1 : o.f4;
+  const K = KG, Y = 400, X1 = 6200, Zt = 13 * Y, r = clamp(o.r === undefined ? 2500 : o.r, 300, 6000), f4 = o.f4 === undefined ? 1 : o.f4, ld = lerp(o.ld || 0, 0.97 * capOf(r, 1), clamp(o.oc || 0, 0, 1));
   let s = K.poly([[-700, 0, -900], [X1 + 300, 0, -900], [X1 + 300, 0, Zt + 400], [-700, 0, Zt + 400]], fillFor('lo', 0.8), ST('mid', 1.4));
   const curve = ff => range(300, 6000, 90).map(x => [x, 0, capOf(x, ff) * Y]);
   // the zone above the 4-fall curve: no lifts there
