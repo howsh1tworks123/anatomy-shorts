@@ -3,96 +3,96 @@
   "i": 0,
   "text": "How does a shock absorber work?",
   "start": 0.0,
-  "end": 1.68
+  "end": 1.84
  },
  {
   "i": 1,
   "text": "First, it doesn't hold your car up.",
-  "start": 1.93,
-  "end": 4.09
+  "start": 2.09,
+  "end": 4.25
  },
  {
   "i": 2,
   "text": "Here it is with its spring, cut in half.",
-  "start": 4.34,
-  "end": 7.38
+  "start": 4.5,
+  "end": 7.54
  },
  {
   "i": 3,
   "text": "The coil spring holds the car up.",
-  "start": 7.63,
-  "end": 9.71
+  "start": 7.79,
+  "end": 9.87
  },
  {
   "i": 4,
   "text": "But a spring on its own would bounce for ages after every bump, like a car on a trampoline.",
-  "start": 9.96,
-  "end": 15.4
+  "start": 10.12,
+  "end": 15.56
  },
  {
   "i": 5,
   "text": "So inside the spring sits a tube of oil, with a piston on a rod.",
-  "start": 15.65,
-  "end": 20.21
+  "start": 15.81,
+  "end": 20.37
  },
  {
   "i": 6,
   "text": "The piston is full of tiny valves.",
-  "start": 20.46,
-  "end": 22.7
+  "start": 20.62,
+  "end": 22.86
  },
  {
   "i": 7,
   "text": "Hit a bump, and the rod drives the piston through the oil, forcing it through those valves.",
-  "start": 22.95,
-  "end": 27.99
+  "start": 23.11,
+  "end": 28.15
  },
  {
   "i": 8,
   "text": "The oil fights back, so each bounce dies away instead of carrying on.",
-  "start": 28.24,
-  "end": 32.32
+  "start": 28.4,
+  "end": 32.48
  },
  {
   "i": 9,
   "text": "The valves let it through faster one way than the other, so the car settles quickly without feeling harsh.",
-  "start": 32.57,
-  "end": 38.01
+  "start": 32.73,
+  "end": 38.17
  },
  {
   "i": 10,
   "text": "As the rod slides in, it takes up room, so some oil has to go somewhere.",
-  "start": 38.26,
-  "end": 43.22
+  "start": 38.42,
+  "end": 43.38
  },
  {
   "i": 11,
   "text": "It passes a valve at the bottom into an outer tube, and flows back as the rod comes out.",
-  "start": 43.47,
-  "end": 48.75
+  "start": 43.63,
+  "end": 48.91
  },
  {
   "i": 12,
   "text": "All that squeezing turns the bounce into heat.",
-  "start": 49.0,
-  "end": 51.4
+  "start": 49.16,
+  "end": 51.56
  },
  {
   "i": 13,
   "text": "That's why shocks come off a rough road warm to the touch.",
-  "start": 51.65,
-  "end": 55.41
+  "start": 51.81,
+  "end": 55.57
  },
  {
   "i": 14,
   "text": "And when the oil leaks out, the car starts to wallow and bounce again.",
-  "start": 55.66,
-  "end": 59.74
+  "start": 55.82,
+  "end": 59.9
  },
  {
   "i": 15,
   "text": "Like and subscribe for more everyday machines, cut in half.",
-  "start": 59.99,
-  "end": 63.35
+  "start": 60.15,
+  "end": 63.51
  }
 ]
