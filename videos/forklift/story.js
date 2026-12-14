@@ -5,7 +5,7 @@
 // overlays 0..1, lift (H piston 0..1), sp0..sp2 the lift/tilt/shift spools (-1, 0, 1), relief, fuse, steer (deg),
 // turn (arcs), side (mm, the centre of gravity's sideways swing), drive (wheel roll), inch/brake (pedals down).
 (function (root) {
-  const WF = { p: [-250, -1250], w: 5600 }, WT = { p: [-150, -3150], w: 14500 };
+  const WF = { p: [-250, -1250], w: 5600 }, WT = { p: [-150, -3050], w: 13000 };
   const MAST = { p: [330, -1150], w: 4300 }, FREE = { p: [280, -1450], w: 2500 }, MTOP = { p: [300, -2200], w: 3400 };
   const CAB = { p: [-520, -1250], w: 2900 }, ENG = { p: [-850, -720], w: 2300 }, CWC = { p: [-1550, -1000], w: 2700 };
   const REAR = { p: [-1400, -480], w: 1700 }, FRONT = { p: [-60, -430], w: 1900 }, VALVE = { p: [-120, -980], w: 1500 };
