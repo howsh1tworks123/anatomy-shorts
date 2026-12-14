@@ -20,5 +20,6 @@
   "categoryId": "28",
   "privacy": "private",
   "madeForKids": false,
-  "containsSyntheticMedia": false
+  "containsSyntheticMedia": false,
+  "thumbnail": "thumbnail.png"
 }
