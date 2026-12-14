@@ -9,96 +9,96 @@
   "i": 1,
   "text": "This is a rear-loader, cut in half.",
   "start": 5.77,
-  "end": 7.93
+  "end": 7.69
  },
  {
   "i": 2,
   "text": "The truck's engine also drives a hydraulic pump.",
-  "start": 8.18,
-  "end": 11.14
+  "start": 7.94,
+  "end": 10.9
  },
  {
   "i": 3,
   "text": "It sends oil at around two thousand psi through hoses to the back of the truck.",
-  "start": 11.39,
-  "end": 15.63
+  "start": 11.15,
+  "end": 15.71
  },
  {
   "i": 4,
   "text": "Every moving part back there is a hydraulic cylinder.",
-  "start": 15.88,
-  "end": 18.92
+  "start": 15.96,
+  "end": 19.0
  },
  {
   "i": 5,
   "text": "The crew works a lever, and valves send the oil to whichever cylinder needs it.",
-  "start": 19.17,
-  "end": 23.09
+  "start": 19.25,
+  "end": 23.89
  },
  {
   "i": 6,
   "text": "First, a pair of cylinders tips the bins into the hopper, then sets them back down empty.",
-  "start": 23.34,
-  "end": 28.3
+  "start": 24.14,
+  "end": 29.1
  },
  {
   "i": 7,
   "text": "Then the clever part: the packer blade.",
-  "start": 28.55,
-  "end": 31.03
+  "start": 29.35,
+  "end": 31.75
  },
  {
   "i": 8,
   "text": "One pair of cylinders swings the blade down through the rubbish like a scoop.",
-  "start": 31.28,
-  "end": 34.96
+  "start": 32.0,
+  "end": 36.08
  },
  {
   "i": 9,
   "text": "A second pair drags the whole blade up and forward, into the body.",
-  "start": 35.21,
-  "end": 38.57
+  "start": 36.33,
+  "end": 39.77
  },
  {
   "i": 10,
   "text": "Round and round it goes, cramming each load tighter against the last.",
-  "start": 38.82,
-  "end": 43.06
+  "start": 40.02,
+  "end": 44.26
  },
  {
   "i": 11,
   "text": "If the blade hits something it can't crush, the pressure climbs.",
-  "start": 43.31,
-  "end": 46.67
+  "start": 44.51,
+  "end": 47.87
  },
  {
   "i": 12,
   "text": "A valve senses it and stops the blade before anything breaks.",
-  "start": 46.92,
-  "end": 50.6
+  "start": 48.12,
+  "end": 51.8
  },
  {
   "i": 13,
   "text": "The crew clears it, and the cycle starts again.",
-  "start": 50.85,
-  "end": 53.41
+  "start": 52.05,
+  "end": 54.69
  },
  {
   "i": 14,
   "text": "At the tip, a big cylinder lifts the whole tailgate.",
-  "start": 53.66,
-  "end": 56.7
+  "start": 54.94,
+  "end": 57.98
  },
  {
   "i": 15,
   "text": "Then a wall inside the body slides back and pushes the entire load out.",
-  "start": 56.95,
-  "end": 60.87
+  "start": 58.23,
+  "end": 62.63
  },
  {
   "i": 16,
   "text": "Like and subscribe for more everyday machines, cut in half.",
-  "start": 61.12,
-  "end": 64.72
+  "start": 62.88,
+  "end": 66.48
  }
 ]
