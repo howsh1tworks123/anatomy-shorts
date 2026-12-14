@@ -28,16 +28,16 @@ Once it's squeezed harder than the air in the tank, a second flap opens and it p
 # CH2 THE TANK
 A check valve lets air into the tank but never back out.
 Dozens of strokes a second, the tank fills to about ten times normal air pressure.
-Squeezing air heats it up, so the tube from the pump gets hot enough to burn you.
-And as that air cools, water drops out of it, so you drain the tank from the bottom.
+Squeezing air heats it up. So the tube from the pump gets hot enough to burn you.
+And as that air cools, water drops out of it. So you drain the tank from the bottom.
 
 # CH3 THE SWITCH
-When the gauge hits a hundred and fifty, a pressure switch cuts the motor.
-That hiss is the unloader, letting the trapped air out of the pump so the motor can start again.
+The gauge hits a hundred and fifty. A pressure switch cuts the motor.
+That hiss is the unloader. It lets the trapped air out of the pump, so the motor can start again.
 Use some air, and at a hundred and twenty, the switch clicks back on.
 If the switch ever fails, a safety valve pops open long before the tank could burst.
 And a regulator drops the pressure to whatever your tool needs.
 
 # CH4 SAME IDEA
-The same trick cools your fridge and feeds the fire in a jet engine.
+The same trick cools your fridge. And it feeds the fire in a jet engine.
 Like and subscribe for more machines, cut in half.

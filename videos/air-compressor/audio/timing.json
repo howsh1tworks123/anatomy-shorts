@@ -55,56 +55,86 @@
  },
  {
   "i": 9,
-  "text": "Squeezing air heats it up, so the tube from the pump gets hot enough to burn you.",
+  "text": "Squeezing air heats it up.",
   "start": 39.25,
-  "end": 44.149
+  "end": 40.85
  },
  {
   "i": 10,
-  "text": "And as that air cools, water drops out of it, so you drain the tank from the bottom.",
-  "start": 44.399,
-  "end": 49.671
+  "text": "So the tube from the pump gets hot enough to burn you.",
+  "start": 41.1,
+  "end": 43.66
  },
  {
   "i": 11,
-  "text": "When the gauge hits a hundred and fifty, a pressure switch cuts the motor.",
-  "start": 50.221,
-  "end": 54.311
+  "text": "And as that air cools, water drops out of it.",
+  "start": 43.91,
+  "end": 46.55
  },
  {
   "i": 12,
-  "text": "That hiss is the unloader, letting the trapped air out of the pump so the motor can start again.",
-  "start": 54.561,
-  "end": 60.045
+  "text": "So you drain the tank from the bottom.",
+  "start": 46.8,
+  "end": 48.72
  },
  {
   "i": 13,
-  "text": "Use some air, and at a hundred and twenty, the switch clicks back on.",
-  "start": 60.295,
-  "end": 64.775
+  "text": "The gauge hits a hundred and fifty.",
+  "start": 49.27,
+  "end": 51.27
  },
  {
   "i": 14,
-  "text": "If the switch ever fails, a safety valve pops open long before the tank could burst.",
-  "start": 65.025,
-  "end": 69.745
+  "text": "A pressure switch cuts the motor.",
+  "start": 51.52,
+  "end": 53.28
  },
  {
   "i": 15,
-  "text": "And a regulator drops the pressure to whatever your tool needs.",
-  "start": 69.995,
-  "end": 73.275
+  "text": "That hiss is the unloader.",
+  "start": 53.53,
+  "end": 54.89
  },
  {
   "i": 16,
-  "text": "The same trick cools your fridge and feeds the fire in a jet engine.",
-  "start": 73.825,
-  "end": 77.846
+  "text": "It lets the trapped air out of the pump, so the motor can start again.",
+  "start": 55.14,
+  "end": 58.9
  },
  {
   "i": 17,
+  "text": "Use some air, and at a hundred and twenty, the switch clicks back on.",
+  "start": 59.15,
+  "end": 63.63
+ },
+ {
+  "i": 18,
+  "text": "If the switch ever fails, a safety valve pops open long before the tank could burst.",
+  "start": 63.88,
+  "end": 68.6
+ },
+ {
+  "i": 19,
+  "text": "And a regulator drops the pressure to whatever your tool needs.",
+  "start": 68.85,
+  "end": 72.13
+ },
+ {
+  "i": 20,
+  "text": "The same trick cools your fridge.",
+  "start": 72.68,
+  "end": 74.68
+ },
+ {
+  "i": 21,
+  "text": "And it feeds the fire in a jet engine.",
+  "start": 74.93,
+  "end": 77.25
+ },
+ {
+  "i": 22,
   "text": "Like and subscribe for more machines, cut in half.",
-  "start": 78.096,
-  "end": 80.976
+  "start": 77.5,
+  "end": 80.38
  }
 ]
