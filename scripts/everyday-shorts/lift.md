@@ -16,7 +16,7 @@ A valve opens, and the car's own weight pushes the oil back up the pipe and into
 The valve sets the speed, so the car glides down instead of dropping.
 The whole trip down uses no power at all.
 # CH3 THE LIMIT
-The catch is the piston itself.
+Here's the catch: the piston itself.
 For a building of five or six floors, it has to be almost as long as the building is tall.
 That's also a lot of oil to heat up and pump.
 So above about eighteen metres, lifts switch to cables and counterweights instead.
