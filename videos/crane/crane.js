@@ -195,7 +195,7 @@ function drawCrane(C0, t, o = {}) {
       s += Ss.box(xw - 16, xw + 16, Lh + 145, Lh + 175, zw + 38, zw + 62, tn('brake', 'hi'), lit('brake'));
       put(Cs, [xw, 0, zw], s, 5); } }
   // ---- the cab, on the near side of the jib root
-  { const y0 = -260, y1 = -110, x0 = 30, x1 = 250, z0 = zT + 90, z1 = zT + 340; let s = '';
+  { const y0 = -330, y1 = -180, x0 = 40, x1 = 260, z0 = zT + 165, z1 = zT + 415; let s = Ss.box(x0 + 20, x1 - 20, y1, -100, z0 - 25, z0, "hi", false) + Ss.box(x0 + 30, x0 + 50, -150, -100, zT + 75, z0 - 25, "mid", false) + Ss.box(x1 - 50, x1 - 30, -150, -100, zT + 75, z0 - 25, "mid", false);
     s += Ss.box(x0, x1, y0, y1, z0, z1, tn('cab', 'mid'), lit('cab'));
     // windows: front and side, mullions
     const win = (q) => Ks.poly(q, mix(PAL.ground, PAL.dim, 0.3), `fill-opacity="0.8" ${ST('hi', 1.2)}`);

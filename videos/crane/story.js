@@ -11,7 +11,7 @@
   const zT = N0 * Hs;
   const WIDE = g => ({ p: Cr.KC.P([1700, 0, (zT + g * Hs + 1250) / 2 - 250]), w: (zT + g * Hs + 2300) / 0.439 }); // whole crane
   const TOP = g => at(100, 0, zT + 700, 3400, g), HEAD = g => at(0, 0, zT + 1150, 1300, g), APEX = g => at(0, 0, zT + 1220, 650, g);
-  const SLEW = g => at(0, 0, zT + 140, 900, g), CAB = g => at(140, -185, zT + 230, 900, g);
+  const SLEW = g => at(0, 0, zT + 30, 1000, g), CAB = g => at(150, -255, zT + 300, 950, g);
   const CJ = g => at(-1050, 0, zT + 250, 2500, g), WINCH = g => at(-1150, 60, zT + 230, 650, g), BRAKE = g => at(-1150, 250, zT + 220, 380, g);
   const JIB = g => at(3000, 0, zT + 250, 7600, g), TROL = (r, g) => at(r, 0, zT + 90, 700, g), ROOT = g => at(250, 0, zT + 200, 1500, g);
   const HOOK = (r, hk) => at(r, 0, hk + 120, 760, 0, false), LOADS = (r, hk) => at(r, 0, hk, 1700, 0, false);
@@ -35,7 +35,7 @@
     { line: 7, view: 'C', cam: SLEW(1), sl: [0, O], o: { lit: { slew: 1 } },
       labels: [{ at: [0, -135, zT + 560], text: 'SLEWING RING', sub: 'A GIANT BALL BEARING', dx: 140, dy: 120 }] },
     { line: 8, view: 'C', cam: CAB(1), sl: O, o: { lit: { cab: 1 } },
-      labels: [{ at: [140, -260, zT + 700], text: 'CAB', sub: 'TWO JOYSTICKS, ONE OPERATOR', dx: -460, dy: -200 }] },
+      labels: [{ at: [150, -330, zT + 780], text: 'CAB', sub: 'TWO JOYSTICKS, ONE OPERATOR', dx: -460, dy: -200 }] },
     { line: 9, view: 'C', cam: JIB(1), o: { lit: { jib: 1 } }, readout: 'JIB: 60 M LONG',
       labels: [{ at: [4200, -75, zT + 650], text: 'JIB', sub: 'REACHES ABOUT 60 M', dx: 60, dy: 140 }] },
     { line: 10, view: 'C', cam: CJ(1), o: { lit: { cj: 1, cw: 1 } }, readout: 'CONCRETE SLABS, ABOUT 20 TONNES IN ALL',
