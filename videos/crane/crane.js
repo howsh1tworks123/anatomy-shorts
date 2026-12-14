@@ -106,6 +106,8 @@ function drawCrane(C0, t, o = {}) {
       for (let k = 0; k < 16; k++) s += K.line([[lx - 20, ly, z0 + 15 + k * 30], [lx + 20, ly, z0 + 15 + k * 30]], ST('lo', 0.8));
       if (Math.round(z0 / H) % 2 === 1) s += K.poly([[-M + 8, -M + 8, z0 + 30], [M - 8, -M + 8, z0 + 30], [M - 8, M - 8, z0 + 30], [-M + 8, M - 8, z0 + 30]], fillFor('lo', 0.8), `fill-opacity="0.6" ${ST('lo', 0.8)}`);
       out.push({ d: C.D([0, 0, z0 + H / 2]) - 0.5, s }); }
+    // climbing lugs on the +y face, where the ram's foot catches
+    if (!newS) for (const zz of [z0 + 40, z0 + H / 2 + 40]) out.push({ d: C.D([0, M, zz]) + 1.5, s: S.box(-18, 18, M, M + 14, zz, zz + 18, lk === 'mast' && lit('ram') ? 'lit' : 'hi', lk === 'mast' && lit('ram')) });
     return out; };
   for (let k = 0; k < cl.n; k++) section(k * CR.Hs, K0, S0, C0).forEach(q => items.push(q));
 
@@ -193,7 +195,12 @@ function drawCrane(C0, t, o = {}) {
       s += Ss.tube([xw, Lh + 70, zw], [xw, Lh + 150, zw], 40, 'mid', false);           // motor
       s += Ss.tube([xw, Lh + 150, zw], [xw, Lh + 168, zw], 46, tn('brake', 'hi'), lit('brake')); // brake disc and caliper
       s += Ss.box(xw - 16, xw + 16, Lh + 145, Lh + 175, zw + 38, zw + 62, tn('brake', 'hi'), lit('brake'));
-      put(Cs, [xw, 0, zw], s, 5); } }
+      put(Cs, [xw, 0, zw], s, 5);
+      // the electrics cabinet beside the winch: doors, hinges, a vent
+      { const xc0 = xw + 170, xc1 = xw + 290; let e = Ss.box(xc0, xc1, -140, -60, zJ + 10, zJ + 160, 'mid', false);
+        e += Ks.line([[(xc0 + xc1) / 2, -140.5, zJ + 20], [(xc0 + xc1) / 2, -140.5, zJ + 150]], ST('hi', 1));
+        for (let k = 0; k < 4; k++) e += Ks.line([[xc0 + 12, -140.5, zJ + 120 + k * 8], [xc0 + 45, -140.5, zJ + 120 + k * 8]], ST('lo', 0.8));
+        put(Cs, [(xc0 + xc1) / 2, -100, zJ + 80], e, 5.5); } } }
   // ---- the cab, on the near side of the jib root
   { const y0 = -330, y1 = -180, x0 = 40, x1 = 260, z0 = zT + 165, z1 = zT + 415; let s = Ss.box(x0 + 20, x1 - 20, y1, -100, z0 - 25, z0, "hi", false) + Ss.box(x0 + 30, x0 + 50, -150, -100, zT + 75, z0 - 25, "mid", false) + Ss.box(x1 - 50, x1 - 30, -150, -100, zT + 75, z0 - 25, "mid", false);
     s += Ss.box(x0, x1, y0, y1, z0, z1, tn('cab', 'mid'), lit('cab'));
