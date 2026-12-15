@@ -271,7 +271,7 @@ function drawCrane(C0, t, o = {}) {
       put(Cs, [r, yP, zr], Ss.box(r - 85, r + 85, yP, yP + 8, zr - 30, zJ + 4, tt, tl), 42.5);
       for (const y of [-CR.JW, CR.JW]) for (const dx of [-60, 60]) put(Cs, [r + dx, y, zJ + 20], Ss.tube([r + dx, y - 9, zJ + 18], [r + dx, y + 9, zJ + 18], 13, tl ? 'lit' : 'hi', tl) + Ss.tube([r + dx, Math.sign(y) * yP, zJ + 18], [r + dx, y, zJ + 18], 3, 'hi', false), y > 0 ? 42.4 : 43.4);
       tsx.forEach(dx => put(Cs, [r + dx, 0, zr], Ss.tube([r + dx, -7, zr], [r + dx, 7, zr], Rt, 'hi', false) + Ks.line([[r + dx, -yP, zr], [r + dx, yP, zr]], ST('hi', 1.4)), 43));
-      put(Cs, [r, -yP, zr], Ss.box(r - 85, r + 85, -yP - 8, -yP, zr - 30, zJ + 4, tt, tl).replace(/<polygon/g, '<polygon fill-opacity="0.45"'), 43.6);
+      put(Cs, [r, -yP, zr], Ss.box(r - 85, r + 85, -yP - 8, -yP, zr - 30, zJ + 4, tt, tl).replace(/<polygon/g, '<polygon fill-opacity="0.22"'), 43.6);
       // limit-switch striker on the trolley's nose
       put(Cs, [r + 90, 0, zr], Ss.box(r + 85, r + 100, -12, 12, zr - 5, zr + 20, tn('limit', 'hi'), lit('limit')), 43.7); }
     // the hook block: a back cheek plate, sheaves, a see-through front cheek, swivel, hook with its safety latch

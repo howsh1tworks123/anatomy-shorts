@@ -16,7 +16,7 @@
   const JIB = g => at(3000, 0, zT + 250, 7600, g), TROL = (r, g) => at(r, 0, zT + 90, 700, g), ROOT = g => at(250, 0, zT + 200, 1500, g);
   const HOOK = (r, hk) => at(r, 0, hk + 120, 760, 0, false), LOADS = (r, hk) => at(r, 0, hk, 1700, 0, false);
   const MASTS = at(0, 0, 900, 2600, 0, false), BASE = at(0, 0, -60, 1700, 0, false), PAD = at(0, -100, -110, 1050, 0, false);
-  const CLIMB = g => at(250, 0, zT - 250, 2300, g, false), CLIMBW = g => at(500, 0, zT - 100, 3800, g, false);
+  const CLIMB = g => at(250, 0, zT - 330, 2300, g), CLIMBW = g => at(500, 0, zT - 100, 3800, g, false);
   const LEVER = g => ({ p: Cr.KC.P([1700, 0, zT + g * Hs - 900]), w: 9600 });
   const VW = { p: [300, -2700], w: 15000 }, GW = { p: [2900, -2300], w: 14800 };
   const CH = ['TOWER CRANE', 'THE CRANE', 'THE LEVER', 'THE ROPE', 'STAYING SAFE', 'CLIMBING', 'THE BASE', "SO THAT'S A TOWER CRANE"];
@@ -59,10 +59,10 @@
     // CH3 the rope
     { line: 24, ch: 3, view: 'C', cam: WIDE(1), r: 2500, hk: [4200, 1500], ld: 4, lever: 0, mom: 0, zone: 0 },
     { line: 25, view: 'C', cam: WINCH(1), o: { lit: { winch: 1 } },
-      labels: [{ at: [-1150, -110, zT + 280], text: 'HOIST WINCH', sub: 'A DRUM AND AN ELECTRIC MOTOR', dx: -200, dy: 150 }] },
+      labels: [{ at: [-1150, -110, zT + 790], text: 'HOIST WINCH', sub: 'A DRUM AND AN ELECTRIC MOTOR', dx: -200, dy: 150 }] },
     { line: 26, view: 'C', cam: WINCH(1), o: { lit: { rope: 1 } }, readout: 'STEEL WIRE ROPE, ABOUT 16 MM ACROSS' },
     { line: 27, view: 'C', cam: BRAKE(1), o: { lit: { brake: 1 } },
-      labels: [{ at: [-1150, 270, zT + 280], text: 'BRAKE', sub: 'SPRINGS SHUT, POWER HOLDS IT OPEN', dx: -560, dy: -200 }] },
+      labels: [{ at: [-1150, 270, zT + 790], text: 'BRAKE', sub: 'SPRINGS SHUT, POWER HOLDS IT OPEN', dx: -560, dy: -200 }] },
     { line: 28, view: 'C', cam: TOP(1), o: { lit: { rope: 1 } } },
     { line: 28, word: 'trolley', view: 'C', cam: TROL(2500, 1), o: { lit: { rope: 1, trolley: 1 } },
       labels: [{ at: [2500, -50, zT + 600], text: 'TROLLEY', dx: 140, dy: -200 }] },
@@ -78,7 +78,7 @@
     // CH4 staying safe
     { line: 36, ch: 4, view: 'C', cam: CAB(1), sl: O - 20, o: { lit: { cab: 1 } } },
     { line: 37, view: 'C', cam: TOP(1), o: { lit: { loadcell: 1, twinch: 1 } },
-      labels: [{ at: [-60, -26, zT + 380], text: 'LOAD CELL', sub: 'FEELS THE PULL', dx: -380, dy: -200 }, { at: [330, -50, zT + 90], text: 'POSITION SENSOR', sub: 'ON THE TROLLEY WINCH', dx: 100, dy: 140 }] },
+      labels: [{ at: [-60, -26, zT + 880], text: 'LOAD CELL', sub: 'FEELS THE PULL', dx: -380, dy: -200 }, { at: [330, -50, zT + 590], text: 'POSITION SENSOR', sub: 'ON THE TROLLEY WINCH', dx: 100, dy: 140 }] },
     { line: 38, view: 'G', cam: GW, r: [3000, 4300], ld: 4.5, zone: 1, readout: 'OVER THE LINE: NO HOIST UP, NO TROLLEY OUT' },
     { line: 39, view: 'G', cam: GW, r: [4300, 2600], ld: 4.5, zone: 1, readout: 'STILL ALLOWED: DOWN, AND IN' },
     { line: 40, view: 'C', cam: JIB(1), r: [2000, 5600], ld: 2, hk: 3600, o: { lit: { limit: 1 } }, readout: 'LIMIT SWITCHES AT THE TOP, AND AT THE JIB\'S ENDS' },
@@ -92,7 +92,7 @@
     { line: 47, ch: 5, view: 'C', cam: WIDE(1), wind: 0, windV: 1, sl: O, grow: 1, r: 560, hk: 3000 },
     { line: 48, view: 'C', cam: CLIMBW(1), o: { lit: { frame: 1 } } },
     { line: 49, view: 'C', cam: CLIMB(1), o: { lit: { frame: 1, ram: 1 } },
-      labels: [{ at: [0, 193, zT - 300], text: 'HYDRAULIC RAM', dx: 160, dy: 120 }, { at: [-165, -165, zT - 600], text: 'CLIMBING FRAME', dx: -560, dy: 150 }] },
+      labels: [{ at: [0, 193, zT + 330], text: 'HYDRAULIC RAM', dx: 160, dy: 120 }, { at: [-165, -165, zT + 100], text: 'CLIMBING FRAME', dx: -560, dy: 150 }] },
     { line: 50, view: 'C', cam: CLIMBW(1), hk: [500, 5650], o: { carry: 1 } },
     { line: 50, word: 'hangs', view: 'C', cam: CLIMBW(1), hk: 5650, o: { rail: 1, lit: { nsec: 1 } } },
     { line: 51, view: 'C', cam: CLIMBW(1), r: 1500, hk: 4800, o: { rail: 1 }, readout: 'BALANCED, AND THE SLEWING LOCKED' },
