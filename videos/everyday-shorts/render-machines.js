@@ -84,7 +84,15 @@ const client = () => {
     const g = document.getElementById('g' + id), w = document.getElementById('w' + id);
     w.setAttribute('viewBox', vb.map(x => x.toFixed(3)).join(' '));
     const hs = 7 * vb[2] / FW, hp = document.getElementById('hatch' + id); hp.setAttribute('width', hs); hp.setAttribute('height', hs); hp.firstElementChild.setAttribute('y2', hs);
-    g.innerHTML = VIEW[v](t, o).replace(/url\(#hatch\)/g, `url(#hatch${id})`);
+    let svg = VIEW[v](t, o);
+    // the load chart's no-lift zone: hatch lines clipped to the zone, fixed in chart space. Its pattern fill rasterised
+    // slightly differently from run to run along the curve, so renders were not identical.
+    if (v === 'G') svg = svg.replace(/<polygon points="([^"]+)" fill="url\(#hatch\)" opacity="([^"]+)"\/>/, (m, pts, op) => {
+      const P = pts.trim().split(/\s+/).map(q => q.split(',').map(Number)), xs = P.map(q => q[0]), ys = P.map(q => q[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), sp = 7 * 13500 / FW * Math.SQRT2;
+      let ln = ''; for (let c = Math.floor((x0 + y0) / sp) * sp; c <= x1 + y1; c += sp) ln += `M${(c - y0).toFixed(1)} ${y0.toFixed(1)}L${(c - y1).toFixed(1)} ${y1.toFixed(1)}`;
+      return `<clipPath id="zone${id}"><polygon points="${pts}"/></clipPath><g clip-path="url(#zone${id})" opacity="${op}"><path d="${ln}" fill="none" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.6" vector-effect="non-scaling-stroke"/></g>`; });
+    g.innerHTML = svg.replace(/url\(#hatch\)/g, `url(#hatch${id})`);
   };
   // like / subscribe buttons. press runs 0..1 and crossfades the idle state into the pressed one, so nothing snaps;
   // the thumb gives one small bounce as it fills
