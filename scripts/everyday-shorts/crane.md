@@ -16,7 +16,7 @@ The second motor pulls the trolley in and out along the jib.
 And the third turns a small gear around that big ring, so the whole top swings round.
 Up and down, in and out, and round.
 # CH3 CLIMBING
-So how does it get taller? It climbs.
+So how does it get taller? It climbs up its own mast.
 First, it lifts a new mast section and hangs it beside the top.
 Then a hydraulic ram lifts the entire top of the crane, about one section's height.
 The new section rolls into the gap, and it's bolted in.

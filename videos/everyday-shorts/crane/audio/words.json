@@ -1,0 +1,1292 @@
+[
+{
+"w": "How",
+"line": 0,
+"start": 0.0,
+"end": 0.68
+},
+{
+"w": "does",
+"line": 0,
+"start": 0.68,
+"end": 0.82
+},
+{
+"w": "a",
+"line": 0,
+"start": 0.82,
+"end": 0.98
+},
+{
+"w": "tower",
+"line": 0,
+"start": 0.98,
+"end": 1.22
+},
+{
+"w": "crane",
+"line": 0,
+"start": 1.22,
+"end": 1.48
+},
+{
+"w": "work?",
+"line": 0,
+"start": 1.48,
+"end": 1.86
+},
+{
+"w": "It's",
+"line": 1,
+"start": 2.6,
+"end": 2.82
+},
+{
+"w": "three",
+"line": 1,
+"start": 2.82,
+"end": 3.02
+},
+{
+"w": "motors,",
+"line": 1,
+"start": 3.02,
+"end": 3.34
+},
+{
+"w": "a",
+"line": 1,
+"start": 3.68,
+"end": 3.78
+},
+{
+"w": "spinning",
+"line": 1,
+"start": 3.78,
+"end": 4.06
+},
+{
+"w": "ring,",
+"line": 1,
+"start": 4.06,
+"end": 4.36
+},
+{
+"w": "and",
+"line": 1,
+"start": 4.36,
+"end": 4.68
+},
+{
+"w": "a",
+"line": 1,
+"start": 4.68,
+"end": 4.8
+},
+{
+"w": "crane",
+"line": 1,
+"start": 4.8,
+"end": 5.06
+},
+{
+"w": "that",
+"line": 1,
+"start": 5.06,
+"end": 5.24
+},
+{
+"w": "builds",
+"line": 1,
+"start": 5.24,
+"end": 5.5
+},
+{
+"w": "itself",
+"line": 1,
+"start": 5.5,
+"end": 5.9
+},
+{
+"w": "taller.",
+"line": 1,
+"start": 5.9,
+"end": 6.32
+},
+{
+"w": "The",
+"line": 2,
+"start": 7.06,
+"end": 7.26
+},
+{
+"w": "tall",
+"line": 2,
+"start": 7.26,
+"end": 7.5
+},
+{
+"w": "part",
+"line": 2,
+"start": 7.5,
+"end": 7.76
+},
+{
+"w": "is",
+"line": 2,
+"start": 7.76,
+"end": 7.94
+},
+{
+"w": "the",
+"line": 2,
+"start": 7.94,
+"end": 8.08
+},
+{
+"w": "mast,",
+"line": 2,
+"start": 8.08,
+"end": 8.4
+},
+{
+"w": "a",
+"line": 2,
+"start": 8.72,
+"end": 8.86
+},
+{
+"w": "stack",
+"line": 2,
+"start": 8.86,
+"end": 9.16
+},
+{
+"w": "of",
+"line": 2,
+"start": 9.16,
+"end": 9.32
+},
+{
+"w": "steel",
+"line": 2,
+"start": 9.32,
+"end": 9.58
+},
+{
+"w": "lattice",
+"line": 2,
+"start": 9.58,
+"end": 9.96
+},
+{
+"w": "sections.",
+"line": 2,
+"start": 9.96,
+"end": 10.34
+},
+{
+"w": "On",
+"line": 3,
+"start": 11.26,
+"end": 11.5
+},
+{
+"w": "top,",
+"line": 3,
+"start": 11.5,
+"end": 11.82
+},
+{
+"w": "a",
+"line": 3,
+"start": 12.16,
+"end": 12.26
+},
+{
+"w": "giant",
+"line": 3,
+"start": 12.26,
+"end": 12.6
+},
+{
+"w": "ball",
+"line": 3,
+"start": 12.6,
+"end": 12.9
+},
+{
+"w": "bearing",
+"line": 3,
+"start": 12.9,
+"end": 13.28
+},
+{
+"w": "called",
+"line": 3,
+"start": 13.28,
+"end": 13.66
+},
+{
+"w": "the",
+"line": 3,
+"start": 13.66,
+"end": 13.84
+},
+{
+"w": "slewing",
+"line": 3,
+"start": 13.84,
+"end": 14.22
+},
+{
+"w": "ring",
+"line": 3,
+"start": 14.22,
+"end": 14.48
+},
+{
+"w": "lets",
+"line": 3,
+"start": 14.48,
+"end": 14.74
+},
+{
+"w": "everything",
+"line": 3,
+"start": 14.74,
+"end": 15.32
+},
+{
+"w": "above",
+"line": 3,
+"start": 15.32,
+"end": 15.62
+},
+{
+"w": "it",
+"line": 3,
+"start": 15.62,
+"end": 15.86
+},
+{
+"w": "spin",
+"line": 3,
+"start": 15.86,
+"end": 16.12
+},
+{
+"w": "all",
+"line": 3,
+"start": 16.12,
+"end": 16.54
+},
+{
+"w": "the",
+"line": 3,
+"start": 16.54,
+"end": 16.68
+},
+{
+"w": "way",
+"line": 3,
+"start": 16.68,
+"end": 16.86
+},
+{
+"w": "round.",
+"line": 3,
+"start": 16.86,
+"end": 17.22
+},
+{
+"w": "The",
+"line": 4,
+"start": 17.74,
+"end": 17.9
+},
+{
+"w": "long",
+"line": 4,
+"start": 17.9,
+"end": 18.18
+},
+{
+"w": "arm",
+"line": 4,
+"start": 18.18,
+"end": 18.42
+},
+{
+"w": "is",
+"line": 4,
+"start": 18.42,
+"end": 18.58
+},
+{
+"w": "the",
+"line": 4,
+"start": 18.58,
+"end": 18.74
+},
+{
+"w": "jib,",
+"line": 4,
+"start": 18.74,
+"end": 19.0
+},
+{
+"w": "and",
+"line": 4,
+"start": 19.28,
+"end": 19.38
+},
+{
+"w": "the",
+"line": 4,
+"start": 19.38,
+"end": 19.5
+},
+{
+"w": "short",
+"line": 4,
+"start": 19.5,
+"end": 19.7
+},
+{
+"w": "arm",
+"line": 4,
+"start": 19.7,
+"end": 19.92
+},
+{
+"w": "behind",
+"line": 4,
+"start": 19.92,
+"end": 20.24
+},
+{
+"w": "it",
+"line": 4,
+"start": 20.24,
+"end": 20.46
+},
+{
+"w": "carries",
+"line": 4,
+"start": 20.46,
+"end": 20.7
+},
+{
+"w": "the",
+"line": 4,
+"start": 20.7,
+"end": 20.92
+},
+{
+"w": "concrete",
+"line": 4,
+"start": 20.92,
+"end": 21.34
+},
+{
+"w": "counterweights.",
+"line": 4,
+"start": 21.34,
+"end": 21.86
+},
+{
+"w": "The",
+"line": 5,
+"start": 23.06,
+"end": 23.32
+},
+{
+"w": "first",
+"line": 5,
+"start": 23.32,
+"end": 23.56
+},
+{
+"w": "motor",
+"line": 5,
+"start": 23.56,
+"end": 23.86
+},
+{
+"w": "turns",
+"line": 5,
+"start": 23.86,
+"end": 24.12
+},
+{
+"w": "a",
+"line": 5,
+"start": 24.12,
+"end": 24.32
+},
+{
+"w": "drum",
+"line": 5,
+"start": 24.32,
+"end": 24.56
+},
+{
+"w": "called",
+"line": 5,
+"start": 24.56,
+"end": 24.88
+},
+{
+"w": "the",
+"line": 5,
+"start": 24.88,
+"end": 25.04
+},
+{
+"w": "hoist",
+"line": 5,
+"start": 25.04,
+"end": 25.36
+},
+{
+"w": "winch.",
+"line": 5,
+"start": 25.36,
+"end": 25.84
+},
+{
+"w": "Its",
+"line": 6,
+"start": 25.84,
+"end": 26.58
+},
+{
+"w": "steel",
+"line": 6,
+"start": 26.58,
+"end": 26.86
+},
+{
+"w": "rope",
+"line": 6,
+"start": 26.86,
+"end": 27.08
+},
+{
+"w": "runs",
+"line": 6,
+"start": 27.08,
+"end": 27.44
+},
+{
+"w": "along",
+"line": 6,
+"start": 27.44,
+"end": 27.7
+},
+{
+"w": "the",
+"line": 6,
+"start": 27.7,
+"end": 27.9
+},
+{
+"w": "jib,",
+"line": 6,
+"start": 27.9,
+"end": 28.22
+},
+{
+"w": "around",
+"line": 6,
+"start": 28.22,
+"end": 28.66
+},
+{
+"w": "a",
+"line": 6,
+"start": 28.66,
+"end": 28.84
+},
+{
+"w": "little",
+"line": 6,
+"start": 28.84,
+"end": 29.0
+},
+{
+"w": "carriage",
+"line": 6,
+"start": 29.0,
+"end": 29.36
+},
+{
+"w": "called",
+"line": 6,
+"start": 29.36,
+"end": 29.66
+},
+{
+"w": "the",
+"line": 6,
+"start": 29.66,
+"end": 29.88
+},
+{
+"w": "trolley,",
+"line": 6,
+"start": 29.88,
+"end": 30.24
+},
+{
+"w": "and",
+"line": 6,
+"start": 30.24,
+"end": 30.72
+},
+{
+"w": "down",
+"line": 6,
+"start": 30.72,
+"end": 30.94
+},
+{
+"w": "to",
+"line": 6,
+"start": 30.94,
+"end": 31.1
+},
+{
+"w": "the",
+"line": 6,
+"start": 31.1,
+"end": 31.2
+},
+{
+"w": "hook.",
+"line": 6,
+"start": 31.2,
+"end": 31.42
+},
+{
+"w": "The",
+"line": 7,
+"start": 32.46,
+"end": 32.48
+},
+{
+"w": "hook",
+"line": 7,
+"start": 32.48,
+"end": 32.66
+},
+{
+"w": "hangs",
+"line": 7,
+"start": 32.66,
+"end": 32.94
+},
+{
+"w": "on",
+"line": 7,
+"start": 32.94,
+"end": 33.16
+},
+{
+"w": "two",
+"line": 7,
+"start": 33.16,
+"end": 33.36
+},
+{
+"w": "falls",
+"line": 7,
+"start": 33.36,
+"end": 33.66
+},
+{
+"w": "of",
+"line": 7,
+"start": 33.66,
+"end": 33.84
+},
+{
+"w": "rope,",
+"line": 7,
+"start": 33.84,
+"end": 34.12
+},
+{
+"w": "so",
+"line": 7,
+"start": 34.46,
+"end": 34.64
+},
+{
+"w": "each",
+"line": 7,
+"start": 34.64,
+"end": 34.82
+},
+{
+"w": "one",
+"line": 7,
+"start": 34.82,
+"end": 35.04
+},
+{
+"w": "carries",
+"line": 7,
+"start": 35.04,
+"end": 35.36
+},
+{
+"w": "half",
+"line": 7,
+"start": 35.36,
+"end": 35.58
+},
+{
+"w": "the",
+"line": 7,
+"start": 35.58,
+"end": 35.76
+},
+{
+"w": "load.",
+"line": 7,
+"start": 35.76,
+"end": 36.0
+},
+{
+"w": "The",
+"line": 8,
+"start": 36.5,
+"end": 36.62
+},
+{
+"w": "second",
+"line": 8,
+"start": 36.62,
+"end": 36.88
+},
+{
+"w": "motor",
+"line": 8,
+"start": 36.88,
+"end": 37.16
+},
+{
+"w": "pulls",
+"line": 8,
+"start": 37.16,
+"end": 37.38
+},
+{
+"w": "the",
+"line": 8,
+"start": 37.38,
+"end": 37.56
+},
+{
+"w": "trolley",
+"line": 8,
+"start": 37.56,
+"end": 37.84
+},
+{
+"w": "in",
+"line": 8,
+"start": 37.84,
+"end": 38.18
+},
+{
+"w": "and",
+"line": 8,
+"start": 38.18,
+"end": 38.3
+},
+{
+"w": "out",
+"line": 8,
+"start": 38.3,
+"end": 38.48
+},
+{
+"w": "along",
+"line": 8,
+"start": 38.48,
+"end": 38.72
+},
+{
+"w": "the",
+"line": 8,
+"start": 38.72,
+"end": 38.9
+},
+{
+"w": "jib.",
+"line": 8,
+"start": 38.9,
+"end": 39.2
+},
+{
+"w": "And",
+"line": 9,
+"start": 39.92,
+"end": 40.1
+},
+{
+"w": "the",
+"line": 9,
+"start": 40.1,
+"end": 40.22
+},
+{
+"w": "third",
+"line": 9,
+"start": 40.22,
+"end": 40.46
+},
+{
+"w": "turns",
+"line": 9,
+"start": 40.46,
+"end": 40.74
+},
+{
+"w": "a",
+"line": 9,
+"start": 40.74,
+"end": 40.94
+},
+{
+"w": "small",
+"line": 9,
+"start": 40.94,
+"end": 41.2
+},
+{
+"w": "gear",
+"line": 9,
+"start": 41.2,
+"end": 41.5
+},
+{
+"w": "around",
+"line": 9,
+"start": 41.5,
+"end": 41.8
+},
+{
+"w": "that",
+"line": 9,
+"start": 41.8,
+"end": 42.02
+},
+{
+"w": "big",
+"line": 9,
+"start": 42.02,
+"end": 42.3
+},
+{
+"w": "ring,",
+"line": 9,
+"start": 42.3,
+"end": 42.64
+},
+{
+"w": "so",
+"line": 9,
+"start": 42.8,
+"end": 43.04
+},
+{
+"w": "the",
+"line": 9,
+"start": 43.04,
+"end": 43.16
+},
+{
+"w": "whole",
+"line": 9,
+"start": 43.16,
+"end": 43.34
+},
+{
+"w": "top",
+"line": 9,
+"start": 43.34,
+"end": 43.62
+},
+{
+"w": "swings",
+"line": 9,
+"start": 43.62,
+"end": 44.0
+},
+{
+"w": "round.",
+"line": 9,
+"start": 44.0,
+"end": 44.44
+},
+{
+"w": "Up",
+"line": 10,
+"start": 45.16,
+"end": 45.26
+},
+{
+"w": "and",
+"line": 10,
+"start": 45.26,
+"end": 45.4
+},
+{
+"w": "down,",
+"line": 10,
+"start": 45.4,
+"end": 45.7
+},
+{
+"w": "in",
+"line": 10,
+"start": 45.9,
+"end": 46.02
+},
+{
+"w": "and",
+"line": 10,
+"start": 46.02,
+"end": 46.12
+},
+{
+"w": "out,",
+"line": 10,
+"start": 46.12,
+"end": 46.36
+},
+{
+"w": "and",
+"line": 10,
+"start": 46.46,
+"end": 46.62
+},
+{
+"w": "round.",
+"line": 10,
+"start": 46.62,
+"end": 46.92
+},
+{
+"w": "So",
+"line": 11,
+"start": 47.96,
+"end": 48.18
+},
+{
+"w": "how",
+"line": 11,
+"start": 48.18,
+"end": 48.34
+},
+{
+"w": "does",
+"line": 11,
+"start": 48.34,
+"end": 48.48
+},
+{
+"w": "it",
+"line": 11,
+"start": 48.48,
+"end": 48.6
+},
+{
+"w": "get",
+"line": 11,
+"start": 48.6,
+"end": 48.74
+},
+{
+"w": "taller?",
+"line": 11,
+"start": 48.74,
+"end": 49.06
+},
+{
+"w": "It",
+"line": 12,
+"start": 49.62,
+"end": 49.84
+},
+{
+"w": "climbs",
+"line": 12,
+"start": 49.84,
+"end": 50.12
+},
+{
+"w": "up",
+"line": 12,
+"start": 50.12,
+"end": 50.32
+},
+{
+"w": "its",
+"line": 12,
+"start": 50.32,
+"end": 50.48
+},
+{
+"w": "own",
+"line": 12,
+"start": 50.48,
+"end": 50.68
+},
+{
+"w": "mast.",
+"line": 12,
+"start": 50.68,
+"end": 50.98
+},
+{
+"w": "First,",
+"line": 13,
+"start": 51.9,
+"end": 52.1
+},
+{
+"w": "it",
+"line": 13,
+"start": 52.38,
+"end": 52.56
+},
+{
+"w": "lifts",
+"line": 13,
+"start": 52.56,
+"end": 52.72
+},
+{
+"w": "a",
+"line": 13,
+"start": 52.72,
+"end": 52.88
+},
+{
+"w": "new",
+"line": 13,
+"start": 52.88,
+"end": 53.04
+},
+{
+"w": "mast",
+"line": 13,
+"start": 53.04,
+"end": 53.32
+},
+{
+"w": "section",
+"line": 13,
+"start": 53.32,
+"end": 53.72
+},
+{
+"w": "and",
+"line": 13,
+"start": 53.72,
+"end": 53.9
+},
+{
+"w": "hangs",
+"line": 13,
+"start": 53.9,
+"end": 54.12
+},
+{
+"w": "it",
+"line": 13,
+"start": 54.12,
+"end": 54.32
+},
+{
+"w": "beside",
+"line": 13,
+"start": 54.32,
+"end": 54.58
+},
+{
+"w": "the",
+"line": 13,
+"start": 54.58,
+"end": 54.8
+},
+{
+"w": "top.",
+"line": 13,
+"start": 54.8,
+"end": 55.06
+},
+{
+"w": "Then",
+"line": 14,
+"start": 55.06,
+"end": 55.94
+},
+{
+"w": "a",
+"line": 14,
+"start": 56.06,
+"end": 56.12
+},
+{
+"w": "hydraulic",
+"line": 14,
+"start": 56.12,
+"end": 56.54
+},
+{
+"w": "ram",
+"line": 14,
+"start": 56.54,
+"end": 56.98
+},
+{
+"w": "lifts",
+"line": 14,
+"start": 56.98,
+"end": 57.46
+},
+{
+"w": "the",
+"line": 14,
+"start": 57.46,
+"end": 57.7
+},
+{
+"w": "entire",
+"line": 14,
+"start": 57.7,
+"end": 58.08
+},
+{
+"w": "top",
+"line": 14,
+"start": 58.08,
+"end": 58.36
+},
+{
+"w": "of",
+"line": 14,
+"start": 58.36,
+"end": 58.52
+},
+{
+"w": "the",
+"line": 14,
+"start": 58.52,
+"end": 58.64
+},
+{
+"w": "crane,",
+"line": 14,
+"start": 58.64,
+"end": 58.96
+},
+{
+"w": "about",
+"line": 14,
+"start": 58.96,
+"end": 59.54
+},
+{
+"w": "one",
+"line": 14,
+"start": 59.54,
+"end": 59.88
+},
+{
+"w": "section's",
+"line": 14,
+"start": 59.88,
+"end": 60.44
+},
+{
+"w": "height.",
+"line": 14,
+"start": 60.44,
+"end": 60.66
+},
+{
+"w": "The",
+"line": 15,
+"start": 61.44,
+"end": 61.56
+},
+{
+"w": "new",
+"line": 15,
+"start": 61.56,
+"end": 61.74
+},
+{
+"w": "section",
+"line": 15,
+"start": 61.74,
+"end": 62.0
+},
+{
+"w": "rolls",
+"line": 15,
+"start": 62.0,
+"end": 62.34
+},
+{
+"w": "into",
+"line": 15,
+"start": 62.34,
+"end": 62.6
+},
+{
+"w": "the",
+"line": 15,
+"start": 62.6,
+"end": 62.78
+},
+{
+"w": "gap,",
+"line": 15,
+"start": 62.78,
+"end": 63.06
+},
+{
+"w": "and",
+"line": 15,
+"start": 63.06,
+"end": 63.42
+},
+{
+"w": "it's",
+"line": 15,
+"start": 63.42,
+"end": 63.6
+},
+{
+"w": "bolted",
+"line": 15,
+"start": 63.6,
+"end": 63.88
+},
+{
+"w": "in.",
+"line": 15,
+"start": 63.88,
+"end": 64.3
+},
+{
+"w": "Repeat,",
+"line": 16,
+"start": 64.96,
+"end": 65.26
+},
+{
+"w": "and",
+"line": 16,
+"start": 65.7,
+"end": 65.76
+},
+{
+"w": "the",
+"line": 16,
+"start": 65.76,
+"end": 65.9
+},
+{
+"w": "crane",
+"line": 16,
+"start": 65.9,
+"end": 66.14
+},
+{
+"w": "grows",
+"line": 16,
+"start": 66.14,
+"end": 66.46
+},
+{
+"w": "with",
+"line": 16,
+"start": 66.46,
+"end": 66.78
+},
+{
+"w": "the",
+"line": 16,
+"start": 66.78,
+"end": 66.92
+},
+{
+"w": "building.",
+"line": 16,
+"start": 66.92,
+"end": 67.24
+},
+{
+"w": "Like",
+"line": 17,
+"start": 68.18,
+"end": 68.38
+},
+{
+"w": "and",
+"line": 17,
+"start": 68.38,
+"end": 68.54
+},
+{
+"w": "subscribe",
+"line": 17,
+"start": 68.54,
+"end": 68.98
+},
+{
+"w": "for",
+"line": 17,
+"start": 68.98,
+"end": 69.28
+},
+{
+"w": "more",
+"line": 17,
+"start": 69.28,
+"end": 69.44
+},
+{
+"w": "machines,",
+"line": 17,
+"start": 69.44,
+"end": 69.9
+},
+{
+"w": "cut",
+"line": 17,
+"start": 69.9,
+"end": 70.42
+},
+{
+"w": "in",
+"line": 17,
+"start": 70.42,
+"end": 70.62
+},
+{
+"w": "half.",
+"line": 17,
+"start": 70.62,
+"end": 70.88
+}
+]
