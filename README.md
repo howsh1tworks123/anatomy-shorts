@@ -21,6 +21,22 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
 - **Every Short loops.** After the last spoken word the picture crossfades (0.35 s pause, then 0.65 s) into an exact copy of the first frame, so when the player restarts there is no visible seam and the narration runs straight back into the opening line. There is no brand end card in Shorts; the like/subscribe ask stays in the last line. To keep the dissolve nearly invisible, end the last beat on the opening shot's camera and view. `videos/plane-reversers/render.js` is the template with the loop built in (`LOOP0`, `LOOPD`); copy it for new Shorts. QA checks that the last frame matches frame 0.
 - **Every video asks viewers to like and subscribe.** Long videos: an on-screen like/subscribe pop-up after the first big chapter, and a spoken ask as the last line, with a subscribe button on the end card. Shorts and TikToks: a short spoken or on-screen ask at the end, kept under 2 seconds so it doesn't hurt watch-through.
 
+- **Long videos open on a showcase that doubles as a Short.** The first 30-60 s is a fast, flashy tour of the
+  illustrations and themes the video covers (quick cuts and camera moves across the best drawings, parts lighting
+  up, the big question on screen), so it can be clipped into a Short with YouTube's own "create Short" tool. That
+  tool crops the 16:9 frame to a centred vertical slice, so in the intro every key part, label and line of text sits
+  inside the centre 608×1080 of the 1920×1080 frame, and the intro ends on a clean cut, not mid-sentence.
+- **Every narration take must end cleanly.** TTS takes sometimes stop mid-word. A kept take must have every word
+  heard back by Whisper, at least 0.1 s of quiet after the last word, and a voice level that has decayed (not cut at
+  full level). The scratchpad tool `retake3.py` enforces this; check new narrations with `tails.py` before rendering.
+
+## Thumbnails
+
+The illustration is the thumbnail. Draw the machine large (filling at least 60% of the frame), with thick,
+high-contrast lines and one accent-coloured part, cropped tight on the most recognisable view. Text is at most
+three or four big words and never covers the drawing. Check it at 160×90 px (phone size): the machine must still
+read at a glance.
+
 ## Open questions
 
 - The jet engine narration has no speed-up and reads at about 170 words a minute. The zipper test used 1.08× (about 223 wpm).
