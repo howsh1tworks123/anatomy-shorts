@@ -485,13 +485,14 @@ function viewR(t, o = {}) {
   const X0 = -55, X1 = 55, Y0 = -140, Y1 = 60, Z0 = 32, Z1 = 132, zf = lerp(Z0 + 18, Z1 - 12, lvl);
   s += S.box(-14, 14, -110, -90, 24, Z0, 'mid') + S.box(-14, 14, 20, 40, 24, Z0, 'mid');
   s += S.box(X0, X1, Y0, Y1, Z0, Z1, 'lo').replace(/fill="([^"]*)"/g, `fill="${mix(PAL.ground, PAL.dim, 0.12)}" fill-opacity="0.85"`);
-  const FL = lit('fluid') || o.flowBack; const fc = FL ? mix(PAL.lit, PAL.ground, 0.15) : mix(PAL.ground, PAL.lit, 0.45);
+  const FL = lit('fluid') || o.flowBack; const fc = o.fluidCol || (FL ? mix(PAL.lit, PAL.ground, 0.15) : mix(PAL.ground, PAL.lit, 0.45));
   s += S.box(X0 + 2, X1 - 2, Y0 + 2, Y1 - 2, Z0 + 2, zf, 'mid').replace(/fill="([^"]*)"/g, `fill="${fc}" fill-opacity="0.8"`);
   const QF = plane(K, (u, v) => [u, Y0 - 0.5, v]);
   for (const [z, txt] of [[Z1 - 20, 'MAX'], [Z0 + 26, 'MIN']]) s += QF.line([[X0 + 6, z], [X1 - 30, z]], lit('marks') ? PAL.lit : PAL.line, lit('marks') ? 2.6 : 1.6) + faceText(K, (u, v) => [u, Y0 - 0.6, v], X1 - 26, z - 4, 13, txt, { fill: lit('marks') ? PAL.lit : PAL.line, anchor: 'start' });
   // the fluid's top surface line on the front face
   s += QF.line([[X0 + 2, zf], [X1 - 2, zf]], PAL.lit, 2);
-  s += S.tube([0, -60, Z1], [0, -60, Z1 + 22], 34, 'hi', lit('cap')) + faceText(K, (u, v) => [u, v, Z1 + 22.3], 0, -64, 11, 'DOT 4', { fill: PAL.ground }).replace('font-size="11"', 'font-size="11"');
+  { const co = clamp(o.capOff || 0), cz = Z1 + 90 * sm(co), cx = -120 * sm(co); if (co > 0.01) s += S.tube([0, -60, Z1 - 2], [0, -60, Z1 + 8], 22, 'lo', false);
+    s += `<g opacity="${f(1 - 0.85 * sm(clamp(co * 1.5 - 0.5)))}">` + S.tube([cx, -60, cz], [cx, -60, cz + 22], 34, 'hi', lit('cap')) + faceText(K, (u, v) => [u, v, cz + 22.3], cx, -64, 11, 'DOT 4', { fill: PAL.ground }).replace('font-size="11"', 'font-size="11"') + '</g>'; }
   if (o.flowBack) for (let k = 0; k < 4; k++) { const ph = ((t * 0.8 + k / 4) % 1), p = K.P(lerp3([0, -150, 10], [0, -40, zf - 8], ph)); s += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="4.5" fill="${PAL.lit}" fill-opacity="${f(Math.sin(Math.PI * ph))}"/>`; }
   return s;
 }
