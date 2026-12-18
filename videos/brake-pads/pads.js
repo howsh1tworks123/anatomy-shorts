@@ -197,34 +197,69 @@ function viewW(t, o = {}) {
   const lift1 = sm(clamp(cal * 2)), hang = sm(clamp(cal * 2 - 1));
   // CT0/FT0 place parts on the car; the items are drawn with Su, which adds the lift itself. CT adds it for raw K.
   const CT0 = calT(lift1, hang, o.hangOff || HANGOFF), FT0 = fixT, CT = p => up(CT0(p));
-  const items = [].concat(carrierItems(FT0, o));
+  // the carrier (with its clips and any pads in it) can come off: out past the disc's edge, then away, fading
+  const carOff = clamp(o.carOff || 0), cOff = add(scl([0, Math.cos(CA), Math.sin(CA)], 150 * sm(clamp(carOff * 1.6))), [180 * sm(clamp(carOff * 1.6 - 0.6)), 0, 0]);
+  const FTc = carOff > 0 ? p => add(fixT(p), cOff) : FT0, cOp = 1 - sm(clamp(carOff * 2 - 1));
+  const fade = (arr, op) => op > 0.999 ? arr : arr.map(i => ({ ...i, draw: (S, K) => `<g opacity="${f(op)}">${i.draw(S, K)}</g>` }));
+  const items = fade(carrierItems(FTc, o), cOp);
   const padsOut = clamp(o.padsOut || 0), padsIn = o.padsIn === undefined ? 1 : clamp(o.padsIn);
-  if (padsOut < 0.999) items.push(...padItems(FT0, o, o.Lold === undefined ? L : o.Lold, 190 * sm(padsOut), 1 - sm(clamp(padsOut * 1.6 - 0.6)), 'old'));
-  if (o.newPads && padsIn > 0.001) items.push(...padItems(FT0, o, NEW, 190 * (1 - sm(padsIn)), sm(clamp(padsIn * 1.6)), 'new'));
-  items.push(...clipItems(FT0, o, 1));
+  if (padsOut < 0.999) items.push(...padItems(FTc, o, o.Lold === undefined ? L : o.Lold, 190 * sm(padsOut), 1 - sm(clamp(padsOut * 1.6 - 0.6)), 'old'));
+  if (o.newPads && padsIn > 0.001) items.push(...padItems(FTc, o, NEW, 190 * (1 - sm(padsIn)), sm(clamp(padsIn * 1.6)), 'new'));
+  items.push(...fade(clipItems(FTc, o, 1), cOp));
+  // the two carrier bolts, through the carrier's base into the knuckle from behind; they back out inboard
+  const cb = clamp(o.cbolts || 0); if (cOp > 0.01) for (const sg of [1, -1]) {
+    const bx = -48 * sm(cb), bop = 1 - sm(clamp(cb * 2 - 1)), BL = lit('cbolts');
+    items.push({ c: fixT([-60, 85, sg * 70]), side: 'back', key: 'cbolt' + sg, draw: S => `<g opacity="${f(bop * cOp)}">` + S.tube(add(fixT([-26 + bx, 85, sg * 70]), cOff), add(fixT([-62 + bx, 85, sg * 70]), cOff), 7, 'hi', BL) + S.tube(add(fixT([-62 + bx, 85, sg * 70]), cOff), add(fixT([-76 + bx, 85, sg * 70]), cOff), 13, 'hi', BL, { n: 6 }) + '</g>' }); }
   const calp = caliperItems(CT0, o, { X0: calX0, prot, bolt: 34 * sm(bolts) });
   const calItems = calp.I;
   const backs = items.filter(i => i.side === 'back'), fronts = items.filter(i => i.side === 'front');
   if (cal < 0.01) { backs.push(...calItems.filter(i => i.side === 'back')); fronts.push(...calItems.filter(i => i.side === 'front')); }
   s += sortDraw(backs, Su, Ku, { ...C, D: p => C.D(p) });
   // the disc: rim band with its vents, the outboard friction face, the hat, the studs
-  { const DL = lit('disc'), dcol = k => DL ? mix(PAL.lit, PAL.ground, 0.25 * (1 - k)) : fillFor('mid', k);
-    const A = circYZ(DISC.h, DISC.R).map(up), B = circYZ(-DISC.h, DISC.R).map(up);
-    s += Su.tube([-DISC.h, 0, 0], [DISC.h, 0, 0], DISC.R, 'mid', DL, { n: 72 });
-    // vent openings between the two plates, on the side of the rim facing us
+  // the hub behind the disc: flange face (rusty until cleaned) and the five studs; drawn before the disc's hat
+  const dOff = clamp(o.discOff || 0), ddx = 300 * sm(dOff), dOp = (1 - sm(clamp(dOff * 2 - 1))) * (1 - 0.72 * clamp(o.ghost || 0));
+  if (dOff > 0.01 || o.hub) { const HL = lit('hub'), hx = DISC.hatX - 1;
+    s += Su.tube([hx - 14, 0, 0], [hx, 0, 0], 74, 'mid', HL, { n: 72 });
+    const rust = clamp(o.rust || 0) * (1 - clamp(o.clean || 0));
+    if (rust > 0.01) for (let k = 0; k < 70; k++) { const a = k * 2.399, r = 34 + 38 * ((k * 0.618) % 1), q = K.P(up([hx + 0.3, r * Math.cos(a), r * Math.sin(a)]));
+      s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(1.2 + 2.2 * ((k * 0.37) % 1))}" fill="#b0623a" fill-opacity="${f(0.85 * rust)}"/>`; }
+    if (o.brush > 0.01) { const w = Math.sin((t || 0) * 18) * 18, c = [hx + 4, 40 + w, 30], op = clamp(o.brush * 2), BL2 = lit('brush');
+      let q = Su.box(c[0], c[0] + 10, c[1] - 26, c[1] + 26, c[2] - 6, c[2] + 6, 'hi', BL2) + Su.box(c[0] + 10, c[0] + 22, c[1] - 30, c[1] + 30, c[2] - 8, c[2] + 8, 'mid', BL2) + Su.tube([c[0] + 18, c[1] + 30, c[2]], [c[0] + 70, c[1] + 120, c[2] + 40], 6, 'mid', BL2);
+      for (let k = -5; k <= 5; k++) q += K.line([up([c[0], c[1] + k * 4.6, c[2] - 5]), up([c[0] - 3, c[1] + k * 4.6, c[2] + 5])], ST('hi', 0.8));
+      s += `<g opacity="${f(op)}">${q}</g>`; } }
+  let discG = '';
+  { const Kd = { P: p => K.P(up([p[0] + ddx, p[1], p[2]])) }, Sd = solids({ ...K, P: Kd.P, poly: (q, fl, st) => K.poly(q.map(p => up([p[0] + ddx, p[1], p[2]])), fl, st), line: (q, st) => K.line(q.map(p => up([p[0] + ddx, p[1], p[2]])), st), face: (q, ...a) => K.face(q.map(p => up([p[0] + ddx, p[1], p[2]])), ...a), cut: (q, ...a) => K.cut(q.map(p => up([p[0] + ddx, p[1], p[2]])), ...a) }, { ...C, P: p => C.P(up([p[0] + ddx, p[1], p[2]])), D: p => C.D(up([p[0] + ddx, p[1], p[2]])) });
+    const U = p => up([p[0] + ddx, p[1], p[2]]); let d = '';
+    const DL = lit('disc'), dcol = k => DL ? mix(PAL.lit, PAL.ground, 0.25 * (1 - k)) : fillFor('mid', k);
+    d += Sd.tube([-DISC.h, 0, 0], [DISC.h, 0, 0], DISC.R, 'mid', DL, { n: 72 });
     for (let k = 0; k < 36; k++) { const a = spin + k * 10 * deg, n = [0, Math.cos(a), Math.sin(a)]; if (dot(n, C.d) < 0.08) continue;
-      const q = [[-4, a - 0.05], [4, a - 0.05], [4, a + 0.05], [-4, a + 0.05]].map(([x, b]) => up([x, (DISC.R + 0.5) * Math.cos(b), (DISC.R + 0.5) * Math.sin(b)]));
-      s += K.poly(q, mix(PAL.ground, '#000000', 0.25), ''); }
-    // friction face and its rings; the lip at the outer edge
-    s += ringPath(K, circYZ(DISC.h + 0.2, DISC.R - 0.5).map(up), circYZ(DISC.h + 0.2, DISC.hat + 1).map(up), dcol(0.75), DL ? LITS : ST('hi', 1));
-    for (let r = 98; r < 136; r += 5) s += K.line(circYZ(DISC.h + 0.3, r).map(up), `stroke="${DL ? PAL.ground : PAL.line}" stroke-width="0.6" stroke-opacity="${DL ? 0.25 : 0.14}" fill="none"`);
-    const lipL = lit('lip'); s += K.line(circYZ(DISC.h + 0.4, 136.5).map(up), lipL ? `stroke="${PAL.lit}" stroke-width="4" fill="none" stroke-opacity="0.95"` : `stroke="${PAL.line}" stroke-width="1" fill="none" stroke-opacity="0.35"`);
-    // hat with stamped minimum thickness, centre bore, hub nub, studs
-    s += Su.tube([DISC.h, 0, 0], [DISC.hatX, 0, 0], DISC.hat, 'mid', DL, { n: 72 });
-    s += Su.tube([DISC.hatX, 0, 0], [DISC.hatX + 16, 0, 0], 31, 'lo', false);
-    for (let k = 0; k < 5; k++) { const a = spin + (90 + 72 * k) * deg; s += Su.tube([DISC.hatX, 57 * Math.cos(a), 57 * Math.sin(a)], [DISC.hatX + 38 * (1 - 0.6 * wheelOn), 57 * Math.cos(a), 57 * Math.sin(a)], 6.5, 'hi', false); }
+      const q = [[-4, a - 0.05], [4, a - 0.05], [4, a + 0.05], [-4, a + 0.05]].map(([x, b]) => U([x, (DISC.R + 0.5) * Math.cos(b), (DISC.R + 0.5) * Math.sin(b)]));
+      d += K.poly(q, mix(PAL.ground, '#000000', 0.25), ''); }
+    d += ringPath(K, circYZ(DISC.h + 0.2, DISC.R - 0.5).map(U), circYZ(DISC.h + 0.2, DISC.hat + 1).map(U), dcol(0.75), DL ? LITS : ST('hi', 1));
+    for (let r = 98; r < 136; r += 5) d += K.line(circYZ(DISC.h + 0.3, r).map(U), `stroke="${DL ? PAL.ground : PAL.line}" stroke-width="0.6" stroke-opacity="${DL ? 0.25 : 0.14}" fill="none"`);
+    // a worn disc: deep grooves, blue heat marks and cracks (each fades in with its option)
+    const sc = clamp(o.scored || 0), ht = clamp(o.heat || 0), cr = clamp(o.cracks || 0), LS = lit('scores');
+    if (sc > 0.01) for (const r of [101, 106.5, 113, 119.5, 124, 130]) d += K.line(circYZ(DISC.h + 0.35, r).map(U), `stroke="${LS ? PAL.lit : PAL.line}" stroke-width="${LS ? 2.6 : 1.6}" stroke-opacity="${f(0.8 * sc)}" fill="none"`);
+    if (ht > 0.01) for (const [a0, r] of [[0.6, 112], [2.4, 120], [4.1, 108], [5.3, 124]]) { const pts = range(0, 2 * Math.PI, 24).map(b => U([DISC.h + 0.4, (r + 9 * Math.cos(b)) * Math.cos(spin + a0 + 0.16 * Math.sin(b)), (r + 9 * Math.cos(b)) * Math.sin(spin + a0 + 0.16 * Math.sin(b))]));
+      d += K.poly(pts, PAL.dim, `fill-opacity="${f(0.55 * ht)}" stroke="${lit('heat') ? PAL.lit : PAL.dim}" stroke-width="${lit('heat') ? 2 : 1}" stroke-opacity="${f(ht)}"`); }
+    if (cr > 0.01) for (const a0 of [1.2, 3.3, 5.0]) { const a = spin + a0; d += K.line([U([DISC.h + 0.4, 138 * Math.cos(a), 138 * Math.sin(a)]), U([DISC.h + 0.4, 124 * Math.cos(a + 0.03), 124 * Math.sin(a + 0.03)]), U([DISC.h + 0.4, 116 * Math.cos(a - 0.02), 116 * Math.sin(a - 0.02)])], `stroke="${lit('cracks') ? PAL.lit : PAL.line}" stroke-width="2.2" stroke-opacity="${f(cr)}" fill="none"`); }
+    // a new disc's anti-rust oil: a sheen of diagonal strokes until it's sprayed off
+    const oil = clamp(o.oil || 0); if (oil > 0.01) for (let k = -7; k <= 7; k++) { const pts = range(-1, 1, 40).map(u => [k * 20 + 40 * u, 140 * u]);
+      let seg = []; const flush = () => { if (seg.length > 1) d += K.line(seg.map(([y, z]) => U([DISC.h + 0.45, y, z])), `stroke="${PAL.dim}" stroke-width="5" stroke-opacity="${f(0.25 * oil)}" stroke-linecap="round" fill="none"`); seg = []; };
+      for (const q of pts) { const r = Math.hypot(q[0], q[1]); if (r > DISC.hat + 4 && r < DISC.R - 4) seg.push(q); else flush(); } flush(); }
+    const lipL = lit('lip'); d += K.line(circYZ(DISC.h + 0.4, 136.5).map(U), lipL ? `stroke="${PAL.lit}" stroke-width="4" fill="none" stroke-opacity="0.95"` : `stroke="${PAL.line}" stroke-width="${1 + 2 * clamp(o.biglip || 0)}" fill="none" stroke-opacity="0.35"`);
+    d += Sd.tube([DISC.h, 0, 0], [DISC.hatX, 0, 0], DISC.hat, 'mid', DL, { n: 72 });
+    d += K.poly(circYZ(DISC.hatX + 0.2, 35, 48).map(U), mix(PAL.ground, '#000000', 0.3), ST('lo', 1));
     const am = spin + 54 * deg, Tn = [Math.sin(am), -Math.cos(am)], Rn = [Math.cos(am), Math.sin(am)];
-    s += faceText(Ku, (u, v) => [DISC.hatX + 0.3, u * Tn[0] + v * Rn[0], u * Tn[1] + v * Rn[1]], 0, 64, 8.5, 'MIN TH 24', { fill: lit('min') ? PAL.lit : PAL.line, op: lit('min') ? 1 : 0.55, w: 700 }); }
+    d += faceText({ P: p => K.P(U(p)) }, (u, v) => [DISC.hatX + 0.3, u * Tn[0] + v * Rn[0], u * Tn[1] + v * Rn[1]], 0, 64, 8.5, 'MIN TH 24', { fill: lit('min') ? PAL.lit : PAL.line, op: lit('min') ? 1 : 0.55, w: 700 });
+    for (let k = 0; k < 5; k++) { const a = spin + (90 + 72 * k) * deg; d += K.poly(circYZ(DISC.hatX + 0.25, 8, 20).map(p => U([p[0], p[1] + 57 * Math.cos(a), p[2] + 57 * Math.sin(a)])), mix(PAL.ground, '#000000', 0.3), ST('lo', 0.8)); }
+    discG = `<g opacity="${f(dOp)}">${d}</g>`; }
+  // studs and the hub nub (on the hub, so they stay when the disc comes off): in front of the disc while it's on them
+  let studG = Su.tube([DISC.hatX, 0, 0], [DISC.hatX + 16, 0, 0], 31, 'lo', false);
+  for (let k = 0; k < 5; k++) { const a = spin + (90 + 72 * k) * deg; studG += Su.tube([DISC.hatX - 14, 57 * Math.cos(a), 57 * Math.sin(a)], [DISC.hatX + 38 * (1 - 0.6 * wheelOn), 57 * Math.cos(a), 57 * Math.sin(a)], 6.5, 'hi', false); }
+  s += ddx > 30 ? studG + discG : discG + studG;
+  // tools at the hub: retaining-screw driver, mallet on the hat, brake-cleaner spray
+  s += toolsSvg(Su, K, up, o, t, lit, spin, ddx);
   s += sortDraw(fronts, Su, Ku, C);
   // the caliper once it's lifted off: hose, hanging wire, then the caliper itself
   const hoseA = CT([calp.hb - 10, 140, -22]), hoseB = up([-110, -70, 250]);
@@ -275,6 +310,31 @@ function viewW(t, o = {}) {
     s += `<g opacity="${f(op)}">${q}</g>`;
   }
   if (o.dbg) o.dbg.forEach((p, i) => { const q = K.P(p); s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="6" fill="red"/><text x="${f(q[0] + 8)}" y="${f(q[1])}" fill="red" font-size="20">${i}</text>`; });
+  return s;
+}
+// tools for the disc job, all off by default: the disc's retaining screw (+ impact driver), a mallet on the hat,
+// a can of brake cleaner spraying the face. ddx is how far the disc has slid off the studs.
+function toolsSvg(S, K, up, o, t, lit, spin, ddx) {
+  let s = ''; t = t || 0;
+  const sa = spin + 126 * deg, sp = [DISC.hatX + ddx, 40 * Math.cos(sa), 40 * Math.sin(sa)];
+  if (o.hasScrew) { const out = sm(clamp(o.screw || 0)), op = 1 - sm(clamp((o.screw || 0) * 2 - 1)), sx = sp[0] + 50 * out, L = lit('screw');
+    if (op > 0.01) s += `<g opacity="${f(op)}">` + S.tube([sx - 14, sp[1], sp[2]], [sx, sp[1], sp[2]], 3.5, 'mid', L) + S.tube([sx, sp[1], sp[2]], [sx + 3, sp[1], sp[2]], 8, 'hi', L) + '</g>';
+    const dr = clamp(o.driver || 0);
+    if (dr > 0.01) { const x0 = sx + 3 + 4 * (1 - dr), DLt = lit('driver'), jig = 1.5 * Math.sin(t * 60) * (o.screw > 0.02 && o.screw < 0.98 ? 1 : 0);
+      let q = S.tube([x0, sp[1], sp[2]], [x0 + 34, sp[1], sp[2]], 3, 'hi', DLt) + S.tube([x0 + 34, sp[1] + jig, sp[2]], [x0 + 130, sp[1] + jig, sp[2]], 17, 'mid', DLt, { n: 24 });
+      q += S.tube([x0 + 130, sp[1] + jig, sp[2]], [x0 + 150, sp[1] + jig, sp[2]], 13, 'lo', false) + S.tube([x0 + 110, sp[1] + jig, sp[2] - 14], [x0 + 110, sp[1] + jig + 20, sp[2] - 120], 11, 'lo', DLt);
+      s += `<g opacity="${f(dr)}">${q}</g>`; } }
+  const ml = clamp(o.mallet || 0);
+  if (ml > 0.01) { const a = spin + 126 * deg, n = [0, Math.cos(a), Math.sin(a)], xm = (DISC.h + DISC.hatX) / 2 + ddx, b = 30 * Math.pow(Math.max(0, Math.sin(t * 7)), 0.6);
+    const rim = add([xm, 0, 0], scl(n, DISC.hat)), h0 = add(rim, scl(n, 2 + b)), h1 = add(rim, scl(n, 74 + b)), mid = scl(add(h0, h1), 0.5), ML = lit('mallet');
+    let q = S.tube(add(mid, [8, 0, 0]), add(mid, [210, 0, 40]), 7, 'mid', false) + S.tube(h1, h0, 24, 'lo', ML, { n: 28 });
+    s += `<g opacity="${f(ml)}">${q}</g>`; }
+  const sy = clamp(o.spray || 0);
+  if (sy > 0.01) { const nz = [DISC.h + 190, -20, 160], tgt = [DISC.h + 2, 30, 90], SL = lit('spray');
+    let q = S.tube([nz[0] + 8, nz[1], nz[2]], [nz[0] + 130, nz[1] + 26, nz[2] + 50], 26, 'mid', SL, { n: 28 }) + S.tube([nz[0], nz[1], nz[2]], [nz[0] + 10, nz[1] + 2, nz[2] + 4], 8, 'hi', false);
+    for (let k = 0; k < 60; k++) { const u = ((k * 0.618 + t * 1.7) % 1), ang = k * 2.4, w = 6 + 60 * u, p = [lerp(nz[0], tgt[0], u), lerp(nz[1], tgt[1], u) + w * Math.cos(ang), lerp(nz[2], tgt[2], u) + w * Math.sin(ang)];
+      const qq = K.P(up(p)); q += `<circle cx="${f(qq[0])}" cy="${f(qq[1])}" r="${f(1 + 2 * u)}" fill="${PAL.dim}" fill-opacity="${f(0.7 * (1 - u * 0.6))}"/>`; }
+    s += `<g opacity="${f(sy)}">${q}</g>`; }
   return s;
 }
 function lerp3(a, b, u, off = [0, 0, 0]) { return [0, 1, 2].map(i => lerp(a[i], b[i], u) + off[i]); }
