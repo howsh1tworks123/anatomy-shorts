@@ -93,66 +93,66 @@
   "i": 15,
   "text": "The coil becomes a magnet and fires a plunger at the contacts in a few thousandths of a second.",
   "start": 56.43,
-  "end": 61.79
+  "end": 61.71
  },
  {
   "i": 16,
   "text": "Pulling the contacts apart makes an arc, hotter than the surface of the sun.",
-  "start": 62.04,
-  "end": 65.96
+  "start": 61.96,
+  "end": 65.88
  },
  {
   "i": 17,
   "text": "Steel plates in the arc chute chop it into pieces, and it dies.",
-  "start": 66.21,
-  "end": 70.05
+  "start": 66.13,
+  "end": 69.97
  },
  {
   "i": 18,
   "text": "The R C D is cleverer.",
-  "start": 70.6,
-  "end": 72.84
+  "start": 70.52,
+  "end": 72.76
  },
  {
   "i": 19,
   "text": "Live and neutral both pass through an iron ring.",
-  "start": 73.09,
-  "end": 76.45
+  "start": 73.01,
+  "end": 76.37
  },
  {
   "i": 20,
   "text": "Normally the current going out equals the current coming back, so their magnetism cancels.",
-  "start": 76.7,
-  "end": 81.66
+  "start": 76.62,
+  "end": 81.58
  },
  {
   "i": 21,
   "text": "But if some of it leaks to earth, maybe through you, they no longer match.",
-  "start": 81.91,
-  "end": 85.51
+  "start": 81.83,
+  "end": 85.43
  },
  {
   "i": 22,
   "text": "A coil on the ring feels it, and just thirty milliamps missing trips it in a fraction of a second.",
-  "start": 85.76,
-  "end": 91.04
+  "start": 85.68,
+  "end": 90.96
  },
  {
   "i": 23,
   "text": "The test button leaks a little current on purpose.",
-  "start": 91.29,
-  "end": 94.01
+  "start": 91.21,
+  "end": 93.93
  },
  {
   "i": 24,
   "text": "Press it every few months.",
-  "start": 94.26,
-  "end": 95.94
+  "start": 94.18,
+  "end": 95.86
  },
  {
   "i": 25,
   "text": "Like and subscribe for more machines, cut in half.",
-  "start": 96.19,
-  "end": 99.39
+  "start": 96.11,
+  "end": 99.31
  }
 ]
