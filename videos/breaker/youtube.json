@@ -1,0 +1,28 @@
+{
+  "file": "breaker.mp4",
+  "title": "How Does a Breaker Box Work? (Cut Open)",
+  "description": "How does a breaker box work? It's a row of switches, and each one watches for a different danger. We cut one open to see every part.\n\nPower comes in from the meter on two thick cables, live and neutral. First it goes through the main switch, which cuts both wires when you flip it but never trips on its own. Next comes the RCD (residual current device), and a copper comb called the busbar carries live from there to every breaker in the row. Each breaker guards one circuit and is sized for that circuit's wire: about 6 A for lights, 16 A for sockets, 32 A for an oven. Neutral wires come back to the neutral bar, and the green and yellow earth wires go to the earth bar.\n\nInside a breaker, current runs through a coil, across two contacts and through a thin bimetal strip, two metals bonded face to face. Overload a circuit and the strip warms up and bends, because one metal expands more than the other. After a few seconds or minutes, depending on how far over you are, it pushes the latch free and a spring snaps the contacts apart. A short circuit is far faster: thousands of amps flow at once, the coil becomes an electromagnet, and its plunger knocks the contacts open in a few milliseconds. Pulling contacts apart under load draws an arc, a channel of glowing plasma hotter than the surface of the sun. Steel plates in the arc chute split it into short arcs until it goes out.\n\nThe RCD works differently. Live and neutral both pass through an iron ring. Normally the current going out equals the current coming back, so their magnetic fields cancel. If some current leaks to earth, maybe through a person, the two no longer match, and a sense coil on the ring trips the device when just 30 milliamps goes missing. That takes a fraction of a second. The test button puts a small leak in on purpose. Press it every few months, and if it doesn't trip, call an electrician.\n\nThis is a European-style 230 V box with DIN-rail breakers. American panels use different hardware, but the same ideas: thermal and magnetic trips, and GFCI protection. Don't open your own box. The parts behind the cover are live even when the main switch is off.\n\nIf you learned something, hit like and subscribe.\n\n#electricity #circuitbreaker #fusebox #engineering #howitworks #shorts",
+  "tags": [
+    "breaker box",
+    "fuse box",
+    "consumer unit",
+    "circuit breaker",
+    "how a circuit breaker works",
+    "MCB",
+    "RCD",
+    "GFCI",
+    "bimetal strip",
+    "arc chute",
+    "electricity",
+    "electrical panel",
+    "engineering",
+    "how it works",
+    "how sht works",
+    "shorts"
+  ],
+  "categoryId": "28",
+  "privacy": "private",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "thumbnail": "thumbnail.png"
+}

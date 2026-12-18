@@ -45,7 +45,7 @@ function wire(K, P3, r, fill, { lit = false, stripe = null, rf = 9, caps = [true
   const outline = L.concat(c1.length ? c1 : [], R.slice().reverse(), c0.length ? c0 : []);
   const fl = lit ? HI : fill, cl = Q.map(pt).join(' ');
   let s = `<polygon points="${outline.map(pt).join(' ')}" fill="${fl}" ${lit ? LITS : ST('hi', 1.1, 0.85 * op)}/>`;
-  if (stripe) s += `<polyline points="${cl}" fill="none" stroke="${stripe}" stroke-width="${f(r * 1.3)}" stroke-dasharray="${f(r * 1.6)} ${f(r * 1.6)}" stroke-opacity="0.8"/>`;
+  if (stripe) s += `<polyline points="${cl}" fill="none" stroke="${stripe}" stroke-width="${f(r * 1.3)}" stroke-dasharray="${f(r * 1.1)} ${f(r * 1.3)}" stroke-opacity="0.55"/>`;
   const sh = L.map((p, i) => [lerp(p[0], Q[i][0], 0.45), lerp(p[1], Q[i][1], 0.45)]);
   s += `<polyline points="${sh.map(pt).join(' ')}" fill="none" stroke="${lit ? '#ffffff' : PAL.line}" stroke-opacity="${lit ? 0.5 : 0.28}" stroke-width="${f(r * 0.35)}" stroke-linecap="round"/>`;
   return s;
@@ -55,6 +55,10 @@ function flowLine(K, P3, col, th, w, op = 1, rf = 9) { if (op < 0.01) return '';
   const Q = fillet(P3, rf).map(p => K.P(p));
   return `<polyline points="${Q.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" fill="none" stroke="${col}" stroke-opacity="${f(op)}" stroke-width="${f(w)}" stroke-dasharray="${f(w * 2.2)} ${f(w * 3.2)}" stroke-dashoffset="${f(-th)}" stroke-linecap="round"/>`; }
 
+// text printed on a flat face: M(u, v) maps the face's own coordinates (u right, v up) to world; size in mm
+function faceText(K, M, u, v, size, txt, { fill = PAL.ground, anchor = 'middle', w = 700 } = {}) {
+  const o = K.P(M(u, v)), a = K.P(M(u + 1, v)), b = K.P(M(u, v + 1));
+  return `<text transform="matrix(${f(a[0] - o[0])} ${f(a[1] - o[1])} ${f(o[0] - b[0])} ${f(o[1] - b[1])} ${f(o[0])} ${f(o[1])})" font-family="Barlow Condensed" font-weight="${w}" font-size="${size}" text-anchor="${anchor}" fill="${fill}">${txt}</text>`; }
 // ================================================================== U: the box ==================================================
 const CAM_U = camera(-24, 14), KU = kit(CAM_U);
 const BOX = { x0: -165, x1: 165, z0: 0, z1: 300, yb: 60, yf: -48, t: 5 };
@@ -132,12 +136,15 @@ function viewU(t, o = {}) {
     if (d.id === 'blank') { s += N.line([[x0 + 4, 150], [x1 - 4, 150]], PAL.dim, 0.8, 'stroke-opacity="0.5"'); return; }
     // label plate with the rating, ruled
     s += N.poly(N.rect(x0 + 2.5, x1 - 2.5, MOD.n0 + 3, MOD.n0 + 12), l ? mix(HI, PAL.ground, 0.25) : mix(PAL.ground, PAL.line, 0.2), ST('hi', 0.8));
-    for (const k of [0.35, 0.7]) s += N.line([[x0 + 4, MOD.n0 + 3 + 9 * k], [x0 + 4 + (w - 8) * (d.id === 'mcb' ? 0.55 : 0.8), MOD.n0 + 3 + 9 * k]], PAL.ground, 0.7);
+    { const lab = d.id === 'mcb' ? RATING[d.i] : d.id === 'ms' ? '100 A' : '30 mA', Mf = (u, v) => [u, MOD.yn - 0.05, v];
+      s += faceText(K, Mf, (x0 + x1) / 2, MOD.n0 + 4.6, 6.4, lab);
+      if (d.id !== 'mcb') s += faceText(K, Mf, (x0 + x1) / 2, MOD.n1 - 7.6, 4.2, d.id === 'ms' ? 'MAIN SWITCH' : 'RCD', { fill: PAL.line, w: 600 }); }
+    { const Mf = (u, v) => [u, MOD.yn - 0.05, v]; s += faceText(K, Mf, x0 + 2.6, 165, 3.6, 'I', { fill: PAL.dim, anchor: 'start' }) + faceText(K, Mf, x0 + 2.2, 133, 3.6, 'O', { fill: PAL.dim, anchor: 'start' }); }
     // on/off window
     const off = d.id === 'ms' ? ms : d.id === 'rcd' ? rtrip : 0;
     s += N.poly(N.rect(x1 - 7, x1 - 3, MOD.n1 - 9, MOD.n1 - 4), off > 0.5 ? PAL.ground : (l ? PAL.ground : PAL.line), ST('hi', 0.7));
     // RCD test button
-    if (d.id === 'rcd') { const tb = clamp(o.test || 0); s += S.box(x0 + 5, x0 + 13, MOD.yn - 3 + 2.5 * tb, MOD.yn, MOD.n0 + 13, MOD.n0 + 21, 'hi', lit('test')); }
+    if (d.id === 'rcd') { const tb = clamp(o.test || 0); s += S.box(x0 + 5, x0 + 13, MOD.yn - 3 + 2.5 * tb, MOD.yn, MOD.n0 + 13, MOD.n0 + 21, 'hi', lit('test')) + faceText(K, (u, v) => [u, MOD.yn - 3.05 + 2.5 * tb, v], x0 + 9, MOD.n0 + 15.4, 5, 'T'); }
     // toggle: up is on
     const a = lerp(32, -32, off) * deg, pv = [MOD.yn + 2, 150], Lg = 18, hw = 5;
     const tip = [pv[0] - Lg * Math.cos(a), pv[1] + Lg * Math.sin(a)], base = [pv[0], pv[1]];
@@ -263,7 +270,7 @@ function viewM(t, o = {}) {
   s += Q.dotAt(TP[0], TP[1], 1.3, PAL.ground, ST('hi', 0.9)) + Q.dotAt(crankPin[0], crankPin[1], 1.1, STEEL, ST('hi', 0.8));
   // ---- current: terminal, coil, fixed contact, arm, braid, bimetal, terminal
   if (I > 0.01 && open < 0.3) { const path = [[23, 78], [13, 71], [5, 70], [5, 66], [co.u0 + 1, co.v], [co.u1 - 1, co.v], [co.u1 - 1, 61], [12, 58], [17, 56], [mc[0], mc[1]], [24, 46], braid0, [bimTop[0] - 0.5, bimTop[1] - 4], [MB.bim.u + 0.6, 30], [MB.bim.u + 0.6, 16], [37.4, 12], [23, 9]];
-    s += `<polyline points="${path.map(p => { const q = K.P(XZ(p[0], p[1], -0.6)); return f(q[0]) + ',' + f(q[1]); }).join(' ')}" fill="none" stroke="${I > 1.5 ? HI : PAL.line}" stroke-opacity="${f(0.85 * (1 - open / 0.3))}" stroke-width="0.5" stroke-dasharray="1.1 1.7" stroke-dashoffset="${f(-th)}" stroke-linecap="round"/>`; }
+    s += `<polyline points="${path.map(p => { const q = K.P(XZ(p[0], p[1], -0.6)); return f(q[0]) + ',' + f(q[1]); }).join(' ')}" fill="none" stroke="${I > 1.5 ? HI : PAL.line}" stroke-opacity="${f(0.85 * (1 - open / 0.3))}" stroke-width="0.4" stroke-dasharray="1 1.6" stroke-dashoffset="${f(-th)}" stroke-linecap="round"/>`; }
   // ---- the arc: first between the contacts, then driven down the runners and cut up between the plates
   if (arc > 0.01) { let g = '';
     const jag = (a, b, n, seed, amp) => { const P = [a]; for (let k = 1; k < n; k++) { const u = k / n, h = Math.sin(seed * 12.9 + k * 7.1 + t * 40) * amp; P.push([lerp(a[0], b[0], u) + h, lerp(a[1], b[1], u) + Math.cos(seed + k * 3.3 + t * 33) * amp * 0.5]); } P.push(b); return P; };
