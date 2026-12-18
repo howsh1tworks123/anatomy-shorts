@@ -28,7 +28,7 @@ A YouTube channel of Shorts that explain how things work, illustrated with the `
   inside the centre 608×1080 of the 1920×1080 frame, and the intro ends on a clean cut, not mid-sentence.
 - **Every narration take must end cleanly.** TTS takes sometimes stop mid-word. A kept take must have every word
   heard back by Whisper, at least 0.1 s of quiet after the last word, and a voice level that has decayed (not cut at
-  full level). The scratchpad tool `retake3.py` enforces this; check new narrations with `tails.py` before rendering.
+  full level). `voice/retake.py` enforces this; check new narrations with `voice/tails.py` before rendering.
 
 ## Thumbnails
 
