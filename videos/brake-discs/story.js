@@ -13,7 +13,7 @@
   const HOOK = at('W', up([60, -40, 130]), 720), BRAKE = at('W', up([10, -80, 40]), 560), CAL = at('W', up([0, -125, 80]), 330);
   const HUNG = at('W', up(W.calHung), 540), PADS = at('W', up([0, -120, 70]), 380), HAT = at('W', up([40, 10, 20]), 260), HUB = at('W', up([90, 0, 10]), 380);
   const OFF = at('W', up([120, -30, 40]), 600), CORNER = at('W', [60, -120, 40], 1200), CORNERUP = at('W', up([40, -200, -40]), 1350);
-  const WHEEL = at('W', [130, 0, 0], 760), WHEELUP = at('W', up([130, 0, 0]), 760);
+  const MICRO = at('W', up([10, -70, -110]), 400), WHEEL = at('W', [130, 0, 0], 760), WHEELUP = at('W', up([130, 0, 0]), 760);
   const FULLK = { fit: 'K', pad: 0.06, o: { clamp: 1, push: 0, turn: 0 } }, FULLP = { fit: 'P', pad: 0.08 }, FULLD = { fit: 'D', pad: 0.03 };
   const CH = ['BRAKE DISCS', 'THE SIGNS', 'THE JOB', 'FINISHING OFF'];
   const META = { tag: 'CARS  /  BRAKE DISCS', title: 'BRAKE DISCS', q: 'HOW DO YOU', big1: 'CHANGE', big2: 'BRAKE DISCS?', sub: '', titleBeats: 1 };
@@ -35,15 +35,15 @@
       labels: [{ at: up(polar(D.h, 128, 189)), text: 'CRACKS', sub: 'FROM THE EDGE IN', dx: -300, dy: 220 }] },
     { line: LN('Deep grooves'), word: 'blue', view: 'W', cam: BRAKE, heat: 1, o: Object.assign({ lit: { heat: 1 } }, OLD), readout: 'BLUE MEANS THE DISC HAS BEEN OVERHEATED',
       labels: [{ at: up(polar(D.h, 120, 137)), text: 'HEAT MARKS', sub: 'BLUE PATCHES', dx: -300, dy: -260 }] },
-    { line: LN('So does a big lip'), view: 'P', cam: FULLP, L: 4, dwear: 1.8, o: { lit: { lip: 1 } }, readout: 'THE PADS WEAR THE FACE; THE EDGE STAYS PROUD',
+    { line: LN('So does a big lip'), view: 'P', cam: FULLP, L: 4, dwear: 1.8, shake: 0, o: { lit: { lip: 1 } }, readout: 'THE PADS WEAR THE FACE; THE EDGE STAYS PROUD',
       labels: [{ at: PP.lip, text: 'LIP', sub: 'THE OLD EDGE OF THE DISC', dx: 60, dy: -300 }] },
-    { line: LN('The real test'), view: 'P', cam: FULLP, gauge: 0.6, readout: 'EVERY MILLIMETRE WORN OFF IS LESS METAL TO SOAK UP HEAT' },
-    { line: LN('Every disc has'), view: 'W', cam: HAT, gauge: 0, o: Object.assign({ lit: { min: 1 } }, OLD), readout: 'ON THE HAT OR THE EDGE',
+    { line: LN('The real test'), view: 'W', cam: BRAKE, o: OLD, readout: 'THE PADS GRIND THE DISC THINNER EVERY STOP' },
+    { line: LN('Every disc has'), view: 'W', cam: HAT, o: Object.assign({ lit: { min: 1 } }, OLD), readout: 'ON THE HAT OR THE EDGE',
       labels: [{ at: up([D.hatX, 45, 50]), text: 'MIN TH 24', sub: 'MINIMUM THICKNESS, MM', dx: 60, dy: -300 }] },
-    { line: LN('Measure it'), view: 'P', cam: FULLP, gauge: 1, o: { lit: { gauge: 1 } }, readout: 'CHECK SEVERAL POINTS ROUND THE DISC',
-      labels: [{ at: PP.lip, text: 'MICROMETER', sub: 'ACROSS THE WORN FACE', dx: 60, dy: -300 }] },
-    { line: LN('Below the minimum'), view: 'P', cam: FULLP, gauge: 1, dwear: 2.6, readout: 'UNDER 24 MM HERE: NEW DISCS' },
-    { line: LN('And always fit'), view: 'W', cam: CORNERUP, gauge: 0, dwear: 0, o: Object.assign({ lit: { disc: 1, pads: 1 } }, OLD), readout: 'NEW PADS WITH NEW DISCS, LEFT AND RIGHT TOGETHER' },
+    { line: LN('Measure it'), view: 'W', cam: MICRO, micro: 1, o: Object.assign({ microText: '25.0 MM', lit: { micro: 1 } }, OLD), readout: 'CHECK SEVERAL POINTS ROUND THE DISC',
+      labels: [{ at: up([0, 232 * Math.cos(-118 * deg), 232 * Math.sin(-118 * deg)]), text: 'MICROMETER', sub: 'ACROSS BOTH FACES', dx: -330, dy: 150 }] },
+    { line: LN('Below the minimum'), view: 'W', cam: MICRO, micro: 1, o: Object.assign({ microText: '23.4 MM', microA: -100, lit: { micro: 1 } }, OLD), readout: 'UNDER 24 MM HERE: NEW DISCS' },
+    { line: LN('And always fit'), view: 'W', cam: CORNERUP, micro: 0, o: Object.assign({ lit: { disc: 1, pads: 1 } }, OLD), readout: 'NEW PADS WITH NEW DISCS, LEFT AND RIGHT TOGETHER' },
     // CH2 the job
     { line: LN('Loosen the wheel nuts'), ch: 2, view: 'W', cam: CORNER, lift: 0, stand: 0, wheel: 1, o: Object.assign({ lit: { nuts: 1 } }, OLD), readout: 'LOOSEN THEM WHILE THE TYRE HOLDS THE WHEEL STILL',
       labels: [{ at: W.nuts, text: 'WHEEL NUTS', sub: 'HALF A TURN EACH', dx: 60, dy: -330 }] },

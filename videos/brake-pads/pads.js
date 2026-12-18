@@ -329,6 +329,13 @@ function toolsSvg(S, K, up, o, t, lit, spin, ddx) {
     const rim = add([xm, 0, 0], scl(n, DISC.hat)), h0 = add(rim, scl(n, 2 + b)), h1 = add(rim, scl(n, 74 + b)), mid = scl(add(h0, h1), 0.5), ML = lit('mallet');
     let q = S.tube(add(mid, [8, 0, 0]), add(mid, [210, 0, 40]), 7, 'mid', false) + S.tube(h1, h0, 24, 'lo', ML, { n: 28 });
     s += `<g opacity="${f(ml)}">${q}</g>`; }
+  const mc = clamp(o.micro || 0);
+  if (mc > 0.01) { const a = spin + (o.microA === undefined ? -118 : o.microA) * deg, Pq = (x, r) => [x + ddx, r * Math.cos(a), r * Math.sin(a)], h = DISC.h, ML = lit('micro'), gap = 30 * (1 - sm(clamp(mc * 1.5)));
+    let q = S.tube(Pq(-h - 16, 124), Pq(-h - 16, 205), 6, 'mid', ML) + S.tube(Pq(-h - 16, 205), Pq(h + 36, 205), 6, 'mid', ML) + S.tube(Pq(h + 36, 205), Pq(h + 36, 140), 6, 'mid', ML);
+    q += S.tube(Pq(-h - 16, 124), Pq(-h - gap * 0.3, 124), 4.5, 'hi', ML) + S.tube(Pq(h + gap, 124), Pq(h + 100, 124), 4, 'hi', ML) + S.tube(Pq(h + 36, 124), Pq(h + 70, 124), 9, 'mid', ML, { n: 24 }) + S.tube(Pq(h + 70, 124), Pq(h + 104, 124), 12, 'lo', ML, { n: 24 });
+    const tp = K.P(up(Pq(0, 232))), txt = o.microText || '';
+    if (txt) q += `<rect x="${f(tp[0] - 34)}" y="${f(tp[1] - 12)}" width="68" height="22" rx="3" fill="${PAL.ground}" stroke="${ML ? PAL.lit : PAL.line}" stroke-width="1.6"/><text x="${f(tp[0])}" y="${f(tp[1] + 5)}" font-family="Barlow Condensed" font-weight="700" font-size="15" text-anchor="middle" fill="${ML ? PAL.lit : PAL.line}">${txt}</text>`;
+    s += `<g opacity="${f(mc)}">${q}</g>`; }
   const sy = clamp(o.spray || 0);
   if (sy > 0.01) { const nz = [DISC.h + 190, -20, 160], tgt = [DISC.h + 2, 30, 90], SL = lit('spray');
     let q = S.tube([nz[0] + 8, nz[1], nz[2]], [nz[0] + 130, nz[1] + 26, nz[2] + 50], 26, 'mid', SL, { n: 28 }) + S.tube([nz[0], nz[1], nz[2]], [nz[0] + 10, nz[1] + 2, nz[2] + 4], 8, 'hi', false);
