@@ -220,6 +220,7 @@ function viewW(t, o = {}) {
   const dOff = clamp(o.discOff || 0), ddx = 300 * sm(dOff), dOp = (1 - sm(clamp(dOff * 2 - 1))) * (1 - 0.72 * clamp(o.ghost || 0));
   if (dOff > 0.01 || o.hub) { const HL = lit('hub'), hx = DISC.hatX - 1;
     s += Su.tube([hx - 14, 0, 0], [hx, 0, 0], 74, 'mid', HL, { n: 72 });
+    { const ring = r => Array.from({ length: 61 }, (_, k) => up([hx + 0.4, r * Math.cos(k * Math.PI / 30), r * Math.sin(k * Math.PI / 30)])); s += K.line(ring(30), ST(HL ? 'lo' : 'hi', 1.4)) + K.line(ring(66), ST(HL ? 'lo' : 'mid', 1)); }
     const rust = clamp(o.rust || 0) * (1 - clamp(o.clean || 0));
     if (rust > 0.01) for (let k = 0; k < 70; k++) { const a = k * 2.399, r = 34 + 38 * ((k * 0.618) % 1), q = K.P(up([hx + 0.3, r * Math.cos(a), r * Math.sin(a)]));
       s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(1.2 + 2.2 * ((k * 0.37) % 1))}" fill="#b0623a" fill-opacity="${f(0.85 * rust)}"/>`; }
