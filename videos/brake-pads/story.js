@@ -8,11 +8,11 @@
   const at = (v, q, w) => ({ p: P(v, q), w });
   const W = B.WP, KP = B.KPt, PP = B.PP, RP = B.RP, DP = B.DP;
   // cameras
-  const HOOK = at('W', up([0, -70, 20]), 640), BRAKE = at('W', up([10, -80, 40]), 560), CAL = at('W', up([0, -125, 80]), 330);
-  const HUNG = at('W', up([-30, -60, 190]), 520), PADS = at('W', up([0, -120, 70]), 380), HAT = at('W', up([40, 30, 40]), 240);
+  const HOOK = at('W', up([0, -60, 150]), 700), BRAKE = at('W', up([10, -80, 40]), 560), CAL = at('W', up([0, -125, 80]), 330);
+  const HUNG = at('W', up(B.WP.calHung), 540), PADS = at('W', up([0, -120, 70]), 380), HAT = at('W', up([40, 30, 40]), 240);
   const CORNER = at('W', [60, -120, 40], 1200), CORNERUP = at('W', up([40, -200, -40]), 1350), WHEEL = at('W', [130, 0, 0], 760), WHEELUP = at('W', up([130, 0, 0]), 760);
-  const FULLK = { fit: 'K', pad: 0.05 }, FULLP = { fit: 'P', pad: 0.08 }, TAB = at('P', [-14, 0, 132], 110), FULLR = { fit: 'R', pad: 0.06 }, FULLD = { fit: 'D', pad: 0.03 };
-  const DWHEEL = at('D', [0, 40, 60], 760), DPEDAL = at('D', [70, 280, -480], 700);
+  const FULLK = { fit: 'K', pad: 0.06, o: { clamp: 1, push: 0, turn: 0 } }, FULLP = { fit: 'P', pad: 0.08 }, TAB = at('P', [-14, 0, 132], 110), FULLR = { fit: 'R', pad: 0.06 }, FULLD = { fit: 'D', pad: 0.03 };
+  const DWHEEL = at('D', [0, 40, 60], 760), DPEDAL = FULLD;
   const CH = ['BRAKE PADS', 'THE SIGNS', 'THE JOB', 'FINISHING OFF'];
   const META = { tag: 'CARS  /  BRAKE PADS', title: 'BRAKE PADS', q: 'HOW DO YOU', big1: 'CHANGE', big2: 'BRAKE PADS?', sub: '', titleBeats: 1 };
   // the car up on its stand with the wheel off and new pads fitted: the hook and the loop's last shot
@@ -57,9 +57,9 @@
     { line: LN('Undo the two slider'), view: 'W', cam: CAL, bolts: [0, 1], o: { lit: { bolts: 1 } }, readout: 'TWO BOLTS HOLD THE CALIPER ON ITS PINS',
       labels: [{ at: up(W.bolts), text: 'SLIDER BOLTS', sub: 'ONE AT EACH END', dx: -120, dy: -300 }] },
     { line: LN('Undo the two slider'), word: 'lift', view: 'W', cam: HUNG, bolts: 1, cal: 1, o: { lit: { caliper: 1, hook: 1 } }, readout: 'HANG IT ON A WIRE FROM THE SPRING',
-      labels: [{ at: up([-60, 40, 300]), text: 'WIRE HOOK', dx: 60, dy: -200 }] },
+      labels: [{ at: up(W.hookAt), text: 'WIRE HOOK', dx: 80, dy: -260 }] },
     { line: LN('Never let it hang'), view: 'W', cam: HUNG, cal: 1, o: { lit: { hose: 1 } }, readout: 'THE HOSE IS NOT MADE TO CARRY WEIGHT',
-      labels: [{ at: up(W.hose), text: 'BRAKE HOSE', sub: 'NEVER LET IT TAKE THE WEIGHT', dx: -340, dy: -260 }] },
+      labels: [{ at: up(W.hoseAt), text: 'BRAKE HOSE', sub: 'NEVER LET IT TAKE THE WEIGHT', dx: -340, dy: -260 }] },
     { line: LN('Slide the old pads'), view: 'W', cam: PADS, cal: 1, padsOut: [0, 1], o: { lit: { pads: 1 } }, readout: 'THE OLD PADS LIFT OUT OF THE CARRIER',
       labels: [{ at: up(W.carrier), text: 'CARRIER', sub: 'STAYS BOLTED ON', dx: 60, dy: 160 }] },
     { line: LN('Slide the old pads'), word: 'clips', lblD: 0.05, view: 'W', cam: PADS, padsOut: 1, o: { lit: { clips: 1 } }, readout: 'NEW CLIPS COME WITH THE PADS',

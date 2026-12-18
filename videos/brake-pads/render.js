@@ -61,7 +61,7 @@ const client = () => {
   const ramp = (v, b, since, k) => { if (v === undefined) return undefined; if (!Array.isArray(v)) return v; const d = Math.max(0.6, (L[b.line].end - L[b.line].start)); return lerp(v[0], v[1], ease(since / d)); };
   // {fit: 'S', pad: 0.04, dy: 0} frames the whole drawing of a view (as it is drawn at t = 0)
   const FIT = {};
-  const fitBox = c => { const key = JSON.stringify(c); if (FIT[key]) return FIT[key]; const g = document.getElementById('g' + c.fit); g.innerHTML = VIEW[c.fit](0, optsOf(0, 0)); const q = g.getBBox(); g.innerHTML = '';
+  const fitBox = c => { const key = JSON.stringify(c); if (FIT[key]) return FIT[key]; const g = document.getElementById('g' + c.fit); g.innerHTML = VIEW[c.fit](0, c.o ? Object.assign(optsOf(0, 0), c.o) : optsOf(0, 0)); const q = g.getBBox(); g.innerHTML = '';
     const pad = c.pad === undefined ? 0.04 : c.pad, w0 = Math.max(q.width, q.height * FW / FH), w = w0 * (1 + 2 * pad), h = w * FH / FW; return FIT[key] = [q.x + q.width / 2 - w / 2, q.y + q.height / 2 - h / 2 + (c.dy || 0) * h, w, h]; };
   const camBox = (v, c) => { if (c.fit) return fitBox(c).slice(); const w = c.w, h = w * FH / FW; return [c.p[0] - w / 2, c.p[1] - h / 2, w, h]; };
   const T = (x, y, size, txt, { w = 600, fill = '#a7d4e4', anchor = 'start', ls = 0.06, op = 1, stroke = false } = {}) =>

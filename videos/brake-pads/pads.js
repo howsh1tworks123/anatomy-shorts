@@ -138,14 +138,14 @@ const sortDraw = (items, S, K, C) => items.slice().sort((a, b) => C.D(a.c) - C.D
 
 // ==== W: the wheel corner =========================================================================================
 const CAM_W = camera(58, 18), KW = kit(CAM_W);
-const BODY = { x: 150, arch: 365, sill: -150, y0: -820, y1: 720, top: 520 }, GROUND = -315, LIFT = 120;
-const JACKY = -560;
-const calT = (lift, hang) => p => {
+const BODY = { x: 150, arch: 365, sill: -150, y0: -820, y1: 720, top: 520 }, GROUND = -315, LIFT = 160;
+const JACKY = -560; let HANGOFF = [40, 200, 60]; const setHang = v => { HANGOFF = v; };
+const calT = (lift, hang, off = HANGOFF) => p => {
   // the caliper (and only the caliper) lifts off and hangs up in the arch: lift 0..1 moves it, hang 0..1 tilts it
   const [x, r, t] = p, w = [x, r * Math.cos(CA) - t * Math.sin(CA), r * Math.sin(CA) + t * Math.cos(CA)];
   const c = [-10, 150 * Math.cos(CA), 150 * Math.sin(CA)], a = -0.5 * hang, d = sub(w, c);
   const rot = [d[0] * Math.cos(a) - d[2] * Math.sin(a), d[1], d[0] * Math.sin(a) + d[2] * Math.cos(a)];
-  return add(add(c, rot), scl([-30, 110, 70], lift));
+  return add(add(c, rot), scl(off, lift));
 };
 const fixT = p => { const [x, r, t] = p; return [x, r * Math.cos(CA) - t * Math.sin(CA), r * Math.sin(CA) + t * Math.cos(CA)]; };
 function viewW(t, o = {}) {
@@ -173,7 +173,7 @@ function viewW(t, o = {}) {
     q += S.box(118, 142, JACKY - 30, JACKY + 30, sill - 30, sill, 'mid', lit('jack'));
     q += wire(K, [[460, JACKY, GROUND + 60], [700, JACKY, GROUND + 330]], 5, STEEL, { rf: 2 });
     s += `<g opacity="${f(jack)}">${q}</g>`; }
-  if (stand > 0.01) { let q = ''; const SX = 40, SY = JACKY + 120, top = sill;
+  if (stand > 0.01) { let q = ''; const SX = 40, SY = JACKY - 190, top = sill;
     for (const a of [0, 120, 240]) { const c = [SX + 110 * Math.cos(a * deg), SY + 110 * Math.sin(a * deg), GROUND]; q += wire(K, [c, [SX, SY, GROUND + 120]], 5, STEEL, { lit: lit('stand'), rf: 2 }); }
     q += S.tube([SX, SY, GROUND + 100], [SX, SY, top - 70], 17, 'mid', lit('stand')) + S.tube([SX, SY, top - 70], [SX, SY, top - 16], 12, 'hi', lit('stand'));
     q += S.box(SX - 26, SX + 26, SY - 26, SY + 26, top - 16, top, 'hi', lit('stand'));
@@ -195,13 +195,14 @@ function viewW(t, o = {}) {
   const calX0 = cal > 0 ? DISC.h + Lc + PAD.bp : X0;
   const prot = 2 * (NEW - Lc);
   const lift1 = sm(clamp(cal * 2)), hang = sm(clamp(cal * 2 - 1));
-  const CT = p => up(calT(lift1, hang)(p)), FT = p => up(fixT(p));
-  const items = [].concat(carrierItems(FT, o));
+  // CT0/FT0 place parts on the car; the items are drawn with Su, which adds the lift itself. CT adds it for raw K.
+  const CT0 = calT(lift1, hang, o.hangOff || HANGOFF), FT0 = fixT, CT = p => up(CT0(p));
+  const items = [].concat(carrierItems(FT0, o));
   const padsOut = clamp(o.padsOut || 0), padsIn = o.padsIn === undefined ? 1 : clamp(o.padsIn);
-  if (padsOut < 0.999) items.push(...padItems(FT, o, o.Lold === undefined ? L : o.Lold, 190 * sm(padsOut), 1 - sm(clamp(padsOut * 1.6 - 0.6)), 'old'));
-  if (o.newPads && padsIn > 0.001) items.push(...padItems(FT, o, NEW, 190 * (1 - sm(padsIn)), sm(clamp(padsIn * 1.6)), 'new'));
-  items.push(...clipItems(FT, o, 1));
-  const calp = caliperItems(CT, o, { X0: calX0, prot, bolt: 34 * sm(bolts) });
+  if (padsOut < 0.999) items.push(...padItems(FT0, o, o.Lold === undefined ? L : o.Lold, 190 * sm(padsOut), 1 - sm(clamp(padsOut * 1.6 - 0.6)), 'old'));
+  if (o.newPads && padsIn > 0.001) items.push(...padItems(FT0, o, NEW, 190 * (1 - sm(padsIn)), sm(clamp(padsIn * 1.6)), 'new'));
+  items.push(...clipItems(FT0, o, 1));
+  const calp = caliperItems(CT0, o, { X0: calX0, prot, bolt: 34 * sm(bolts) });
   const calItems = calp.I;
   const backs = items.filter(i => i.side === 'back'), fronts = items.filter(i => i.side === 'front');
   if (cal < 0.01) { backs.push(...calItems.filter(i => i.side === 'back')); fronts.push(...calItems.filter(i => i.side === 'front')); }
@@ -226,11 +227,11 @@ function viewW(t, o = {}) {
     s += faceText(Ku, (u, v) => [DISC.hatX + 0.3, u * Tn[0] + v * Rn[0], u * Tn[1] + v * Rn[1]], 0, 64, 8.5, 'MIN TH 24', { fill: lit('min') ? PAL.lit : PAL.line, op: lit('min') ? 1 : 0.55, w: 700 }); }
   s += sortDraw(fronts, Su, Ku, C);
   // the caliper once it's lifted off: hose, hanging wire, then the caliper itself
-  const hoseA = CT([calp.hb - 10, 140, -22]), hoseB = up([-120, -40, 330]);
+  const hoseA = CT([calp.hb - 10, 140, -22]), hoseB = up([-110, -70, 250]);
   const hoseSvg = wire(K, [hoseA, lerp3(hoseA, hoseB, 0.35, [-60, 0, 60]), hoseB], 6, RUB, { lit: lit('hose'), rf: 60 });
   if (cal >= 0.01) {
-    if (hang > 0.05) { const h0 = CT([-30, 172, 0]), h1 = up([-100, 40, 360]); s += `<polyline points="${[h0, lerp3(h0, h1, 0.5, [0, 0, 25]), h1].map(p => pt(K.P(p))).join(' ')}" fill="none" stroke="${lit('hook') ? PAL.lit : STEEL}" stroke-width="${lit('hook') ? 4 : 2.6}" stroke-linecap="round" stroke-linejoin="round" opacity="${f(clamp(hang * 3))}"/>`; }
     s += hoseSvg + sortDraw(calItems, Su, Ku, C);
+    if (hang > 0.05) { const h0 = CT([-30, 172, 0]), h1 = up([-90, 85, 280]); s += `<polyline points="${[h0, lerp3(h0, h1, 0.5, [0, 0, 25]), h1].map(p => pt(K.P(p))).join(' ')}" fill="none" stroke="${lit('hook') ? PAL.lit : STEEL}" stroke-width="${lit('hook') ? 4 : 2.6}" stroke-linecap="round" stroke-linejoin="round" opacity="${f(clamp(hang * 3))}"/>`; }
   } else s += hoseSvg;
   // the body side: a panel with the arch cut out of it, a lip round the arch, the door gap and the sill
   { const a0 = Math.asin((BODY.sill - (-30)) / BODY.arch), arc = range(Math.PI - a0, a0, 60).map(a => [BODY.x, BODY.arch * Math.cos(a), BODY.arch * Math.sin(a) - 30]);
@@ -273,6 +274,7 @@ function viewW(t, o = {}) {
     q += Su.tube([X(124), 0, 0], [X(130), 0, 0], 28, 'mid', false);
     s += `<g opacity="${f(op)}">${q}</g>`;
   }
+  if (o.dbg) o.dbg.forEach((p, i) => { const q = K.P(p); s += `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="6" fill="red"/><text x="${f(q[0] + 8)}" y="${f(q[1])}" fill="red" font-size="20">${i}</text>`; });
   return s;
 }
 function lerp3(a, b, u, off = [0, 0, 0]) { return [0, 1, 2].map(i => lerp(a[i], b[i], u) + off[i]); }
@@ -280,7 +282,8 @@ function lerp3(a, b, u, off = [0, 0, 0]) { return [0, 1, 2].map(i => lerp(a[i], 
 const WP = {
   caliper: fixT([20, 160, 0]), pads: fixT([DISC.h + 6, 120, 30]), disc: [DISC.h, 0, -110], lip: [DISC.h, 136 * Math.cos(-40 * deg), 136 * Math.sin(-40 * deg)],
   hat: [DISC.hatX, 40, 52], bolts: fixT([-90, 160, 90]), boltsB: fixT([-90, 160, -90]), carrier: fixT([22, 150, -70]), clips: fixT([22, 120, 60]),
-  hose: [-60, -120, 280], jackpt: [BODY.x - 40, JACKY, BODY.sill], stand: [40, JACKY + 120, -200], nuts: [124, 57, 0], wheel: [150, 0, -150], strut: [-90, 20, 300]
+  hose: [-60, -120, 280], hookAt: lerp3(calT(1, 1)([-30, 172, 0]), [-90, 85, 280], 0.55), hoseAt: lerp3(calT(1, 1)([-40, 140, -22]), [-110, -70, 250], 0.6),
+  calHung: calT(1, 1)([0, 120, 0]), jackpt: [BODY.x - 40, JACKY, BODY.sill], stand: [40, JACKY - 190, -200], nuts: [124, 57, 0], wheel: [150, 0, -150], strut: [-90, 20, 300]
 };
 
 // ==== K: the caliper off the car, cut in half, the piston pushed home with a G-clamp ==============================
@@ -384,7 +387,7 @@ function viewP(t, o = {}) {
   { const pf = pi.x2, fx = po.x2;
     s += Q.round(pf - 40, pf, 88, 144, lit('piston')) + Q.cutR(pf - 64, pf - 40, 80, 150) + Q.cutR(fx, fx + 14, 92, 150) + Q.cutR(pf - 64, fx + 14, 150, 170); }
   // grease on the back of the plates (fine) and a cross on the lining (never)
-  if (o.grease) for (const x of [pi.x2 - 0.8, po.x2 + 0.8]) for (const z of [97, 116, 135]) { const q = K.P(Q.P2(x, z)); s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="3.2" ry="6" fill="${PAL.lit}" fill-opacity="${f(clamp(o.grease))}" ${LITS}/>`; }
+  if (o.grease) for (const x of [pi.x2 - 0.8, po.x2 + 0.8]) for (const z of [97, 116, 135]) { const q = K.P(Q.P2(x, z)); s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="1.3" ry="2.6" fill="${PAL.lit}" fill-opacity="${f(clamp(o.grease))}" ${LITS}/>`; }
   if (o.never) { const a = K.P(Q.P2(xout + L / 2, 104)), b = K.P(Q.P2(xout + L / 2, 128)), r = Math.abs(b[1] - a[1]) / 2, c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], op = clamp(o.never);
     s += `<g opacity="${f(op)}" stroke="${PAL.lit}" stroke-width="5" stroke-linecap="round"><line x1="${f(c[0] - r)}" y1="${f(c[1] - r)}" x2="${f(c[0] + r)}" y2="${f(c[1] + r)}"/><line x1="${f(c[0] + r)}" y1="${f(c[1] - r)}" x2="${f(c[0] - r)}" y2="${f(c[1] + r)}"/></g>`; }
   // dimension of the lining: ticks at the plate face and the disc face, below the pad
@@ -486,6 +489,6 @@ function viewD(t, o = {}) {
 }
 const DP = { wheel: [195, 0, 0], light: [0, 199, 150], pedal: [70, 300, -600], speedo: [-100, 199, 105] };
 
-const api = { viewW, viewK, viewP, viewR, viewD, KW, KK, KP: KPv, KR, KD, CAM_W, CAM_K, CAM_P, CAM_R, CAM_D, WP, KPt, PP, RP, DP, LIFT, NEW, PAD, DISC };
+const api = { setHang, viewW, viewK, viewP, viewR, viewD, KW, KK, KP: KPv, KR, KD, CAM_W, CAM_K, CAM_P, CAM_R, CAM_D, WP, KPt, PP, RP, DP, LIFT, NEW, PAD, DISC };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Pads = api;
 })(typeof window !== 'undefined' ? window : globalThis);
