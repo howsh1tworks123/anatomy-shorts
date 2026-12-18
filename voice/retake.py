@@ -13,7 +13,8 @@ p = m.create_voice_clone_prompt(ref_audio=str(here/"voices/anatomy-male-a.wav"),
 w = WhisperModel("small.en", device="cpu", compute_type="int8")
 
 NUM={"one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","fifteen","eighteen","twenty","thirty","fifty","hundred","thousand","and","a"}
-def words(s): return re.sub(r"[^a-z0-9 ]", " ", s.lower()).split()
+DIG={"0":" zero ","1":" one ","2":" two ","3":" three ","4":" four ","5":" five ","6":" six ","7":" seven ","8":" eight ","9":" nine "}
+def words(s): s = s.lower(); s = re.sub(r"(?<=[a-z])(\d)$|(?<=[a-z])(\d)(?=\W)", lambda m: DIG[m.group(0)], s); return re.sub(r"[^a-z0-9 ]", " ", s).split()   # "DOT4" -> "dot four"
 # single letters read out one by one ("R C D") come back from Whisper as one word ("RCD"): count them if they are in it
 def miss(line, heard): return {x for x in set(words(line)) - set(words(heard)) if x not in NUM and not (len(x) == 1 and x in "".join(words(heard)))}
 def ending(a, sr):

@@ -28,6 +28,7 @@ gap = {"short":0.25, "long":0.55}
 # PAUSEMAX=0.12: silent runs inside a line (comma pauses the voice drags out) are cut down to this many seconds; only
 # silence is removed, with 10 ms crossfades, so the speech itself is never stretched. Long ones sound like drop-outs.
 PMAX = float(os.environ.get("PAUSEMAX", "0"))
+LMAX = float(os.environ.get("LEADMAX", "0"))
 def tighten(w, sr):
     if PMAX <= 0: return w
     hop = int(0.01*sr); e = np.sqrt(np.convolve(w**2, np.ones(hop)/hop, "same"))[::hop]
@@ -59,6 +60,10 @@ for i, line in enumerate(lines):
         load(); ws, sr = m.generate_voice_clone(text=line, language="English", voice_clone_prompt=p)
         w = np.asarray(ws[0], dtype=np.float32); sf.write(f, w, sr)
     w = tighten(w, sr)
+    if LMAX > 0:                                     # LEADMAX: trim each take's own lead silence so joins between lines are even
+        hop = int(0.01*sr); e = np.sqrt(np.convolve(w**2, np.ones(hop)/hop, "same"))[::hop]; on = int(np.argmax(e > 0.03*e.max()))
+        cut = max(0, on - int(LMAX/0.01))*hop
+        if cut: w = w[cut:].copy(); r = np.linspace(0, 1, min(int(0.01*sr), len(w)), dtype=np.float32); w[:len(r)] *= r
     d = len(w)/sr
     pause = gap["long"] if i+1 in chstart or len(line.split()) <= 2 or i+1 < len(lines) and len(lines[i+1].split()) <= 2 else gap["short"]
     timing.append({"i":i, "text":line, "start":round(t,3), "end":round(t+d,3)})
