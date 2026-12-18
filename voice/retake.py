@@ -30,12 +30,13 @@ for i in idx:
         ok = True
         wpm = len(line.split()) / d * 60
         sf.write(out / f"take-{i:02d}-{k}.wav", a, sr)
-        y = librosa.resample(a, orig_sr=sr, target_sr=16000); f0, _, _ = librosa.pyin(y, fmin=60, fmax=300, sr=16000, frame_length=1024); f0 = float(np.nanmedian(f0))
+        y = librosa.resample(a, orig_sr=sr, target_sr=16000); f0s, _, _ = librosa.pyin(y, fmin=60, fmax=450, sr=16000, frame_length=1024); f0 = float(np.nanmedian(f0s))
+        g = f0s[~np.isnan(f0s)]; spike = float(np.sum(g > 1.45*f0)) * 512/16000   # seconds squeaking far above the take's own pitch
         tail, lvl = ending(a, sr)
-        ok = len(miss(line, heard)) == 0 and tail >= 0.1 and lvl < 0.4
+        ok = len(miss(line, heard)) == 0 and tail >= 0.1 and lvl < 0.4 and spike <= 0.06
         score = abs(wpm - 190) / 12 + abs(f0 - 168) / 10 + (30 if f0 < 145 or f0 > 195 else 0) + (12 if wpm > 215 else 0) if ok else 999
         takes.append((score, k, wpm, heard, a, sr, f0))
-        print(f"line {i} take {k}: {wpm:.0f} wpm f0 {f0:.0f} tail {tail:.2f} end {lvl:.2f} ok={ok} | {heard}", flush=True)
+        print(f"line {i} take {k}: {wpm:.0f} wpm f0 {f0:.0f} spike {spike:.2f} tail {tail:.2f} end {lvl:.2f} ok={ok} | {heard}", flush=True)
     best = min(takes, key=lambda x: x[0])
     if best[0] >= 999: print(f'line {i}: NO CLEAN TAKE, kept the old one', flush=True); continue
     print(f"line {i}: keep take {best[1]} ({best[2]:.0f} wpm, f0 {best[6]:.0f})", flush=True)

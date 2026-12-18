@@ -30,7 +30,10 @@ gap = {"short":0.25, "long":0.55}
 PMAX = float(os.environ.get("PAUSEMAX", "0"))
 def tighten(w, sr):
     if PMAX <= 0: return w
-    hop = int(0.01*sr); e = np.sqrt(np.convolve(w**2, np.ones(hop)/hop, "same"))[::hop]; quiet = e < 0.03*e.max()
+    hop = int(0.01*sr); e = np.sqrt(np.convolve(w**2, np.ones(hop)/hop, "same"))[::hop]
+    W = np.fft.rfft(w); W[np.fft.rfftfreq(len(w), 1/sr) < 2500] = 0; h = np.fft.irfft(W, len(w))   # hiss band: s, f, sh
+    eh = np.sqrt(np.convolve(h**2, np.ones(hop)/hop, "same"))[::hop]
+    quiet = (e < 0.03*e.max()) & (eh < 0.04*eh.max())   # quiet only if the hiss band is quiet too: never cut into an s or f
     v = np.nonzero(~quiet)[0]
     if len(v) == 0: return w
     keep, k, out, last, xf = int(PMAX/0.01), v[0], [], 0, int(0.01*sr)

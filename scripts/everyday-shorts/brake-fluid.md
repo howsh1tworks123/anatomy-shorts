@@ -23,7 +23,7 @@ And why does it even need changing?
 # CH1 WHY
 Brake fluid soaks up water from the air, through the hoses and seals.
 And water makes it boil sooner.
-New fluid boils at about two hundred and thirty degrees. With a few percent water, about one fifty five.
+New fluid boils at about two hundred and thirty degrees. With a few percent water, only about one hundred and fifty five.
 Brake hard down a long hill, and the caliper gets that hot.
 The water boils into steam bubbles, and steam squashes, so the pedal sinks to the floor.
 That's why most makers say change it every two years.
