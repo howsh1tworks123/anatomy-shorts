@@ -1,0 +1,170 @@
+[
+ {
+  "i": 0,
+  "text": "How do you change your car's brake fluid?",
+  "start": 0.0,
+  "end": 2.4
+ },
+ {
+  "i": 1,
+  "text": "And why does it even need changing?",
+  "start": 2.65,
+  "end": 4.73
+ },
+ {
+  "i": 2,
+  "text": "Brake fluid soaks up water from the air, through the hoses and seals.",
+  "start": 5.28,
+  "end": 9.12
+ },
+ {
+  "i": 3,
+  "text": "And water makes it boil sooner.",
+  "start": 9.37,
+  "end": 11.37
+ },
+ {
+  "i": 4,
+  "text": "New fluid boils at about two hundred and thirty degrees.",
+  "start": 11.62,
+  "end": 14.66
+ },
+ {
+  "i": 5,
+  "text": "With a few percent water, about one fifty five.",
+  "start": 14.91,
+  "end": 17.95
+ },
+ {
+  "i": 6,
+  "text": "Brake hard down a long hill, and the caliper gets that hot.",
+  "start": 18.2,
+  "end": 21.88
+ },
+ {
+  "i": 7,
+  "text": "The water boils into steam bubbles, and steam squashes, so the pedal sinks to the floor.",
+  "start": 22.13,
+  "end": 26.93
+ },
+ {
+  "i": 8,
+  "text": "That's why most makers say change it every two years.",
+  "start": 27.18,
+  "end": 30.22
+ },
+ {
+  "i": 9,
+  "text": "Change it sooner if the fluid looks dark, the pedal feels soft, or a tester shows too much water.",
+  "start": 30.47,
+  "end": 35.91
+ },
+ {
+  "i": 10,
+  "text": "Use the type written on the cap, usually DOT four.",
+  "start": 36.46,
+  "end": 40.06
+ },
+ {
+  "i": 11,
+  "text": "Never DOT five, it's silicone and doesn't mix.",
+  "start": 40.31,
+  "end": 43.35
+ },
+ {
+  "i": 12,
+  "text": "And wipe up spills with water straight away, because brake fluid strips paint.",
+  "start": 43.6,
+  "end": 48.08
+ },
+ {
+  "i": 13,
+  "text": "Suck most of the old fluid out of the reservoir, and fill it with new.",
+  "start": 48.33,
+  "end": 52.57
+ },
+ {
+  "i": 14,
+  "text": "Start at the wheel farthest from the master cylinder, usually the rear right.",
+  "start": 52.82,
+  "end": 56.82
+ },
+ {
+  "i": 15,
+  "text": "Fit a ring spanner on the bleed screw, and a clear tube into a bottle.",
+  "start": 57.07,
+  "end": 60.99
+ },
+ {
+  "i": 16,
+  "text": "Your helper presses the pedal and holds it down.",
+  "start": 61.24,
+  "end": 63.96
+ },
+ {
+  "i": 17,
+  "text": "Open the screw a quarter turn, and old fluid pushes out.",
+  "start": 64.21,
+  "end": 67.65
+ },
+ {
+  "i": 18,
+  "text": "Close it, and only then does the helper let go.",
+  "start": 67.9,
+  "end": 70.86
+ },
+ {
+  "i": 19,
+  "text": "Repeat until the fluid in the tube runs clean, with no bubbles.",
+  "start": 71.11,
+  "end": 74.55
+ },
+ {
+  "i": 20,
+  "text": "Keep topping up.",
+  "start": 74.8,
+  "end": 76.08
+ },
+ {
+  "i": 21,
+  "text": "If the level drops below MIN, air gets in.",
+  "start": 76.33,
+  "end": 79.21
+ },
+ {
+  "i": 22,
+  "text": "Then do the rear left, the front right, and last the front left.",
+  "start": 79.46,
+  "end": 83.46
+ },
+ {
+  "i": 23,
+  "text": "Some cars use a different order, so check your manual.",
+  "start": 83.71,
+  "end": 86.75
+ },
+ {
+  "i": 24,
+  "text": "And don't overtighten the bleed screws, they snap easily.",
+  "start": 87.0,
+  "end": 90.04
+ },
+ {
+  "i": 25,
+  "text": "Fill it to MAX, put the cap back on, and check the pedal is firm before you drive.",
+  "start": 90.59,
+  "end": 95.39
+ },
+ {
+  "i": 26,
+  "text": "Old fluid goes to a recycling point, never back in the car.",
+  "start": 95.64,
+  "end": 99.32
+ },
+ {
+  "i": 27,
+  "text": "Like and subscribe for more machines, explained.",
+  "start": 99.57,
+  "end": 102.13
+ }
+]

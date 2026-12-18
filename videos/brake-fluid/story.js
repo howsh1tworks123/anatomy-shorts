@@ -10,14 +10,14 @@
   const FULLA = { fit: 'A', pad: 0.03, o: { nums: 1 } }, FULLB = { fit: 'B', pad: 0.05, o: { tube: 1, spanner: 1 } }, FULLR = { fit: 'R', pad: 0.06 }, FULLD = { fit: 'D', pad: 0.03 };
   const FULLC = { fit: 'C', pad: 0.05, o: { therm: 1 } }, BORE = at('C', [95, 0, 120], 230);
   const RTOP = { fit: 'R', pad: 0.05, o: { capOff: 1, syringe: 1, tester: 1 } };
-  const SCREW = at('B', [40, 0, 120], 330), TOPB = at('B', [150, 20, 60], 700);
+  const SCREW = at('B', [40, 0, 120], 330), HOOK = at('B', [150, 20, 170], 900), TOPB = at('B', [150, 20, 60], 700);
   const CH = ['BRAKE FLUID', 'WHY', 'THE JOB', 'FINISHING OFF'];
   const META = { tag: 'CARS  /  BRAKE FLUID', title: 'BRAKE FLUID', q: 'HOW DO YOU', big1: 'CHANGE', big2: 'BRAKE FLUID?', sub: '', titleBeats: 1 };
   // the bleed screw open, old fluid and air running down the tube: hook and last shot
   const HOOKS = { tube: 1, spanner: 1, turn: 1, arrow: 0, inTube: 1, open: 1, bubbles: 1, old: 1, bottle: 0.45, botOld: 1, press: 0, nums: 0, capOff: 0, syringe: 0, pour: 0, tester: 0, damp: 0 };
   const BEATS = [
     // CH0 hook
-    Object.assign({ line: 0, ch: 0, view: 'B', cam: FULLB, o: { lit: { tube: 1 } } }, HOOKS),
+    Object.assign({ line: 0, ch: 0, view: 'B', cam: HOOK, o: { lit: { tube: 1 } } }, HOOKS),
     { line: LN('And why'), view: 'R', cam: FULLR, old: 1, level: 0.75, readout: 'DARK, TIRED FLUID',
       labels: [{ at: RP.fluid, text: 'OLD FLUID', sub: 'IT SHOULD BE CLEAR', dx: -330, dy: 170 }] },
     // CH1 why
@@ -44,7 +44,7 @@
     { line: LN('And wipe up'), view: 'R', cam: FULLR, spill: 1, readout: 'IT LIFTS PAINT: RINSE SPILLS WITH WATER AT ONCE',
       labels: [{ at: [0, -141, 80], text: 'SPILLS', sub: 'WATER, NOT A DRY RAG', dx: -360, dy: 180 }] },
     { line: LN('Suck most'), view: 'R', cam: RTOP, spill: 0, capOff: 1, syringe: 1, sFill: [0, 1], level: [0.75, 0.12], o: { lit: { syringe: 1 } }, readout: 'A SYRINGE OR TURKEY BASTER',
-      labels: [{ at: RP.syringe, text: 'OLD FLUID OUT', dx: 80, dy: -160 }] },
+      labels: [{ at: RP.syringe, text: 'OLD FLUID OUT', dx: -420, dy: 40 }] },
     { line: LN('Suck most'), word: 'fill', view: 'R', cam: RTOP, syringe: 0, pour: 1, level: [0.12, 0.9], old: 0, o: { lit: { bottle: 1 } }, readout: 'FRESH FLUID FROM A SEALED BOTTLE' },
     { line: LN('Start at the wheel'), view: 'A', cam: FULLA, pour: 0, capOff: 0, nums: 1, mcRing: 0, o: { cur: 0, done: 0 }, readout: 'THE LONGEST PIPE FIRST' },
     { line: LN('Start at the wheel'), word: 'master', view: 'A', cam: FULLA, mcRing: 1, o: { cur: 0, done: 0 }, readout: 'MASTER CYLINDER: UNDER THE RESERVOIR' },
@@ -71,7 +71,7 @@
     { line: LN('Fill it to MAX'), word: 'pedal', view: 'D', cam: FULLD, press: 0.35, travel: 0.25, o: { lit: { pedal: 1 } }, readout: 'HIGH AND HARD BEFORE THE CAR MOVES' },
     { line: LN('Old fluid goes'), view: 'B', cam: FULLB, press: 0, travel: 0, tube: 1, spanner: 0, bottle: 0.85, botOld: 1, inTube: 0, o: { lit: { bottle: 1 } }, readout: 'IT HAS ALREADY TAKEN UP WATER' },
     // CTA: back to the opening shot so the Short loops
-    Object.assign({ line: LN('Like and subscribe'), view: 'B', cam: FULLB, cta: 1, o: { lit: { tube: 1 } } }, HOOKS),
+    Object.assign({ line: LN('Like and subscribe'), view: 'B', cam: HOOK, cta: 1, o: { lit: { tube: 1 } } }, HOOKS),
   ];
   root.BEATS = BEATS; root.META = META; root.CH = CH;
 })(typeof window !== 'undefined' ? window : globalThis);
