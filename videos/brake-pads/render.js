@@ -43,7 +43,7 @@ const client = () => {
   // the press state, integrated once so every render is identical: each key follows its beat's target smoothly
   // th is the current's dash phase in mm, moving spd mm a second
   const SM = { lift: 2.2, jack: 4, stand: 4, wheel: 2.2, bolts: 3, cal: 1.6, padsOut: 2.4, padsIn: 2.4, push: 2, clamp: 5, turn: 5, level: 2, grease: 4, never: 5,
-    L: 3, press: 5, steer: 3, shake: 5, light: 6, speed: 3, travel: 4, squeal: 6, sparks: 6, score: 3, dim: 5, gauge: 4, dwear: 2.5, bed: 1.8, star: 3, pullArrow: 4, flowBack: 5, pump: 4, spd: 3 };
+    L: 3, press: 5, steer: 3, shake: 5, light: 6, speed: 3, travel: 4, squeal: 6, sparks: 6, score: 3, dim: 5, gauge: 4, dwear: 2.5, bed: 1.8, star: 9, pullArrow: 4, flowBack: 5, pump: 4, spd: 3 };
   const DEF = { wheel: 1, L: 11, level: 0.35, star: -1, spd: 0 };
   const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N), TC = null; let th = 0; for (const k in SM) ST8[k] = new Float64Array(N);
   { const v = {}; const tgt = (b, k, t) => { const since = t - beatStart(b);
