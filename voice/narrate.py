@@ -25,6 +25,28 @@ def load():   # the model is loaded only when a line has to be recorded
     p = m.create_voice_clone_prompt(ref_audio=str(here/"voices/anatomy-male-a.wav"),
       ref_text=(here/"voices/anatomy-male-a.txt").read_text().strip(), x_vector_only_mode=False)
 gap = {"short":0.25, "long":0.55}
+# PAUSEMAX=0.12: silent runs inside a line (comma pauses the voice drags out) are cut down to this many seconds; only
+# silence is removed, with 10 ms crossfades, so the speech itself is never stretched. Long ones sound like drop-outs.
+PMAX = float(os.environ.get("PAUSEMAX", "0"))
+def tighten(w, sr):
+    if PMAX <= 0: return w
+    hop = int(0.01*sr); e = np.sqrt(np.convolve(w**2, np.ones(hop)/hop, "same"))[::hop]; quiet = e < 0.03*e.max()
+    v = np.nonzero(~quiet)[0]
+    if len(v) == 0: return w
+    keep, k, out, last, xf = int(PMAX/0.01), v[0], [], 0, int(0.01*sr)
+    while k <= v[-1]:
+        if quiet[k]:
+            j = k
+            while j <= v[-1] and quiet[j]: j += 1
+            if j - k > keep:                        # keep half the allowed pause each side of the cut
+                a0, a1 = (k + keep//2)*hop, (j - keep//2)*hop
+                seg = w[last:a0].copy(); nxt = w[a1:a1+xf].copy()
+                r = np.linspace(0, 1, min(xf, len(nxt), len(seg)), dtype=np.float32)
+                if len(r): seg[-len(r):] = seg[-len(r):]*(1-r) + nxt[:len(r)]*r; a1 += len(r)
+                out.append(seg); last = a1
+            k = j
+        else: k += 1
+    out.append(w[last:]); return np.concatenate(out)
 parts, timing, t = [], [], 0.0
 for i, line in enumerate(lines):
     f = out/f"l-{hashlib.sha1(line.encode()).hexdigest()[:12]}.wav"   # keyed by text: edits elsewhere keep finished lines
@@ -33,6 +55,7 @@ for i, line in enumerate(lines):
     else:
         load(); ws, sr = m.generate_voice_clone(text=line, language="English", voice_clone_prompt=p)
         w = np.asarray(ws[0], dtype=np.float32); sf.write(f, w, sr)
+    w = tighten(w, sr)
     d = len(w)/sr
     pause = gap["long"] if i+1 in chstart or len(line.split()) <= 2 or i+1 < len(lines) and len(lines[i+1].split()) <= 2 else gap["short"]
     timing.append({"i":i, "text":line, "start":round(t,3), "end":round(t+d,3)})
