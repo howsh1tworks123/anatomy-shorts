@@ -41,7 +41,7 @@
     { line: LN('Every disc has'), view: 'W', cam: HAT, o: Object.assign({ lit: { min: 1 } }, OLD), readout: 'ON THE HAT OR THE EDGE',
       labels: [{ at: up([D.hatX, 45, 50]), text: 'MIN TH 24', sub: 'MINIMUM THICKNESS, MM', dx: 60, dy: -300 }] },
     { line: LN('Measure it'), view: 'W', cam: MICRO, micro: 1, o: Object.assign({ microText: '25.0 MM', lit: { micro: 1 } }, OLD), readout: 'CHECK SEVERAL POINTS ROUND THE DISC',
-      labels: [{ at: up([0, 232 * Math.cos(-118 * deg), 232 * Math.sin(-118 * deg)]), text: 'MICROMETER', sub: 'ACROSS BOTH FACES', dx: -330, dy: 150 }] },
+      labels: [{ at: up([-40, 205 * Math.cos(-118 * deg), 205 * Math.sin(-118 * deg)]), text: 'MICROMETER', sub: 'ACROSS BOTH FACES', dx: -300, dy: -110 }] },
     { line: LN('Below the minimum'), view: 'W', cam: MICRO, micro: 1, o: Object.assign({ microText: '23.4 MM', microA: -100, lit: { micro: 1 } }, OLD), readout: 'UNDER 24 MM HERE: NEW DISCS' },
     { line: LN('And always fit'), view: 'W', cam: CORNERUP, micro: 0, o: Object.assign({ lit: { disc: 1, pads: 1 } }, OLD), readout: 'NEW PADS WITH NEW DISCS, LEFT AND RIGHT TOGETHER' },
     // CH2 the job
