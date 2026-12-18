@@ -7,7 +7,7 @@
   const at = (v, q, w) => ({ p: P(v, q), w });
   const HOOK = { fit: 'U', pad: 0.13, dy: -0.2 }, FULLU = { fit: 'U', pad: 0.03 }, FULLM = { fit: 'M', pad: 0.06 }, FULLR = at('R', [-10, 0, -40], 400);
   const TAILS = at('U', [-122, -8, 238], 230), MS = at('U', [-112, -30, 148], 165), RCD = at('U', [-78, -30, 148], 165), BUS = at('U', [-10, -24, 170], 290);
-  const ROW = at('U', [12, -30, 140], 330), NBAR = at('U', [70, 30, 228], 240), EBAR = at('U', [-118, 30, 52], 230), ONE = at('U', [B.MCBX(3), -40, 150], 64);
+  const ROW = at('U', [10, -36, 135], 235), NBAR = at('U', [70, 30, 228], 240), EBAR = at('U', [-118, 30, 52], 230), ONE = at('U', [B.MCBX(3), -40, 150], 64);
   const COIL = at('M', [16, 0, 62], 52), BIM = at('M', [33, 0, 38], 62), TRIP = at('M', [36, 0, 48], 78), CONT = at('M', [18, 0, 50], 48), CHUTE = at('M', [14, 0, 38], 48);
   const RING = at('R', [0, 0, 20], 260), LEAK = at('R', [-45, 0, -110], 300), TEST = at('R', [-40, 0, 40], 300);
   const CH = ['BREAKER BOX', 'THE BOX', 'THE BREAKER', 'THE RCD'];
@@ -28,11 +28,11 @@
     { line: LN('A copper comb'), view: 'U', cam: BUS, o: { lit: { bus: 1 } }, readout: 'ONE COPPER BAR, A PIN INTO EACH BREAKER',
       labels: [{ at: U.bus, text: 'BUSBAR', sub: 'LIVE ALONG THE TOP', dx: -120, dy: -300 }] },
     { line: LN('Each breaker guards'), view: 'U', cam: ROW, circFlow: 1, o: { circFlow: 1 }, readout: 'EACH BREAKER IS SIZED FOR ITS WIRE' },
-    { line: LN('Each breaker guards'), word: 'lights', view: 'U', cam: ROW, o: { circFlow: 1, lit: { mcb: { 0: 1, 1: 1 }, circ: 1 } }, readout: 'LIGHTS: 6 A, THIN WIRE',
+    { line: LN('Each breaker guards'), word: 'lights', lblD: 0.05, view: 'U', cam: ROW, o: { circFlow: 1, lit: { mcb: { 0: 1, 1: 1 }, circ: 1 } }, readout: 'LIGHTS: 6 A, THIN WIRE',
       labels: [{ at: U.mcb(0), text: 'LIGHTS', sub: '6 A', dx: -60, dy: -330 }] },
-    { line: LN('Each breaker guards'), word: 'sockets', view: 'U', cam: ROW, o: { circFlow: 1, lit: { mcb: { 2: 1, 3: 1, 4: 1 }, circ: 1 } }, readout: 'SOCKETS: 16 A',
+    { line: LN('Each breaker guards'), word: 'sockets', lblD: 0.05, view: 'U', cam: ROW, o: { circFlow: 1, lit: { mcb: { 2: 1, 3: 1, 4: 1 }, circ: 1 } }, readout: 'SOCKETS: 16 A',
       labels: [{ at: U.mcb(3), text: 'SOCKETS', sub: '16 A', dx: -80, dy: -330 }] },
-    { line: LN('Each breaker guards'), word: 'oven', view: 'U', cam: ROW, o: { circFlow: 1, lit: { mcb: { 6: 1 }, circ: 1 } }, readout: 'OVEN: 32 A, THICK WIRE',
+    { line: LN('Each breaker guards'), word: 'oven', lblD: 0.05, view: 'U', cam: ROW, o: { circFlow: 1, lit: { mcb: { 6: 1 }, circ: 1 } }, readout: 'OVEN: 32 A, THICK WIRE',
       labels: [{ at: U.mcb(6), text: 'OVEN', sub: '32 A', dx: -60, dy: -330 }] },
     { line: LN('Neutral wires'), view: 'U', cam: NBAR, o: { lit: { nbar: 1, nw: 1 } }, readout: 'EVERY NEUTRAL MEETS HERE',
       labels: [{ at: U.nbar, text: 'NEUTRAL BAR', sub: 'CURRENT BACK FROM EVERY CIRCUIT', dx: -260, dy: -290 }] },

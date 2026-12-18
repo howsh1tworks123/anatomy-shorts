@@ -14,7 +14,8 @@ w = WhisperModel("small.en", device="cpu", compute_type="int8")
 
 NUM={"one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","fifteen","eighteen","twenty","thirty","fifty","hundred","thousand","and","a"}
 def words(s): return re.sub(r"[^a-z0-9 ]", " ", s.lower()).split()
-def miss(line, heard): return {x for x in set(words(line)) - set(words(heard)) if x not in NUM}
+# single letters read out one by one ("R C D") come back from Whisper as one word ("RCD"): count them if they are in it
+def miss(line, heard): return {x for x in set(words(line)) - set(words(heard)) if x not in NUM and not (len(x) == 1 and x in "".join(words(heard)))}
 def ending(a, sr):
     win = int(.01*sr); e = np.sqrt(np.convolve(a**2, np.ones(win)/win, 'same'))[::win]; v = np.nonzero(e > 0.06*e.max())[0]
     last = e[max(0, v[-1]-12):v[-1]+1]; return (len(e)-1-v[-1])*0.01, last[-1]/max(last.max(), 1e-9)

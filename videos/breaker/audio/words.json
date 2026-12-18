@@ -1,0 +1,1820 @@
+[
+{
+"w": "How",
+"line": 0,
+"start": 0.0,
+"end": 0.68
+},
+{
+"w": "does",
+"line": 0,
+"start": 0.68,
+"end": 0.84
+},
+{
+"w": "a",
+"line": 0,
+"start": 0.84,
+"end": 1.06
+},
+{
+"w": "breaker",
+"line": 0,
+"start": 1.06,
+"end": 1.28
+},
+{
+"w": "box",
+"line": 0,
+"start": 1.28,
+"end": 1.6
+},
+{
+"w": "work?",
+"line": 0,
+"start": 1.6,
+"end": 2.06
+},
+{
+"w": "Inside",
+"line": 1,
+"start": 3.12,
+"end": 3.12
+},
+{
+"w": "is",
+"line": 1,
+"start": 3.12,
+"end": 3.34
+},
+{
+"w": "a",
+"line": 1,
+"start": 3.34,
+"end": 3.44
+},
+{
+"w": "row",
+"line": 1,
+"start": 3.44,
+"end": 3.58
+},
+{
+"w": "of",
+"line": 1,
+"start": 3.58,
+"end": 3.72
+},
+{
+"w": "switches,",
+"line": 1,
+"start": 3.72,
+"end": 3.96
+},
+{
+"w": "and",
+"line": 1,
+"start": 3.96,
+"end": 4.3
+},
+{
+"w": "each",
+"line": 1,
+"start": 4.3,
+"end": 4.5
+},
+{
+"w": "one",
+"line": 1,
+"start": 4.5,
+"end": 4.76
+},
+{
+"w": "watches",
+"line": 1,
+"start": 4.76,
+"end": 5.04
+},
+{
+"w": "for",
+"line": 1,
+"start": 5.04,
+"end": 5.3
+},
+{
+"w": "a",
+"line": 1,
+"start": 5.3,
+"end": 5.42
+},
+{
+"w": "different",
+"line": 1,
+"start": 5.42,
+"end": 5.66
+},
+{
+"w": "danger.",
+"line": 1,
+"start": 5.66,
+"end": 6.08
+},
+{
+"w": "Power",
+"line": 2,
+"start": 6.92,
+"end": 7.02
+},
+{
+"w": "comes",
+"line": 2,
+"start": 7.02,
+"end": 7.3
+},
+{
+"w": "in",
+"line": 2,
+"start": 7.3,
+"end": 7.52
+},
+{
+"w": "from",
+"line": 2,
+"start": 7.52,
+"end": 7.68
+},
+{
+"w": "the",
+"line": 2,
+"start": 7.68,
+"end": 7.82
+},
+{
+"w": "meter",
+"line": 2,
+"start": 7.82,
+"end": 8.0
+},
+{
+"w": "on",
+"line": 2,
+"start": 8.0,
+"end": 8.24
+},
+{
+"w": "two",
+"line": 2,
+"start": 8.24,
+"end": 8.48
+},
+{
+"w": "thick",
+"line": 2,
+"start": 8.48,
+"end": 8.74
+},
+{
+"w": "cables,",
+"line": 2,
+"start": 8.74,
+"end": 9.14
+},
+{
+"w": "live",
+"line": 2,
+"start": 9.6,
+"end": 9.66
+},
+{
+"w": "and",
+"line": 2,
+"start": 9.66,
+"end": 10.0
+},
+{
+"w": "neutral.",
+"line": 2,
+"start": 10.0,
+"end": 10.36
+},
+{
+"w": "First",
+"line": 3,
+"start": 10.82,
+"end": 11.1
+},
+{
+"w": "it",
+"line": 3,
+"start": 11.1,
+"end": 11.48
+},
+{
+"w": "hits",
+"line": 3,
+"start": 11.48,
+"end": 11.66
+},
+{
+"w": "the",
+"line": 3,
+"start": 11.66,
+"end": 11.86
+},
+{
+"w": "main",
+"line": 3,
+"start": 11.86,
+"end": 12.08
+},
+{
+"w": "switch.",
+"line": 3,
+"start": 12.08,
+"end": 12.48
+},
+{
+"w": "Flip",
+"line": 4,
+"start": 13.16,
+"end": 13.4
+},
+{
+"w": "it,",
+"line": 4,
+"start": 13.4,
+"end": 13.6
+},
+{
+"w": "and",
+"line": 4,
+"start": 13.6,
+"end": 14.02
+},
+{
+"w": "the",
+"line": 4,
+"start": 14.02,
+"end": 14.14
+},
+{
+"w": "whole",
+"line": 4,
+"start": 14.14,
+"end": 14.32
+},
+{
+"w": "house",
+"line": 4,
+"start": 14.32,
+"end": 14.64
+},
+{
+"w": "goes",
+"line": 4,
+"start": 14.64,
+"end": 14.84
+},
+{
+"w": "off.",
+"line": 4,
+"start": 14.84,
+"end": 15.24
+},
+{
+"w": "Then",
+"line": 5,
+"start": 15.88,
+"end": 16.14
+},
+{
+"w": "the",
+"line": 5,
+"start": 16.14,
+"end": 16.32
+},
+{
+"w": "R",
+"line": 5,
+"start": 16.32,
+"end": 16.5
+},
+{
+"w": "C",
+"line": 5,
+"start": 16.5,
+"end": 16.68
+},
+{
+"w": "D,",
+"line": 5,
+"start": 16.68,
+"end": 16.86
+},
+{
+"w": "which",
+"line": 5,
+"start": 16.86,
+"end": 17.26
+},
+{
+"w": "protects",
+"line": 5,
+"start": 17.26,
+"end": 17.6
+},
+{
+"w": "you",
+"line": 5,
+"start": 17.6,
+"end": 17.86
+},
+{
+"w": "from",
+"line": 5,
+"start": 17.86,
+"end": 18.02
+},
+{
+"w": "electric",
+"line": 5,
+"start": 18.02,
+"end": 18.36
+},
+{
+"w": "shocks.",
+"line": 5,
+"start": 18.36,
+"end": 18.78
+},
+{
+"w": "A",
+"line": 6,
+"start": 19.28,
+"end": 19.42
+},
+{
+"w": "copper",
+"line": 6,
+"start": 19.42,
+"end": 19.66
+},
+{
+"w": "comb",
+"line": 6,
+"start": 19.66,
+"end": 19.94
+},
+{
+"w": "called",
+"line": 6,
+"start": 19.94,
+"end": 20.2
+},
+{
+"w": "the",
+"line": 6,
+"start": 20.2,
+"end": 20.36
+},
+{
+"w": "busbar",
+"line": 6,
+"start": 20.36,
+"end": 20.74
+},
+{
+"w": "carries",
+"line": 6,
+"start": 20.74,
+"end": 21.08
+},
+{
+"w": "live",
+"line": 6,
+"start": 21.08,
+"end": 21.32
+},
+{
+"w": "along",
+"line": 6,
+"start": 21.32,
+"end": 21.54
+},
+{
+"w": "to",
+"line": 6,
+"start": 21.54,
+"end": 21.78
+},
+{
+"w": "every",
+"line": 6,
+"start": 21.78,
+"end": 22.12
+},
+{
+"w": "breaker.",
+"line": 6,
+"start": 22.12,
+"end": 22.5
+},
+{
+"w": "Each",
+"line": 7,
+"start": 23.18,
+"end": 23.36
+},
+{
+"w": "breaker",
+"line": 7,
+"start": 23.36,
+"end": 23.68
+},
+{
+"w": "guards",
+"line": 7,
+"start": 23.68,
+"end": 24.0
+},
+{
+"w": "one",
+"line": 7,
+"start": 24.0,
+"end": 24.3
+},
+{
+"w": "circuit:",
+"line": 7,
+"start": 24.3,
+"end": 24.7
+},
+{
+"w": "the",
+"line": 7,
+"start": 25.14,
+"end": 25.26
+},
+{
+"w": "lights,",
+"line": 7,
+"start": 25.26,
+"end": 25.52
+},
+{
+"w": "the",
+"line": 7,
+"start": 25.94,
+"end": 25.98
+},
+{
+"w": "sockets,",
+"line": 7,
+"start": 25.98,
+"end": 26.36
+},
+{
+"w": "the",
+"line": 7,
+"start": 26.8,
+"end": 26.92
+},
+{
+"w": "oven.",
+"line": 7,
+"start": 26.92,
+"end": 27.16
+},
+{
+"w": "Neutral",
+"line": 8,
+"start": 28.62,
+"end": 28.62
+},
+{
+"w": "wires",
+"line": 8,
+"start": 28.62,
+"end": 29.04
+},
+{
+"w": "come",
+"line": 8,
+"start": 29.04,
+"end": 29.34
+},
+{
+"w": "back",
+"line": 8,
+"start": 29.34,
+"end": 29.6
+},
+{
+"w": "to",
+"line": 8,
+"start": 29.6,
+"end": 29.76
+},
+{
+"w": "this",
+"line": 8,
+"start": 29.76,
+"end": 29.94
+},
+{
+"w": "bar,",
+"line": 8,
+"start": 29.94,
+"end": 30.26
+},
+{
+"w": "and",
+"line": 8,
+"start": 30.26,
+"end": 30.52
+},
+{
+"w": "the",
+"line": 8,
+"start": 30.52,
+"end": 30.64
+},
+{
+"w": "green",
+"line": 8,
+"start": 30.64,
+"end": 30.88
+},
+{
+"w": "and",
+"line": 8,
+"start": 30.88,
+"end": 31.06
+},
+{
+"w": "yellow",
+"line": 8,
+"start": 31.06,
+"end": 31.34
+},
+{
+"w": "earth",
+"line": 8,
+"start": 31.34,
+"end": 31.64
+},
+{
+"w": "wires",
+"line": 8,
+"start": 31.64,
+"end": 32.02
+},
+{
+"w": "to",
+"line": 8,
+"start": 32.02,
+"end": 32.28
+},
+{
+"w": "this",
+"line": 8,
+"start": 32.28,
+"end": 32.46
+},
+{
+"w": "one.",
+"line": 8,
+"start": 32.46,
+"end": 32.76
+},
+{
+"w": "Cut",
+"line": 9,
+"start": 33.52,
+"end": 33.64
+},
+{
+"w": "a",
+"line": 9,
+"start": 33.64,
+"end": 33.76
+},
+{
+"w": "breaker",
+"line": 9,
+"start": 33.76,
+"end": 33.98
+},
+{
+"w": "in",
+"line": 9,
+"start": 33.98,
+"end": 34.2
+},
+{
+"w": "half,",
+"line": 9,
+"start": 34.2,
+"end": 34.5
+},
+{
+"w": "and",
+"line": 9,
+"start": 34.5,
+"end": 34.9
+},
+{
+"w": "the",
+"line": 9,
+"start": 34.9,
+"end": 35.02
+},
+{
+"w": "current",
+"line": 9,
+"start": 35.02,
+"end": 35.24
+},
+{
+"w": "runs",
+"line": 9,
+"start": 35.24,
+"end": 35.5
+},
+{
+"w": "through",
+"line": 9,
+"start": 35.5,
+"end": 35.72
+},
+{
+"w": "a",
+"line": 9,
+"start": 35.72,
+"end": 35.9
+},
+{
+"w": "coil,",
+"line": 9,
+"start": 35.9,
+"end": 36.12
+},
+{
+"w": "two",
+"line": 9,
+"start": 36.46,
+"end": 36.58
+},
+{
+"w": "contacts,",
+"line": 9,
+"start": 36.58,
+"end": 37.04
+},
+{
+"w": "and",
+"line": 9,
+"start": 37.04,
+"end": 37.52
+},
+{
+"w": "a",
+"line": 9,
+"start": 37.52,
+"end": 37.66
+},
+{
+"w": "thin",
+"line": 9,
+"start": 37.66,
+"end": 37.86
+},
+{
+"w": "metal",
+"line": 9,
+"start": 37.86,
+"end": 38.16
+},
+{
+"w": "strip.",
+"line": 9,
+"start": 38.16,
+"end": 38.48
+},
+{
+"w": "That",
+"line": 10,
+"start": 39.22,
+"end": 39.48
+},
+{
+"w": "strip",
+"line": 10,
+"start": 39.48,
+"end": 39.74
+},
+{
+"w": "is",
+"line": 10,
+"start": 39.74,
+"end": 39.9
+},
+{
+"w": "two",
+"line": 10,
+"start": 39.9,
+"end": 40.12
+},
+{
+"w": "metals",
+"line": 10,
+"start": 40.12,
+"end": 40.4
+},
+{
+"w": "stuck",
+"line": 10,
+"start": 40.4,
+"end": 40.68
+},
+{
+"w": "together.",
+"line": 10,
+"start": 40.68,
+"end": 41.14
+},
+{
+"w": "Plug",
+"line": 11,
+"start": 41.64,
+"end": 41.74
+},
+{
+"w": "in",
+"line": 11,
+"start": 41.74,
+"end": 41.96
+},
+{
+"w": "too",
+"line": 11,
+"start": 41.96,
+"end": 42.16
+},
+{
+"w": "much,",
+"line": 11,
+"start": 42.16,
+"end": 42.36
+},
+{
+"w": "and",
+"line": 11,
+"start": 42.36,
+"end": 42.56
+},
+{
+"w": "it",
+"line": 11,
+"start": 42.56,
+"end": 42.66
+},
+{
+"w": "heats",
+"line": 11,
+"start": 42.66,
+"end": 42.88
+},
+{
+"w": "up",
+"line": 11,
+"start": 42.88,
+"end": 43.08
+},
+{
+"w": "and",
+"line": 11,
+"start": 43.08,
+"end": 43.26
+},
+{
+"w": "bends,",
+"line": 11,
+"start": 43.26,
+"end": 43.5
+},
+{
+"w": "because",
+"line": 11,
+"start": 43.5,
+"end": 43.86
+},
+{
+"w": "one",
+"line": 11,
+"start": 43.86,
+"end": 44.14
+},
+{
+"w": "metal",
+"line": 11,
+"start": 44.14,
+"end": 44.4
+},
+{
+"w": "grows",
+"line": 11,
+"start": 44.4,
+"end": 44.68
+},
+{
+"w": "more",
+"line": 11,
+"start": 44.68,
+"end": 44.94
+},
+{
+"w": "than",
+"line": 11,
+"start": 44.94,
+"end": 45.12
+},
+{
+"w": "the",
+"line": 11,
+"start": 45.12,
+"end": 45.24
+},
+{
+"w": "other.",
+"line": 11,
+"start": 45.24,
+"end": 45.46
+},
+{
+"w": "After",
+"line": 12,
+"start": 46.0,
+"end": 46.26
+},
+{
+"w": "a",
+"line": 12,
+"start": 46.26,
+"end": 46.42
+},
+{
+"w": "few",
+"line": 12,
+"start": 46.42,
+"end": 46.6
+},
+{
+"w": "seconds",
+"line": 12,
+"start": 46.6,
+"end": 46.94
+},
+{
+"w": "or",
+"line": 12,
+"start": 46.94,
+"end": 47.14
+},
+{
+"w": "minutes,",
+"line": 12,
+"start": 47.14,
+"end": 47.42
+},
+{
+"w": "it",
+"line": 12,
+"start": 47.42,
+"end": 47.86
+},
+{
+"w": "trips",
+"line": 12,
+"start": 47.86,
+"end": 48.14
+},
+{
+"w": "the",
+"line": 12,
+"start": 48.14,
+"end": 48.36
+},
+{
+"w": "latch,",
+"line": 12,
+"start": 48.36,
+"end": 48.56
+},
+{
+"w": "and",
+"line": 12,
+"start": 48.56,
+"end": 49.02
+},
+{
+"w": "a",
+"line": 12,
+"start": 49.02,
+"end": 49.16
+},
+{
+"w": "spring",
+"line": 12,
+"start": 49.16,
+"end": 49.48
+},
+{
+"w": "snaps",
+"line": 12,
+"start": 49.48,
+"end": 49.86
+},
+{
+"w": "the",
+"line": 12,
+"start": 49.86,
+"end": 50.1
+},
+{
+"w": "contacts",
+"line": 12,
+"start": 50.1,
+"end": 50.48
+},
+{
+"w": "apart.",
+"line": 12,
+"start": 50.48,
+"end": 50.84
+},
+{
+"w": "A",
+"line": 13,
+"start": 51.56,
+"end": 51.78
+},
+{
+"w": "short",
+"line": 13,
+"start": 51.78,
+"end": 52.0
+},
+{
+"w": "circuit",
+"line": 13,
+"start": 52.0,
+"end": 52.3
+},
+{
+"w": "is",
+"line": 13,
+"start": 52.3,
+"end": 52.5
+},
+{
+"w": "faster.",
+"line": 13,
+"start": 52.5,
+"end": 52.92
+},
+{
+"w": "Thousands",
+"line": 14,
+"start": 54.0,
+"end": 54.0
+},
+{
+"w": "of",
+"line": 14,
+"start": 54.0,
+"end": 54.28
+},
+{
+"w": "amps,",
+"line": 14,
+"start": 54.28,
+"end": 54.54
+},
+{
+"w": "all",
+"line": 14,
+"start": 54.54,
+"end": 54.96
+},
+{
+"w": "at",
+"line": 14,
+"start": 54.96,
+"end": 55.1
+},
+{
+"w": "once.",
+"line": 14,
+"start": 55.1,
+"end": 55.42
+},
+{
+"w": "The",
+"line": 15,
+"start": 55.84,
+"end": 56.06
+},
+{
+"w": "coil",
+"line": 15,
+"start": 56.06,
+"end": 56.36
+},
+{
+"w": "becomes",
+"line": 15,
+"start": 56.36,
+"end": 56.68
+},
+{
+"w": "a",
+"line": 15,
+"start": 56.68,
+"end": 56.88
+},
+{
+"w": "magnet",
+"line": 15,
+"start": 56.88,
+"end": 57.2
+},
+{
+"w": "and",
+"line": 15,
+"start": 57.2,
+"end": 57.62
+},
+{
+"w": "fires",
+"line": 15,
+"start": 57.62,
+"end": 57.86
+},
+{
+"w": "a",
+"line": 15,
+"start": 57.86,
+"end": 58.12
+},
+{
+"w": "plunger",
+"line": 15,
+"start": 58.12,
+"end": 58.38
+},
+{
+"w": "at",
+"line": 15,
+"start": 58.38,
+"end": 58.48
+},
+{
+"w": "the",
+"line": 15,
+"start": 58.48,
+"end": 58.66
+},
+{
+"w": "contacts",
+"line": 15,
+"start": 58.66,
+"end": 59.04
+},
+{
+"w": "in",
+"line": 15,
+"start": 59.04,
+"end": 59.22
+},
+{
+"w": "a",
+"line": 15,
+"start": 59.22,
+"end": 59.32
+},
+{
+"w": "few",
+"line": 15,
+"start": 59.32,
+"end": 59.46
+},
+{
+"w": "thousandths",
+"line": 15,
+"start": 59.46,
+"end": 60.02
+},
+{
+"w": "of",
+"line": 15,
+"start": 60.02,
+"end": 60.08
+},
+{
+"w": "a",
+"line": 15,
+"start": 60.08,
+"end": 60.2
+},
+{
+"w": "second.",
+"line": 15,
+"start": 60.2,
+"end": 60.54
+},
+{
+"w": "Pulling",
+"line": 16,
+"start": 61.0,
+"end": 61.22
+},
+{
+"w": "the",
+"line": 16,
+"start": 61.22,
+"end": 61.34
+},
+{
+"w": "contacts",
+"line": 16,
+"start": 61.34,
+"end": 61.76
+},
+{
+"w": "apart",
+"line": 16,
+"start": 61.76,
+"end": 62.12
+},
+{
+"w": "makes",
+"line": 16,
+"start": 62.12,
+"end": 62.38
+},
+{
+"w": "an",
+"line": 16,
+"start": 62.38,
+"end": 62.66
+},
+{
+"w": "arc,",
+"line": 16,
+"start": 62.66,
+"end": 62.88
+},
+{
+"w": "hotter",
+"line": 16,
+"start": 62.88,
+"end": 63.44
+},
+{
+"w": "than",
+"line": 16,
+"start": 63.44,
+"end": 63.7
+},
+{
+"w": "the",
+"line": 16,
+"start": 63.7,
+"end": 63.82
+},
+{
+"w": "surface",
+"line": 16,
+"start": 63.82,
+"end": 64.02
+},
+{
+"w": "of",
+"line": 16,
+"start": 64.02,
+"end": 64.32
+},
+{
+"w": "the",
+"line": 16,
+"start": 64.32,
+"end": 64.42
+},
+{
+"w": "sun.",
+"line": 16,
+"start": 64.42,
+"end": 64.64
+},
+{
+"w": "Steel",
+"line": 17,
+"start": 65.52,
+"end": 65.58
+},
+{
+"w": "plates",
+"line": 17,
+"start": 65.58,
+"end": 65.86
+},
+{
+"w": "in",
+"line": 17,
+"start": 65.86,
+"end": 66.06
+},
+{
+"w": "the",
+"line": 17,
+"start": 66.06,
+"end": 66.16
+},
+{
+"w": "arc",
+"line": 17,
+"start": 66.16,
+"end": 66.34
+},
+{
+"w": "chute",
+"line": 17,
+"start": 66.34,
+"end": 66.6
+},
+{
+"w": "chop",
+"line": 17,
+"start": 66.6,
+"end": 67.02
+},
+{
+"w": "it",
+"line": 17,
+"start": 67.02,
+"end": 67.18
+},
+{
+"w": "into",
+"line": 17,
+"start": 67.18,
+"end": 67.36
+},
+{
+"w": "pieces,",
+"line": 17,
+"start": 67.36,
+"end": 67.64
+},
+{
+"w": "and",
+"line": 17,
+"start": 67.64,
+"end": 68.1
+},
+{
+"w": "it",
+"line": 17,
+"start": 68.1,
+"end": 68.24
+},
+{
+"w": "dies.",
+"line": 17,
+"start": 68.24,
+"end": 68.56
+},
+{
+"w": "The",
+"line": 18,
+"start": 69.7,
+"end": 69.8
+},
+{
+"w": "R",
+"line": 18,
+"start": 69.8,
+"end": 69.94
+},
+{
+"w": "C",
+"line": 18,
+"start": 69.94,
+"end": 70.08
+},
+{
+"w": "D",
+"line": 18,
+"start": 70.08,
+"end": 70.22
+},
+{
+"w": "is",
+"line": 18,
+"start": 70.22,
+"end": 70.7
+},
+{
+"w": "cleverer.",
+"line": 18,
+"start": 70.7,
+"end": 71.36
+},
+{
+"w": "Live",
+"line": 19,
+"start": 72.06,
+"end": 72.18
+},
+{
+"w": "and",
+"line": 19,
+"start": 72.18,
+"end": 72.46
+},
+{
+"w": "neutral",
+"line": 19,
+"start": 72.46,
+"end": 72.82
+},
+{
+"w": "both",
+"line": 19,
+"start": 72.82,
+"end": 73.36
+},
+{
+"w": "pass",
+"line": 19,
+"start": 73.36,
+"end": 73.7
+},
+{
+"w": "through",
+"line": 19,
+"start": 73.7,
+"end": 73.96
+},
+{
+"w": "an",
+"line": 19,
+"start": 73.96,
+"end": 74.12
+},
+{
+"w": "iron",
+"line": 19,
+"start": 74.12,
+"end": 74.36
+},
+{
+"w": "ring.",
+"line": 19,
+"start": 74.36,
+"end": 74.72
+},
+{
+"w": "Normally",
+"line": 20,
+"start": 75.46,
+"end": 75.66
+},
+{
+"w": "the",
+"line": 20,
+"start": 75.66,
+"end": 75.88
+},
+{
+"w": "current",
+"line": 20,
+"start": 75.88,
+"end": 76.1
+},
+{
+"w": "going",
+"line": 20,
+"start": 76.1,
+"end": 76.34
+},
+{
+"w": "out",
+"line": 20,
+"start": 76.34,
+"end": 76.58
+},
+{
+"w": "equals",
+"line": 20,
+"start": 76.58,
+"end": 76.78
+},
+{
+"w": "the",
+"line": 20,
+"start": 76.78,
+"end": 77.0
+},
+{
+"w": "current",
+"line": 20,
+"start": 77.0,
+"end": 77.26
+},
+{
+"w": "coming",
+"line": 20,
+"start": 77.26,
+"end": 77.48
+},
+{
+"w": "back,",
+"line": 20,
+"start": 77.48,
+"end": 77.84
+},
+{
+"w": "so",
+"line": 20,
+"start": 77.84,
+"end": 78.32
+},
+{
+"w": "their",
+"line": 20,
+"start": 78.32,
+"end": 78.46
+},
+{
+"w": "magnetism",
+"line": 20,
+"start": 78.46,
+"end": 79.06
+},
+{
+"w": "cancels.",
+"line": 20,
+"start": 79.06,
+"end": 80.14
+},
+{
+"w": "But",
+"line": 21,
+"start": 80.26,
+"end": 80.44
+},
+{
+"w": "if",
+"line": 21,
+"start": 80.44,
+"end": 80.56
+},
+{
+"w": "some",
+"line": 21,
+"start": 80.56,
+"end": 80.74
+},
+{
+"w": "of",
+"line": 21,
+"start": 80.74,
+"end": 80.84
+},
+{
+"w": "it",
+"line": 21,
+"start": 80.84,
+"end": 80.96
+},
+{
+"w": "leaks",
+"line": 21,
+"start": 80.96,
+"end": 81.14
+},
+{
+"w": "to",
+"line": 21,
+"start": 81.14,
+"end": 81.38
+},
+{
+"w": "earth,",
+"line": 21,
+"start": 81.38,
+"end": 81.62
+},
+{
+"w": "maybe",
+"line": 21,
+"start": 81.62,
+"end": 82.16
+},
+{
+"w": "through",
+"line": 21,
+"start": 82.16,
+"end": 82.52
+},
+{
+"w": "you,",
+"line": 21,
+"start": 82.52,
+"end": 82.8
+},
+{
+"w": "they",
+"line": 21,
+"start": 82.8,
+"end": 83.0
+},
+{
+"w": "no",
+"line": 21,
+"start": 83.0,
+"end": 83.2
+},
+{
+"w": "longer",
+"line": 21,
+"start": 83.2,
+"end": 83.5
+},
+{
+"w": "match.",
+"line": 21,
+"start": 83.5,
+"end": 83.86
+},
+{
+"w": "A",
+"line": 22,
+"start": 84.5,
+"end": 84.62
+},
+{
+"w": "coil",
+"line": 22,
+"start": 84.62,
+"end": 84.84
+},
+{
+"w": "on",
+"line": 22,
+"start": 84.84,
+"end": 85.06
+},
+{
+"w": "the",
+"line": 22,
+"start": 85.06,
+"end": 85.18
+},
+{
+"w": "ring",
+"line": 22,
+"start": 85.18,
+"end": 85.44
+},
+{
+"w": "feels",
+"line": 22,
+"start": 85.44,
+"end": 85.82
+},
+{
+"w": "it,",
+"line": 22,
+"start": 85.82,
+"end": 86.12
+},
+{
+"w": "and",
+"line": 22,
+"start": 86.12,
+"end": 86.52
+},
+{
+"w": "just",
+"line": 22,
+"start": 86.52,
+"end": 86.74
+},
+{
+"w": "thirty",
+"line": 22,
+"start": 86.74,
+"end": 87.08
+},
+{
+"w": "milliamps",
+"line": 22,
+"start": 87.08,
+"end": 87.58
+},
+{
+"w": "missing",
+"line": 22,
+"start": 87.58,
+"end": 87.96
+},
+{
+"w": "trips",
+"line": 22,
+"start": 87.96,
+"end": 88.24
+},
+{
+"w": "it",
+"line": 22,
+"start": 88.24,
+"end": 88.46
+},
+{
+"w": "in",
+"line": 22,
+"start": 88.46,
+"end": 88.58
+},
+{
+"w": "a",
+"line": 22,
+"start": 88.58,
+"end": 88.7
+},
+{
+"w": "fraction",
+"line": 22,
+"start": 88.7,
+"end": 88.96
+},
+{
+"w": "of",
+"line": 22,
+"start": 88.96,
+"end": 89.14
+},
+{
+"w": "a",
+"line": 22,
+"start": 89.14,
+"end": 89.24
+},
+{
+"w": "second.",
+"line": 22,
+"start": 89.24,
+"end": 89.5
+},
+{
+"w": "The",
+"line": 23,
+"start": 90.26,
+"end": 90.34
+},
+{
+"w": "test",
+"line": 23,
+"start": 90.34,
+"end": 90.58
+},
+{
+"w": "button",
+"line": 23,
+"start": 90.58,
+"end": 90.86
+},
+{
+"w": "leaks",
+"line": 23,
+"start": 90.86,
+"end": 91.1
+},
+{
+"w": "a",
+"line": 23,
+"start": 91.1,
+"end": 91.26
+},
+{
+"w": "little",
+"line": 23,
+"start": 91.26,
+"end": 91.38
+},
+{
+"w": "current",
+"line": 23,
+"start": 91.38,
+"end": 91.76
+},
+{
+"w": "on",
+"line": 23,
+"start": 91.76,
+"end": 91.96
+},
+{
+"w": "purpose.",
+"line": 23,
+"start": 91.96,
+"end": 92.34
+},
+{
+"w": "Press",
+"line": 24,
+"start": 93.22,
+"end": 93.32
+},
+{
+"w": "it",
+"line": 24,
+"start": 93.32,
+"end": 93.52
+},
+{
+"w": "every",
+"line": 24,
+"start": 93.52,
+"end": 93.76
+},
+{
+"w": "few",
+"line": 24,
+"start": 93.76,
+"end": 94.0
+},
+{
+"w": "months.",
+"line": 24,
+"start": 94.0,
+"end": 94.32
+},
+{
+"w": "Like",
+"line": 25,
+"start": 95.2,
+"end": 95.34
+},
+{
+"w": "and",
+"line": 25,
+"start": 95.34,
+"end": 95.64
+},
+{
+"w": "subscribe",
+"line": 25,
+"start": 95.64,
+"end": 96.1
+},
+{
+"w": "for",
+"line": 25,
+"start": 96.1,
+"end": 96.42
+},
+{
+"w": "more",
+"line": 25,
+"start": 96.42,
+"end": 96.62
+},
+{
+"w": "machines,",
+"line": 25,
+"start": 96.62,
+"end": 97.04
+},
+{
+"w": "cut",
+"line": 25,
+"start": 97.04,
+"end": 97.34
+},
+{
+"w": "in",
+"line": 25,
+"start": 97.34,
+"end": 97.5
+},
+{
+"w": "half.",
+"line": 25,
+"start": 97.5,
+"end": 97.78
+}
+]

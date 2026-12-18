@@ -1,0 +1,158 @@
+[
+ {
+  "i": 0,
+  "text": "How does a breaker box work?",
+  "start": 0.0,
+  "end": 2.08
+ },
+ {
+  "i": 1,
+  "text": "Inside is a row of switches, and each one watches for a different danger.",
+  "start": 2.33,
+  "end": 6.17
+ },
+ {
+  "i": 2,
+  "text": "Power comes in from the meter on two thick cables, live and neutral.",
+  "start": 6.72,
+  "end": 10.48
+ },
+ {
+  "i": 3,
+  "text": "First it hits the main switch.",
+  "start": 10.73,
+  "end": 12.65
+ },
+ {
+  "i": 4,
+  "text": "Flip it, and the whole house goes off.",
+  "start": 12.9,
+  "end": 15.3
+ },
+ {
+  "i": 5,
+  "text": "Then the R C D, which protects you from electric shocks.",
+  "start": 15.55,
+  "end": 18.91
+ },
+ {
+  "i": 6,
+  "text": "A copper comb called the busbar carries live along to every breaker.",
+  "start": 19.16,
+  "end": 22.6
+ },
+ {
+  "i": 7,
+  "text": "Each breaker guards one circuit: the lights, the sockets, the oven.",
+  "start": 22.85,
+  "end": 27.25
+ },
+ {
+  "i": 8,
+  "text": "Neutral wires come back to this bar, and the green and yellow earth wires to this one.",
+  "start": 27.5,
+  "end": 32.78
+ },
+ {
+  "i": 9,
+  "text": "Cut a breaker in half, and the current runs through a coil, two contacts, and a thin metal strip.",
+  "start": 33.33,
+  "end": 38.53
+ },
+ {
+  "i": 10,
+  "text": "That strip is two metals stuck together.",
+  "start": 38.78,
+  "end": 41.18
+ },
+ {
+  "i": 11,
+  "text": "Plug in too much, and it heats up and bends, because one metal grows more than the other.",
+  "start": 41.43,
+  "end": 45.59
+ },
+ {
+  "i": 12,
+  "text": "After a few seconds or minutes, it trips the latch, and a spring snaps the contacts apart.",
+  "start": 45.84,
+  "end": 50.96
+ },
+ {
+  "i": 13,
+  "text": "A short circuit is faster.",
+  "start": 51.21,
+  "end": 53.05
+ },
+ {
+  "i": 14,
+  "text": "Thousands of amps, all at once.",
+  "start": 53.3,
+  "end": 55.54
+ },
+ {
+  "i": 15,
+  "text": "The coil becomes a magnet and fires a plunger at the contacts in a few thousandths of a second.",
+  "start": 55.79,
+  "end": 60.59
+ },
+ {
+  "i": 16,
+  "text": "Pulling the contacts apart makes an arc, hotter than the surface of the sun.",
+  "start": 60.84,
+  "end": 64.76
+ },
+ {
+  "i": 17,
+  "text": "Steel plates in the arc chute chop it into pieces, and it dies.",
+  "start": 65.01,
+  "end": 68.85
+ },
+ {
+  "i": 18,
+  "text": "The R C D is cleverer.",
+  "start": 69.4,
+  "end": 71.24
+ },
+ {
+  "i": 19,
+  "text": "Live and neutral both pass through an iron ring.",
+  "start": 71.49,
+  "end": 74.85
+ },
+ {
+  "i": 20,
+  "text": "Normally the current going out equals the current coming back, so their magnetism cancels.",
+  "start": 75.1,
+  "end": 79.74
+ },
+ {
+  "i": 21,
+  "text": "But if some of it leaks to earth, maybe through you, they no longer match.",
+  "start": 79.99,
+  "end": 84.07
+ },
+ {
+  "i": 22,
+  "text": "A coil on the ring feels it, and just thirty milliamps missing trips it in a fraction of a second.",
+  "start": 84.32,
+  "end": 89.6
+ },
+ {
+  "i": 23,
+  "text": "The test button leaks a little current on purpose.",
+  "start": 89.85,
+  "end": 92.57
+ },
+ {
+  "i": 24,
+  "text": "Press it every few months.",
+  "start": 92.82,
+  "end": 94.5
+ },
+ {
+  "i": 25,
+  "text": "Like and subscribe for more machines, cut in half.",
+  "start": 94.75,
+  "end": 97.95
+ }
+]
