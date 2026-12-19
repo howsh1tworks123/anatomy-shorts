@@ -16,7 +16,7 @@
   const STR = pr([25, -70], 720), STRC = pr([30, -60], 1100), SOL = at('S', S.SP.sol, 380), BRUSH = pr([100, -50], 420), PIN = pr([-55, 0], 440);
   const ALT = pr([30, 115], 900), ALTB = pr([40, -30], 480);
   const TANK = pr([68, -147], 1180), PUMP = pr([104, -150], 620);
-  const IGN = pr([20, -100], 1150), COIL = at('I', S.IP.core, 460), GAP = at('I', S.IP.gap, 280);
+  const IGN = pr([20, -100], 1150), COIL = at('I', S.IP.core, 460), GAP = pr([0, 30], 420);
   const KEY = pr([-60, -10], 560), KEYC = pr([-40, -10], 1100), PUMPC = at('P', S.PP.pump, 950);
   const JMP = pr([282, -150], 1700), JFLAT = pr([0, -230], 950), JGOOD = pr([520, -370], 950), JGND = pr([-80, -230], 950);
   const DASH = at('D', [0, 199, 165], 620), DASHW = at('D', [0, 199, 170], 1100);
