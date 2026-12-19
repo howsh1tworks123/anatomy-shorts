@@ -279,276 +279,276 @@
   "i": 46,
   "text": "That's the clicking you hear.",
   "start": 163.2,
-  "end": 164.45
+  "end": 164.63
  },
  {
   "i": 47,
   "text": "If the engine turns slowly, like it's struggling, it's the same weak battery, a bad cable, or very cold oil.",
-  "start": 164.7,
-  "end": 171.0
+  "start": 164.88,
+  "end": 171.18
  },
  {
   "i": 48,
   "text": "But if the battery tests full, and you hear a single loud click and nothing else, look at the starter.",
-  "start": 171.55,
-  "end": 176.74
+  "start": 171.73,
+  "end": 176.92
  },
  {
   "i": 49,
   "text": "Inside, carbon brushes press on a spinning copper drum to feed it current.",
-  "start": 176.99,
-  "end": 180.67
+  "start": 177.17,
+  "end": 180.85
  },
  {
   "i": 50,
   "text": "After many years they wear down, or the solenoid's contacts burn, and the current can't get through.",
-  "start": 180.92,
-  "end": 185.95
+  "start": 181.1,
+  "end": 186.13
  },
  {
   "i": 51,
   "text": "A starter that grinds, or whirs without turning the engine, has a worn gear or a slipping clutch.",
-  "start": 186.2,
-  "end": 191.24
+  "start": 186.38,
+  "end": 191.42
  },
  {
   "i": 52,
   "text": "Check the simple things first.",
-  "start": 191.49,
-  "end": 193.04
+  "start": 191.67,
+  "end": 193.22
  },
  {
   "i": 53,
   "text": "An automatic will only start in park or neutral, and a manual needs the clutch pedal pressed all the way down.",
-  "start": 193.29,
-  "end": 199.1
+  "start": 193.47,
+  "end": 199.28
  },
  {
   "i": 54,
   "text": "A switch blocks the starter otherwise, so try neutral before you buy a new starter.",
-  "start": 199.35,
-  "end": 203.92
+  "start": 199.53,
+  "end": 204.1
  },
  {
   "i": 55,
   "text": "Once the engine runs, the battery gets its charge back from the alternator.",
-  "start": 204.47,
-  "end": 208.05
+  "start": 204.65,
+  "end": 208.23
  },
  {
   "i": 56,
   "text": "A belt from the crankshaft spins it, and it turns some of the engine's power back into electricity.",
-  "start": 208.3,
-  "end": 213.29
+  "start": 208.48,
+  "end": 213.47
  },
  {
   "i": 57,
   "text": "With the engine running, your multimeter should read between thirteen point seven and fourteen point seven volts across the battery.",
-  "start": 213.54,
-  "end": 219.35
+  "start": 213.72,
+  "end": 219.53
  },
  {
   "i": 58,
   "text": "If it still reads twelve point something, the alternator isn't charging.",
-  "start": 219.6,
-  "end": 223.19
+  "start": 219.78,
+  "end": 223.37
  },
  {
   "i": 59,
   "text": "Then the battery light comes on, and the car runs off the battery until it goes flat.",
-  "start": 223.44,
-  "end": 227.76
+  "start": 223.62,
+  "end": 227.94
  },
  {
   "i": 60,
   "text": "So if your battery keeps dying, the battery may not be the problem.",
-  "start": 228.01,
-  "end": 231.28
+  "start": 228.19,
+  "end": 231.46
  },
  {
   "i": 61,
   "text": "It can be the alternator, a slipping belt, or something left on, like a boot light that never goes out.",
-  "start": 231.53,
-  "end": 236.38
+  "start": 231.71,
+  "end": 236.56
  },
  {
   "i": 62,
   "text": "Now the other kind of no start.",
-  "start": 236.93,
-  "end": 238.74
+  "start": 237.11,
+  "end": 238.92
  },
  {
   "i": 63,
   "text": "The engine turns over fine, but it never fires.",
-  "start": 238.99,
-  "end": 241.95
+  "start": 239.17,
+  "end": 242.13
  },
  {
   "i": 64,
   "text": "The starter and battery are doing their job, so the engine is missing fuel or spark.",
-  "start": 242.2,
-  "end": 246.33
+  "start": 242.38,
+  "end": 246.51
  },
  {
   "i": 65,
   "text": "First, fuel.",
-  "start": 246.88,
-  "end": 247.95
+  "start": 247.06,
+  "end": 248.13
  },
  {
   "i": 66,
   "text": "The fuel pump sits inside the tank, under the rear seat.",
-  "start": 248.5,
-  "end": 251.39
+  "start": 248.68,
+  "end": 251.57
  },
  {
   "i": 67,
   "text": "When you turn the key to on, it should hum for about two seconds to build pressure.",
-  "start": 251.64,
-  "end": 256.0
+  "start": 251.82,
+  "end": 256.18
  },
  {
   "i": 68,
   "text": "No hum, and the pump, its fuse or its relay may have failed.",
-  "start": 256.25,
-  "end": 259.84
+  "start": 256.43,
+  "end": 260.02
  },
  {
   "i": 69,
   "text": "And check the obvious one: fuel gauges can lie, especially near empty.",
-  "start": 260.09,
-  "end": 264.25
+  "start": 260.27,
+  "end": 264.43
  },
  {
   "i": 70,
   "text": "Then, spark.",
-  "start": 264.8,
-  "end": 265.94
+  "start": 264.98,
+  "end": 266.14
  },
  {
   "i": 71,
   "text": "The ignition coil turns twelve volts into tens of thousands, to jump the gap at each spark plug.",
-  "start": 266.49,
-  "end": 271.74
+  "start": 266.69,
+  "end": 271.94
  },
  {
   "i": 72,
   "text": "Worn plugs or a failed coil, and there's nothing to light the fuel.",
-  "start": 271.99,
-  "end": 275.48
+  "start": 272.19,
+  "end": 275.68
  },
  {
   "i": 73,
   "text": "And then there's the key.",
-  "start": 275.73,
-  "end": 277.3
+  "start": 275.93,
+  "end": 277.34
  },
  {
   "i": 74,
   "text": "A tiny chip in the key talks to a coil around the lock.",
-  "start": 277.55,
-  "end": 280.52
+  "start": 277.59,
+  "end": 280.56
  },
  {
   "i": 75,
   "text": "If the car doesn't recognise it, the engine computer won't give it fuel or spark.",
-  "start": 280.77,
-  "end": 284.83
+  "start": 280.81,
+  "end": 284.87
  },
  {
   "i": 76,
   "text": "A flashing security light tells you that's what happened, so try your spare key.",
-  "start": 285.08,
-  "end": 289.37
+  "start": 285.12,
+  "end": 289.41
  },
  {
   "i": 77,
   "text": "If it's the battery, a jump start will get you going.",
-  "start": 289.92,
-  "end": 292.39
+  "start": 289.96,
+  "end": 292.43
  },
  {
   "i": 78,
   "text": "With both cars off, connect a red clamp to the plus terminal of the flat battery.",
-  "start": 292.64,
-  "end": 297.04
+  "start": 292.68,
+  "end": 297.08
  },
  {
   "i": 79,
   "text": "The other red clamp goes to plus on the good battery.",
-  "start": 297.29,
-  "end": 300.25
+  "start": 297.33,
+  "end": 300.29
  },
  {
   "i": 80,
   "text": "Black goes to minus on the good battery.",
-  "start": 300.5,
-  "end": 302.6
+  "start": 300.54,
+  "end": 302.64
  },
  {
   "i": 81,
   "text": "And the last black clamp goes on bare metal on the dead car's engine, away from the battery.",
-  "start": 302.85,
-  "end": 307.56
+  "start": 302.89,
+  "end": 307.6
  },
  {
   "i": 82,
   "text": "Batteries give off hydrogen, and that last connection can spark.",
-  "start": 307.81,
-  "end": 311.18
+  "start": 307.85,
+  "end": 311.22
  },
  {
   "i": 83,
   "text": "Start the good car, wait a few minutes, then start yours.",
-  "start": 311.43,
-  "end": 314.54
+  "start": 311.47,
+  "end": 314.58
  },
  {
   "i": 84,
   "text": "Take the clamps off in the reverse order.",
-  "start": 314.79,
-  "end": 316.9
+  "start": 314.83,
+  "end": 316.94
  },
  {
   "i": 85,
   "text": "Then drive for at least half an hour, or get the battery tested, because a jump start doesn't fix a dying one.",
-  "start": 317.15,
-  "end": 322.9
+  "start": 317.19,
+  "end": 322.94
  },
  {
   "i": 86,
   "text": "So when your car won't start, listen first.",
-  "start": 323.45,
-  "end": 325.71
+  "start": 323.49,
+  "end": 325.75
  },
  {
   "i": 87,
   "text": "Nothing at all, or rapid clicks, check the battery.",
-  "start": 325.96,
-  "end": 328.81
+  "start": 326.0,
+  "end": 328.85
  },
  {
   "i": 88,
   "text": "One loud click, with a good battery, check the starter.",
-  "start": 329.06,
-  "end": 331.66
+  "start": 329.1,
+  "end": 331.7
  },
  {
   "i": 89,
   "text": "It turns but won't fire, check fuel, spark and the key.",
-  "start": 331.91,
-  "end": 335.13
+  "start": 331.95,
+  "end": 335.17
  },
  {
   "i": 90,
   "text": "And if the battery keeps going flat, check the alternator.",
-  "start": 335.38,
-  "end": 337.92
+  "start": 335.42,
+  "end": 337.96
  },
  {
   "i": 91,
   "text": "If this saved you a tow truck, like and subscribe for more machines, explained.",
-  "start": 338.17,
-  "end": 342.04
+  "start": 338.21,
+  "end": 342.08
  }
 ]
