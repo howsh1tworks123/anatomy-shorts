@@ -10,15 +10,15 @@
   const at = (v, p, w) => ({ p: K[v].P(p), w });
   const pr = (p, w) => ({ p, w });
   // cameras
-  const CAR = { fit: 1 }, BAY = pr([480, -330], 1900), BAYC = pr([560, -300], 3400);
-  const CARB = at('O', S.OP.battery, 1100), CARKEY = at('O', S.OP.key, 1500), CARTANK = at('O', S.OP.tank, 1800), CARST = at('O', S.OP.starter, 1100);
-  const BATT = pr([60, -150], 1050), BATTC = pr([60, -170], 1500), CELLS = at('B', S.BP.plates, 560), POSTS = pr([40, -290], 560), METER = pr([-20, -170], 900);
-  const STR = pr([45, -60], 780), STRC = pr([30, -60], 1100), SOL = at('S', S.SP.sol, 380), BRUSH = at('S', S.SP.comm, 300), PIN = pr([-70, 10], 360);
-  const ALT = pr([10, 110], 1150), ALTB = pr([40, -30], 480);
+  const CAR = { fit: 1 }, BAY = pr([200, -330], 1500), BAYC = pr([230, -320], 3400);
+  const CARB = at('O', S.OP.battery, 1100), CARKEY = at('O', S.OP.key, 1500), CARTANK = at('O', S.OP.tank, 1800), CARST = at('O', S.OP.starter, 1700);
+  const BATT = pr([60, -150], 1050), BATTC = pr([60, -170], 1500), CELLS = pr([70, -170], 760), POSTS = pr([40, -290], 560), METER = pr([0, -150], 1050);
+  const STR = pr([25, -70], 720), STRC = pr([30, -60], 1100), SOL = at('S', S.SP.sol, 380), BRUSH = pr([100, -50], 420), PIN = pr([-55, 0], 440);
+  const ALT = pr([30, 115], 900), ALTB = pr([40, -30], 480);
   const TANK = pr([68, -147], 1180), PUMP = pr([104, -150], 620);
   const IGN = pr([20, -100], 1150), COIL = at('I', S.IP.core, 460), GAP = at('I', S.IP.gap, 280);
   const KEY = pr([-60, -10], 560), KEYC = pr([-40, -10], 1100), PUMPC = at('P', S.PP.pump, 950);
-  const JMP = pr([282, -150], 1700), JFLAT = at('J', S.JP.flatPos, 620), JGOOD = pr([530, -400], 620), JGND = at('J', S.JP.ground, 620);
+  const JMP = pr([282, -150], 1700), JFLAT = pr([0, -230], 950), JGOOD = pr([520, -370], 950), JGND = pr([-80, -230], 950);
   const DASH = at('D', [0, 199, 165], 620), DASHW = at('D', [0, 199, 170], 1100);
   const CH = ['NO START', 'WHAT STARTING TAKES', 'THE BATTERY', 'TEST IT', 'THE SOUNDS', 'THE STARTER', 'CHARGING', "CRANKS, WON'T START", 'JUMP START', 'THE CHECKLIST'];
   const ALLF = { fStart: 0, fKey: 0, fS: 0, fAlt: 0, fFuel: 0, fSpark: 0, fGnd: 0 };
@@ -41,7 +41,7 @@
       labels: [{ at: [215, 120, 400], text: 'ENGINE', sub: 'MOUNTED SIDEWAYS', dx: -120, dy: -260 }] },
     { line: 8, view: 'O', cam: BAY, stamp: '× 3' },
     { line: 9, view: 'O', cam: BAY, spinV: 240, E: { starter: 1, fuel: 1, plugs: 1 },
-      labels: [{ at: S.OP.flywheel, text: 'SPIN', dx: 120, dy: 140 }, { at: [300, 60, 330], text: 'FUEL', dx: -360, dy: -200 }, { at: S.OP.coil, text: 'SPARK', dx: -200, dy: -260 }] },
+      labels: [{ at: S.OP.flywheel, text: 'SPIN', dx: 120, dy: 140 }, { at: [300, 60, 330], text: 'FUEL', dx: -360, dy: -200 }, { at: S.OP.coil, text: 'SPARK', dx: 160, dy: -230 }] },
     { line: 10, view: 'O', cam: BAY, spinV: 0, E: { battery: 1 } },
     { line: 11, view: 'O', cam: CARKEY, fKey: 1, E: { battery: 1 }, labels: [{ at: S.OP.key, text: 'IGNITION SWITCH', sub: 'A FEW AMPS', dx: 120, dy: -220 }] },
     { line: 12, view: 'O', cam: CARST, fKey: 0, fS: 1, fStart: 1, fGnd: 1, E: { battery: 1, starter: 1 },
@@ -93,8 +93,8 @@
     { line: 50, view: 'S', cam: BRUSH, wear: [0, 1], flow: 0, spinV: 0, o: { burnt: 1, lit: { brush: 1 } } },
     { line: 51, view: 'S', cam: PIN, wear: 1, pull: 1, spinV: 300, o: { lit: { pinion: 1, clutch: 1, ring: 1 } }, readout: 'GRINDS OR WHIRS: WORN GEAR OR SLIPPING CLUTCH' },
     { line: 52, view: 'O', cam: CAR, wear: 0, pull: 0, spinV: 0 },
-    { line: 53, view: 'O', cam: CARKEY, E: { pedal: 1, clutch: 1 }, readout: 'AUTOMATIC: P OR N · MANUAL: CLUTCH DOWN' },
-    { line: 54, view: 'O', cam: CARKEY, E: { pedal: 1, clutch: 1 }, stamp: 'TRY N' },
+    { line: 53, view: 'D', cam: DASHW, readout: 'AUTOMATIC: P OR N · MANUAL: CLUTCH DOWN' },
+    { line: 54, view: 'D', cam: DASHW, stamp: 'TRY N' },
     // CH6 charging
     { line: 55, ch: 6, view: 'O', cam: BAY, spinV: 240, fAlt: 1, E: { alternator: 1 }, labels: [{ at: S.OP.alternator, text: 'ALTERNATOR', dx: -100, dy: -250 }] },
     { line: 56, view: 'A', cam: ALT, fAlt: 0, spinV: 600, field: 1, flow: 0, o: { lit: { belt: 1 } },

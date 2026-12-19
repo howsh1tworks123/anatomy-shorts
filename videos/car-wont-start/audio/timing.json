@@ -1,0 +1,554 @@
+[
+ {
+  "i": 0,
+  "text": "Why won't your car start?",
+  "start": 0.0,
+  "end": 1.52
+ },
+ {
+  "i": 1,
+  "text": "You turn the key, and nothing happens.",
+  "start": 1.77,
+  "end": 4.02
+ },
+ {
+  "i": 2,
+  "text": "Or it clicks, click click click click.",
+  "start": 4.27,
+  "end": 6.41
+ },
+ {
+  "i": 3,
+  "text": "Or the engine turns and turns, but never catches.",
+  "start": 6.66,
+  "end": 9.5
+ },
+ {
+  "i": 4,
+  "text": "Each of those sounds points to a different part.",
+  "start": 9.75,
+  "end": 11.94
+ },
+ {
+  "i": 5,
+  "text": "The battery, the starter, the alternator, the fuel pump, the spark, or even the key.",
+  "start": 12.19,
+  "end": 16.51
+ },
+ {
+  "i": 6,
+  "text": "So let's follow the power, from the battery to the first spark, and find the one that failed.",
+  "start": 16.76,
+  "end": 21.45
+ },
+ {
+  "i": 7,
+  "text": "This is a Toyota Camry, with the engine mounted sideways under the bonnet.",
+  "start": 22.0,
+  "end": 26.11
+ },
+ {
+  "i": 8,
+  "text": "To start, it needs three things.",
+  "start": 26.36,
+  "end": 28.33
+ },
+ {
+  "i": 9,
+  "text": "Something to spin the engine, fuel to burn, and a spark to light it.",
+  "start": 28.58,
+  "end": 31.98
+ },
+ {
+  "i": 10,
+  "text": "The spinning comes from electricity.",
+  "start": 32.23,
+  "end": 34.15
+ },
+ {
+  "i": 11,
+  "text": "When you turn the key, a small current tells a relay to switch on a much bigger one.",
+  "start": 34.4,
+  "end": 38.22
+ },
+ {
+  "i": 12,
+  "text": "That current runs down a thick cable to the starter motor, bolted where the engine meets the gearbox.",
+  "start": 38.47,
+  "end": 43.08
+ },
+ {
+  "i": 13,
+  "text": "The starter spins the flywheel, the engine draws in fuel and air, and the spark plugs light it.",
+  "start": 43.33,
+  "end": 48.41
+ },
+ {
+  "i": 14,
+  "text": "Break any link in that chain, and the car won't start.",
+  "start": 48.66,
+  "end": 51.33
+ },
+ {
+  "i": 15,
+  "text": "It all starts here.",
+  "start": 51.88,
+  "end": 53.11
+ },
+ {
+  "i": 16,
+  "text": "A car battery is six cells in a plastic box.",
+  "start": 53.36,
+  "end": 56.14
+ },
+ {
+  "i": 17,
+  "text": "Each cell is a stack of lead plates in acid, and each one makes about two volts.",
+  "start": 56.39,
+  "end": 61.13
+ },
+ {
+  "i": 18,
+  "text": "Six of them in a row give you twelve point six volts.",
+  "start": 61.38,
+  "end": 64.38
+ },
+ {
+  "i": 19,
+  "text": "But volts are only half the story.",
+  "start": 64.63,
+  "end": 66.55
+ },
+ {
+  "i": 20,
+  "text": "To spin a cold engine, the starter pulls a hundred and fifty amps or more.",
+  "start": 66.8,
+  "end": 70.84
+ },
+ {
+  "i": 21,
+  "text": "That's like switching on over a hundred phone chargers at once.",
+  "start": 71.09,
+  "end": 73.91
+ },
+ {
+  "i": 22,
+  "text": "And cold makes it worse.",
+  "start": 74.16,
+  "end": 75.69
+ },
+ {
+  "i": 23,
+  "text": "At minus eighteen degrees, a battery can lose more than half its cranking power, just as thick, cold oil makes the engine harder to turn.",
+  "start": 75.94,
+  "end": 83.15
+ },
+ {
+  "i": 24,
+  "text": "That's why dead batteries show up on the first frosty morning.",
+  "start": 83.4,
+  "end": 86.41
+ },
+ {
+  "i": 25,
+  "text": "Most batteries last three to five years.",
+  "start": 86.66,
+  "end": 89.22
+ },
+ {
+  "i": 26,
+  "text": "After that, the plates are coated in hard crystals, and the battery holds less and less charge.",
+  "start": 89.47,
+  "end": 94.46
+ },
+ {
+  "i": 27,
+  "text": "You can check a battery in a minute with a cheap multimeter.",
+  "start": 95.01,
+  "end": 97.85
+ },
+ {
+  "i": 28,
+  "text": "Set it to DC volts, red probe on plus, black on minus, with the engine off.",
+  "start": 98.1,
+  "end": 102.48
+ },
+ {
+  "i": 29,
+  "text": "Twelve point six volts means it's full.",
+  "start": 102.73,
+  "end": 105.1
+ },
+ {
+  "i": 30,
+  "text": "Twelve point four is about three quarters.",
+  "start": 105.35,
+  "end": 107.44
+ },
+ {
+  "i": 31,
+  "text": "Twelve volts means it's nearly flat, and it may not start the car.",
+  "start": 107.69,
+  "end": 111.3
+ },
+ {
+  "i": 32,
+  "text": "Look at the terminals too.",
+  "start": 111.55,
+  "end": 112.96
+ },
+ {
+  "i": 33,
+  "text": "A white or blue green crust is corrosion, and it can block the current even when the battery is fine.",
+  "start": 113.21,
+  "end": 118.02
+ },
+ {
+  "i": 34,
+  "text": "Clean it off with a wire brush, and tighten the clamps.",
+  "start": 118.27,
+  "end": 121.17
+ },
+ {
+  "i": 35,
+  "text": "Now, the sounds.",
+  "start": 121.72,
+  "end": 122.78
+ },
+ {
+  "i": 36,
+  "text": "If nothing happens at all, no lights, no click, the battery is flat, or a terminal is loose.",
+  "start": 123.03,
+  "end": 127.95
+ },
+ {
+  "i": 37,
+  "text": "If the dashboard lights come on but dim when you turn the key, the battery is weak.",
+  "start": 128.2,
+  "end": 132.82
+ },
+ {
+  "i": 38,
+  "text": "And if you hear rapid clicking, it's almost always the battery too.",
+  "start": 133.07,
+  "end": 136.38
+ },
+ {
+  "i": 39,
+  "text": "Here's why.",
+  "start": 136.93,
+  "end": 137.79
+ },
+ {
+  "i": 40,
+  "text": "On top of the starter sits the solenoid, a strong electromagnet.",
+  "start": 138.34,
+  "end": 142.21
+ },
+ {
+  "i": 41,
+  "text": "When you turn the key, it pulls in a plunger.",
+  "start": 142.46,
+  "end": 144.47
+ },
+ {
+  "i": 42,
+  "text": "The plunger pushes the starter's small gear into the teeth of the flywheel, and closes two heavy contacts.",
+  "start": 144.72,
+  "end": 150.45
+ },
+ {
+  "i": 43,
+  "text": "Now the full current rushes into the motor.",
+  "start": 150.7,
+  "end": 153.14
+ },
+ {
+  "i": 44,
+  "text": "With a weak battery, that rush drags the voltage down so far that the solenoid lets go.",
+  "start": 153.39,
+  "end": 158.31
+ },
+ {
+  "i": 45,
+  "text": "The voltage comes back, it pulls in again, and lets go again.",
+  "start": 158.56,
+  "end": 161.69
+ },
+ {
+  "i": 46,
+  "text": "That's the click click click.",
+  "start": 161.94,
+  "end": 163.3
+ },
+ {
+  "i": 47,
+  "text": "If the engine turns slowly, like it's struggling, it's the same weak battery, a bad cable, or very cold oil.",
+  "start": 163.55,
+  "end": 169.85
+ },
+ {
+  "i": 48,
+  "text": "But if the battery tests full, and you hear a single loud click and nothing else, look at the starter.",
+  "start": 170.4,
+  "end": 175.59
+ },
+ {
+  "i": 49,
+  "text": "Inside, carbon brushes press on a spinning copper drum to feed it current.",
+  "start": 175.84,
+  "end": 179.91
+ },
+ {
+  "i": 50,
+  "text": "After many years they wear down, or the solenoid's contacts burn, and the current can't get through.",
+  "start": 180.16,
+  "end": 185.08
+ },
+ {
+  "i": 51,
+  "text": "A starter that grinds, or whirs without turning the engine, has a worn gear or a slipping clutch.",
+  "start": 185.33,
+  "end": 190.37
+ },
+ {
+  "i": 52,
+  "text": "Check the simple things first.",
+  "start": 190.62,
+  "end": 192.01
+ },
+ {
+  "i": 53,
+  "text": "An automatic will only start in park or neutral, and a manual needs the clutch pedal pressed all the way down.",
+  "start": 192.26,
+  "end": 197.58
+ },
+ {
+  "i": 54,
+  "text": "A switch blocks the starter otherwise, so try neutral before you buy a new starter.",
+  "start": 197.83,
+  "end": 202.4
+ },
+ {
+  "i": 55,
+  "text": "Once the engine runs, the battery gets its charge back from the alternator.",
+  "start": 202.95,
+  "end": 206.53
+ },
+ {
+  "i": 56,
+  "text": "A belt from the crankshaft spins it, and it turns some of the engine's power back into electricity.",
+  "start": 206.78,
+  "end": 211.77
+ },
+ {
+  "i": 57,
+  "text": "With the engine running, your multimeter should read between thirteen point seven and fourteen point seven volts across the battery.",
+  "start": 212.02,
+  "end": 217.83
+ },
+ {
+  "i": 58,
+  "text": "If it still reads twelve point something, the alternator isn't charging.",
+  "start": 218.08,
+  "end": 221.67
+ },
+ {
+  "i": 59,
+  "text": "Then the battery light comes on, and the car runs off the battery until it goes flat.",
+  "start": 221.92,
+  "end": 226.06
+ },
+ {
+  "i": 60,
+  "text": "So if your battery keeps dying, the battery may not be the problem.",
+  "start": 226.31,
+  "end": 229.35
+ },
+ {
+  "i": 61,
+  "text": "It can be the alternator, a slipping belt, or something left on, like a boot light that never goes out.",
+  "start": 229.6,
+  "end": 234.45
+ },
+ {
+  "i": 62,
+  "text": "Now the other kind of no start.",
+  "start": 235.0,
+  "end": 236.58
+ },
+ {
+  "i": 63,
+  "text": "The engine turns over fine, but it never fires.",
+  "start": 236.83,
+  "end": 239.79
+ },
+ {
+  "i": 64,
+  "text": "The starter and battery are doing their job, so the engine is missing fuel or spark.",
+  "start": 240.04,
+  "end": 244.17
+ },
+ {
+  "i": 65,
+  "text": "First, fuel.",
+  "start": 244.72,
+  "end": 245.79
+ },
+ {
+  "i": 66,
+  "text": "The fuel pump sits inside the tank, under the rear seat.",
+  "start": 246.34,
+  "end": 249.23
+ },
+ {
+  "i": 67,
+  "text": "When you turn the key to on, it should hum for about two seconds to build pressure.",
+  "start": 249.48,
+  "end": 253.84
+ },
+ {
+  "i": 68,
+  "text": "No hum, and the pump, its fuse or its relay may have failed.",
+  "start": 254.09,
+  "end": 257.41
+ },
+ {
+  "i": 69,
+  "text": "And check the obvious one: fuel gauges can lie, especially near empty.",
+  "start": 257.66,
+  "end": 261.82
+ },
+ {
+  "i": 70,
+  "text": "Then, spark.",
+  "start": 262.37,
+  "end": 263.5
+ },
+ {
+  "i": 71,
+  "text": "The ignition coil turns twelve volts into tens of thousands, to jump the gap at each spark plug.",
+  "start": 264.05,
+  "end": 269.3
+ },
+ {
+  "i": 72,
+  "text": "Worn plugs or a failed coil, and there's nothing to light the fuel.",
+  "start": 269.55,
+  "end": 273.21
+ },
+ {
+  "i": 73,
+  "text": "And then there's the key.",
+  "start": 273.46,
+  "end": 274.96
+ },
+ {
+  "i": 74,
+  "text": "A tiny chip in the key talks to a coil around the lock.",
+  "start": 275.21,
+  "end": 278.1
+ },
+ {
+  "i": 75,
+  "text": "If the car doesn't recognise it, the engine computer won't give it fuel or spark.",
+  "start": 278.35,
+  "end": 282.22
+ },
+ {
+  "i": 76,
+  "text": "A flashing security light tells you that's what happened, so try your spare key.",
+  "start": 282.47,
+  "end": 286.76
+ },
+ {
+  "i": 77,
+  "text": "If it's the battery, a jump start will get you going.",
+  "start": 287.31,
+  "end": 289.87
+ },
+ {
+  "i": 78,
+  "text": "With both cars off, connect a red clamp to the plus terminal of the flat battery.",
+  "start": 290.12,
+  "end": 294.52
+ },
+ {
+  "i": 79,
+  "text": "The other red clamp goes to plus on the good battery.",
+  "start": 294.77,
+  "end": 297.41
+ },
+ {
+  "i": 80,
+  "text": "Black goes to minus on the good battery.",
+  "start": 297.66,
+  "end": 299.76
+ },
+ {
+  "i": 81,
+  "text": "And the last black clamp goes on bare metal on the dead car's engine, away from the battery.",
+  "start": 300.01,
+  "end": 304.72
+ },
+ {
+  "i": 82,
+  "text": "Batteries give off hydrogen, and that last connection can spark.",
+  "start": 304.97,
+  "end": 308.17
+ },
+ {
+  "i": 83,
+  "text": "Start the good car, wait a few minutes, then start yours.",
+  "start": 308.42,
+  "end": 311.53
+ },
+ {
+  "i": 84,
+  "text": "Take the clamps off in the reverse order.",
+  "start": 311.78,
+  "end": 313.68
+ },
+ {
+  "i": 85,
+  "text": "Then drive for at least half an hour, or get the battery tested, because a jump start doesn't fix a dying one.",
+  "start": 313.93,
+  "end": 319.53
+ },
+ {
+  "i": 86,
+  "text": "So when your car won't start, listen first.",
+  "start": 320.08,
+  "end": 322.34
+ },
+ {
+  "i": 87,
+  "text": "Nothing at all, or rapid clicks, check the battery.",
+  "start": 322.59,
+  "end": 325.44
+ },
+ {
+  "i": 88,
+  "text": "One loud click, with a good battery, check the starter.",
+  "start": 325.69,
+  "end": 328.29
+ },
+ {
+  "i": 89,
+  "text": "It turns but won't fire, check fuel, spark and the key.",
+  "start": 328.54,
+  "end": 331.76
+ },
+ {
+  "i": 90,
+  "text": "And if the battery keeps going flat, check the alternator.",
+  "start": 332.01,
+  "end": 334.55
+ },
+ {
+  "i": 91,
+  "text": "If this saved you a tow truck, like and subscribe for more machines, explained.",
+  "start": 334.8,
+  "end": 338.67
+ }
+]

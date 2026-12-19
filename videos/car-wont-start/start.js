@@ -84,7 +84,7 @@ function viewB(t, o = {}) {
       // grid lines on the visible end face of each plate (the cast lead grid), faint
       if (!L) { const Qp = plane(K, (u, v) => [px, u, v]); for (let v = 40; v < 166; v += 24) c += Qp.line([[18, v], [162, v]], PAL.line, 0.5, 'stroke-opacity="0.18"'); }
       // white sulphate crystals on the plate's front edge
-      if (sulf > 0.01) for (let j = 0; j < 7; j++) { const z = 30 + ((k * 37 + j * 53) % 130), y = 18; if ((k + j) % 3 === 0) c += dotAt(K, [px + th / 2, y - 0.5, z], 1.2 + 1.4 * sulf, PAL.line, `fill-opacity="${f(0.85 * sulf)}"`); }
+      if (sulf > 0.01) for (let j = 0; j < 7; j++) { const z = 30 + ((k * 37 + j * 53) % 130), y = 18; if ((k + j) % 3 === 0) c += dotAt(K, [px + th / 2, y - 0.5, z], 1.6 + 2.8 * sulf, PAL.line, `fill-opacity="${f(0.85 * sulf)}"`); }
       { const Qe = plane(K, (u, v) => [u, 17.8, v]); c += Qe.poly(Qe.rect(px, px + th, 22, 166), L ? PAL.lit : posP ? mix(PAL.ground, '#000000', 0.5) : mix(PAL.line, PAL.ground, 0.3), ''); }
       if (k > 0) { c += S.box(px - 0.4, px, 14, 166, 16, 170, 'deep', false, { sw: 0.4 }); const Qs = plane(K, (u, v) => [u, 13.8, v]); c += Qs.poly(Qs.rect(px - 0.4, px, 16, 170), mix(PAL.ground, PAL.dim, 0.35), ''); }   // separator envelope
       // plate lugs up to the straps: positive lugs at the back (y 130), negative at the front (y 40)
