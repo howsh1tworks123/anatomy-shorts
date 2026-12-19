@@ -42,7 +42,7 @@ const client = () => {
   let chNow = 0; B.forEach(b => { if (b.ch !== undefined) chNow = b.ch; b.chapter = chNow; });
   // the press state, integrated once so every render is identical: each key follows its beat's target smoothly
   // continuous drawing state: each key eases toward its beat's target, integrated once so every render is identical
-  const SM = { flow: 3, air: 3, heat: 2, defrost: 3, frost: 1.5, ofrost: 1.5, dirt: 1.5, ice: 1.2, steam: 2, bulge: 2, run: 4, boil: 3, clog: 2, leak: 3, water: 1.5,
+  const SM = { flow: 3, air: 3, heat: 2, defrost: 3, frost: 1.5, efrost: 1.5, eice: 1.2, ofrost: 1.5, dirt: 1.5, ice: 1.2, steam: 2, bulge: 2, run: 4, boil: 3, clog: 2, leak: 3, water: 1.5,
     damper: 3, trip: 6, snow: 1.5, ghost: 3, spinV: 1.5 };
   const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N); let th = 0; const DEF = { air: 1, flow: 1, ghost: 1, damper: 0.7, water: 0.2 }; for (const k in SM) ST8[k] = new Float64Array(N);
   { const v = {}; const tgt = (b, k, t) => { const since = t - beatStart(b);

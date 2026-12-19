@@ -15,10 +15,10 @@
   const U0 = pr([111, -820], 4500);
   const AUP = pr([180, -1000], 2400), AFILT = pr([200, -260], 1700), ACOIL = pr([140, -1030], 1500), APAN = pr([320, -760], 1400), ATRAP = pr([500, -620], 900), A0 = pr([140, -980], 2100);
   const FUP = pr([-60, -1450], 2000), FEVAP = pr([-250, -1600], 1000), FMACH = pr([-160, -420], 1100), FFRESH = pr([-50, -1050], 2600), FDAMP = pr([-250, -1330], 900), F0 = pr([-60, -1300], 2700);
-  const HALL = pr([550, -2000], 5600), HOUT = pr([2700, -720], 1900), HIN = pr([1250, -2250], 2400), H0 = pr([1250, -1900], 6200);
-  const TALL = pr([400, -180], 1300), TSTAT = pr([75, -84], 520), TPANEL = pr([560, -180], 900);
+  const HALL = pr([550, -2000], 5600), HOUT = pr([2500, -900], 2700), HIN = pr([1050, -2100], 3600), H0 = pr([1250, -1900], 6200);
+  const TALL = pr([400, -180], 1300), TSTAT = pr([75, -84], 520), TPANEL = pr([560, -260], 1050);
   const CH = ['WARM AIR?', 'ONE LOOP', 'AC BLOWING WARM', 'FROZEN AND LEAKING', 'THE FRIDGE', 'THE HEAT PUMP', 'CALL A PRO?', 'THE CHECKLIST'];
-  const RESET = { frost: 0, ofrost: 0, dirt: 0, ice: 0, steam: 0, bulge: 0, clog: 0, leak: 0, water: 0.2, defrost: 0, trip: 0, snow: 0, heat: 0, boil: 0, damper: 0.7, ghost: 1 };
+  const RESET = { frost: 0, ofrost: 0, efrost: 0, eice: 0, dirt: 0, ice: 0, steam: 0, bulge: 0, clog: 0, leak: 0, water: 0.2, defrost: 0, trip: 0, snow: 0, heat: 0, boil: 0, damper: 0.7, ghost: 1 };
   const L = C.LP, U = C.UP, A = C.AP, F = C.FP, H = C.HP, T = C.TP;
   const BEATS = [
     // CH0 hook: a warm AC, a warm fridge, an iced heat pump, then the one loop behind all three
@@ -69,8 +69,8 @@
     { line: 34, view: 'A', cam: ACOIL, air: 0.2, readout: 'TOO LITTLE HEAT REACHES THE COIL' },
     { line: 35, view: 'A', cam: AFILT, dirt: 1, labels: [{ at: [150, 10, 72], text: 'DIRTY FILTER', sub: 'OR A BLOCKED RETURN', dx: 120, dy: -330 }] },
     { line: 36, view: 'A', cam: ACOIL, frost: 1, readout: 'COIL BELOW 0 °C: WATER FREEZES ON THE FINS' },
-    { line: 37, view: 'L', cam: LEVAP, dirt: 0, flow: 0.25, frost: 1, ice: 0.6, o: { lit: { evap: 1 } } },
-    { line: 38, view: 'T', cam: TSTAT, ice: 1, frost: 1, o: { lit: { screen: 1 }, mode: 'OFF', set: 72, now: 79 } },
+    { line: 37, view: 'L', cam: LEVAP, dirt: 0, flow: 0.25, efrost: 1, eice: 0.6, o: { lit: { evap: 1 } } },
+    { line: 38, efrost: 0, eice: 0, view: 'T', cam: TSTAT, ice: 1, frost: 1, o: { lit: { screen: 1 }, mode: 'OFF', set: 72, now: 79 } },
     { line: 38, word: 'fan', view: 'A', cam: ACOIL, spinV: 600, air: 1, flow: 0, ice: [1, 0], frost: [1, 0], o: { lit: { wheel: 1 } } },
     { line: 39, view: 'A', cam: APAN, ice: 0, frost: 0, leak: 1, water: 1 },
     { line: 40, view: 'A', cam: APAN, leak: 0, water: 0.5, readout: 'SEVERAL LITRES ON A HUMID DAY' },
@@ -85,11 +85,11 @@
     { line: 45, word: 'evaporator', view: 'F', cam: FEVAP, o: { lit: { evap: 1 } }, labels: [{ at: [390, 575, 1420], text: 'EVAPORATOR', sub: 'BEHIND THE PANEL', dx: 140, dy: 120 }] },
     { line: 46, view: 'F', cam: FUP, o: { lit: { fan: 1 } } },
     { line: 46, word: 'vent', view: 'F', cam: FDAMP, o: { lit: { damper: 1 } }, labels: [{ at: [400, 600, 1120], text: 'VENT', sub: 'INTO THE FRIDGE', dx: 140, dy: 80 }] },
-    { line: 47, view: 'F', cam: FMACH, o: { lit: { comp: 1 } }, labels: [{ at: [600, 500, 230], text: 'COMPRESSOR', dx: 120, dy: -230 }] },
-    { line: 47, word: 'condenser', view: 'F', cam: FMACH, o: { lit: { cond: 1 } }, labels: [{ at: [400, 420, 230], text: 'CONDENSER', dx: -380, dy: -230 }] },
+    { line: 47, view: 'F', cam: FMACH, o: { lit: { comp: 1 } }, labels: [{ at: [560, 400, 240], text: 'COMPRESSOR', dx: 120, dy: -230 }] },
+    { line: 47, word: 'condenser', view: 'F', cam: FMACH, o: { lit: { cond: 1 } }, labels: [{ at: [400, 600, 230], text: 'CONDENSER', dx: -380, dy: -230 }] },
     { line: 48, view: 'F', cam: FMACH, readout: 'THE HEAT FROM INSIDE COMES OUT HERE' },
     { line: 49, view: 'F', cam: FMACH, o: { lit: { cond: 1 } } },
-    { line: 50, view: 'F', cam: FMACH, dirt: 1, labels: [{ at: [400, 420, 200], text: 'DUST + PET HAIR', sub: 'HEAT CAN’T GET OUT', dx: -440, dy: -260 }] },
+    { line: 50, view: 'F', cam: FMACH, dirt: 1, labels: [{ at: [400, 600, 200], text: 'DUST + PET HAIR', sub: 'HEAT CAN’T GET OUT', dx: -440, dy: -260 }] },
     { line: 51, view: 'F', cam: FMACH, dirt: [1, 0] },
     { line: 52, view: 'F', cam: FFRESH, dirt: 0, air: 0.25 },
     { line: 53, view: 'F', cam: FEVAP, o: { lit: { fan: 1 } } },

@@ -38,12 +38,12 @@ function coilSlab(K, C, S, o, U, V, W, lu, lv, lw, { lit = false, pitch = 9, fro
   if (dirt > 0.01) { s += K.poly(face, DARK, `fill-opacity="${f(0.55 * dirt)}"`);
     for (let k = 0; k < 90; k++) { const u = hash(k + id * 97) * lu, v = hash(k * 3.1 + id) * lv, a = hash(k * 7.7) * 6.28, L = 6 + 10 * hash(k * 1.3);
       s += K.line([F(u, v), F(clamp(u + L * Math.cos(a), 0, lu), clamp(v + L * Math.sin(a), 0, lv))], `stroke="${mix(PAL.ground, PAL.dim, 0.5)}" stroke-opacity="${f(dirt * 0.8)}" stroke-width="1.4" vector-effect="non-scaling-stroke"`); } }
-  if (frost > 0.01) { s += K.poly(face, ICE, `fill-opacity="${f(0.6 * frost)}"`);
+  if (frost > 0.01) { s += K.poly(face, ICE, `fill-opacity="${f(0.38 * frost)}"`);
     for (let k = 0; k < 120; k++) s += dotAt(K, F(hash(k * 2.3 + id) * lu, hash(k * 5.9 + id * 3) * lv), 1 + 1.6 * hash(k), ICE, `fill-opacity="${f(frost)}"`); }
   if (ice > 0.01) { // a block of ice grown out of the face, thickest at the bottom
     const th = 40 * ice, P = [F(-6, -6), F(lu + 6, -6), add(F(lu + 6, -6), scl(W, wf ? th : -th)), add(F(-6, -6), scl(W, wf ? th : -th))];
     const top = lv * Math.min(1, 0.4 + 0.7 * ice), Q = [F(-6, -6), F(lu + 6, -6), F(lu + 6, top), F(-6, top)].map(p => add(p, scl(W, wf ? th : -th)));
-    s += K.poly(P, ICE, `fill-opacity="0.8" ${ST('hi', 1)}`) + K.poly(Q, ICE, `fill-opacity="${f(0.55 + 0.3 * ice)}" ${ST('hi', 1.2)}`);
+    s += K.poly(P, ICE, `fill-opacity="${f(0.6 * ice)}" ${ST('hi', 1)}`) + K.poly(Q, ICE, `fill-opacity="${f(0.25 + 0.45 * ice)}" ${ST('hi', 1.2)}`);
     for (let k = 0; k < 9; k++) { const u = (k + 0.5) / 9 * lu; s += K.line([add(F(u, top * 0.1), scl(W, wf ? th : -th)), add(F(u + 20, top * 0.8), scl(W, wf ? th : -th))], `stroke="${PAL.dim}" stroke-opacity="0.5" stroke-width="1" vector-effect="non-scaling-stroke"`); } }
   return s; }
 // a fan: blades in the plane normal to ax through c, turning by ang (degrees)
@@ -97,7 +97,7 @@ function viewL(t, o = {}) {
   // evaporator (indoor coil) and its blower behind it
   s += fan(K, C, [-620, 160, 220], [0, 1, 0], 150, spin, { n: 5, lit: false });
   s += S.tube([-620, 175, 220], [-620, 230, 220], 60, 'mid', false, { n: 24 });
-  s += coilSlab(K, C, S, [-820, -120, 60], [1, 0, 0], [0, 0, 1], [0, 1, 0], 400, 330, 70, { lit: lit('evap'), frost: clamp(o.frost || 0), ice: clamp(o.ice || 0), glow: heat > 0.5 ? 0.6 * fl : 0, id: 1 });
+  s += coilSlab(K, C, S, [-820, -120, 60], [1, 0, 0], [0, 0, 1], [0, 1, 0], 400, 330, 70, { lit: lit('evap'), frost: clamp(o.efrost || 0), ice: clamp(o.eice || 0), glow: heat > 0.5 ? 0.6 * fl : 0, id: 1 });
   if (boil > 0.01) for (let k = 0; k < 16; k++) { const u = hash(k * 4.1) * 380 + 10, ph = (t * 0.6 + hash(k)) % 1, v = 20 + ph * 300;
     s += dotAt(K, [-820 + u, -122, 60 + v], 3 + 3 * ph, 'none', `stroke="${PAL.line}" stroke-width="1.2" stroke-opacity="${f(boil * (1 - ph))}" vector-effect="non-scaling-stroke"`); }
   // compressor: dome on feet with the motor terminal box
@@ -222,7 +222,7 @@ function viewA(t, o = {}) {
   // drain line out of the right wall to a trap (behind the wall in depth, so first)
   { const DL = lit('drain'); const P = [[560, 100, 786], [640, 100, 786], [640, 100, 470], [640, 100, 400], [700, 100, 380], [760, 100, 400], [760, 100, 470], [800, 100, 470], [900, 100, 470]];
     s += cable(K, P, 9, DL ? PAL.lit : mix(PAL.ground, PAL.line, 0.55), { edge: DL ? PAL.ground : PAL.line, flow: (1 - clog) * 0.6 * water, t, speed: 40, fcol: PAL.dim });
-    if (clog > 0.01) { const q = K.P([700, 100, 392]); s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(10 + 14 * clog)}" ry="${f(8 + 8 * clog)}" fill="${DARK}" stroke="${PAL.lit}" stroke-width="1.4" stroke-opacity="${f(clog)}" vector-effect="non-scaling-stroke"/>`;
+    if (clog > 0.01) { const q = K.P([700, 100, 392]); s += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(14 + 22 * clog)}" ry="${f(10 + 14 * clog)}" fill="${DARK}" stroke="${PAL.lit}" stroke-width="1.4" stroke-opacity="${f(clog)}" vector-effect="non-scaling-stroke"/>`;
       for (let k = 0; k < 7; k++) s += dotAt(K, [690 + 22 * hash(k), 100, 384 + 18 * hash(k * 2)], 2 + 2 * hash(k * 5), PAL.dim, `fill-opacity="${f(clog)}"`); } }
   // blower: scroll housing back plate, wheel turning, motor inside, outlet up
   { const BL = lit('blower'), M = ([u, v], w) => [u, w, v];
@@ -275,8 +275,8 @@ function viewA(t, o = {}) {
 // height z 0..1760. Freezer y 20..560, z 1240..1700; fresh food y 20..620, z 220..1160; evaporator behind the
 // freezer's rear panel (y 570..640); duct down the back wall to the damper; machine compartment y 380..700, z 60..300.
 const CAM_F = camera(-58, 18), KF = kit(CAM_F);
-const FP = { evap: [500, 600, 1420], fan: [500, 600, 1630], heater: [500, 600, 1275], damper: [500, 612, 1100], comp: [600, 560, 160], cond: [430, 500, 160],
-  cfan: [500, 470, 170], freezer: [500, 280, 1460], fresh: [500, 300, 700], seal: [360, -10, 1000], panel: [360, 565, 1450], machine: [500, 560, 160] };
+const FP = { evap: [500, 600, 1420], fan: [500, 600, 1630], heater: [500, 600, 1275], damper: [500, 612, 1100], comp: [560, 470, 160], cond: [430, 620, 160],
+  cfan: [480, 625, 170], freezer: [500, 280, 1460], fresh: [500, 300, 700], seal: [360, -10, 1000], panel: [360, 565, 1450], machine: [500, 560, 160] };
 function viewF(t, o = {}) {
   const K = KF, C = CAM_F, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
   const spin = o.spin || 0, cspin = o.cspin === undefined ? 1.4 * spin : o.cspin, frost = clamp(o.frost || 0), heat = clamp(o.defrost || 0), damper = clamp(o.damper === undefined ? 0.7 : o.damper);
@@ -294,13 +294,14 @@ function viewF(t, o = {}) {
   s += K.poly([[X0, 380, 220], [IN, 380, 220], [IN, 380, 340], [X0, 380, 340]], fillFor('lo', 0.6), ST('lo', 1));
   // machine compartment: compressor, condenser coil and its fan on the base pan
   { s += K.poly([[X0, 380, 60], [IN, 380, 60], [IN, 700, 60], [X0, 700, 60]], fillFor('lo', 0.85), ST('lo', 1));
-    s += coilSlab(K, C, S, [400, 400, 70], [1, 0, 0], [0, 0, 1], [0, 1, 0], 60, 200, 260, { lit: lit('cond'), dirt, pitch: 8, finDir: 'u', id: 7 }).slice(0);
+    s += S.tube([560, 625, 170], [600, 625, 170], 24, 'hi', false, { n: 16 }) + fan(K, C, [545, 625, 170], [1, 0, 0], 70, cspin, { n: 4, lit: lit('cfan') });
+    s += coilSlab(K, C, S, [420, 560, 70], [0, 1, 0], [0, 0, 1], [1, 0, 0], 130, 200, 60, { lit: lit('cond'), dirt, pitch: 8, finDir: 'u', id: 7 });
     const CL = lit('comp'), jig = run * 1.2 * Math.sin(t * 70);
-    s += S.tube([600 + jig, 560, 66], [600 + jig, 560, 220], 70, 'mid', CL, { n: 32 }) + cone(K, C, [600 + jig, 560, 220], [600 + jig, 560, 258], 70, 28, 'mid', { n: 32, solid: CL ? PAL.lit : undefined });
-    s += S.box(526, 536, 520, 600, 130, 190, 'hi', false);
-    s += fan(K, C, [490, 500, 170], [1, 0, 0], 85, cspin, { n: 4, lit: lit('cfan') }) + S.tube([500, 500, 170], [540, 500, 170], 26, 'hi', false, { n: 16 });
-    if (run > 0.01) for (let k = 0; k < 3; k++) { const ph = (t * 1.8 + k / 3) % 1; s += K.line(ringAt([600, 560, 160], [0, 0, 1], 84 + 46 * ph, 40).filter(p => dot(sub(p, [600, 560, 160]), C.d) > 0), `stroke="${PAL.line}" stroke-opacity="${f(0.55 * run * (1 - ph))}" stroke-width="1.2" vector-effect="non-scaling-stroke"`); }
-    if (fl > 0.01) s += pipe(K, [[600, 560, 258], [600, 640, 300], [600, 690, 900], [600, 690, 1260], [560, 640, 1290]], { w: 4, flow: fl, t, col: COLD, speed: -50 }); }
+    s += S.tube([560 + jig, 470, 66], [560 + jig, 470, 220], 70, 'mid', CL, { n: 32 }) + cone(K, C, [560 + jig, 470, 220], [560 + jig, 470, 258], 70, 28, 'mid', { n: 32, solid: CL ? PAL.lit : undefined });
+    s += S.box(482, 492, 430, 510, 130, 190, 'hi', false);
+
+    if (run > 0.01) for (let k = 0; k < 3; k++) { const ph = (t * 1.8 + k / 3) % 1; s += K.line(ringAt([560, 470, 160], [0, 0, 1], 84 + 46 * ph, 40).filter(p => dot(sub(p, [560, 470, 160]), C.d) > 0), `stroke="${PAL.line}" stroke-opacity="${f(0.55 * run * (1 - ph))}" stroke-width="1.2" vector-effect="non-scaling-stroke"`); }
+    if (fl > 0.01) s += pipe(K, [[560, 470, 258], [600, 640, 300], [600, 690, 900], [600, 690, 1260], [560, 640, 1290]], { w: 4, flow: fl, t, col: COLD, speed: -50 }); }
   // evaporator behind the freezer panel: coil, defrost heater under it, fan at the top
   { const EL = lit('evap');
     s += coilSlab(K, C, S, [390, 575, 1300], [1, 0, 0], [0, 0, 1], [0, 1, 0], 260, 260, 55, { lit: EL, frost, pitch: 8, id: 8 });
@@ -320,7 +321,7 @@ function viewF(t, o = {}) {
   // shelves and food
   { const shelf = z => S.box(X0, IN, 30, 600, z, z + 10, 'hi', false);
     s += shelf(560) + shelf(860);
-    s += S.box(X0, IN, 30, 380, 230, 440, 'mid', lit('crisper'));
+    s += S.box(X0, IN, 30, 300, 230, 350, 'mid', lit('crisper'));
     s += S.box(420, 520, 120, 260, 570, 700, 'mid', false) + S.tube([600, 200, 870], [600, 200, 1080], 34, 'hi', false, { n: 20 }) + S.tube([600, 200, 1080], [600, 200, 1120], 14, 'mid', false, { n: 10 });
     s += S.box(420, 600, 300, 480, 870, 950, 'mid', false) + S.tube([560, 420, 570], [560, 420, 660], 60, 'mid', false, { n: 28 });
     s += S.box(X0, IN, 30, 540, 1440, 1450, 'hi', false);
