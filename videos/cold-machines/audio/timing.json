@@ -1,0 +1,512 @@
+[
+ {
+  "i": 0,
+  "text": "Why is your air conditioner blowing warm air?",
+  "start": 0.0,
+  "end": 2.16
+ },
+ {
+  "i": 1,
+  "text": "Why is the fridge getting warm, or the heat pump outside covered in ice?",
+  "start": 2.41,
+  "end": 6.1
+ },
+ {
+  "i": 2,
+  "text": "They feel like three different problems.",
+  "start": 6.35,
+  "end": 8.35
+ },
+ {
+  "i": 3,
+  "text": "But inside, it's the same machine.",
+  "start": 8.6,
+  "end": 10.57
+ },
+ {
+  "i": 4,
+  "text": "A fridge, an air conditioner and a heat pump all move heat with one loop of refrigerant.",
+  "start": 10.82,
+  "end": 15.84
+ },
+ {
+  "i": 5,
+  "text": "Learn that loop, and you can find what's wrong with all three.",
+  "start": 16.09,
+  "end": 18.97
+ },
+ {
+  "i": 6,
+  "text": "So let's follow the refrigerant around, and see where it breaks.",
+  "start": 19.22,
+  "end": 22.41
+ },
+ {
+  "i": 7,
+  "text": "Cold isn't something a machine makes.",
+  "start": 22.96,
+  "end": 25.04
+ },
+ {
+  "i": 8,
+  "text": "It's what's left when heat is carried away.",
+  "start": 25.29,
+  "end": 27.14
+ },
+ {
+  "i": 9,
+  "text": "And the trick that carries it is boiling.",
+  "start": 27.39,
+  "end": 29.38
+ },
+ {
+  "i": 10,
+  "text": "When a liquid boils, it soaks up heat from whatever is around it.",
+  "start": 29.63,
+  "end": 32.98
+ },
+ {
+  "i": 11,
+  "text": "The refrigerant in these machines boils at around minus fifty degrees.",
+  "start": 33.23,
+  "end": 37.13
+ },
+ {
+  "i": 12,
+  "text": "So inside a cold coil called the evaporator, it boils, and pulls the heat out of the air blowing past.",
+  "start": 37.38,
+  "end": 43.12
+ },
+ {
+  "i": 13,
+  "text": "Then the compressor squeezes that gas, and squeezing makes it hot, hotter than the air outside.",
+  "start": 43.37,
+  "end": 48.41
+ },
+ {
+  "i": 14,
+  "text": "In the second coil, the condenser, a fan blows over the hot gas, it gives its heat away, and turns back into a liquid.",
+  "start": 48.66,
+  "end": 55.1
+ },
+ {
+  "i": 15,
+  "text": "Last, the liquid squeezes through a tiny opening called the expansion valve.",
+  "start": 55.35,
+  "end": 59.26
+ },
+ {
+  "i": 16,
+  "text": "Its pressure drops, it gets ice cold, and it flows back to the evaporator to boil again.",
+  "start": 59.51,
+  "end": 64.58
+ },
+ {
+  "i": 17,
+  "text": "Evaporator, compressor, condenser, expansion valve, around and around.",
+  "start": 64.83,
+  "end": 69.28
+ },
+ {
+  "i": 18,
+  "text": "Heat goes in on the cold side, and comes out on the hot side.",
+  "start": 69.53,
+  "end": 72.65
+ },
+ {
+  "i": 19,
+  "text": "In a house, the cold coil sits indoors, above the furnace or in the air handler.",
+  "start": 73.2,
+  "end": 77.37
+ },
+ {
+  "i": 20,
+  "text": "The hot coil is the box outside, with the big fan on top.",
+  "start": 77.62,
+  "end": 80.74
+ },
+ {
+  "i": 21,
+  "text": "If your AC runs but blows warm air, start with the easy checks.",
+  "start": 80.99,
+  "end": 84.78
+ },
+ {
+  "i": 22,
+  "text": "Make sure the thermostat is set to cool, and the breakers for both units are on.",
+  "start": 85.03,
+  "end": 88.88
+ },
+ {
+  "i": 23,
+  "text": "Then look at the filter.",
+  "start": 89.13,
+  "end": 90.24
+ },
+ {
+  "i": 24,
+  "text": "A clogged filter chokes the air going over the coil, and the house never cools down.",
+  "start": 90.49,
+  "end": 95.14
+ },
+ {
+  "i": 25,
+  "text": "Next, go outside while it's running.",
+  "start": 95.39,
+  "end": 97.43
+ },
+ {
+  "i": 26,
+  "text": "The fan on top should spin, and the compressor should hum.",
+  "start": 97.68,
+  "end": 100.52
+ },
+ {
+  "i": 27,
+  "text": "If the fan doesn't spin, the usual culprit is this, the run capacitor.",
+  "start": 100.77,
+  "end": 104.59
+ },
+ {
+  "i": 28,
+  "text": "It gives the motors a kick to start and keep turning, and it wears out, especially in the heat.",
+  "start": 104.84,
+  "end": 109.52
+ },
+ {
+  "i": 29,
+  "text": "A bad one often bulges on top.",
+  "start": 109.77,
+  "end": 112.01
+ },
+ {
+  "i": 30,
+  "text": "But it holds a dangerous charge even with the power off, so this is a job for a technician.",
+  "start": 112.26,
+  "end": 117.35
+ },
+ {
+  "i": 31,
+  "text": "If the fan and compressor run but the air is still warm, the system may be low on refrigerant.",
+  "start": 117.6,
+  "end": 122.68
+ },
+ {
+  "i": 32,
+  "text": "And refrigerant doesn't get used up, so low means there's a leak.",
+  "start": 122.93,
+  "end": 126.38
+ },
+ {
+  "i": 33,
+  "text": "Sometimes the indoor coil turns into a block of ice.",
+  "start": 126.93,
+  "end": 129.92
+ },
+ {
+  "i": 34,
+  "text": "That sounds odd for a machine that should be cold, but it means too little heat is reaching the coil.",
+  "start": 130.17,
+  "end": 135.38
+ },
+ {
+  "i": 35,
+  "text": "With a dirty filter or a blocked return vent, not enough warm air flows past.",
+  "start": 135.63,
+  "end": 140.43
+ },
+ {
+  "i": 36,
+  "text": "The coil drops below zero, the water in the air freezes on its fins, and the ice blocks even more air.",
+  "start": 140.68,
+  "end": 146.17
+ },
+ {
+  "i": 37,
+  "text": "Low refrigerant does the same thing, because the pressure in the coil, and its temperature, fall too far.",
+  "start": 146.42,
+  "end": 151.74
+ },
+ {
+  "i": 38,
+  "text": "If it's frozen, switch the AC off, run just the fan, and let it thaw before you change the filter.",
+  "start": 151.99,
+  "end": 157.18
+ },
+ {
+  "i": 39,
+  "text": "And the water you see on the floor?",
+  "start": 157.43,
+  "end": 159.12
+ },
+ {
+  "i": 40,
+  "text": "An air conditioner pulls water out of the air, several litres on a humid day.",
+  "start": 159.37,
+  "end": 163.39
+ },
+ {
+  "i": 41,
+  "text": "It drips into a pan under the coil and runs out through a drain line.",
+  "start": 163.64,
+  "end": 167.06
+ },
+ {
+  "i": 42,
+  "text": "When that line clogs with algae, the pan overflows.",
+  "start": 167.31,
+  "end": 170.5
+ },
+ {
+  "i": 43,
+  "text": "Clearing the drain line often fixes the leak.",
+  "start": 170.75,
+  "end": 173.26
+ },
+ {
+  "i": 44,
+  "text": "Now open the fridge.",
+  "start": 173.81,
+  "end": 175.22
+ },
+ {
+  "i": 45,
+  "text": "Behind the panel at the back of the freezer is its evaporator, a small cold coil with a fan.",
+  "start": 175.47,
+  "end": 180.52
+ },
+ {
+  "i": 46,
+  "text": "The fan blows cold air through the freezer, and through a vent into the fridge below.",
+  "start": 180.77,
+  "end": 185.07
+ },
+ {
+  "i": 47,
+  "text": "The compressor is the black tank at the bottom at the back, and the condenser coil is underneath or behind.",
+  "start": 185.32,
+  "end": 191.02
+ },
+ {
+  "i": 48,
+  "text": "That's why the back of a fridge is warm.",
+  "start": 191.27,
+  "end": 193.14
+ },
+ {
+  "i": 49,
+  "text": "If your fridge is warm, check the condenser coils first.",
+  "start": 193.39,
+  "end": 196.36
+ },
+ {
+  "i": 50,
+  "text": "Covered in dust and pet hair, they can't get rid of the heat, and the compressor runs and runs.",
+  "start": 196.61,
+  "end": 201.18
+ },
+ {
+  "i": 51,
+  "text": "Vacuum them, and the fridge often comes back to life.",
+  "start": 201.43,
+  "end": 204.24
+ },
+ {
+  "i": 52,
+  "text": "If the freezer is cold but the fridge is warm, the cold air isn't getting through.",
+  "start": 204.49,
+  "end": 208.74
+ },
+ {
+  "i": 53,
+  "text": "Listen for the fan behind the freezer panel.",
+  "start": 208.99,
+  "end": 211.24
+ },
+ {
+  "i": 54,
+  "text": "If it's quiet, the evaporator fan may have failed.",
+  "start": 211.49,
+  "end": 214.45
+ },
+ {
+  "i": 55,
+  "text": "Or the coil behind the panel is buried in frost.",
+  "start": 214.7,
+  "end": 217.58
+ },
+ {
+  "i": 56,
+  "text": "A fridge melts that frost once or twice a day with a small heater.",
+  "start": 217.83,
+  "end": 221.26
+ },
+ {
+  "i": 57,
+  "text": "If the heater or its sensor fails, the coil ices over and the air can't flow.",
+  "start": 221.51,
+  "end": 225.68
+ },
+ {
+  "i": 58,
+  "text": "And if the fridge freezes everything, the control or the vent that lets cold air in may be stuck.",
+  "start": 225.93,
+  "end": 230.74
+ },
+ {
+  "i": 59,
+  "text": "A heat pump is an air conditioner with one extra valve.",
+  "start": 231.29,
+  "end": 234.12
+ },
+ {
+  "i": 60,
+  "text": "This reversing valve swaps the direction the refrigerant flows.",
+  "start": 234.37,
+  "end": 237.69
+ },
+ {
+  "i": 61,
+  "text": "In winter, the outdoor coil becomes the cold side, and pulls heat out of the outside air, even below freezing.",
+  "start": 237.94,
+  "end": 244.55
+ },
+ {
+  "i": 62,
+  "text": "The indoor coil becomes the hot side, and warms the house.",
+  "start": 244.8,
+  "end": 248.19
+ },
+ {
+  "i": 63,
+  "text": "That's why it's so efficient.",
+  "start": 248.44,
+  "end": 249.69
+ },
+ {
+  "i": 64,
+  "text": "For every unit of electricity, it can move about three units of heat into your home.",
+  "start": 249.94,
+  "end": 254.37
+ },
+ {
+  "i": 65,
+  "text": "But pulling heat out of cold, damp air means frost forms on the outdoor coil.",
+  "start": 254.62,
+  "end": 259.07
+ },
+ {
+  "i": 66,
+  "text": "So every half hour to an hour and a half, it runs in reverse for a few minutes to melt it.",
+  "start": 259.32,
+  "end": 263.88
+ },
+ {
+  "i": 67,
+  "text": "The fan stops, the coil steams, and you may feel cooler air indoors for a bit.",
+  "start": 264.13,
+  "end": 268.75
+ },
+ {
+  "i": 68,
+  "text": "That's normal.",
+  "start": 269.3,
+  "end": 270.19
+ },
+ {
+  "i": 69,
+  "text": "What isn't normal is a solid block of ice that never clears.",
+  "start": 270.74,
+  "end": 273.73
+ },
+ {
+  "i": 70,
+  "text": "That points to a failed defrost sensor, a stuck reversing valve, a dead fan or low refrigerant.",
+  "start": 273.98,
+  "end": 279.59
+ },
+ {
+  "i": 71,
+  "text": "Keep snow and gutter water off the unit, and never chip the ice away, the fins puncture easily.",
+  "start": 279.84,
+  "end": 284.93
+ },
+ {
+  "i": 72,
+  "text": "Some fixes are yours.",
+  "start": 285.48,
+  "end": 287.07
+ },
+ {
+  "i": 73,
+  "text": "Filters, clean coils, a clear drain line, and checking breakers and the thermostat.",
+  "start": 287.32,
+  "end": 291.95
+ },
+ {
+  "i": 74,
+  "text": "But the refrigerant loop is sealed.",
+  "start": 292.2,
+  "end": 293.95
+ },
+ {
+  "i": 75,
+  "text": "Topping it up without fixing the leak only buys time, and in many countries only a certified technician can handle refrigerant.",
+  "start": 294.2,
+  "end": 300.53
+ },
+ {
+  "i": 76,
+  "text": "And always turn the power off before you open a panel.",
+  "start": 300.78,
+  "end": 303.75
+ },
+ {
+  "i": 77,
+  "text": "So when the cold stops, follow the loop.",
+  "start": 304.3,
+  "end": 306.31
+ },
+ {
+  "i": 78,
+  "text": "No air, or weak air, check the filter and the fan.",
+  "start": 306.56,
+  "end": 310.03
+ },
+ {
+  "i": 79,
+  "text": "Outdoor fan not spinning, it's often the capacitor.",
+  "start": 310.28,
+  "end": 312.99
+ },
+ {
+  "i": 80,
+  "text": "A frozen coil means too little air or too little refrigerant.",
+  "start": 313.24,
+  "end": 316.63
+ },
+ {
+  "i": 81,
+  "text": "Water on the floor, clear the drain.",
+  "start": 316.88,
+  "end": 318.84
+ },
+ {
+  "i": 82,
+  "text": "A warm fridge, clean the coils and listen for the fan.",
+  "start": 319.09,
+  "end": 322.07
+ },
+ {
+  "i": 83,
+  "text": "And a heat pump with frost is fine, but a block of ice is not.",
+  "start": 322.32,
+  "end": 326.08
+ },
+ {
+  "i": 84,
+  "text": "If this saved you a repair bill, like and subscribe for more machines, explained.",
+  "start": 326.33,
+  "end": 330.34
+ }
+]
