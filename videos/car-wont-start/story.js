@@ -3,7 +3,7 @@
 // tank and pump, I coil and plug, K key and immobiliser, J jump start, D dashboard. cam: {p:[x,y], w} a projected centre
 // and frame width, or {fit:1}. State keys ease to their targets; [from, to] eases over the line. spinV is degrees per
 // second (engine crank in O, armature in S, pulley in A). In CH0 (the intro, cropped to a Short) every key part stays
-// inside the middle third of the frame, so cameras there are three times wider than the part they show.
+// inside the middle third of the frame (through line 9, which ends the showcase on a full stop), so cameras there are three times wider than the part they show.
 (function (root) {
   const S = root.Start, KD = root.Pads.KD;
   const K = { O: S.KO, B: S.KB, S: S.KS, A: S.KA, P: S.KP, I: S.KI, K: S.KK, J: S.KJ, D: KD };
@@ -37,12 +37,11 @@
     { line: 5, word: 'key', view: 'K', cam: KEYC, turn: 60, talk: 1, flow: 0 },
     { line: 6, view: 'O', cam: BAYC, spinV: 0, talk: 0, spark: 0, hum: 0, ...ALLF, fStart: [0, 1], fSpark: [0, 1] },
     // CH1 what starting takes
-    { line: 7, ch: 1, view: 'O', cam: CAR, ...ALLF, readout: 'TOYOTA CAMRY XV20 · 1997–2001 · 2.2 L 5S-FE',
-      labels: [{ at: [215, 120, 400], text: 'ENGINE', sub: 'MOUNTED SIDEWAYS', dx: -120, dy: -260 }] },
-    { line: 8, view: 'O', cam: BAY, stamp: '× 3' },
-    { line: 9, view: 'O', cam: BAY, spinV: 240, E: { starter: 1, fuel: 1, plugs: 1 },
-      labels: [{ at: S.OP.flywheel, text: 'SPIN', dx: 120, dy: 140 }, { at: [300, 60, 330], text: 'FUEL', dx: -360, dy: -200 }, { at: S.OP.coil, text: 'SPARK', dx: 160, dy: -230 }] },
-    { line: 10, view: 'O', cam: BAY, spinV: 0, E: { battery: 1 } },
+    { line: 7, ch: 1, view: 'O', cam: BAYC, ...ALLF, labels: [{ at: [215, 120, 400], text: 'ENGINE', sub: 'SIDEWAYS', dx: -100, dy: -200 }] },
+    { line: 8, view: 'O', cam: BAYC, stamp: '× 3' },
+    { line: 9, view: 'O', cam: BAYC, spinV: 240, E: { starter: 1, fuel: 1, plugs: 1 },
+      labels: [{ at: S.OP.flywheel, text: 'SPIN', dx: 40, dy: 120 }, { at: [300, 60, 330], text: 'FUEL', dx: 60, dy: -150 }, { at: S.OP.coil, text: 'SPARK', dx: -200, dy: -120 }] },
+    { line: 10, view: 'O', cam: BAY, spinV: 0, E: { battery: 1 }, readout: 'TOYOTA CAMRY XV20 · 1997–2001 · 2.2 L 5S-FE' },
     { line: 11, view: 'O', cam: CARKEY, fKey: 1, E: { battery: 1 }, labels: [{ at: S.OP.key, text: 'IGNITION SWITCH', sub: 'A FEW AMPS', dx: 120, dy: -220 }] },
     { line: 12, view: 'O', cam: CARST, fKey: 0, fS: 1, fStart: 1, fGnd: 1, E: { battery: 1, starter: 1 },
       labels: [{ at: S.OP.starter, text: 'STARTER MOTOR', sub: 'ON THE BELL HOUSING', dx: 120, dy: 160 }] },
@@ -141,5 +140,5 @@
     { line: 90, view: 'A', cam: ALT, ...ALLF, spinV: 600, field: 1, flow: 1, stamp: 'ALTERNATOR' },
     { line: 91, view: 'O', cam: CAR, spinV: 240, field: 0, flow: 0, cta: true }
   ];
-  root.CH = CH; root.BEATS = BEATS; root.INTRO_END = 6;
+  root.CH = CH; root.BEATS = BEATS; root.INTRO_END = 9;
 })(typeof window !== 'undefined' ? window : globalThis);
