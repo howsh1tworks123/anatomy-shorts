@@ -61,6 +61,7 @@ function viewB(t, o = {}) {
   // engine-bay tray under the battery: a pressed steel shelf with a lip and two bolts
   s += S.box(-30, 290, -30, 205, -14, 0, 'lo', lit('tray'));
   for (const p of [[-15, -15], [275, -15]]) s += S.tube([p[0], p[1], 0], [p[0], p[1], 6], 7, 'mid', false, { n: 6 });
+  s += S.tube([272, 171, 234], [272, 171, 0], 3, 'hi', lit('hold'), { n: 8 });
   // case: back wall, far end wall, bottom (the parts that stay when the front is cut)
   const CL = lit('case');
   s += S.box(0, 260, 175 - BW, 175, 0, LIDZ, 'mid', CL);
@@ -132,9 +133,9 @@ function viewB(t, o = {}) {
       q += cable(K, [add(p, [0, -16, 12]), add(p, [0, -60, 30]), add(p, [dir * 30, -140, 60]), add(p, [dir * 60, -230, 70])], 14, col, { flow: flow * 0.9, t, speed: 70 });
     }
     s += `<g opacity="${f(cl)}">${q}</g>`; }
-  // hold-down bar across the top at the back, with J-bolts down to the tray
+  // hold-down bar across the top at the back, with J-bolts down to the tray (the far bolt was drawn first)
   s += S.box(-20, 280, 160, 182, 226, 234, 'hi', lit('hold'));
-  for (const x of [-12, 272]) s += S.tube([x, 171, 234], [x, 171, 0], 3, 'hi', lit('hold'), { n: 8 });
+  s += S.tube([-12, 171, 234], [-12, 171, 0], 3, 'hi', lit('hold'), { n: 8 });
   // closed version: front wall and full lid fade in over the cutaway
   if (cut < 0.999) { let q = S.box(0, 260, 0, 6, 0, LIDZ, 'mid', CL) + S.box(0, 260, 0, 100, LIDZ, 225, 'mid', LL);
     const QF = plane(K, (u, v) => [u, -0.3, v]);
@@ -284,6 +285,335 @@ function viewS(t, o = {}) {
   return s;
 }
 
-const api = { viewB, viewS, KB, KS, BP, SP, txt, faceText, cable, gearProf, ringAt, frame, dotAt, spline, sm };
+
+// ==== A: the alternator, cut in half along its axis, with the belt from the crank pulley =================================
+// Axis along x at the origin. Pulley x -46..-22 (6 ribs, r 31), drive-end frame x -14..26 (r 64), stator x 18..56
+// (outer r 64, bore r 47), claw-pole rotor x 20..54 (r 46) round the field coil, rear frame x 56..96, slip rings x 72..86,
+// brushes and regulator above them, rectifier plate with six diodes at the back, B+ stud. The belt runs in the plane
+// x = -34 to the crank pulley (r 72, centre z -300, y 40) and an idler/tensioner (r 30, centre z -150, y -70).
+const CAM_A = camera(34, 18), KA = kit(CAM_A);
+const AP = { pulley: [-34, 0, 34], belt: [-34, -100, -100], crank: [-34, 40, -300], tens: [-34, -92, -150], stator: [37, 0, 58], rotor: [37, 0, 30],
+  coil: [37, 0, 18], rings: [79, 0, 12], brush: [79, 0, 26], reg: [79, 0, 56], diodes: [102, 0, 40], bplus: [118, 0, 34], fan: [-6, 0, 50], frame: [0, 0, 64] };
+function viewA(t, o = {}) {
+  const K = KA, C = CAM_A, S = solids(K, C), Q = section(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const ang = o.spin || 0, flow = clamp(o.flow || 0), field = clamp(o.field || 0);
+  let s = '';
+  // belt plane: crank pulley, tensioner and the alternator pulley, the ribbed belt wrapped round them
+  const QP = plane(K, (u, v) => [-34, u, v]), BX0 = -46, BX1 = -22;
+  const crank = { c: [40, -300], r: 72 }, ten = { c: [-70, -150], r: 30 }, alt = { c: [0, 0], r: 31 };
+  // crank pulley (part of the engine, drawn first: it is farthest down)
+  s += S.tube([BX0 - 10, 40, -300], [BX1 + 4, 40, -300], 74, 'mid', lit('crank'), { n: 48 });
+  for (let k = 0; k < 6; k++) { const a = (ang / 2.9 + k * 60) * deg; s += K.line([[BX0 - 10.4, 40 + 58 * Math.cos(a), -300 + 58 * Math.sin(a)], [BX0 - 10.4, 40 + 24 * Math.cos(a), -300 + 24 * Math.sin(a)]], ST('lo', 1.2, 0.7)); }
+  s += S.tube([BX0 - 10, 40, -300], [BX0 - 16, 40, -300], 18, 'hi', false, { n: 6 });
+  s += S.tube([BX0, -92, -150], [BX1, -92, -150], 30, 'mid', lit('tens'), { n: 32 }) + S.tube([BX1, -92, -150], [BX1 + 4, -92, -150], 10, 'hi', false, { n: 6 });
+  // tensioner arm to its spring-loaded pivot on the block
+  s += S.ext([[-96, -156], [-88, -144], [-40, -100], [-48, -88]], ([u, v], w) => [w, u, v], BX1 + 6, BX1 + 12, 'mid', lit('tens'));
+  // belt: outer tangents between the three pulleys, as a thick dark strap with rib lines along it
+  // the belt is the convex hull of the three pulley rims (it wraps all three on the outside)
+  const rim = (c, r) => range(0, 2 * Math.PI, 48).slice(0, 48).map(a => [c[0] + (r + 5) * Math.cos(a), c[1] + (r + 5) * Math.sin(a)]);
+  const path = hull(rim(alt.c, alt.r).concat(rim(crank.c, crank.r)).concat(rim(ten.c, ten.r)));
+  { const BL = lit('belt'), P3 = path.map(([u, v]) => [(BX0 + BX1) / 2 - 12, u, v]), P2 = P3.map(p => K.P(p)).map(pt).join(' ');
+    s += `<polygon points="${P2}" fill="none" stroke="${BL ? PAL.lit : PAL.line}" stroke-width="15" stroke-linejoin="round"/><polygon points="${P2}" fill="none" stroke="${BL ? mix(PAL.lit, PAL.ground, 0.3) : mix(PAL.ground, '#000000', 0.3)}" stroke-width="11" stroke-linejoin="round"/>`;
+    s += `<polygon points="${P2}" fill="none" stroke="${PAL.line}" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 9" stroke-dashoffset="${f(-ang * 0.9)}" stroke-linejoin="round"/>`; }
+  // back halves of the frames
+  s += S.half([-14, 0, 0], [26, 0, 0], 64, 'lo', { lit: lit('frame'), cap: false }) + S.half([56, 0, 0], [96, 0, 0], 62, 'lo', { lit: lit('frame'), cap: false });
+  // mounting ears top and bottom with their bolts
+  for (const sg of [1, -1]) { s += S.box(-10, 22, 0, 18, sg * 62, sg * 90, 'mid', false) ; s += S.tube([-14, 9, sg * 80], [26, 9, sg * 80], 7, 'hi', false, { n: 10 }); }
+  // the back half of the stator: laminations as rings, windings showing between the frames
+  s += S.half([18, 0, 0], [56, 0, 0], 64, 'mid', { lit: lit('stator'), cap: false });
+  { const SL = lit('stator'); for (let x = 20; x < 56; x += 3) s += K.line(ringAt([x, 0, 0], [1, 0, 0], 64.3, 48).filter(p => p[1] >= 0), SL ? LITS : ST('lo', 0.6, 0.6)); }
+  // cut walls of the frames and the stator core in the y = 0 plane
+  for (const sg of [1, -1]) {
+    s += Q.cut([[-14, sg * 58], [26, sg * 58], [26, sg * 64], [-14, sg * 64]]) + Q.cutR(-14, -8, sg > 0 ? 14 : -58, sg > 0 ? 58 : -14);
+    s += Q.cut([[56, sg * 56], [96, sg * 56], [96, sg * 62], [56, sg * 62]]) + Q.cutR(90, 96, sg > 0 ? 12 : -56, sg > 0 ? 56 : -12);
+    // stator core with its slots and the copper windings in them, end turns bulging out both sides
+    s += Q.cutR(18, 56, sg > 0 ? 54 : -64, sg > 0 ? 64 : -54);
+    const WL = lit('stator') || flow > 0.5;
+    s += Q.poly(Q.rect(10, 64, sg > 0 ? 47 : -54, sg > 0 ? 54 : -47), WL ? PAL.lit : COPPER, ST(WL ? 'lit' : 'mid', 1));
+    for (let x = 12; x < 64; x += 4) s += Q.poly([[x, sg * 47], [x, sg * 54]], 'none', `stroke="${PAL.ground}" stroke-opacity="0.35" stroke-width="0.7" vector-effect="non-scaling-stroke"`);
+  }
+  // bearings
+  for (const x of [-12, 92]) s += Q.cutR(x - 4, x + 4, 8, 14) + Q.cutR(x - 4, x + 4, -14, -8);
+  // shaft, rotor: two claw-pole halves round the field coil, their fingers interleaved, turning
+  const RL = lit('rotor');
+  s += S.tube([-56, 0, 0], [100, 0, 0], 8, 'hi', false, { n: 16 });
+  s += S.tube([20, 0, 0], [24, 0, 0], 44, 'mid', RL, { n: 40 }) + S.tube([50, 0, 0], [54, 0, 0], 44, 'mid', RL, { n: 40 });
+  // claw fingers: 12 tapered tabs, alternate from each end; only the front-facing ones are drawn
+  for (let k = 0; k < 12; k++) { const a = (ang + k * 30) * deg, ca = Math.cos(a), sa = Math.sin(a); if (sa > 0.25) continue;
+    const fromL = k % 2 === 0, x0 = fromL ? 20 : 54, x1 = fromL ? 50 : 24, w0 = 13 * deg, w1 = 5 * deg;
+    const P = [[x0, a - w0], [x1, a - w1], [x1, a + w1], [x0, a + w0]].map(([x, b]) => [x, 45 * Math.sin(b), 45 * Math.cos(b)]);
+    s += K.poly(P, RL ? PAL.lit : fillFor(fromL ? 'hi' : 'mid', 0.4 + 0.6 * Math.max(0, -sa)), RL ? LITS : ST('mid', 0.9)); }
+  // field coil inside the claws: shown in the cut plane, glowing when the regulator feeds it
+  const FL2 = lit('coil') || field > 0.5;
+  for (const sg of [1, -1]) s += Q.poly(Q.rect(26, 48, sg > 0 ? 18 : -36, sg > 0 ? 36 : -18), FL2 ? PAL.lit : COPPER, ST(FL2 ? 'lit' : 'mid', 1));
+  // internal fans on both ends of the rotor
+  for (const x of [14, 60]) for (let k = 0; k < 10; k++) { const a = (ang + k * 36) * deg; if (Math.sin(a) > 0.2) continue; s += K.line([[x, 18 * Math.sin(a), 18 * Math.cos(a)], [x, 40 * Math.sin(a + 0.3), 40 * Math.cos(a + 0.3)]], ST('mid', 1.6, 0.8)); }
+  // slip rings and the two brushes pressed on them, the regulator above
+  const BRL = lit('brush');
+  s += S.tube([72, 0, 0], [78, 0, 0], 11, 'hi', lit('rings'), { n: 24 }) + S.tube([80, 0, 0], [86, 0, 0], 11, 'hi', lit('rings'), { n: 24 });
+  for (const x of [75, 83]) { s += Q.poly(Q.rect(x - 2.6, x + 2.6, 11, 24), BRL ? PAL.lit : mix(PAL.ground, '#000000', 0.15), ST(BRL ? 'lit' : 'hi', 1.1)); const sp = K.coil([x, 0, 24], [x, 0, 34], 2.2, 3, 'mid'); s += sp.back + sp.front; }
+  s += Q.cutR(70, 88, 34, 38);
+  s += S.box(66, 92, -2, 22, 40, 56, 'mid', lit('reg')) + faceText(K, (u, v) => [u, -2.4, v], 79, 45, 6, 'IC REG', { fill: PAL.line, w: 600, op: 0.7 });
+  // rectifier at the back: a horseshoe plate with six diodes, the B+ stud out through the cover
+  const DL = lit('diodes'), rp = range(-150, 150, 30).map(a => [96, 60 * Math.cos(a * deg) * 0, 0]);
+  s += S.ext([[-52, 20], [52, 20], [52, 60], [-52, 60]], ([u, v], w) => [w, u * 0.0 + 0, v], 0, 0, 'mid', false).slice(0, 0);
+  s += S.box(98, 106, -50, 50, 8, 62, 'mid', DL);
+  for (let k = 0; k < 6; k++) { const y = -40 + k * 16; s += S.tube([97, y, 50], [93, y, 50], 5, 'hi', DL, { n: 12 }); }
+  s += S.tube([106, 0, 34], [126, 0, 34], 5, 'hi', lit('bplus'), { n: 12 }) + S.tube([114, 0, 34], [118, 0, 34], 9, 'mid', lit('bplus'), { n: 6 });
+  // pulley and nut, ribs turning (front of everything)
+  { const PL = lit('pulley'); s += S.tube([-22, 0, 0], [-46, 0, 0], 31, 'mid', PL, { n: 40 });
+    for (let k = 1; k < 6; k++) s += K.line(ringAt([-22 - 4 * k, 0, 0], [1, 0, 0], 31.3, 40).filter(p => dot(sub(p, [-22 - 4 * k, 0, 0]), C.d) > -4), PL ? LITS : ST('lo', 0.8, 0.7));
+    s += S.tube([-46, 0, 0], [-52, 0, 0], 12, 'hi', false, { n: 6 }); }
+  // output: current pulses from the stator, smoothed by the diodes, out to the battery
+  if (flow > 0.01) s += S.flow([[37, 0, 50], [70, 0, 46], [96, 0, 50], [110, 0, 34], [130, 0, 34]], PAL.lit, t, 3, flow, 50);
+  s += cable(K, [[126, 0, 34], [150, -10, 40], [200, -40, 90], [250, -70, 160]], 7, DARK, { flow, t, speed: 50 });
+  return s;
+}
+
+// ==== P: the fuel tank cut open, with the pump module =================================================================
+// Steel tank x -380..380, y -230..230, z 0..230 (saddle hump in the middle underneath for the exhaust and driveline
+// tunnel). The pump module drops in through a flange on top at x 120: a bucket with the electric pump inside, the
+// strainer sock at the bottom, a float arm for the gauge, the outlet and the wiring plug on the flange.
+const CAM_P = camera(-30, 26), KP = kit(CAM_P);
+const PP = { tank: [-200, -230, 120], pump: [120, 0, 120], sock: [120, 0, 18], float: [-20, 0, 120], flange: [120, 0, 240], outlet: [150, 0, 262], plug: [96, 0, 262], fuel: [-150, -230, 60] };
+function viewP(t, o = {}) {
+  const K = KP, C = CAM_P, S = solids(K, C), Q = section(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const lvl = o.level === undefined ? 0.45 : clamp(o.level), hum = clamp(o.hum || 0), flow = clamp(o.flow || 0);
+  let s = '';
+  // tank profile across x (the saddle hump under the middle), extruded along y; the front half is cut away
+  const prof = [[-380, 20], [-360, 0], [-80, 0], [-50, 60], [50, 60], [80, 0], [360, 0], [380, 20], [380, 210], [360, 230], [-360, 230], [-380, 210]];
+  const TL = lit('tank');
+  s += S.ext(prof, ([x, z], y) => [x, y, z], 0, 230, 'lo', TL);                                  // back half
+  // fuel: dark liquid filling to the level, sloshing gently; surface line
+  const zl = 10 + 200 * lvl, sl = (x) => zl + 3 * Math.sin(t * 2 + x / 120);
+  if (lvl > 0.01) { const F = prof.filter(([, z]) => z <= zl).map(([x, z]) => [x, Math.min(z, zl)]);
+    const top = range(-370, 370, 30).map(x => [x, sl(x)]), poly = [[-380, 20], [-360, 0], [-80, 0], [-50, 60], [50, 60], [80, 0], [360, 0], [380, 20], [380, Math.max(20, sl(380))]].concat(top.slice().reverse()).concat([[-380, Math.max(20, sl(-380))]]);
+    const clipped = poly.map(([x, z]) => [x, Math.max(z, (x > -80 && x < 80) ? (Math.abs(x) < 50 ? 60 : 60 * (80 - Math.abs(x)) / 30) : 0)]);
+    s += Q.poly(clipped.map(([x, z]) => [x, Math.min(z, Math.max(sl(x), z))]), mix(PAL.lit, PAL.ground, 0.62), '');
+    s += Q.poly(top, 'none', `stroke="${PAL.lit}" stroke-opacity="0.8" stroke-width="2" vector-effect="non-scaling-stroke"`); }
+  // the cut wall of the tank all round the section
+  { const outer = prof, inner = [[-372, 22], [-354, 6], [-84, 6], [-54, 66], [54, 66], [84, 6], [354, 6], [372, 22], [372, 208], [354, 224], [-354, 224], [-372, 208]];
+    for (let i = 0; i < outer.length; i++) { const a = outer[i], b = outer[(i + 1) % outer.length], c = inner[(i + 1) % inner.length], d = inner[i]; s += Q.cut([a, b, c, d]); } }
+  // baffle inside, with holes
+  s += S.box(-150, -146, 0, 230, 6, 200, 'deep', false);
+  // pump module: bucket (cut), the pump body inside (motor + impeller), the strainer sock under it, hoses
+  const ML = lit('pump') || hum > 0.5;
+  s += S.half([120, 0, 8], [120, 0, 150], 52, 'lo', { cap: false });
+  s += Q.cutR(64, 68, 8, 150) + Q.cutR(172, 176, 8, 150) + Q.cutR(64, 176, 8, 12);
+  s += S.tube([120, -10, 40], [120, -10, 190], 22, 'mid', ML, { n: 32 });
+  for (let k = 0; k < 6; k++) s += K.line(ringAt([120, -10, 60 + k * 22], [0, 0, 1], 22.3, 32).filter(p => p[1] - (-10) < 4), ML ? LITS : ST('lo', 0.7, 0.6));
+  s += faceText(K, (u, v) => [u, -32.5, v], 120, 110, 8, 'PUMP', { fill: ML ? PAL.ground : PAL.line, w: 700, op: 0.8 });
+  // strainer sock: a soft mesh bag on the tank floor
+  { const SKL = lit('sock'); s += S.ext([[60, 6], [180, 6], [190, 16], [180, 30], [60, 30], [50, 16]], ([x, z], y) => [x, y, z], -40, 40, 'mid', SKL);
+    for (let x = 64; x < 180; x += 8) s += K.line([[x, -40.5, 8], [x + 6, -40.5, 28]], ST('lo', 0.6, 0.5)); }
+  s += S.tube([120, -10, 30], [120, -10, 40], 9, 'hi', false, { n: 12 });
+  // float arm and float for the fuel gauge sender, the float riding the surface
+  { const piv = [70, -50, 160], fz = Math.max(20, sl(-20)), fp = [-40, -50, fz], FLt = lit('float');
+    s += K.line([piv, fp], `stroke="${FLt ? PAL.lit : PAL.line}" stroke-width="3" vector-effect="non-scaling-stroke"`);
+    s += S.box(fp[0] - 30, fp[0] + 30, -66, -34, fp[2] - 10, fp[2] + 10, 'hi', FLt); s += S.box(62, 78, -60, -40, 150, 172, 'mid', FLt); }
+  // the module flange on top, the outlet pipe and the wiring plug
+  s += S.tube([120, 0, 230], [120, 0, 242], 70, 'mid', lit('flange'), { n: 48 });
+  for (let k = 0; k < 8; k++) { const a = k * 45 * deg; s += S.tube([120 + 62 * Math.cos(a), 62 * Math.sin(a), 242], [120 + 62 * Math.cos(a), 62 * Math.sin(a), 246], 4, 'hi', false, { n: 6 }); }
+  s += S.tube([150, 0, 242], [150, 0, 270], 7, 'hi', lit('outlet'), { n: 14 });
+  s += S.box(82, 110, -14, 14, 242, 266, 'mid', lit('plug'));
+  // internal hose from pump to flange
+  s += cable(K, [[120, -10, 190], [130, -10, 210], [150, 0, 230]], 5, DARK);
+  // fuel line out, along the floor toward the engine, and the pump wire
+  s += cable(K, [[150, 0, 270], [170, -20, 300], [320, -120, 310], [520, -260, 300]], 6, DARK, { flow, t, speed: 60 });
+  s += cable(K, [[96, 0, 266], [80, -40, 300], [40, -200, 320]], 4, DARK, { flow: hum, t, speed: 40 });
+  // fuel being drawn up through the sock and the pump
+  if (flow > 0.01) s += S.flow([[120, -10, 18], [120, -10, 190], [140, -5, 215], [150, 0, 250]], PAL.lit, t, 3, flow, 50);
+  // the hum: sound rings spreading from the pump
+  if (hum > 0.01) for (let k = 0; k < 3; k++) { const ph = (t * 1.6 + k / 3) % 1, r = 40 + 120 * ph, c = K.P([120, -10, 130]);
+    s += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(r)}" fill="none" stroke="${PAL.lit}" stroke-width="3" stroke-opacity="${f(hum * 0.8 * (1 - ph))}"/>`; }
+  // the front half of the tank faded in when closed
+  const cut = clamp(o.cut === undefined ? 1 : o.cut);
+  if (cut < 0.999) s += `<g opacity="${f(1 - cut)}">${S.ext(prof, ([x, z], y) => [x, y, z], -230, 0, 'lo', TL)}${S.ext(prof, ([x, z], y) => [x, y, z], -230, 230, 'lo', TL)}</g>`;
+  return s;
+}
+
+// ==== I: the ignition coil and a spark plug, both cut in half ============================================================
+// Coil: a laminated iron core up the middle (x 0, z 140..300), primary winding (a few hundred turns of thick wire)
+// close round it, secondary (thousands of turns of fine wire) outside, in a resin-filled case; low-voltage plug on the
+// side, the high-voltage tower at the bottom with a rubber boot onto the plug. Plug: terminal, ceramic insulator with
+// ribs, steel shell with hex and thread, centre electrode, ground strap, the gap (1.1 mm, drawn enlarged).
+const CAM_I = camera(-28, 14), KI = kit(CAM_I);
+const IP = { core: [0, 0, 230], primary: [-18, 0, 230], secondary: [-34, 0, 230], plug: [0, 0, -20], gap: [0, -6, -96], tip: [0, 0, -86], insul: [0, 0, 20], shell: [0, 0, -40], conn: [56, 0, 260], boot: [0, 0, 105] };
+function viewI(t, o = {}) {
+  const K = KI, C = CAM_I, S = solids(K, C), Q = section(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const spark = clamp(o.spark || 0), worn = clamp(o.worn || 0), flow = clamp(o.flow || 0);
+  let s = '';
+  // the cylinder head around the plug: a cut block with the plug well and the combustion chamber roof
+  s += S.box(-110, 110, 0, 80, -130, 40, 'deep', false);
+  for (const sg of [1, -1]) s += Q.cut([[sg * 22, 40], [sg * 110, 40], [sg * 110, -96], [sg * 60, -96], [sg * 9, -82], [sg * 9, -40], [sg * 22, -40]].map(([x, z]) => [x, z]));
+  s += Q.poly(Q.rect(-110, 110, -132, -96), mix(PAL.ground, '#000000', 0.25), '');               // chamber below
+  // coil case: back half, then the cut walls
+  const CL = lit('coil');
+  s += S.half([0, 0, 120], [0, 0, 320], 52, 'lo', { lit: CL, cap: false });
+  s += Q.cutR(-52, -46, 120, 320) + Q.cutR(46, 52, 120, 320) + Q.cutR(-52, 52, 314, 320);
+  // core laminations
+  s += Q.poly(Q.rect(-9, 9, 136, 306), mix(PAL.ground, PAL.line, 0.35), ST('hi', 1));
+  for (let z = 140; z < 306; z += 6) s += Q.poly([[-9, z], [9, z]], 'none', `stroke="${PAL.ground}" stroke-width="0.6" vector-effect="non-scaling-stroke"`);
+  // primary: few thick turns; secondary: many fine turns
+  const PL = lit('primary') || flow > 0.5, SL = lit('secondary') || spark > 0.5;
+  for (const sg of [1, -1]) {
+    s += Q.poly(Q.rect(sg * 11, sg * 22, 150, 296).map(([x, z]) => [x, z]), PL ? PAL.lit : COPPER, ST(PL ? 'lit' : 'mid', 1));
+    for (let z = 152; z < 296; z += 9) s += Q.poly([[sg * 11, z], [sg * 22, z]], 'none', `stroke="${PAL.ground}" stroke-width="1" stroke-opacity="0.5" vector-effect="non-scaling-stroke"`);
+    s += Q.poly(Q.rect(sg * 25, sg * 43, 146, 300), SL ? PAL.lit : mix(COPPER, PAL.ground, 0.25), ST(SL ? 'lit' : 'mid', 1));
+    for (let z = 148; z < 300; z += 3) s += Q.poly([[sg * 25, z], [sg * 43, z]], 'none', `stroke="${PAL.ground}" stroke-width="0.4" stroke-opacity="0.45" vector-effect="non-scaling-stroke"`); }
+  // low-voltage connector on the side and its wire
+  s += S.box(52, 82, -14, 14, 240, 278, 'mid', lit('conn'));
+  s += cable(K, [[82, 0, 260], [130, -10, 270], [200, -40, 300]], 5, DARK, { flow, t, speed: 50 });
+  // high-voltage tower and rubber boot down the plug well, with the spring contact
+  s += S.half([0, 0, 40], [0, 0, 120], 20, 'mid', { lit: lit('boot'), cap: false });
+  s += Q.cutR(-20, -14, 40, 120) + Q.cutR(14, 20, 40, 120);
+  { const sp = K.coil([0, 0, 118], [0, 0, 56], 6, 7, SL ? 'lit' : 'mid'); s += sp.back + sp.front; }
+  // the spark plug, cut in half
+  const IL = lit('insul'), SH = lit('shell'), EL = lit('tip');
+  s += S.half([0, 0, -10], [0, 0, 52], 9, 'hi', { lit: IL, cap: false });                       // insulator above the shell
+  s += Q.poly(Q.rect(-9, 9, -10, 52).concat([]), 'none', '');
+  for (let z = 6; z < 50; z += 9) s += K.line(ringAt([0, 0, z], [0, 0, 1], 9.3, 24).filter(p => p[1] <= 2), IL ? LITS : ST('lo', 0.7, 0.6));
+  s += S.tube([0, 0, 52], [0, 0, 60], 4, 'hi', false, { n: 12 });                                  // terminal nut
+  // steel shell: hex (cut), gasket, thread down into the head, ceramic nose inside
+  s += Q.cut([[-11, -20], [-16, -20], [-16, -2], [-11, -2]]) + Q.cut([[11, -20], [16, -20], [16, -2], [11, -2]]);
+  s += Q.cut([[-7, -82], [-11, -82], [-11, -22], [-7, -22]]) + Q.cut([[7, -82], [11, -82], [11, -22], [7, -22]]);
+  for (let z = -80; z < -24; z += 3) for (const sg of [1, -1]) s += Q.poly([[sg * 11, z], [sg * 12.5, z + 1.5]], 'none', ST('hi', 0.8));
+  s += Q.poly([[-5, -10], [5, -10], [3.5, -78], [-3.5, -78]], fillFor('hi', 0.9), ST(IL ? 'lit' : 'hi', 1));        // ceramic in section
+  // centre electrode and the ground strap; worn plugs have a rounded tip and a wider gap
+  const g = 4 + 5 * worn;
+  s += Q.poly(Q.rect(-1.4, 1.4, -86, -12), EL ? PAL.lit : mix(PAL.line, PAL.ground, 0.2), ST(EL ? 'lit' : 'hi', 0.9));
+  s += Q.poly([[9, -82], [9, -86 - g - 3], [-3, -86 - g - 3], [-3, -86 - g], [6, -86 - g], [6, -82]], EL ? PAL.lit : mix(PAL.line, PAL.ground, 0.2), ST(EL ? 'lit' : 'hi', 0.9));
+  if (worn > 0.3) s += Q.poly([[-1.4, -86], [0, -87.5], [1.4, -86]], DARK, '');
+  // the spark: a jagged arc across the gap with a glow
+  if (spark > 0.01) { const a = K.P([0, -2, -86]), b = K.P([0, -2, -86 - g]), c = K.P([0, -2, -86 - g / 2]);
+    s += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(12 + 14 * spark)}" fill="url(#arcG)" opacity="${f(spark)}"/>`;
+    s += `<polyline points="${pt(a)} ${f(c[0] + 2)},${f(lerp(a[1], c[1], 0.5))} ${f(c[0] - 2)},${f(c[1])} ${f(c[0] + 1.5)},${f(lerp(c[1], b[1], 0.5))} ${pt(b)}" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="${f(spark)}"/>`; }
+  if (flow > 0.01) s += S.flow([[200, -40, 300], [82, 0, 260], [16, 0, 260], [16, 0, 160]], PAL.lit, t, 3, flow, 50);
+  return s;
+}
+
+// ==== K: the key, the lock and the immobiliser =====================================================================
+// The lock cylinder in the steering column shroud, face toward -y at y 0 (x 0, z 0); positions LOCK, ACC, ON, START
+// round it; an antenna coil ring just behind the face. The key: a plastic head with the transponder chip (a glass
+// capsule 12 mm long) inside, the blade in the barrel. Turning swings the head about y. The immobiliser box behind
+// talks to the engine computer.
+const CAM_K = camera(-62, 16), KK = kit(CAM_K);
+const KP_ = { chip: [0, -78, 17], coil: [0, -2, 0], lock: [0, 0, 0], head: [0, -78, 0], ecu: [170, 200, -40], light: [0, -4, 0], start: [36, -2, 36] };
+function viewK(t, o = {}) {
+  const K = KK, C = CAM_K, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const turn = (o.turn || 0) * deg, talk = clamp(o.talk || 0), ins = clamp(o.ins === undefined ? 1 : o.ins), bad = !!o.bad;
+  let s = '';
+  // column shroud: a box with a rounded face round the lock
+  s += S.box(-90, 90, 0, 240, -70, 70, 'lo', false);
+  const QF = plane(K, (u, v) => [u, -0.3, v]);
+  // antenna coil ring, the lock face, the four positions
+  const AL = lit('coil') || talk > 0.5;
+  s += S.tube([0, 0, 0], [0, -8, 0], 34, 'mid', AL, { n: 48 });
+  for (let k = 0; k < 4; k++) s += K.line(ringAt([0, -8.3, 0], [0, -1, 0], 34 - 3 - k * 2.5, 48), AL ? LITS : ST('lo', 0.8, 0.6));
+  s += S.tube([0, -8, 0], [0, -14, 0], 22, 'hi', lit('lock'), { n: 40 });
+  const POSN = [['LOCK', 0], ['ACC', 30], ['ON', 60], ['START', 90]];
+  for (const [lab, a] of POSN) { const b = (130 - a * 1.1) * deg, p = [50 * Math.cos(b), 50 * Math.sin(b)];
+    s += faceText(K, (u, v) => [u, -8.6, v], p[0], p[1] - 4, 10, lab, { fill: Math.abs(turn / deg - a) < 8 ? PAL.lit : PAL.line, w: 700 });
+    s += plane(K, (u, v) => [u, -8.6, v]).line([[36 * Math.cos(b), 36 * Math.sin(b)], [40 * Math.cos(b), 40 * Math.sin(b)]], PAL.line, 1.4); }
+  // the key slot in the barrel, turning with the key
+  { const u = [Math.cos(-turn), Math.sin(-turn)], v = [-u[1], u[0]], Qs = plane(K, (a, b) => [a, -14.3, b]);
+    s += Qs.poly([[-2.5, -11], [2.5, -11], [2.5, 11], [-2.5, 11]].map(([a, b]) => [a * u[0] + b * v[0], a * u[1] + b * v[1]]), DARK, ''); }
+  // the key: blade from the barrel out to the head, head with a cut window showing the chip
+  if (ins > 0.01) { const out = (1 - ins) * 140, R = p => { const [x, y, z] = p, c = Math.cos(-turn), sn = Math.sin(-turn); return [x * c - z * sn, y - out, x * sn + z * c]; };
+    let q = '';
+    const blade = [[-2, -14, -9], [2, -14, -9], [2, -14, 9], [-2, -14, 9]];
+    q += S.ext([[-9, -14], [9, -14], [9, -48], [-9, -48]].map(([z, y]) => [y, z]), ([y, z], w) => R([w, y, z]), -2, 2, 'hi', lit('key'));
+    // head: rounded plastic, with the transponder chip shown through a cut window
+    const head = range(0, 2 * Math.PI, 30).slice(0, 30).map(a => [-48 - 30 - 30 * Math.sin(a), 30 * Math.cos(a) * 1.2]);
+    q += S.ext(head.map(([y, z]) => [y, z]), ([y, z], w) => R([w, y, z]), -7, 7, 'mid', lit('head'));
+    const Qw = plane(K, (a, b) => R([-7.3, a, b]));
+    q += Qw.poly([[-62, 8], [-94, 8], [-94, 26], [-62, 26]], mix(PAL.ground, '#000000', 0.2), ST('lo', 0.8));
+    const CHL = lit('chip') || talk > 0.5;
+    q += Qw.poly([[-68, 13], [-88, 13], [-88, 21], [-68, 21]], CHL ? PAL.lit : mix(PAL.dim, PAL.line, 0.4), ST(CHL ? 'lit' : 'hi', 1));
+    for (let k = 0; k < 6; k++) q += Qw.line([[-70 - k * 3, 13.5], [-70 - k * 3, 20.5]], CHL ? PAL.ground : COPPER, 0.8);
+    q += Qw.line([[-80, -18], [-80, -18]], PAL.line, 1);
+    s += `<g opacity="${f(Math.min(1, ins * 2))}">${q}</g>`; }
+  // the conversation: rings out from the coil, a reply from the chip (or no reply, for an unknown key)
+  if (talk > 0.01) for (let k = 0; k < 3; k++) { const ph = (t * 1.4 + k / 3) % 1, c = K.P([0, -12, 0]), r = 40 + 70 * ph;
+    s += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(r)}" fill="none" stroke="${PAL.lit}" stroke-width="2.5" stroke-opacity="${f(talk * 0.8 * (1 - ph))}"/>`;
+    if (!bad) { const c2 = K.P([0, -95, 30]), r2 = 10 + 30 * ((ph + 0.5) % 1); s += `<circle cx="${f(c2[0])}" cy="${f(c2[1])}" r="${f(r2)}" fill="none" stroke="${PAL.line}" stroke-width="2" stroke-opacity="${f(talk * 0.7 * (1 - (ph + 0.5) % 1))}"/>`; } }
+  // immobiliser box and the wire to the engine computer
+  s += S.box(120, 220, 200, 260, -90, -40, 'mid', lit('ecu')) + faceText(K, (u, v) => [u, 199.6, v], 170, -72, 10, 'IMMOBILISER', { fill: PAL.line, w: 700, op: 0.8 });
+  s += cable(K, [[30, 20, -20], [60, 120, -60], [120, 230, -66]], 4, DARK, { flow: talk, t, speed: 40 });
+  s += cable(K, [[220, 230, -66], [300, 250, -80], [380, 260, -40]], 4, DARK, { flow: bad ? 0 : talk, t, speed: 40 });
+  return s;
+}
+
+// ==== J: jump starting: two batteries side by side, an engine bracket for the last clamp ================================
+// Flat battery at x 0..260 (posts + x 34, - x 226), good battery at x 520..780. A bare steel lifting eye on the flat
+// car's engine at x -120. Cables: red pair, black pair, each with copper-jawed clamps. o.step: how many clamps are on.
+const CAM_J = camera(-26, 30), KJ = kit(CAM_J);
+const JP = { flatPos: [34, 120, 245], goodPos: [554, 120, 245], goodNeg: [746, 120, 245], ground: [-150, 60, 250], flat: [130, 0, 120], good: [650, 0, 120], gas: [130, 80, 300] };
+function battBox(K, S, x0, label, o) {
+  let s = S.box(x0, x0 + 260, 0, 175, 0, 225, 'mid', false);
+  const QF = plane(K, (u, v) => [u, -0.3, v]); s += QF.poly(QF.rect(x0 + 30, x0 + 230, 70, 150), mix(PAL.ground, PAL.line, 0.08), ST('lo', 1));
+  s += faceText(K, (u, v) => [u, -0.6, v], x0 + 130, 100, 26, label, { fill: PAL.line, w: 800 });
+  for (const x of [x0 + 34, x0 + 226]) s += S.tube([x, 120, 225], [x, 120, 243], 9.5, 'hi', false, { n: 24 });
+  s += faceText(K, (u, v) => [u, v, 225.3], x0 + 34, 84, 22, '+', { fill: PAL.lit }) + faceText(K, (u, v) => [u, v, 225.3], x0 + 226, 84, 24, '−', { fill: PAL.line });
+  return s; }
+function clampAt(K, S, p, col, on) {
+  // an alligator clamp biting the post from the front, jaws open when off
+  const op = on ? 0 : 14; let s = '';
+  s += S.box(p[0] - 9, p[0] + 9, p[1] - 70, p[1] - 6, p[2] + 2, p[2] + 12 + op * 0.4, 'mid', false);
+  s += S.box(p[0] - 9, p[0] + 9, p[1] - 70, p[1] - 6, p[2] - 10 - op * 0.4, p[2] + 0, 'mid', false);
+  s += S.box(p[0] - 11, p[0] + 11, p[1] - 92, p[1] - 60, p[2] - 14, p[2] + 16, 'hi', false);
+  s += K.poly([[p[0] - 11, p[1] - 92.3, p[2] - 14], [p[0] + 11, p[1] - 92.3, p[2] - 14], [p[0] + 11, p[1] - 92.3, p[2] + 16], [p[0] - 11, p[1] - 92.3, p[2] + 16]], col, ST('hi', 1));
+  return s; }
+function viewJ(t, o = {}) {
+  const K = KJ, C = CAM_J, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const step = o.step || 0, spark = clamp(o.spark || 0), gas = clamp(o.gas || 0), flow = clamp(o.flow || 0);
+  let s = '';
+  // floor of the two engine bays, faint
+  { const QG = plane(K, (u, v) => [u, v, -4]); s += QG.poly(QG.rect(-320, 900, -360, 260), mix(PAL.ground, PAL.dim, 0.05), ST('lo', 1, 0.5)); }
+  // the flat car's engine: a block corner with a bare lifting eye bolted on
+  s += S.box(-330, -90, 0, 240, -4, 300, 'lo', lit('engine'));
+  s += S.ext([[-40, 0], [40, 0], [30, 60], [-30, 60]], ([u, v], w) => [-150 + u, w, 300 + v], 40, 80, 'hi', lit('ground'));
+  s += S.tube([-150, 40, 330], [-150, 80, 330], 14, 'lo', false, { n: 24 });
+  s += battBox(K, S, 0, 'FLAT', o) + battBox(K, S, 520, 'GOOD', o);
+  // hydrogen: small bubbles rising from the flat battery's vents
+  if (gas > 0.01) for (let k = 0; k < 14; k++) { const ph = (t * 0.5 + k / 14) % 1, x = 50 + (k * 47) % 170, y = 60 + (k * 31) % 90; s += dotAt(K, [x, y, 228 + 160 * ph], 2 + 3 * ph, PAL.dim, `fill-opacity="${f(gas * (1 - ph) * 0.8)}" ${ST('lo', 0.6)}`); }
+  // cables: hang in a curve from clamp to clamp
+  const RED = PAL.lit, BLK = mix(PAL.ground, '#000000', 0.3);
+  const hang = (a, b, sag, col, fl) => cable(K, [add(a, [0, -90, 8]), add(lerp3(a, b, 0.3), [0, -200, -sag]), add(lerp3(a, b, 0.7), [0, -200, -sag]), add(b, [0, -90, 8])], 10, col, { flow: fl, t, speed: 70, fcol: PAL.line });
+  const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+  const G = [-150, 0, 335];
+  // red: flat + then good +; black: good - then the bare metal on the flat car's engine
+  if (step > 0) s += hang(JP.flatPos, JP.goodPos, 140, RED, flow);
+  if (step > 2) s += hang(JP.goodNeg, G, 200, BLK, flow);
+  s += clampAt(K, S, JP.flatPos, RED, step >= 1) + clampAt(K, S, JP.goodPos, RED, step >= 2) + clampAt(K, S, JP.goodNeg, BLK, step >= 3);
+  // the last clamp: off to the side until step 4, then on the lifting eye
+  if (step > 2) { const p = step >= 4 ? G : add(G, [40, -160, 60]); s += clampAt(K, S, p, BLK, step >= 4); }
+  if (spark > 0.01) { const c = K.P(add(G, [0, -70, 0])); s += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(18 + 16 * spark)}" fill="url(#arcG)" opacity="${f(spark)}"/>`; }
+  return s;
+}
+
+// ==== D: the driver's view with this video's warning lights (battery, security, check engine) ==========================
+function viewD(t, o = {}) {
+  const Pd = root.Pads || require('../brake-pads/pads.js'), K = Pd.KD;
+  let s = Pd.viewD(t, Object.assign({}, o, { light: 0 }));
+  const QB = plane(K, (u, v) => [u, 199.3, v]);
+  s += QB.poly(QB.rect(-34, 34, 126, 176), mix(PAL.ground, '#000000', 0.22), '');
+  const glow = (u, v, on) => { if (on < 0.01) return ''; const c = K.P([u, 199, v]); return `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="34" fill="${PAL.lit}" fill-opacity="${f(0.3 * on)}"/>`; };
+  const col = on => on > 0.5 ? PAL.lit : mix(PAL.ground, PAL.line, 0.25), W = `stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"`;
+  // battery light (centre)
+  { const on = clamp(o.batLight || 0), c = col(on); s += glow(0, 152, on);
+    s += QB.poly(QB.rect(-16, 16, 142, 162), 'none', `stroke="${c}" ${W}`) + QB.line([[-11, 162], [-11, 166]], c, 2.4) + QB.line([[11, 162], [11, 166]], c, 2.4);
+    s += QB.line([[-12, 152], [-6, 152]], c, 2) + QB.line([[6, 152], [12, 152]], c, 2) + QB.line([[9, 149], [9, 155]], c, 2); }
+  // security light (a car with a key), left of it, flashing when on
+  { const fl = clamp(o.secLight || 0) * (o.secFlash ? (Math.sin(t * 2 * Math.PI * 1.2) > 0 ? 1 : 0.15) : 1), c = col(fl); s += glow(-150, 186, fl);
+    s += QB.poly([[-164, 180], [-136, 180], [-136, 188], [-141, 193], [-159, 193], [-164, 188]], 'none', `stroke="${c}" ${W}`) + QB.dotAt(-158, 179, 2.4, c) + QB.dotAt(-142, 179, 2.4, c);
+    s += QB.line([[-150, 196], [-150, 202]], c, 2) + QB.poly(QB.circ(-150, 204, 2.6, 12), 'none', `stroke="${c}" stroke-width="1.6"`); }
+  // check engine light, right
+  { const on = clamp(o.cel || 0), c = col(on); s += glow(150, 186, on);
+    s += QB.poly([[136, 180], [160, 180], [164, 186], [164, 194], [140, 194], [136, 190]], 'none', `stroke="${c}" ${W}`) + QB.line([[144, 194], [144, 198]], c, 2) + QB.line([[140, 198], [150, 198]], c, 2); }
+  return s;
+}
+
+const api = { viewB, viewS, viewA, viewP, viewI, viewK, viewJ, viewD, KB, KS, KA, KP, KI, KK, KJ, BP, SP, AP, PP, IP, KP_, JP, txt, faceText, cable, gearProf, ringAt, frame, dotAt, spline, sm };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Start = api;
 })(typeof window !== 'undefined' ? window : globalThis);
