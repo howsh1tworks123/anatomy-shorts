@@ -195,6 +195,8 @@ function viewU(t, o = {}) {
     s += K.line([[cc[0] + 14, cc[1], 702 + 30 * b], [300, 260, 380], [134, 330, 345]], ST('lo', 1.2, 0.8)); }
   // front-left corner post closes the cabinet
   s += S.box(0, 24, 0, 24, 46, 846, 'mid', false);
+  for (const z of [120, 320, 520, 720]) s += dotAt(K, [-0.5, 12, z], 2.2, PAL.ground, ST('hi', 0.9));
+  s += plate(K, (u, v) => [u, 59.5, v], 690, 540, 60, 40, false);
   // air: drawn in through the coils, blown up out of the top (hot in cooling, cold in heating)
   if (air > 0.01) { const col = heat > 0.5 ? COLD : HOT;
     for (let k = 0; k < 4; k++) { const z = 200 + k * 160; s += S.flow([[1000, 200 + 150 * k, z], [800, 200 + 150 * k, z], [560, 420, z + 80]], col === HOT ? PAL.line : PAL.dim, t, 3, air * 0.7, 60); }
@@ -260,8 +262,11 @@ function viewA(t, o = {}) {
     s += plate(K, (u, v) => [u, 9.5, v], 380, 46, 120, 20, FL); }
   // supply plenum on top
   s += S.box(40, 520, 40, 520, 1500, 1640, 'mid', lit('supply'));
-  // left wall cut edge
-  s += K.cut([[0, 0, 0], [0, 560, 0], [0, 560, 1500], [0, 0, 1500]].map(p => p), 'hi', 1.2).replace(/<polygon[^>]*url\(#hatch\)[^>]*\/>/, '').slice(0, 0);
+  // front frame: corner posts and rails the front panel screws onto, with their screw holes
+  s += S.box(520, 560, -6, 24, 0, 1500, 'mid', lit('frame')) + S.box(0, 560, -6, 24, 1460, 1500, 'mid', false);
+  for (const z of [80, 400, 760, 1100, 1440]) s += dotAt(K, [540, -6.5, z], 2.4, PAL.ground, ST('hi', 0.9));
+  for (const x of [60, 280, 500]) for (const z of [1480]) s += dotAt(K, [x, -6.5, z], 2.4, PAL.ground, ST('hi', 0.9));
+  s += plate(K, (u, v) => [u, -6.5, v], 120, 1340, 160, 70, false);
   // air up through the filter, wheel, coil and out
   if (air > 0.01) { const col = heat > 0.5 ? HOT : COLD;
     for (let k = 0; k < 4; k++) { const x = 100 + 120 * k; s += S.flow([[x, 200, -140], [x, 200, 60], [x, 200, 200]], PAL.line, t, 3, air * 0.7 * (1 - 0.7 * dirt), 60);
