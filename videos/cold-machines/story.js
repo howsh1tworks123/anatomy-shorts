@@ -10,7 +10,7 @@
   const pr = (p, w) => ({ p, w });
   // cameras
   const LALL = pr([0, -90], 2150), LEVAP = pr([-540, -60], 1000), LCOMP = pr([200, -330], 900), LCOND = pr([560, -280], 1000), LVALVE = pr([-80, 120], 800), LLOW = pr([-280, 60], 1500);
-  const LC0 = pr([196, -300], 2200), LC1 = pr([0, -120], 2150), LC6 = pr([-230, 60], 1500);
+  const LE0 = pr([-566, -40], 1500), LE1 = pr([-566, -40], 1250), LC0 = pr([196, -300], 2200), LC1 = pr([0, -120], 2150), LC6 = pr([-60, 120], 1500);
   const UALL = pr([111, -640], 2900), UCOMP = pr([50, -480], 1100), UCAP = pr([540, -780], 620), UFAN = pr([108, -980], 1500), UVALVE = pr([200, -740], 760), UCOIL = pr([250, -700], 2000);
   const U0 = pr([111, -820], 4500);
   const AUP = pr([180, -1000], 2400), AFILT = pr([200, -260], 1700), ACOIL = pr([140, -1030], 1500), APAN = pr([320, -760], 1400), ATRAP = pr([500, -620], 900), A0 = pr([140, -980], 2100);
@@ -31,10 +31,10 @@
     { line: 5, view: 'A', cam: A0, spinV: 200, air: 0.3, ice: 1, frost: 1, boil: 0 },
     { line: 6, view: 'L', cam: LC6, ...RESET, flow: 1, air: 1, spinV: 400 },
     // CH1 the loop
-    { line: 7, ch: 1, view: 'L', cam: LALL, flow: 0, air: 0, spinV: 0 },
-    { line: 8, view: 'L', cam: LALL, air: 1, spinV: 400 },
-    { line: 9, view: 'L', cam: LEVAP, boil: 1, flow: 0.5 },
-    { line: 10, view: 'L', cam: LEVAP, boil: 1, labels: [{ at: [-620, -125, 260], text: 'BOILING', sub: 'SOAKS UP HEAT', dx: 120, dy: -230 }] },
+    { line: 7, ch: 1, view: 'L', cam: LE0, flow: 0, air: 0, spinV: 0 },
+    { line: 8, view: 'L', cam: LE0, air: 1, spinV: 400 },
+    { line: 9, view: 'L', cam: LE1, boil: 1, flow: 0.5 },
+    { line: 10, view: 'L', cam: LE1, boil: 1, labels: [{ at: [-620, -125, 260], text: 'BOILING', sub: 'SOAKS UP HEAT', dx: -120, dy: -200 }] },
     { line: 11, view: 'L', cam: LEVAP, stamp: '−50 °C', readout: 'R-410A BOILS AT ABOUT −51 °C' },
     { line: 12, view: 'L', cam: LEVAP, flow: 1, o: { lit: { evap: 1 } }, labels: [{ at: [-760, -125, 330], text: 'EVAPORATOR', sub: 'THE COLD COIL', dx: 130, dy: -200 }] },
     { line: 13, view: 'L', cam: LCOMP, boil: 0, o: { lit: { comp: 1, discharge: 1 } }, labels: [{ at: [330, 150, 230], text: 'COMPRESSOR', sub: 'SQUEEZING MAKES IT HOT', dx: -470, dy: 120 }] },
@@ -136,5 +136,5 @@
     { line: 83, word: 'block', view: 'U', cam: UALL, ice: 1, spinV: 0, air: 0, stamp: 'ICE: NOT' },
     { line: 84, view: 'H', cam: HALL, ...RESET, air: 1, flow: 1, spinV: 500, cta: 1 },
   ];
-  root.BEATS = BEATS; root.CH = CH; root.INTRO_END = 6;
+  root.BEATS = BEATS; root.CH = CH; root.INTRO_END = 10;
 })(typeof window !== 'undefined' ? window : globalThis);
