@@ -270,7 +270,7 @@ function viewS(t, o = {}) {
   const CLL = lit('clutch'), PNL = lit('pinion');
   s += S.tube([-56 + shift, 0, 0], [-28 + shift, 0, 0], 26, 'mid', CLL, { n: 36 }) + S.tube([-62 + shift, 0, 0], [-56 + shift, 0, 0], 20, 'mid', CLL, { n: 28 });
   { const QC = plane(K, (u, v) => [u, -26.2, v]); for (let k = 0; k < 3; k++) s += QC.line([[-52 + shift + k * 9, -6], [-46 + shift + k * 9, 6]], CLL ? PAL.ground : PAL.line, 0.9, 'stroke-opacity="0.45"'); }
-  { const pa = (pull > 0.95 ? -ang * 8 : 0) * deg; const prof = gearProf(14.5, 19.5, 9, pa);
+  { const pa = (pull > 0.95 ? -ang : 0) * deg; const prof = gearProf(14.5, 19.5, 9, pa);
     s += S.ext(prof, ([u, v], w) => [w, u, v], -84 + shift, -64 + shift, 'hi', PNL); }
   // shift fork: pivots on a pin; its top is pinned to the plunger front, its forked foot sits in the clutch collar
   { const piv = [-40, 0, 50], top = [px0 - 2, 0, SZ - 2], foot = [-58 + shift, 0, 18], FL = lit('fork');
@@ -614,6 +614,30 @@ function viewD(t, o = {}) {
   return s;
 }
 
-const api = { viewB, viewS, viewA, viewP, viewI, viewK, viewJ, viewD, KB, KS, KA, KP, KI, KK, KJ, BP, SP, AP, PP, IP, KP_, JP, txt, faceText, cable, gearProf, ringAt, frame, dotAt, spline, sm };
+// ==== O: the whole Camry (from the engine video), with this video's circuit drawn on top =================================
+// Engine view A in car mode. World points (engine video units): battery top (975, -420, 160), starter on the bell
+// housing (550, 200, -60), alternator at the front (-78, -140, 210), key in the column (720, 1450, 430), ECU behind the
+// dash (660, 1200, 280), fuel pump in the tank (375, 2560, -170), coil on the engine top (200, 0, 380).
+const OP = { battery: [975, -360, 150], starter: [555, 200, -20], alternator: [-78, -140, 262], key: [720, 1450, 430], ecu: [660, 1200, 320], pump: [375, 2560, -170],
+  coil: [200, 0, 390], engine: [215, 120, 300], flywheel: [500, 60, 160], tank: [375, 2560, -170], relay: [820, -200, 200] };
+function viewO(t, o = {}) {
+  const En = root.Engine || require('../car-engine/engine.js'), K = En.KA;
+  const E = Object.assign({ car: 1, camry: 1 }, o.E || {});
+  let s = En.viewA(o.spin || 0, E);
+  const run = (P, w, col, fl, sp = 70) => cable(K, P, w * 2.6, col, { flow: fl, t, speed: sp, op: clamp(o.wires === undefined ? 1 : o.wires) });
+  if ((o.wires === undefined ? 1 : o.wires) > 0.01) {
+    const BLK = DARK, B = [900, -420, 160], Bn = [1050, -420, 160];
+    s += run([B, [860, -300, 120], [760, -80, 40], [640, 120, -10], [600, 200, -20]], 9, BLK, clamp(o.fStart || 0));                 // battery + to the starter
+    s += run([B, [880, -380, 200], [840, 0, 300], [760, 900, 400], [720, 1450, 430]], 4, BLK, clamp(o.fKey || 0), 90);              // battery to the key
+    s += run([[720, 1450, 430], [700, 1000, 300], [640, 500, 120], [600, 240, 0]], 4, BLK, clamp(o.fS || 0), 90);                   // key to the starter's S terminal (via the relay)
+    s += run([[-78, -100, 262], [100, -300, 280], [500, -420, 240], [880, -430, 180], B], 6, BLK, clamp(o.fAlt || 0));              // alternator to the battery
+    s += run([[660, 1200, 280], [500, 1600, -200], [400, 2300, -200], [375, 2500, -170]], 4, BLK, clamp(o.fFuel || 0), 90);         // ECU to the fuel pump
+    s += run([[660, 1150, 300], [500, 700, 380], [250, 100, 400]], 4, BLK, clamp(o.fSpark || 0), 90);                               // ECU to the coil
+    s += run([Bn, [1080, -300, 100], [1000, -100, 0], [800, 0, -60]], 8, BLK, clamp(o.fGnd || 0));                                     // battery - to the body / engine
+  }
+  return s;
+}
+
+const api = { viewO, KO: (root.Engine || require('../car-engine/engine.js')).KA, OP, viewB, viewS, viewA, viewP, viewI, viewK, viewJ, viewD, KB, KS, KA, KP, KI, KK, KJ, BP, SP, AP, PP, IP, KP_, JP, txt, faceText, cable, gearProf, ringAt, frame, dotAt, spline, sm };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Start = api;
 })(typeof window !== 'undefined' ? window : globalThis);
