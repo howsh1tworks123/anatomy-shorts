@@ -32,7 +32,7 @@ for i in idx:
         wpm = len(line.split()) / d * 60
         sf.write(out / f"take-{i:02d}-{k}.wav", a, sr)
         y = librosa.resample(a, orig_sr=sr, target_sr=16000); f0s, _, _ = librosa.pyin(y, fmin=60, fmax=450, sr=16000, frame_length=1024); f0 = float(np.nanmedian(f0s))
-        g = f0s[~np.isnan(f0s)]; spike = float(np.sum(g > 1.45*f0)) * 512/16000   # seconds squeaking far above the take's own pitch
+        g = f0s[~np.isnan(f0s)]; spike = float(np.sum(g > max(1.45*f0, 250))) * 512/16000   # seconds squeaking: far above the take's own pitch AND above 250 Hz (a relative limit alone flags normal rises in low takes)
         tail, lvl = ending(a, sr)
         ok = len(miss(line, heard)) == 0 and tail >= 0.1 and lvl < 0.4 and spike <= 0.06
         score = abs(wpm - 190) / 12 + abs(f0 - 168) / 10 + (30 if f0 < 145 or f0 > 195 else 0) + (12 if wpm > 215 else 0) if ok else 999
