@@ -3,198 +3,198 @@
   "i": 0,
   "text": "How do you change your car's oil and filter?",
   "start": 0.0,
-  "end": 2.11
+  "end": 2.02
  },
  {
   "i": 1,
   "text": "And how do you know when it's due?",
-  "start": 2.36,
-  "end": 3.72
+  "start": 2.27,
+  "end": 3.87
  },
  {
   "i": 2,
   "text": "Oil keeps the metal parts inside the engine from touching, on a film thinner than a hair.",
-  "start": 4.27,
-  "end": 9.11
+  "start": 4.42,
+  "end": 9.26
  },
  {
   "i": 3,
   "text": "It also carries heat and dirt away.",
-  "start": 9.36,
-  "end": 11.3
+  "start": 9.51,
+  "end": 11.45
  },
  {
   "i": 4,
   "text": "But heat breaks it down, and it fills with soot and tiny bits of metal.",
-  "start": 11.55,
-  "end": 15.4
+  "start": 11.7,
+  "end": 15.55
  },
  {
   "i": 5,
   "text": "The filter catches the bits, but slowly it clogs.",
-  "start": 15.65,
-  "end": 18.49
+  "start": 15.8,
+  "end": 18.64
  },
  {
   "i": 6,
   "text": "Then a valve lets the oil skip the filter, dirt and all.",
-  "start": 18.74,
-  "end": 22.29
+  "start": 18.89,
+  "end": 22.44
  },
  {
   "i": 7,
   "text": "Most cars need new oil and a new filter about once a year.",
-  "start": 22.54,
-  "end": 26.0
+  "start": 22.69,
+  "end": 26.15
  },
  {
   "i": 8,
   "text": "Your service book has the exact interval.",
-  "start": 26.25,
-  "end": 28.8
+  "start": 26.4,
+  "end": 28.95
  },
  {
   "i": 9,
   "text": "Check the dipstick every few weeks, and if the oil is black and gritty, don't wait.",
-  "start": 29.05,
-  "end": 32.85
+  "start": 29.2,
+  "end": 33.0
  },
  {
   "i": 10,
   "text": "And if the oil light comes on while you drive, stop the engine straight away.",
-  "start": 33.1,
-  "end": 36.75
+  "start": 33.25,
+  "end": 36.9
  },
  {
   "i": 11,
   "text": "Run the engine for a few minutes, so the oil is warm and flows out easily.",
-  "start": 37.3,
-  "end": 41.63
+  "start": 37.45,
+  "end": 41.78
  },
  {
   "i": 12,
   "text": "Then raise the car on ramps or axle stands.",
-  "start": 41.88,
-  "end": 44.59
+  "start": 42.03,
+  "end": 44.74
  },
  {
   "i": 13,
   "text": "Never work under a car held only by a jack.",
-  "start": 44.84,
-  "end": 47.28
+  "start": 44.99,
+  "end": 47.59
  },
  {
   "i": 14,
   "text": "Put a drain pan under the sump, and undo the drain plug with a ring spanner.",
-  "start": 47.53,
-  "end": 51.45
+  "start": 47.84,
+  "end": 51.76
  },
  {
   "i": 15,
   "text": "Do the last turns by hand, then pull the plug away quickly, because the oil can be hot.",
-  "start": 51.7,
-  "end": 56.42
+  "start": 52.01,
+  "end": 56.73
  },
  {
   "i": 16,
   "text": "Let it drain for about ten minutes.",
-  "start": 56.67,
-  "end": 58.43
+  "start": 56.98,
+  "end": 58.74
  },
  {
   "i": 17,
   "text": "Fit a new washer on the plug, and tighten it to the torque in your manual.",
-  "start": 58.68,
-  "end": 62.06
+  "start": 58.99,
+  "end": 62.62
  },
  {
   "i": 18,
   "text": "The threads in the sump strip easily.",
-  "start": 62.31,
-  "end": 64.29
+  "start": 62.87,
+  "end": 64.85
  },
  {
   "i": 19,
   "text": "Next, unscrew the old filter with a filter wrench.",
-  "start": 64.54,
-  "end": 67.35
+  "start": 65.1,
+  "end": 67.73
  },
  {
   "i": 20,
   "text": "It's full of oil, so keep the pan underneath.",
-  "start": 67.6,
-  "end": 69.92
+  "start": 67.98,
+  "end": 70.15
  },
  {
   "i": 21,
   "text": "Check that the old rubber seal came off with it.",
-  "start": 70.17,
-  "end": 72.5
+  "start": 70.4,
+  "end": 72.65
  },
  {
   "i": 22,
   "text": "Wipe a little clean oil on the new seal, and screw the filter on by hand.",
-  "start": 72.75,
-  "end": 76.69
+  "start": 72.9,
+  "end": 76.84
  },
  {
   "i": 23,
   "text": "When the seal touches, give it three quarters of a turn more.",
-  "start": 76.94,
-  "end": 79.86
+  "start": 77.09,
+  "end": 80.01
  },
  {
   "i": 24,
   "text": "Find the grade in your manual, for example five W thirty.",
-  "start": 80.41,
-  "end": 83.97
+  "start": 80.56,
+  "end": 84.12
  },
  {
   "i": 25,
   "text": "The first number is for cold starts, the second for how thick it stays when hot.",
-  "start": 84.22,
-  "end": 88.19
+  "start": 84.37,
+  "end": 88.34
  },
  {
   "i": 26,
   "text": "Pour it in through the filler cap on top, a little less than the manual says.",
-  "start": 88.44,
-  "end": 92.26
+  "start": 88.59,
+  "end": 92.41
  },
  {
   "i": 27,
   "text": "Wait a minute, check the dipstick, and top up to MAX, but never above it.",
-  "start": 92.51,
-  "end": 96.3
+  "start": 92.66,
+  "end": 96.45
  },
  {
   "i": 28,
   "text": "Start the engine.",
-  "start": 96.55,
-  "end": 97.61
+  "start": 96.7,
+  "end": 97.76
  },
  {
   "i": 29,
   "text": "The oil light should go out within a few seconds.",
-  "start": 97.86,
-  "end": 100.56
+  "start": 98.01,
+  "end": 100.71
  },
  {
   "i": 30,
   "text": "Check for leaks at the plug and the filter, then switch off, wait, and check the level again.",
-  "start": 100.81,
-  "end": 105.3
+  "start": 100.96,
+  "end": 105.45
  },
  {
   "i": 31,
   "text": "Old oil and the old filter go to a recycling point.",
-  "start": 105.55,
-  "end": 108.8
+  "start": 105.7,
+  "end": 108.95
  },
  {
   "i": 32,
   "text": "Like and subscribe for more machines, explained.",
-  "start": 109.05,
-  "end": 111.8
+  "start": 109.2,
+  "end": 111.66
  }
 ]
