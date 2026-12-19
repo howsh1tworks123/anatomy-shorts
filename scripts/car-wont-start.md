@@ -73,7 +73,7 @@ The plunger pushes the starter's small gear into the teeth of the flywheel, and 
 Now the full current rushes into the motor.
 With a weak battery, that rush drags the voltage down so far that the solenoid lets go.
 The voltage comes back, it pulls in again, and lets go again.
-That's the click click click.
+That's the clicking you hear.
 If the engine turns slowly, like it's struggling, it's the same weak battery, a bad cable, or very cold oil.
 # CH5 the starter
 But if the battery tests full, and you hear a single loud click and nothing else, look at the starter.
