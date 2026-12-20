@@ -52,7 +52,9 @@ const client = () => {
     for (const k in SM) v[k] = tgt(B[0], k, 0);
     for (let n = 0; n < N; n++) { const t = n / FPS, b = B[beatAt(t)];
       for (const k in SM) { v[k] = lerp(v[k], tgt(b, k, t), 1 - Math.exp(-SM[k] / FPS)); ST8[k][n] = v[k]; }
-      th += v.spd / FPS; TH[n] = th; } }
+      th += v.spd / FPS; TH[n] = th; }
+    // the fan is stopped at both ends of the loop: shift the angle so the last frame matches frame 0
+    const thEnd = TH[N - 1]; for (let n = 0; n < N; n++) TH[n] -= thEnd; }
   const at = (arr, t) => arr[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
   const K = { U: BR.KU, C: BR.KC, M: BR.KM, D: BR.KD, T: BR.KT };
   const VIEW = { U: BR.viewU, C: BR.viewC, M: BR.viewM, D: BR.viewD, T: BR.viewT };
