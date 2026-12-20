@@ -153,6 +153,99 @@ function viewD(t, o = {}) {
   return s;
 }
 
-const api = { viewD, KD, DP, DW, CAM_D, lattice };
+// ---- W: the well in cross-section (schematic, depth compressed) -------------------------------------------------
+// A block of the earth cut along y = 0: x across (the well turns toward +x), z up, seabed at z = 0, sea surface at
+// z = 70. Rock layers; a shale cap rock over oil-soaked sandstone; the well drops, bends and runs horizontally.
+const CAM_W = camera(-10, 9), KW = kit(CAM_W);
+const WELL = { R0: 0, KOP: -120, RB: 60, ZH: -200, XE: 190, CAP: [-160, -176], RES: [-176, -228], OWC: -214 };
+// the well path: straight down to the kick-off point, a quarter circle, then horizontal; s is the length along it
+const WLEN = { v: -WELL.KOP, c: Math.PI / 2 * WELL.RB };
+function wPath(s) { const { KOP, RB } = WELL;
+  if (s <= WLEN.v) return { p: [0, 0, -s], d: [0, 0, -1] };
+  if (s <= WLEN.v + WLEN.c) { const a = (s - WLEN.v) / RB; return { p: [RB - RB * Math.cos(a), 0, KOP - RB * Math.sin(a)], d: [Math.sin(a), 0, -Math.cos(a)] }; }
+  const x = RB + (s - WLEN.v - WLEN.c); return { p: [x, 0, KOP - RB], d: [1, 0, 0] }; }
+const WEND = WLEN.v + WLEN.c + (WELL.XE - WELL.RB);
+const wOff = (s, r) => { const { p, d } = wPath(s); return [p[0] - d[2] * r, 0, p[2] + d[0] * r]; };   // offset to the left of travel
+const WP = { seabed: [0, 0, 0], bop: [0, 0, 8], riser: [0, 0, 40], cap: [-90, 0, -168], res: [-120, 0, -200], owc: [120, 0, -220], kop: [0, 0, -120],
+  curve: [18, 0, -163], horiz: [130, 0, -180], conductor: [-9, 0, -10], surface: [-7, 0, -45], inter: [-5.5, 0, -100], prod: [40, 0, -176],
+  bit: [0, 0, -60], ssv: [0, 0, -30], tubing: [0, 0, -80], perf: [150, 0, -180], plug: [0, 0, -60], tree: [0, 0, 12], cement: [-8, 0, -30], mud: [0, 0, -40], cuttings: [-30, 0, 2] };
+function viewW(t, o = {}) {
+  const K = KW, C = CAM_W, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const depth = clamp(o.depth === undefined ? 1 : o.depth), drilled = depth * WEND, casing = o.casing === undefined ? 4 : o.casing;
+  const mud = clamp(o.mud || 0), kick = clamp(o.kick || 0), comp = clamp(o.comp || 0), plug = clamp(o.plug || 0), mwd = clamp(o.mwd || 0), inj = clamp(o.inj || 0);
+  const X0 = -200, X1 = 210, ZB = -250, YB = 40;
+  const P3 = (x, z, y = 0) => [x, y, z], pts = a => a.map(p => { const q = K.P(p); return f(q[0]) + ',' + f(q[1]); }).join(' ');
+  const poly = (a, fill, st = '') => `<polygon points="${pts(a)}" fill="${fill}" ${st}/>`;
+  let s = '';
+  // the block: top (seabed) and the end face, then the cut face with its layers
+  s += K.poly([P3(X0, 0, 0), P3(X1, 0, 0), P3(X1, 0, YB), P3(X0, 0, YB)], fillFor('mid', 0.9), lw('hi', 1.2));
+  s += K.poly([P3(X1, 0, 0), P3(X1, ZB, 0), P3(X1, ZB, YB), P3(X1, 0, YB)], fillFor('mid', 0.4), lw('hi', 1.2));
+  const capTop = x => WELL.CAP[0] + 10 * Math.exp(-(((x - 60) / 160) ** 2)), resTop = x => capTop(x) - 16, resBot = x => WELL.RES[1] + 4 * Math.exp(-(((x - 60) / 160) ** 2));
+  const band = (top, bot, fill, st = '') => { const xs = range(X0, X1, 40); return poly(xs.map(x => P3(x, top(x))).concat(xs.slice().reverse().map(x => P3(x, bot(x)))), fill, st); };
+  const layers = [[0, -40], [-40, -78], [-78, -112], [-112, -140], [-140, -160]];
+  layers.forEach(([a, b], i) => { s += band(x => a === 0 ? 0 : a + 3 * Math.sin(x / 60 + i), x => b === -160 ? capTop(x) : b + 3 * Math.sin(x / 60 + i + 1), mix(PAL.ground, PAL.dim, 0.05 + 0.04 * (i % 2)), lw('lo', 0.9, 0.7));
+    for (let k = 0; k < 18; k++) { const x = X0 + 10 + hash(k + i * 31) * (X1 - X0 - 30), z = (a + b) / 2 + (hash(k * 2.7 + i) - 0.5) * (a - b) * 0.6; s += K.line([P3(x, z), P3(x + 8 + 6 * hash(k), z)], lw('lo', 0.7, 0.45)); } });
+  s += band(capTop, resTop, mix(PAL.ground, '#000000', 0.18), lw('hi', 1.1, 0.8) + (lit('cap') ? ` stroke="${PAL.lit}" stroke-width="2.4"` : ''));
+  for (let k = 0; k < 30; k++) { const x = X0 + 6 + k * 13.5, z = capTop(x) - 4 - 8 * hash(k); s += K.line([P3(x, z), P3(x + 9, z - 0.6)], lw('mid', 0.7, 0.55)); }
+  // reservoir: oil above the oil-water contact, water below; sand dots
+  const RL = lit('res'), owc = WELL.OWC;
+  s += band(resTop, x => Math.max(owc, resBot(x)), RL ? mix(PAL.lit, PAL.ground, 0.25) : mix(PAL.lit, PAL.ground, 0.6), lw('hi', 1));
+  s += band(x => Math.max(owc, resBot(x)), resBot, mix(PAL.dim, PAL.ground, 0.62), lw('lo', 0.9));
+  for (let k = 0; k < 220; k++) { const x = X0 + 4 + hash(k * 1.9) * (X1 - X0 - 8), z = resBot(x) + hash(k * 3.7) * (resTop(x) - resBot(x)); s += dotAt(K, P3(x, z), 0.9, PAL.ground, 'fill-opacity="0.55"'); }
+  if (inj > 0.01) { // injected water pushing up under the oil (a rising front)
+    const zf = owc + inj * 10; s += band(x => Math.min(resTop(x), zf + 2 * Math.sin(x / 20 + t)), x => Math.max(owc, resBot(x)), mix(PAL.dim, PAL.ground, 0.45), `fill-opacity="0.9"`); }
+  s += band(resBot, x => ZB, mix(PAL.ground, PAL.dim, 0.06), lw('lo', 0.9, 0.7));
+  s += K.poly([P3(X0, 0), P3(X1, 0), P3(X1, ZB), P3(X0, ZB)], 'none', lw('hi', 1.4));
+  // sea above the seabed: water tint, surface line, the rig's pontoon silhouette
+  s += K.poly([P3(X0, 0, 0), P3(X1, 0, 0), P3(X1, 70, 0), P3(X0, 70, 0)], SEA, 'fill-opacity="0.35"');
+  s += K.line([P3(X0, 70), P3(X1, 70)], lw('lo', 1.2, 0.9));
+  for (let k = 0; k < 12; k++) { const x = X0 + 15 + k * 34 + 4 * Math.sin(t + k); s += K.line([P3(x, 70.5), P3(x + 12, 70.5)], lw('lo', 1, 0.7)); }
+  s += S.box(-60, 60, -6, 6, 66, 76, 'mid', false) + K.poly([P3(-24, 76), P3(-16, 76), P3(-16, 96), P3(-24, 96)], fillFor('mid', 0.6), lw('hi', 1)) + K.poly([P3(16, 76), P3(24, 76), P3(24, 96), P3(16, 96)], fillFor('mid', 0.6), lw('hi', 1));
+  // the hole drilled so far: a dark bore with a band per casing string, cement in the gap
+  const hole = r => (s0, s1) => { const n = Math.max(2, Math.ceil((s1 - s0) / 3)), L = range(s0, s1, n).map(q => wOff(q, r)), R = range(s1, s0, n).map(q => wOff(q, -r)); return L.concat(R); };
+  const CS = [{ r: 15, to: 22, key: 'conductor' }, { r: 12, to: 70, key: 'surface' }, { r: 9.5, to: 125, key: 'inter' }, { r: 7, to: WLEN.v + WLEN.c + 6, key: 'prod' }, { r: 5.2, to: WEND, key: 'liner' }];
+  const holeR = i => CS[i].r + 2.6;
+  // bore of the open hole (deeper than the last casing set)
+  for (let i = 0; i < CS.length; i++) { const from = i ? CS[i - 1].to : 0, to = Math.min(drilled, CS[i].to); if (to <= from) continue;
+    s += poly(hole(holeR(i))(Math.max(0, from - 0.01), to), mix(PAL.ground, '#000000', 0.3), lw('mid', 0.9)); }
+  // casing strings set so far, with cement between casing and rock
+  for (let i = 0; i < Math.min(casing, CS.length); i++) { const cs = CS[i], to = Math.min(drilled, cs.to); if (to <= 0) continue;
+    const CL = lit(cs.key) || lit('casing'), from = 0;
+    if (o.cement === undefined || o.cement > i) s += poly(hole(holeR(i))(i ? CS[i - 1].to - 6 : from, to), mix(PAL.line, PAL.ground, 0.62), lw('mid', 0.6)) + poly(hole(holeR(i))(i ? CS[i - 1].to - 6 : from, to), 'url(#hatch)');
+    s += poly(hole(cs.r)(from, to), mix(PAL.ground, '#000000', 0.32), '');
+    const st = CL ? `stroke="${PAL.lit}" stroke-width="2.4" vector-effect="non-scaling-stroke"` : lw('hi', 1.4);
+    const n = Math.ceil(to / 3); s += K.line(range(from, to, n).map(q => wOff(q, cs.r)), st) + K.line(range(from, to, n).map(q => wOff(q, -cs.r)), st);
+    s += K.line([wOff(to, cs.r + 1.2), wOff(to, cs.r)], st) + K.line([wOff(to, -cs.r - 1.2), wOff(to, -cs.r)], st); }   // casing shoe
+  // wellhead and BOP stack on the seabed, the riser up to the rig
+  const BL = lit('bop'); if (plug < 0.5) s += S.box(-20, 20, -8, 8, 0, 4, 'mid', lit('wellhead')); if (comp < 0.5 && plug < 0.5) s += S.box(-11, 11, -7, 7, 4, 24, 'hi', BL) + S.box(-16, 16, -4, 4, 8, 12, 'mid', BL) + S.box(-16, 16, -4, 4, 15, 19, 'mid', BL);
+  if (comp < 0.5 && plug < 0.5) s += S.tube([0, 0, 24], [0, 0, 66], 3.2, 'hi', lit('riser'));
+  if (comp >= 0.5) s += S.box(-9, 9, -6, 6, 4, 20, 'hi', lit('tree')) + S.box(-18, 18, -3, 3, 9, 13, 'mid', lit('tree')) + S.box(-4, 4, -4, 4, 20, 26, 'mid', lit('tree'));   // a Christmas tree on the finished well
+  if (o.cuttings) { for (let k = 0; k < 30; k++) { const x = -14 - hash(k) * 40 * o.cuttings, z = 0.5 + hash(k * 3) * 3 * (1 - Math.abs(x + 14) / 60); s += dotAt(K, P3(x, z, -1), 1.2, mix(PAL.line, PAL.ground, 0.4)); } }
+  // drill string to the bit, spinning; mud down inside and up the annulus
+  const sb = o.bit === undefined ? drilled : clamp(o.bit) * WEND;
+  if (o.string !== 0 && comp < 0.5 && plug < 0.5) { const SL = lit('string'), n = Math.ceil(sb / 3) + 1;
+    s += K.line(range(-70, sb - 3, n + 24).map(q => q < 0 ? [0.8, 0, -q] : wOff(q, 1.6)), SL ? `stroke="${PAL.lit}" stroke-width="2" vector-effect="non-scaling-stroke"` : lw('hi', 1.3));
+    s += K.line(range(-70, sb - 3, n + 24).map(q => q < 0 ? [-0.8, 0, -q] : wOff(q, -1.6)), SL ? `stroke="${PAL.lit}" stroke-width="2" vector-effect="non-scaling-stroke"` : lw('hi', 1.3));
+    const { p, d } = wPath(Math.max(3, sb)), BB = lit('bit'), nrm = [-d[2], 0, d[0]], bitR = CS.find(c => sb <= c.to + 0.01) ? holeR(CS.findIndex(c => sb <= c.to + 0.01)) - 0.4 : 3;
+    const a = add(p, scl(d, -4)), q = [add(a, scl(nrm, bitR)), add(p, scl(nrm, bitR * 0.8)), add(p, scl(d, 1.5)), add(p, scl(nrm, -bitR * 0.8)), add(a, scl(nrm, -bitR))];
+    s += K.poly(q, BB ? PAL.lit : fillFor('hi', 0.9), BB ? LITS : lw('hi', 1.3));
+    if (o.spin) for (let k = 0; k < 3; k++) { const u = ((o.spin / 120 + k / 3) % 1) * 2 - 1; s += K.line([add(a, scl(nrm, u * bitR * 0.9)), add(p, scl(nrm, u * bitR * 0.7))], `stroke="${BB ? PAL.ground : PAL.lit}" stroke-width="1.4" vector-effect="non-scaling-stroke"`); }
+    if (mud > 0.01) { const down = range(-70, sb - 5, n + 24).map(q => q < 0 ? [0, -0.5, -q] : wOff(q, 0)), ri = CS.findIndex(c => sb <= c.to + 0.01), rr = ri < 0 ? 2.5 : (ri > 0 && sb < CS[ri].to ? holeR(ri) : CS[ri].r) - 1.2;
+      const upL = range(sb - 6, 0, n).map(q => wOff(q, Math.min(rr, q < CS[0].to ? 6 : 99) * 0.75)), upR = range(sb - 6, 0, n).map(q => wOff(q, -Math.min(rr, 99) * 0.75));
+      s += S.flow(down, PAL.lit, t, 2.4, mud, 26) + S.flow(upL.concat([[-3, -0.5, 66]]), mix(PAL.lit, PAL.line, 0.55), t, 2, 0.85 * mud, 18) + S.flow(upR.concat([[3, -0.5, 66]]), mix(PAL.lit, PAL.line, 0.55), t, 2, 0.85 * mud, 18); }
+    if (mwd > 0.01) for (let k = 0; k < 4; k++) { const q = sb - ((t * 40 + k * 30) % Math.max(30, sb)); if (q < 2) continue; const c = wOff(q, 0); s += dotAt(K, c, 3.2, 'none', `stroke="${PAL.lit}" stroke-width="2" stroke-opacity="${f(mwd)}"`); } }
+  if (kick > 0.01) { const top = (sb - 10) - kick * (sb - 10); for (let k = 0; k < 26; k++) { const q = sb - 6 - ((k * 9 + t * 22) % Math.max(10, (sb - 6 - top))); if (q < 1) continue; const side = k % 2 ? 1 : -1, c = wOff(q, side * 5); s += dotAt(K, c, 1.2 + 1.8 * (1 - q / sb), 'none', `stroke="${PAL.line}" stroke-width="1.4" stroke-opacity="${f(kick)}"`); } }
+  // completion: tubing, the subsurface safety valve, perforations into the rock, oil flowing in
+  if (comp > 0.01) { const TL = lit('tubing'), n = Math.ceil(WEND / 3);
+    s += K.line(range(0, WLEN.v + WLEN.c - 4, n).map(q => wOff(q, 2.6)), TL ? `stroke="${PAL.lit}" stroke-width="2.2" vector-effect="non-scaling-stroke"` : lw('hi', 1.3, comp)) + K.line(range(0, WLEN.v + WLEN.c - 4, n).map(q => wOff(q, -2.6)), TL ? `stroke="${PAL.lit}" stroke-width="2.2" vector-effect="non-scaling-stroke"` : lw('hi', 1.3, comp));
+    const SV = lit('ssv'); s += K.poly([wOff(24, 4.2), wOff(34, 4.2), wOff(34, -4.2), wOff(24, -4.2)], SV ? PAL.lit : fillFor('hi', 0.9), SV ? LITS : lw('hi', 1.2));
+    const PF = lit('perf'); for (let k = 0; k < 14; k++) { const q = WLEN.v + WLEN.c + 10 + k * 9; if (q > WEND - 3) break; for (const sd of [-1, 1]) s += K.line([wOff(q, sd * 5.2), wOff(q, sd * (13 + 5 * hash(k + sd)))], PF ? `stroke="${PAL.lit}" stroke-width="2" vector-effect="non-scaling-stroke"` : lw('hi', 1.1, comp)); }
+    if (o.prodflow) s += S.flow(range(WEND - 4, 0, 80).map(q => wOff(q, 0)).concat([[0, 0, 12]]), PAL.lit, t, 2.4, clamp(o.prodflow), 24); }
+  // plugged and abandoned: cement plugs in the casing, casing cut below the seabed, no wellhead
+  if (plug > 0.01) { for (const [a, b] of [[WLEN.v + 10, WLEN.v + 40], [60, 85], [6, 22]]) s += poly(hole(CS[Math.min(3, a > 125 ? 3 : a > 70 ? 2 : a > 22 ? 1 : 1)].r - 0.2)(a, b), mix(PAL.line, PAL.ground, 0.5), `fill-opacity="${f(plug)}" ${lw('hi', 1)}`); }
+  return s;
+}
+
+const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rig = api;
 })(typeof window !== 'undefined' ? window : globalThis);
