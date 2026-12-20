@@ -246,6 +246,106 @@ function viewW(t, o = {}) {
   return s;
 }
 
-const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND };
+// ---- B: blowout preventer close-up, cut in half at y = 0 (metres, schematic bore) ---------------------------------
+// Bottom up: wellhead connector, three pipe rams, casing shear ram, two blind shear rams, LMRP connector, two annular
+// preventers, flex joint, riser. Rams slide in from bonnets on both sides; the annulars squeeze a rubber donut.
+const CAM_B = camera(-14, 10), KB = kit(CAM_B);
+const BR = [{ z: 2.0, k: 'pipe', key: 'pipe1' }, { z: 3.4, k: 'pipe', key: 'pipe2' }, { z: 4.8, k: 'pipe', key: 'pipe3' }, { z: 6.4, k: 'shear', key: 'cshear' }, { z: 7.8, k: 'shear', key: 'shear1' }, { z: 9.2, k: 'shear', key: 'shear2' }];
+const BPT = { stack: [0, 0, 8], wellhead: [0, 0, 0.8], pipe1: [1.4, 0, 2.5], pipe2: [1.4, 0, 3.9], pipe3: [1.4, 0, 5.3], cshear: [1.4, 0, 6.9], shear1: [1.4, 0, 8.3], shear2: [1.4, 0, 9.7],
+  rams: [1.4, 0, 3.9], shears: [1.4, 0, 8.3], lmrp: [0, 0, 10.9], annular: [1.2, 0, 12.2], annular2: [1.2, 0, 14], flex: [0, 0, 15.3], riser: [0, 0, 17.5], pipe: [0, 0, 1.2],
+  bonnet: [3.4, 0, 3.9], pods: [-2.8, 1, 12], accum: [3.9, 1.4, 6], cap: [0, 0, 13], leak: [0, 0, 11.5], well: [0, 0, -1.5] };
+function viewB(t, o = {}) {
+  const K = KB, C = CAM_B, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const pr = clamp(o.pipeRam || 0), sh = clamp(o.shear || 0), an = clamp(o.annular || 0), cap = clamp(o.cap || 0), buckle = clamp(o.buckle || 0), kick = clamp(o.kick || 0), leak = clamp(o.leak || 0);
+  const lmrp = 1 - clamp(o.unlatch || 0);     // 1 = LMRP on; 0 = lifted away (for the capping stack)
+  const BW = 2.3, BD = 1.7, BOR = 0.85, PR = 0.36, P3 = (x, z, y = 0) => [x, y, z];
+  const cut = (x0, x1, z0, z1) => K.cut([P3(x0, z0), P3(x1, z0), P3(x1, z1), P3(x0, z1)], 'hi', 1.2);
+  const dark = (x0, x1, z0, z1) => K.poly([P3(x0, z0), P3(x1, z0), P3(x1, z1), P3(x0, z1)], mix(PAL.ground, '#000000', 0.35), lw('mid', 0.8));
+  let s = '';
+  // seabed and the well below it
+  s += K.poly([P3(-7, 0, -4), P3(7, 0, -4), P3(7, 0, 5), P3(-7, 0, 5)], fillFor('lo', 0.5), lw('lo', 1));
+  for (let k = 0; k < 40; k++) s += dotAt(K, P3(-6.6 + hash(k) * 13.2, 0.02, -3.8 + hash(k * 7) * 8.6), 0.05, PAL.dim, 'fill-opacity="0.6"');
+  // frame: four corner posts and cross bars (back pair first)
+  const post = (x, y, top) => S.box(x - 0.14, x + 0.14, y - 0.14, y + 0.14, 0, top, 'mid', lit('frame'));
+  const top = 10.4 + (lmrp > 0.5 ? 0 : 0);
+  s += post(-3.3, 1.5, top) + post(3.3, 1.5, top);
+  for (const z of [0.3, 5.9, 10.2]) s += S.box(-3.3, 3.3, 1.38, 1.62, z, z + 0.22, 'mid', lit('frame'));
+  // accumulator bottles on the frame (back side), the control lines
+  for (let k = 0; k < 4; k++) { const x = -3.0 + k * 0.5 + (k > 1 ? 4.5 : 0); s += S.tube([x, 1.15, 1.2], [x, 1.15, 5.4], 0.22, 'mid', lit('accum')) + S.tube([x, 1.15, 5.4], [x, 1.15, 5.65], 0.12, 'mid', lit('accum')); }
+  // back half of the stack body
+  const body = (z0, z1, w = BW) => S.box(-w, w, 0, BD, z0, z1, 'mid', lit('stack'));
+  s += S.box(-1.7, 1.7, 0, 1.4, 0, 1.7, 'mid', lit('wellhead'));     // wellhead connector
+  for (const r of BR) { s += body(r.z - 0.2, r.z + 1.2);
+    for (const sd of [-1, 1]) { const BL = lit(r.key) || lit(r.k === 'pipe' ? 'rams' : 'shears') || lit('bonnet'); s += S.box(sd > 0 ? BW : -BW - 1.3, sd > 0 ? BW + 1.3 : -BW, 0, 0.75, r.z + 0.05, r.z + 0.95, 'mid', BL);
+      s += S.box(sd > 0 ? BW + 1.3 : -BW - 1.6, sd > 0 ? BW + 1.6 : -BW - 1.3, 0, 0.45, r.z + 0.25, r.z + 0.75, 'mid', BL); } }   // bonnet and its locking cap
+  // the cut face of the lower stack: body hatched, the bore and the ram cavities dark, the rams sliding in
+  s += cut(-1.7, 1.7, 0, 1.7) + dark(-BOR, BOR, 0, 1.7);
+  for (const r of BR) { s += cut(-BW, BW, r.z - 0.2, r.z + 1.2) + dark(-BOR, BOR, r.z - 0.2, r.z + 1.2);
+    for (const sd of [-1, 1]) s += K.cut([P3(sd * BW, r.z + 0.05), P3(sd * (BW + 1.3), r.z + 0.05), P3(sd * (BW + 1.3), r.z + 0.95), P3(sd * BW, r.z + 0.95)], 'mid', 1); }
+  // cavities
+  for (const r of BR) s += dark(-BW - 1.1, BW + 1.1, r.z + 0.15, r.z + 0.85);
+  // the pipe (drawn before the rams so the rams cover it), with an optional buckle off centre between 6 and 10 m
+  const bx = z => buckle * 0.42 * Math.exp(-(((z - 8) / 2.2) ** 2)) * (1 + 0.15 * Math.sin(z * 3));
+  const cutZ = 8.3, sev = sh > 0.85 && buckle < 0.5;  // a clean cut only when the pipe is centred
+  const pipeOn = o.pipe !== 0, pipeTop = lmrp > 0.5 ? 19 : 10.4;
+  if (pipeOn) { const zs = range(0, pipeTop, 90), L = zs.map(z => P3(bx(z) - PR, z, -0.01)), R = zs.map(z => P3(bx(z) + PR, z, -0.01)), PL = lit('pipe');
+    const seg = (a, b, dz) => { const q = zs.filter(z => z >= a && z <= b); return K.poly(q.map(z => P3(bx(z) - PR, z + dz, -0.01)).concat(q.slice().reverse().map(z => P3(bx(z) + PR, z + dz, -0.01))), PL ? PAL.lit : fillFor('hi', 0.85), PL ? LITS : lw('hi', 1.1)); };
+    if (sev) s += seg(0, cutZ - 0.05, -0.15 * (sh - 0.85) / 0.15) + seg(cutZ + 0.05, pipeTop, 0.4 * (sh - 0.85) / 0.15);
+    else s += seg(0, pipeTop, 0); }
+  // rams: pipe rams have a half-moon notch that closes round the pipe; shear rams carry blades that pass each other
+  for (const r of BR) { const cl = r.k === 'pipe' ? pr : sh, RL = lit(r.key) || lit(r.k === 'pipe' ? 'rams' : 'shears');
+    for (const sd of [-1, 1]) { const stop = r.k === 'pipe' ? (pipeOn ? PR + 0.02 : 0) : (sd > 0 ? -0.15 : 0.15) , gap = (BW + 1.0) - cl * (BW + 1.0 - Math.abs(stop));
+      const inner = r.k === 'shear' ? (buckle > 0.5 && r.key === 'shear1' ? Math.max(gap, Math.abs(bx(r.z + 0.5)) + PR + 0.02) : gap) : gap;
+      const xi = sd * Math.max(inner, r.k === 'pipe' ? (pipeOn ? PR + 0.02 : 0.0) : -9), xo = sd * (BW + 1.0 + 0.1), z0 = r.z + 0.2, z1 = r.z + 0.8;
+      const blade = r.k === 'shear' ? (sd > 0 ? [z0, z0 + 0.3] : [z1 - 0.3, z1]) : null;
+      let q;
+      if (r.k === 'pipe') q = [P3(xo, z0), P3(xi, z0), P3(xi, z1), P3(xo, z1)];
+      else q = [P3(xo, z0), P3(xi + sd * 0.25, z0), P3(xi, blade[0]), P3(xi, blade[1]), P3(xi + sd * 0.25, z1), P3(xo, z1)];
+      s += K.poly(q, RL ? PAL.lit : mix(PAL.line, PAL.ground, 0.4), RL ? LITS : lw('hi', 1.1));
+      s += K.line([P3(xi + sd * 0.3, z0 + 0.12), P3(xi + sd * 0.3, z1 - 0.12)], lw(RL ? 'mid' : 'lo', 0.8, 0.8));     // the ram's rubber packer
+      s += K.line([P3(xo, (z0 + z1) / 2), P3(sd * (BW + 1.25), (z0 + z1) / 2)], lw('hi', 2.2)); } }               // ram rod to the bonnet piston
+  // kick: gas bubbles climbing the bore, stopped below any closed ram
+  if (kick > 0.01) { const stopZ = pr > 0.9 ? 2.0 : sh > 0.9 && !buckle ? 7.8 : 99;
+    for (let k = 0; k < 40; k++) { const z = 0.2 + ((k * 0.61 + t * 1.6) % 20); if (z > Math.min(stopZ, pipeTop)) continue; const x = (k % 2 ? 1 : -1) * (PR + 0.12 + 0.1 * hash(k)) + bx(z);
+      s += dotAt(K, P3(x, z, -0.05), 0.07 + 0.05 * hash(k * 3), PAL.line, `fill-opacity="${f(kick * 0.85)}"`); } }
+  // LMRP: connector, two annular preventers (domed bodies with a rubber donut), control pods, flex joint, riser
+  if (lmrp > 0.01) { const dz = (1 - lmrp) * 10, Z = z => z + dz, op = lmrp;
+    let u = '';
+    u += S.box(-1.9, 1.9, 0, 1.4, Z(10.4), Z(11.3), 'mid', lit('lmrp'));
+    for (const [z0, z1, key] of [[11.4, 13.0, 'annular'], [13.2, 14.8, 'annular2']]) {
+      const AL = lit(key) || lit('annulars'), prof = [[2.1, 0], [2.1, 0.55], [1.7, 1.15], [0.9, 1.6]].map(([r, h]) => [r, Z(z0) + h]);
+      u += S.box(-2.1, 2.1, 0, 1.6, Z(z0), Z(z0 + 0.55), 'mid', AL) + S.box(-1.7, 1.7, 0, 1.3, Z(z0 + 0.55), Z(z0 + 1.15), 'mid', AL) + S.box(-0.9, 0.9, 0, 0.9, Z(z0 + 1.15), Z(z1), 'mid', AL);
+      const face = [P3(-2.1, Z(z0)), P3(2.1, Z(z0)), P3(2.1, Z(z0 + 0.55)), P3(1.7, Z(z0 + 1.15)), P3(0.9, Z(z0 + 1.6)), P3(-0.9, Z(z0 + 1.6)), P3(-1.7, Z(z0 + 1.15)), P3(-2.1, Z(z0 + 0.55))];
+      u += K.cut(face, 'hi', 1.2);
+      const a = key === 'annular' ? an : an * 0.0, rIn = BOR - a * (BOR - (pipeOn ? PR + 0.02 : 0)), PU = a;
+      u += dark(-BOR, BOR, Z(z0), Z(z0 + 1.6));
+      for (const sd of [-1, 1]) { // the rubber donut, squeezed inward by the piston below it
+        const zz = Z(z0 + 0.45 - PU * 0.15), q = [P3(sd * rIn, zz + 0.15), P3(sd * (rIn + 0.15), zz), P3(sd * 1.45, zz), P3(sd * 1.45, zz + 0.75), P3(sd * (rIn + 0.15), zz + 0.75), P3(sd * rIn, zz + 0.6)];
+        u += K.poly(q, AL ? PAL.lit : mix(PAL.dim, PAL.ground, 0.35), AL ? LITS : lw('hi', 1));
+        for (let k = 1; k < 4; k++) u += K.line([P3(sd * (rIn + 0.12 + k * 0.28), zz + 0.08), P3(sd * (rIn + 0.12 + k * 0.28), zz + 0.67)], lw('hi', 1.4, 0.7));   // steel inserts
+        u += K.poly([P3(sd * 1.5, Z(z0) + 0.05), P3(sd * 2.0, Z(z0) + 0.05), P3(sd * 2.0, zz - 0.02 + 0.0), P3(sd * 1.5, zz - 0.02)], mix(PAL.line, PAL.ground, 0.4), lw('mid', 0.8)); }   // piston
+      if (pipeOn) { const zs = range(Z(z0), Z(z0 + 1.6), 8); u += K.poly(zs.map(z => P3(bx(z) - PR, z, -0.02)).concat(zs.slice().reverse().map(z => P3(bx(z) + PR, z, -0.02))), lit('pipe') ? PAL.lit : fillFor('hi', 0.85), lit('pipe') ? LITS : lw('hi', 1.1)); } }
+    for (const sd of [-1, 1]) { const PL = lit('pods'); u += S.box(sd * 2.4 - 0.5, sd * 2.4 + 0.5, 0.6, 1.5, Z(11.6), Z(13.6), 'mid', PL) + S.tube([sd * 2.4, 1.05, Z(13.6)], [sd * 1.2, 1.05, Z(16.4)], 0.09, 'lo', PL); }
+    u += S.box(-0.9, 0.9, 0, 0.9, Z(14.9), Z(15.7), 'mid', lit('flex')) + K.cut([P3(-0.9, Z(14.9)), P3(0.9, Z(14.9)), P3(0.9, Z(15.7)), P3(-0.9, Z(15.7))], 'hi', 1) + dark(-0.5, 0.5, Z(14.9), Z(15.7));
+    if (!o.noRiser) { const RL = lit('riser'); u += S.box(-0.7, 0.7, 0, 0.7, Z(15.7), Z(20), 'mid', RL) + K.cut([P3(-0.7, Z(15.7)), P3(0.7, Z(15.7)), P3(0.7, Z(20)), P3(-0.7, Z(20))], 'hi', 1) + dark(-0.45, 0.45, Z(15.7), Z(20));
+      if (pipeOn) u += K.poly([P3(-PR, Z(15.7), -0.02), P3(PR, Z(15.7), -0.02), P3(PR, Z(20), -0.02), P3(-PR, Z(20), -0.02)], fillFor('hi', 0.85), lw('hi', 1.1));
+      for (const z of [16.6, 18.4]) u += S.box(-1.05, 1.05, 0, 1.0, Z(z), Z(z + 0.3), 'mid', RL); }
+    s += op < 1 ? `<g opacity="${f(op)}">${u}</g>` : u; }
+  // front posts of the frame
+  s += post(-3.3, -0.2, top) + post(3.3, -0.2, top);
+  // oil and gas leaking from the open top (Macondo, before the cap)
+  if (leak > 0.01) { for (let k = 0; k < 60; k++) { const a = (k * 0.37 + t * 0.6) % 1, z = 10.5 + a * 9, x = (hash(k) - 0.5) * (0.6 + a * 5) + Math.sin(t + k) * 0.3 * a;
+      s += dotAt(K, P3(x, z, -0.3), 0.18 + a * 0.4, mix(PAL.ground, '#000000', 0.55), `fill-opacity="${f(leak * (1 - a) * 0.9)}"`); } }
+  // capping stack lowered onto the LMRP mandrel: a tall block of valves with a choke line out the side
+  if (cap > 0.01) { const dz = (1 - cap) * 9, Z = z => z + dz, CL = lit('cap');
+    s += S.box(-1.6, 1.6, 0, 1.4, Z(10.6), Z(11.4), 'mid', CL) + S.box(-1.4, 1.4, 0, 1.3, Z(11.4), Z(16.2), 'mid', CL);
+    for (const z of [12.0, 13.4, 14.8]) for (const sd of [-1, 1]) s += S.box(sd > 0 ? 1.4 : -2.5, sd > 0 ? 2.5 : -1.4, 0.1, 0.9, Z(z), Z(z + 0.8), 'mid', CL);
+    s += K.cut([P3(-1.4, Z(11.4)), P3(1.4, Z(11.4)), P3(1.4, Z(16.2)), P3(-1.4, Z(16.2))], 'hi', 1.2) + dark(-BOR, BOR, Z(10.6), Z(16.2));
+    for (const z of [12.0, 13.4, 14.8]) s += K.poly([P3(-BOR, Z(z) + 0.1), P3(BOR, Z(z) + 0.1), P3(BOR, Z(z) + 0.7), P3(-BOR, Z(z) + 0.7)], clamp(o.capShut || 0) > 0.5 ? (CL ? PAL.lit : mix(PAL.line, PAL.ground, 0.4)) : 'none', lw('hi', 1));
+    s += S.box(-0.5, 0.5, 0, 0.8, Z(16.2), Z(17), 'mid', CL) + S.tube([1.6, 0.4, Z(15.6)], [4.5, 0.4, Z(15.6)], 0.15, 'mid', CL); }
+  return s;
+}
+
+const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rig = api;
 })(typeof window !== 'undefined' ? window : globalThis);
