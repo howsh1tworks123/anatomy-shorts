@@ -1,0 +1,128 @@
+[
+ {
+  "i": 0,
+  "text": "Why is your AC humming, but the fan won't spin?",
+  "start": 0.0,
+  "end": 2.37
+ },
+ {
+  "i": 1,
+  "text": "Very often, it's this little can: the run capacitor.",
+  "start": 2.62,
+  "end": 5.65
+ },
+ {
+  "i": 2,
+  "text": "Your house gives the fan motor and the compressor single-phase power.",
+  "start": 5.9,
+  "end": 9.28
+ },
+ {
+  "i": 3,
+  "text": "And on its own, that only makes a magnetic field that flips back and forth.",
+  "start": 9.53,
+  "end": 13.5
+ },
+ {
+  "i": 4,
+  "text": "It can't tell the motor which way to turn, so it just hums.",
+  "start": 13.75,
+  "end": 16.77
+ },
+ {
+  "i": 5,
+  "text": "So each motor has a second winding, fed through the capacitor.",
+  "start": 17.02,
+  "end": 20.31
+ },
+ {
+  "i": 6,
+  "text": "The capacitor pushes the current in that winding out of step.",
+  "start": 20.56,
+  "end": 23.52
+ },
+ {
+  "i": 7,
+  "text": "Now the two windings pull one after the other, the field turns, and it drags the motor round.",
+  "start": 23.77,
+  "end": 28.9
+ },
+ {
+  "i": 8,
+  "text": "One can usually does both jobs: one side for the compressor, the other for the fan.",
+  "start": 29.15,
+  "end": 33.44
+ },
+ {
+  "i": 9,
+  "text": "Inside are long strips of metal-coated film, rolled up tight in oil.",
+  "start": 33.69,
+  "end": 37.26
+ },
+ {
+  "i": 10,
+  "text": "Heat slowly wears them out, and a metal box in the summer sun is a lot of heat.",
+  "start": 37.51,
+  "end": 41.88
+ },
+ {
+  "i": 11,
+  "text": "As it weakens, the motors struggle, run hot, and in the end they only hum.",
+  "start": 42.13,
+  "end": 46.12
+ },
+ {
+  "i": 12,
+  "text": "So if the outdoor fan won't start, or the unit hums and shuts off, check the capacitor.",
+  "start": 46.37,
+  "end": 50.86
+ },
+ {
+  "i": 13,
+  "text": "A healthy one has a flat top.",
+  "start": 51.11,
+  "end": 52.84
+ },
+ {
+  "i": 14,
+  "text": "A bad one often bulges, or leaks oil.",
+  "start": 53.09,
+  "end": 55.62
+ },
+ {
+  "i": 15,
+  "text": "A technician checks it with a meter, and this one should read forty-five, but reads thirty-eight.",
+  "start": 55.87,
+  "end": 60.71
+ },
+ {
+  "i": 16,
+  "text": "The part itself is cheap.",
+  "start": 60.96,
+  "end": 62.43
+ },
+ {
+  "i": 17,
+  "text": "But don't touch it.",
+  "start": 62.68,
+  "end": 63.63
+ },
+ {
+  "i": 18,
+  "text": "Even with the power off, it can hold a dangerous charge.",
+  "start": 63.88,
+  "end": 66.8
+ },
+ {
+  "i": 19,
+  "text": "Switch off the breaker and the outdoor disconnect, and let a technician swap it.",
+  "start": 67.05,
+  "end": 71.0
+ },
+ {
+  "i": 20,
+  "text": "Like and subscribe for more machines, explained.",
+  "start": 71.25,
+  "end": 74.06
+ }
+]
