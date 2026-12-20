@@ -1,0 +1,1802 @@
+[
+ {
+  "i": 0,
+  "text": "How does an oil rig work?",
+  "start": 0.0,
+  "end": 1.32
+ },
+ {
+  "i": 1,
+  "text": "Out here, more than a hundred kilometres from land, there's a machine the size of a small town.",
+  "start": 1.57,
+  "end": 6.25
+ },
+ {
+  "i": 2,
+  "text": "It pulls up oil from almost two kilometres down.",
+  "start": 6.5,
+  "end": 9.31
+ },
+ {
+  "i": 3,
+  "text": "It drills through solid rock, while it floats on waves.",
+  "start": 9.56,
+  "end": 12.87
+ },
+ {
+  "i": 4,
+  "text": "It has a valve on the sea floor that can cut steel pipe in half.",
+  "start": 13.12,
+  "end": 16.19
+ },
+ {
+  "i": 5,
+  "text": "Some rigs are towed out to sea standing taller than the Empire State Building.",
+  "start": 16.44,
+  "end": 20.43
+ },
+ {
+  "i": 6,
+  "text": "Others are lifted onto their legs in a single piece, by the biggest construction ship ever built.",
+  "start": 20.68,
+  "end": 25.67
+ },
+ {
+  "i": 7,
+  "text": "And when things go wrong, the results can be terrible.",
+  "start": 25.92,
+  "end": 28.6
+ },
+ {
+  "i": 8,
+  "text": "So let's take one apart, from the seabed to the helideck, and see how it all works.",
+  "start": 28.85,
+  "end": 33.53
+ },
+ {
+  "i": 9,
+  "text": "First, \"oil rig\" isn't one machine.",
+  "start": 33.78,
+  "end": 36.08
+ },
+ {
+  "i": 10,
+  "text": "It's a whole family, and which one you use depends mostly on one thing: how deep the water is.",
+  "start": 36.33,
+  "end": 41.6
+ },
+ {
+  "i": 11,
+  "text": "In shallow water, you can use a jack-up.",
+  "start": 41.85,
+  "end": 44.09
+ },
+ {
+  "i": 12,
+  "text": "It's a floating barge with three giant legs.",
+  "start": 44.34,
+  "end": 47.07
+ },
+ {
+  "i": 13,
+  "text": "It sails to the spot, lowers its legs to the seabed, and then climbs up them, lifting the whole hull clear of the waves.",
+  "start": 47.32,
+  "end": 53.79
+ },
+ {
+  "i": 14,
+  "text": "That works down to a bit more than a hundred metres.",
+  "start": 54.04,
+  "end": 57.06
+ },
+ {
+  "i": 15,
+  "text": "Before it leaves, it climbs back down, floats its hull again, and pulls its legs up out of the seabed.",
+  "start": 57.31,
+  "end": 62.47
+ },
+ {
+  "i": 16,
+  "text": "Go deeper, and the rig has to float.",
+  "start": 62.72,
+  "end": 65.01
+ },
+ {
+  "i": 17,
+  "text": "This is a semi-submersible.",
+  "start": 65.26,
+  "end": 67.21
+ },
+ {
+  "i": 18,
+  "text": "It stands on huge hollow pontoons that sit deep under the surface, below the worst of the waves.",
+  "start": 67.46,
+  "end": 72.6
+ },
+ {
+  "i": 19,
+  "text": "So in a storm, it barely rocks.",
+  "start": 72.85,
+  "end": 74.75
+ },
+ {
+  "i": 20,
+  "text": "It's held in place by anchors, or by its own propellers, and it can move from field to field.",
+  "start": 75.0,
+  "end": 79.79
+ },
+ {
+  "i": 21,
+  "text": "Or you can drill from a drillship, which is just what it sounds like: a ship with a drilling tower in the middle.",
+  "start": 80.04,
+  "end": 85.16
+ },
+ {
+  "i": 22,
+  "text": "These floating rigs are the drillers.",
+  "start": 85.41,
+  "end": 87.3
+ },
+ {
+  "i": 23,
+  "text": "They come, they drill the wells, and they move on to the next job.",
+  "start": 87.55,
+  "end": 90.92
+ },
+ {
+  "i": 24,
+  "text": "Once oil is found, something more permanent moves in: the production platform.",
+  "start": 91.17,
+  "end": 95.25
+ },
+ {
+  "i": 25,
+  "text": "In the North Sea, the classic platform stands on a steel jacket.",
+  "start": 95.5,
+  "end": 98.89
+ },
+ {
+  "i": 26,
+  "text": "It's a lattice tower, pinned to the seabed with piles, holding the deck high above the waves.",
+  "start": 99.14,
+  "end": 103.62
+ },
+ {
+  "i": 27,
+  "text": "Norway also built platforms out of concrete.",
+  "start": 103.87,
+  "end": 106.63
+ },
+ {
+  "i": 28,
+  "text": "Troll A stands on a concrete base three hundred and sixty-nine metres tall, in three hundred and three metres of water.",
+  "start": 106.88,
+  "end": 112.9
+ },
+ {
+  "i": 29,
+  "text": "Off Newfoundland, the Hibernia platform has a wall of sixteen concrete teeth around its base, to take the blow from icebergs.",
+  "start": 113.15,
+  "end": 120.09
+ },
+ {
+  "i": 30,
+  "text": "It's built to take a hit from one weighing six million tonnes.",
+  "start": 120.34,
+  "end": 123.37
+ },
+ {
+  "i": 31,
+  "text": "In really deep water, platforms float again.",
+  "start": 123.62,
+  "end": 126.18
+ },
+ {
+  "i": 32,
+  "text": "A spar is a single giant cylinder, floating upright like a fishing bobber, held in place by mooring lines.",
+  "start": 126.43,
+  "end": 132.32
+ },
+ {
+  "i": 33,
+  "text": "Shell's Perdido spar floats above almost two and a half kilometres of water in the Gulf of Mexico.",
+  "start": 132.57,
+  "end": 137.7
+ },
+ {
+  "i": 34,
+  "text": "A tension leg platform is pulled down into the sea by steel tendons, so tight that it can hardly move up and down.",
+  "start": 137.95,
+  "end": 144.26
+ },
+ {
+  "i": 35,
+  "text": "And then there's the FPSO.",
+  "start": 144.51,
+  "end": 146.5
+ },
+ {
+  "i": 36,
+  "text": "That's a ship that produces oil, stores it in its hull, and hands it over to tankers.",
+  "start": 146.75,
+  "end": 151.11
+ },
+ {
+  "i": 37,
+  "text": "Johan Castberg, in the Arctic Barents Sea, can store one point one million barrels.",
+  "start": 151.36,
+  "end": 156.28
+ },
+ {
+  "i": 38,
+  "text": "People have been drilling at sea for a long time.",
+  "start": 156.53,
+  "end": 158.91
+ },
+ {
+  "i": 39,
+  "text": "Early wells stood on piers, reaching out from the beach.",
+  "start": 159.16,
+  "end": 161.95
+ },
+ {
+  "i": 40,
+  "text": "In nineteen forty-seven, a platform in the Gulf of Mexico struck oil out of sight of land for the first time.",
+  "start": 162.2,
+  "end": 168.2
+ },
+ {
+  "i": 41,
+  "text": "In Norway, it started at Christmas time in nineteen sixty-nine.",
+  "start": 168.45,
+  "end": 171.73
+ },
+ {
+  "i": 42,
+  "text": "The rig Ocean Viking found the Ekofisk field, and the country's oil age began.",
+  "start": 171.98,
+  "end": 176.53
+ },
+ {
+  "i": 43,
+  "text": "Since then, rigs have moved into deeper water, rougher seas and colder places.",
+  "start": 176.78,
+  "end": 181.02
+ },
+ {
+  "i": 44,
+  "text": "In this video, we'll follow two real machines.",
+  "start": 181.27,
+  "end": 183.84
+ },
+ {
+  "i": 45,
+  "text": "The drilling rig Deepsea Atlantic, a semi-submersible.",
+  "start": 184.09,
+  "end": 186.9
+ },
+ {
+  "i": 46,
+  "text": "And the platform it drilled for: Johan Sverdrup, one of the biggest oil fields in the North Sea.",
+  "start": 187.15,
+  "end": 192.09
+ },
+ {
+  "i": 47,
+  "text": "But before anyone drills, you have to find the oil.",
+  "start": 192.34,
+  "end": 195.07
+ },
+ {
+  "i": 48,
+  "text": "And oil isn't a lake underground.",
+  "start": 195.32,
+  "end": 197.28
+ },
+ {
+  "i": 49,
+  "text": "It's soaked into rock, like water in a sponge.",
+  "start": 197.53,
+  "end": 200.19
+ },
+ {
+  "i": 50,
+  "text": "Millions of years ago, tiny sea plants and animals died and sank into the mud.",
+  "start": 200.44,
+  "end": 205.11
+ },
+ {
+  "i": 51,
+  "text": "Buried deeper and deeper, they were cooked by the earth's heat into oil and gas.",
+  "start": 205.36,
+  "end": 209.72
+ },
+ {
+  "i": 52,
+  "text": "Oil is lighter than water, so it creeps upwards through the rock.",
+  "start": 209.97,
+  "end": 213.3
+ },
+ {
+  "i": 53,
+  "text": "Most of it leaks away.",
+  "start": 213.55,
+  "end": 214.91
+ },
+ {
+  "i": 54,
+  "text": "But sometimes it rises into a porous rock, like sandstone, with a tight layer of rock on top that it can't get through.",
+  "start": 215.16,
+  "end": 221.48
+ },
+ {
+  "i": 55,
+  "text": "That's a trap, and that's what oil companies are hunting for.",
+  "start": 221.73,
+  "end": 224.64
+ },
+ {
+  "i": 56,
+  "text": "To see through two kilometres of rock, they use sound.",
+  "start": 224.89,
+  "end": 227.59
+ },
+ {
+  "i": 57,
+  "text": "A survey ship tows a row of airguns behind it.",
+  "start": 227.84,
+  "end": 230.4
+ },
+ {
+  "i": 58,
+  "text": "Every few seconds, they fire a blast of compressed air into the water.",
+  "start": 230.65,
+  "end": 234.01
+ },
+ {
+  "i": 59,
+  "text": "The sound travels down through the seabed, and bounces back off every layer of rock.",
+  "start": 234.26,
+  "end": 238.74
+ },
+ {
+  "i": 60,
+  "text": "Behind the ship trail streamers: cables several kilometres long, packed with underwater microphones.",
+  "start": 238.99,
+  "end": 244.56
+ },
+ {
+  "i": 61,
+  "text": "They catch the echoes, and computers turn them into a three-dimensional picture of the rock below.",
+  "start": 244.81,
+  "end": 250.28
+ },
+ {
+  "i": 62,
+  "text": "Geologists look for the shapes that can trap oil.",
+  "start": 250.53,
+  "end": 253.35
+ },
+ {
+  "i": 63,
+  "text": "But a picture can't prove the oil is really there.",
+  "start": 253.6,
+  "end": 256.44
+ },
+ {
+  "i": 64,
+  "text": "Only a well can.",
+  "start": 256.69,
+  "end": 258.0
+ },
+ {
+  "i": 65,
+  "text": "Johan Sverdrup lies in a part of the North Sea that oil companies had searched for decades.",
+  "start": 258.25,
+  "end": 263.32
+ },
+ {
+  "i": 66,
+  "text": "In twenty ten, an exploration well finally found the oil, about one thousand nine hundred metres below the surface.",
+  "start": 263.57,
+  "end": 270.0
+ },
+ {
+  "i": 67,
+  "text": "It was sitting in sandstone so porous, and so permeable, that oil flows through it unusually easily.",
+  "start": 270.25,
+  "end": 276.36
+ },
+ {
+  "i": 68,
+  "text": "It turned out to be one of the biggest oil discoveries in Norway in decades.",
+  "start": 276.61,
+  "end": 280.73
+ },
+ {
+  "i": 69,
+  "text": "More wells followed, to measure how big the field really was.",
+  "start": 280.98,
+  "end": 284.34
+ },
+ {
+  "i": 70,
+  "text": "Each one is expensive, so every core of rock and every pressure reading is studied in detail.",
+  "start": 284.59,
+  "end": 289.38
+ },
+ {
+  "i": 71,
+  "text": "Only then does the company decide to build, and design the platforms around what the rock can deliver.",
+  "start": 289.63,
+  "end": 294.74
+ },
+ {
+  "i": 72,
+  "text": "So how do you drill a hole two kilometres into rock, from a rig that floats?",
+  "start": 294.99,
+  "end": 299.29
+ },
+ {
+  "i": 73,
+  "text": "Meet Deepsea Atlantic.",
+  "start": 299.54,
+  "end": 300.94
+ },
+ {
+  "i": 74,
+  "text": "It's a semi-submersible, built in two thousand and nine, and it drilled the wells for Johan Sverdrup.",
+  "start": 301.19,
+  "end": 306.4
+ },
+ {
+  "i": 75,
+  "text": "The first problem is staying in one place.",
+  "start": 306.65,
+  "end": 309.26
+ },
+ {
+  "i": 76,
+  "text": "Deepsea Atlantic uses dynamic positioning.",
+  "start": 309.51,
+  "end": 311.99
+ },
+ {
+  "i": 77,
+  "text": "Satellite navigation and sensors track exactly where the rig is.",
+  "start": 312.24,
+  "end": 315.75
+ },
+ {
+  "i": 78,
+  "text": "And computers drive thrusters under the pontoons, pushing against the wind, the waves and the current, to hold the rig right above the well.",
+  "start": 316.0,
+  "end": 323.62
+ },
+ {
+  "i": 79,
+  "text": "From the rig down to the seabed runs the riser: a steel pipe, about half a metre wide.",
+  "start": 323.87,
+  "end": 328.68
+ },
+ {
+  "i": 80,
+  "text": "At the bottom, it locks onto the blowout preventer, a stack of giant valves sitting on top of the well.",
+  "start": 328.93,
+  "end": 334.52
+ },
+ {
+  "i": 81,
+  "text": "We'll come back to that.",
+  "start": 334.77,
+  "end": 335.91
+ },
+ {
+  "i": 82,
+  "text": "On deck, the tower in the middle is the derrick.",
+  "start": 336.16,
+  "end": 338.87
+ },
+ {
+  "i": 83,
+  "text": "Hanging inside it is the top drive: a powerful motor that hangs from a set of pulleys, and slides up and down on rails.",
+  "start": 339.12,
+  "end": 345.75
+ },
+ {
+  "i": 84,
+  "text": "The drill string screws into the bottom of it.",
+  "start": 346.0,
+  "end": 348.56
+ },
+ {
+  "i": 85,
+  "text": "That's a chain of steel pipes, about nine metres each, screwed together, with the drill bit at the very end.",
+  "start": 348.81,
+  "end": 354.74
+ },
+ {
+  "i": 86,
+  "text": "The top drive spins the whole string, kilometres of it, and the bit at the bottom grinds into the rock.",
+  "start": 354.99,
+  "end": 360.11
+ },
+ {
+  "i": 87,
+  "text": "Modern bits are studded with cutters made of synthetic diamond, that shave the rock away.",
+  "start": 360.36,
+  "end": 364.94
+ },
+ {
+  "i": 88,
+  "text": "As the bit goes down, the top drive goes down with it.",
+  "start": 365.19,
+  "end": 368.09
+ },
+ {
+  "i": 89,
+  "text": "When it reaches the drill floor, the crew screws in more pipe, and keeps going.",
+  "start": 368.34,
+  "end": 371.94
+ },
+ {
+  "i": 90,
+  "text": "Pipe is stored standing up in the derrick, in stands of three, almost thirty metres tall.",
+  "start": 372.19,
+  "end": 376.92
+ },
+ {
+  "i": 91,
+  "text": "On a modern rig, robotic arms do most of the lifting.",
+  "start": 377.17,
+  "end": 380.07
+ },
+ {
+  "i": 92,
+  "text": "The driller sits in a glass cabin next to the drill floor.",
+  "start": 380.32,
+  "end": 383.26
+ },
+ {
+  "i": 93,
+  "text": "From there, it all runs on joysticks and screens, a bit like a cockpit.",
+  "start": 383.51,
+  "end": 387.04
+ },
+ {
+  "i": 94,
+  "text": "Deepsea Atlantic even has two drilling centres side by side.",
+  "start": 387.29,
+  "end": 390.83
+ },
+ {
+  "i": 95,
+  "text": "While one is drilling, the other gets the next pipe or tool ready.",
+  "start": 391.08,
+  "end": 394.25
+ },
+ {
+  "i": 96,
+  "text": "But the rig floats, so it moves up and down with every wave.",
+  "start": 394.5,
+  "end": 398.05
+ },
+ {
+  "i": 97,
+  "text": "If the drill pipe moved with it, the bit would hammer the bottom of the hole.",
+  "start": 398.3,
+  "end": 401.57
+ },
+ {
+  "i": 98,
+  "text": "So the whole string hangs from a heave compensator: big hydraulic cylinders that let the rig rise and fall, while the bit stays steady.",
+  "start": 401.82,
+  "end": 408.96
+ },
+ {
+  "i": 99,
+  "text": "Sooner or later, the bit wears out.",
+  "start": 409.21,
+  "end": 411.23
+ },
+ {
+  "i": 100,
+  "text": "And to change it, the crew has to pull the entire drill string out of the hole.",
+  "start": 411.48,
+  "end": 414.86
+ },
+ {
+  "i": 101,
+  "text": "They unscrew it stand by stand, and rack every stand in the derrick.",
+  "start": 415.11,
+  "end": 418.91
+ },
+ {
+  "i": 102,
+  "text": "Then they change the bit, and run the whole string back down again.",
+  "start": 419.16,
+  "end": 422.5
+ },
+ {
+  "i": 103,
+  "text": "That's called tripping, and in a deep well it can take a day or more.",
+  "start": 422.75,
+  "end": 426.25
+ },
+ {
+  "i": 104,
+  "text": "Now the most important thing on a drilling rig isn't the drill.",
+  "start": 426.5,
+  "end": 429.56
+ },
+ {
+  "i": 105,
+  "text": "It's the mud.",
+  "start": 429.81,
+  "end": 430.61
+ },
+ {
+  "i": 106,
+  "text": "Drilling mud is a heavy fluid, often mixed with a powdered mineral called barite, to make it dense.",
+  "start": 430.86,
+  "end": 436.06
+ },
+ {
+  "i": 107,
+  "text": "Huge pumps push it down the inside of the drill pipe, at high pressure.",
+  "start": 436.31,
+  "end": 439.83
+ },
+ {
+  "i": 108,
+  "text": "On a rig like this, each mud pump is the size of a small truck.",
+  "start": 440.08,
+  "end": 443.41
+ },
+ {
+  "i": 109,
+  "text": "And it's driven by electric motors more powerful than a race car.",
+  "start": 443.66,
+  "end": 447.0
+ },
+ {
+  "i": 110,
+  "text": "It sprays out of nozzles in the bit, and cools it.",
+  "start": 447.25,
+  "end": 449.79
+ },
+ {
+  "i": 111,
+  "text": "Then it flows back up the outside of the pipe, carrying the crushed rock with it.",
+  "start": 450.04,
+  "end": 453.84
+ },
+ {
+  "i": 112,
+  "text": "Up the well, up the riser, and back onto the rig.",
+  "start": 454.09,
+  "end": 457.23
+ },
+ {
+  "i": 113,
+  "text": "There it pours over shale shakers: vibrating screens that sift out the rock chips.",
+  "start": 457.48,
+  "end": 462.34
+ },
+ {
+  "i": 114,
+  "text": "Geologists study those chips to see what the bit is drilling through.",
+  "start": 462.59,
+  "end": 466.13
+ },
+ {
+  "i": 115,
+  "text": "The clean mud goes back into the tanks, and down the hole again.",
+  "start": 466.38,
+  "end": 469.69
+ },
+ {
+  "i": 116,
+  "text": "And the mud has one more job, the biggest one.",
+  "start": 469.94,
+  "end": 472.37
+ },
+ {
+  "i": 117,
+  "text": "Deep down, the oil and gas are squeezed under enormous pressure.",
+  "start": 472.62,
+  "end": 476.12
+ },
+ {
+  "i": 118,
+  "text": "The weight of the column of mud pushes back, and keeps them where they are.",
+  "start": 476.37,
+  "end": 479.87
+ },
+ {
+  "i": 119,
+  "text": "Get the mud weight right, and the well stays calm.",
+  "start": 480.12,
+  "end": 482.73
+ },
+ {
+  "i": 120,
+  "text": "Get it wrong, and you have a problem.",
+  "start": 482.98,
+  "end": 484.72
+ },
+ {
+  "i": 121,
+  "text": "A well isn't one hole.",
+  "start": 484.97,
+  "end": 486.61
+ },
+ {
+  "i": 122,
+  "text": "It's a telescope.",
+  "start": 486.86,
+  "end": 487.86
+ },
+ {
+  "i": 123,
+  "text": "The first section starts almost a metre wide.",
+  "start": 488.11,
+  "end": 490.79
+ },
+ {
+  "i": 124,
+  "text": "It's drilled before the riser and the blowout preventer are even in place, so the cuttings simply pile up on the seabed.",
+  "start": 491.04,
+  "end": 497.48
+ },
+ {
+  "i": 125,
+  "text": "Then a wide steel pipe, the conductor, is set into the hole, and the wellhead sits on top of it.",
+  "start": 497.73,
+  "end": 502.68
+ },
+ {
+  "i": 126,
+  "text": "Only then is the blowout preventer lowered down, and latched onto the wellhead.",
+  "start": 502.93,
+  "end": 506.61
+ },
+ {
+  "i": 127,
+  "text": "After every stretch, the crew lowers steel pipe called casing into the hole.",
+  "start": 506.86,
+  "end": 510.8
+ },
+ {
+  "i": 128,
+  "text": "Then they pump cement down through it, and up around the outside, to lock it to the rock and seal it.",
+  "start": 511.05,
+  "end": 515.86
+ },
+ {
+  "i": 129,
+  "text": "Then they drill on, with a smaller bit, through the casing they just set.",
+  "start": 516.11,
+  "end": 519.52
+ },
+ {
+  "i": 130,
+  "text": "Section by section, the hole gets narrower, until at the bottom it's about the size of a dinner plate.",
+  "start": 519.77,
+  "end": 524.53
+ },
+ {
+  "i": 131,
+  "text": "And wells don't just go straight down.",
+  "start": 524.78,
+  "end": 526.74
+ },
+ {
+  "i": 132,
+  "text": "Near the bit, sensors measure the direction and what the rock is like.",
+  "start": 526.99,
+  "end": 530.38
+ },
+ {
+  "i": 133,
+  "text": "They send the data up to the rig as pressure pulses in the mud, like Morse code.",
+  "start": 530.63,
+  "end": 535.13
+ },
+ {
+  "i": 134,
+  "text": "And the driller can steer the bit, curving the well until it runs sideways.",
+  "start": 535.38,
+  "end": 538.9
+ },
+ {
+  "i": 135,
+  "text": "At Johan Sverdrup, many wells turn horizontal, and run for kilometres through the oil-soaked sandstone.",
+  "start": 539.15,
+  "end": 544.73
+ },
+ {
+  "i": 136,
+  "text": "That way, one platform can reach oil spread over a huge area.",
+  "start": 544.98,
+  "end": 548.46
+ },
+ {
+  "i": 137,
+  "text": "Before a well can produce, though, it has to be finished.",
+  "start": 548.71,
+  "end": 551.43
+ },
+ {
+  "i": 138,
+  "text": "First, the crew lowers instruments into the hole on a cable.",
+  "start": 551.68,
+  "end": 554.76
+ },
+ {
+  "i": 139,
+  "text": "They measure the rock as they're pulled back up: how porous it is, and whether the pores hold oil, gas or water.",
+  "start": 555.01,
+  "end": 560.58
+ },
+ {
+  "i": 140,
+  "text": "That's how they know exactly where the oil is.",
+  "start": 560.83,
+  "end": 562.98
+ },
+ {
+  "i": 141,
+  "text": "Then a final string of pipe goes in, through the oil zone, and is cemented in place.",
+  "start": 563.23,
+  "end": 567.78
+ },
+ {
+  "i": 142,
+  "text": "But now there's steel and cement between the oil and the well.",
+  "start": 568.03,
+  "end": 571.11
+ },
+ {
+  "i": 143,
+  "text": "So they lower a perforating gun.",
+  "start": 571.36,
+  "end": 573.2
+ },
+ {
+  "i": 144,
+  "text": "It fires small shaped charges, that punch holes through the steel and cement, and into the rock beyond.",
+  "start": 573.45,
+  "end": 578.98
+ },
+ {
+  "i": 145,
+  "text": "In loose sandstone, they use screens instead, fine filters that let oil through, but hold the sand back.",
+  "start": 579.23,
+  "end": 584.7
+ },
+ {
+  "i": 146,
+  "text": "Inside all that runs the production tubing, the pipe the oil will actually flow up.",
+  "start": 584.95,
+  "end": 589.61
+ },
+ {
+  "i": 147,
+  "text": "And deep down in the tubing sits a safety valve.",
+  "start": 589.86,
+  "end": 592.51
+ },
+ {
+  "i": 148,
+  "text": "It's held open by hydraulic pressure from the platform.",
+  "start": 592.76,
+  "end": 595.36
+ },
+ {
+  "i": 149,
+  "text": "If that pressure is ever lost, a spring snaps it shut, and seals the well far below the seabed.",
+  "start": 595.61,
+  "end": 600.99
+ },
+ {
+  "i": 150,
+  "text": "Deepsea Atlantic drilled the first Sverdrup wells like this before the platforms were even finished.",
+  "start": 601.24,
+  "end": 606.76
+ },
+ {
+  "i": 151,
+  "text": "So when production started, the oil was ready to flow.",
+  "start": 607.01,
+  "end": 609.67
+ },
+ {
+  "i": 152,
+  "text": "Now, back to that pressure.",
+  "start": 609.92,
+  "end": 611.35
+ },
+ {
+  "i": 153,
+  "text": "If the oil, gas or water down there push harder than the mud, they start forcing their way into the well.",
+  "start": 611.6,
+  "end": 616.74
+ },
+ {
+  "i": 154,
+  "text": "That's called a kick.",
+  "start": 616.99,
+  "end": 617.86
+ },
+ {
+  "i": 155,
+  "text": "On the rig, the first sign is that more mud comes back than went down, and the mud tanks start to fill.",
+  "start": 618.11,
+  "end": 623.52
+ },
+ {
+  "i": 156,
+  "text": "Gas expands as it rises, and a kick can grow into a blowout: oil and gas rushing up to the rig, out of control.",
+  "start": 623.77,
+  "end": 630.61
+ },
+ {
+  "i": 157,
+  "text": "That's why every well has a blowout preventer.",
+  "start": 630.86,
+  "end": 633.41
+ },
+ {
+  "i": 158,
+  "text": "On a floating rig it sits on the seabed, a stack of valves around fifteen metres tall, weighing hundreds of tonnes.",
+  "start": 633.66,
+  "end": 639.54
+ },
+ {
+  "i": 159,
+  "text": "At the top is the annular preventer, a huge rubber ring that squeezes shut around the pipe.",
+  "start": 639.79,
+  "end": 644.5
+ },
+ {
+  "i": 160,
+  "text": "Below it are the pipe rams: steel blocks that close in from both sides and grip the pipe, sealing the gap around it.",
+  "start": 644.75,
+  "end": 651.01
+ },
+ {
+  "i": 161,
+  "text": "And then the last line of defence: the blind shear rams.",
+  "start": 651.26,
+  "end": 654.87
+ },
+ {
+  "i": 162,
+  "text": "They are blades that cut straight through the drill pipe, and seal the well completely.",
+  "start": 655.12,
+  "end": 658.91
+ },
+ {
+  "i": 163,
+  "text": "When a kick is spotted, the crew closes the preventer, and pumps in heavier mud to push the gas back under control.",
+  "start": 659.16,
+  "end": 664.89
+ },
+ {
+  "i": 164,
+  "text": "Most of the time, that's the end of it.",
+  "start": 665.14,
+  "end": 667.03
+ },
+ {
+  "i": 165,
+  "text": "But on the twentieth of April twenty ten, it wasn't.",
+  "start": 667.28,
+  "end": 669.69
+ },
+ {
+  "i": 166,
+  "text": "The rig Deepwater Horizon was finishing the Macondo well, in fifteen hundred metres of water in the Gulf of Mexico.",
+  "start": 669.94,
+  "end": 676.07
+ },
+ {
+  "i": 167,
+  "text": "The cement at the bottom of the well failed, and the tests that should have caught it were misread.",
+  "start": 676.32,
+  "end": 680.66
+ },
+ {
+  "i": 168,
+  "text": "Gas rushed up the riser, onto the rig, and exploded.",
+  "start": 680.91,
+  "end": 684.23
+ },
+ {
+  "i": 169,
+  "text": "Eleven workers were killed.",
+  "start": 684.48,
+  "end": 686.02
+ },
+ {
+  "i": 170,
+  "text": "The blowout preventer was triggered, but it didn't seal the well.",
+  "start": 686.27,
+  "end": 689.62
+ },
+ {
+  "i": 171,
+  "text": "Investigators found that the drill pipe had buckled, and was pushed off to one side, inside the preventer.",
+  "start": 689.87,
+  "end": 694.95
+ },
+ {
+  "i": 172,
+  "text": "So the shear rams caught it off centre, and couldn't close all the way.",
+  "start": 695.2,
+  "end": 698.61
+ },
+ {
+  "i": 173,
+  "text": "Oil poured into the Gulf for eighty-seven days.",
+  "start": 698.86,
+  "end": 701.53
+ },
+ {
+  "i": 174,
+  "text": "Engineers tried one fix after another, working with robot submarines, one and a half kilometres down.",
+  "start": 701.78,
+  "end": 707.62
+ },
+ {
+  "i": 175,
+  "text": "In July, they finally bolted a new stack of valves, a capping stack, on top of the broken preventer, and closed it.",
+  "start": 707.87,
+  "end": 713.95
+ },
+ {
+  "i": 176,
+  "text": "In September, a relief well, drilled to meet the old one deep underground, sealed it for good with cement.",
+  "start": 714.2,
+  "end": 720.0
+ },
+ {
+  "i": 177,
+  "text": "A US court found that more than three million barrels had flowed into the sea.",
+  "start": 720.25,
+  "end": 724.54
+ },
+ {
+  "i": 178,
+  "text": "It was the worst offshore oil spill in history, and it changed the rules for drilling, especially for blowout preventers.",
+  "start": 724.79,
+  "end": 731.33
+ },
+ {
+  "i": 179,
+  "text": "Since then, the rules for blowout preventers have been tightened, and many now carry two sets of shear rams.",
+  "start": 731.58,
+  "end": 737.38
+ },
+ {
+  "i": 180,
+  "text": "Companies also keep capping stacks ready around the world, to fly out if a well ever runs wild again.",
+  "start": 737.63,
+  "end": 743.78
+ },
+ {
+  "i": 181,
+  "text": "Most wells today are drilled without incident.",
+  "start": 744.03,
+  "end": 746.48
+ },
+ {
+  "i": 182,
+  "text": "But every one relies on the same thing: barriers, layered on top of each other, so that one failure is never enough.",
+  "start": 746.73,
+  "end": 753.15
+ },
+ {
+  "i": 183,
+  "text": "When the wells are drilled, the floating rig leaves, and the production platform takes over.",
+  "start": 753.4,
+  "end": 757.61
+ },
+ {
+  "i": 184,
+  "text": "This is Johan Sverdrup's field centre.",
+  "start": 757.86,
+  "end": 760.05
+ },
+ {
+  "i": 185,
+  "text": "It's not one platform, but several, in about a hundred and fifteen metres of water, joined together by bridges.",
+  "start": 760.3,
+  "end": 766.07
+ },
+ {
+  "i": 186,
+  "text": "Each one stands on its own steel jacket.",
+  "start": 766.32,
+  "end": 768.86
+ },
+ {
+  "i": 187,
+  "text": "The processing jacket alone is a hundred and forty metres tall, and weighs twenty-six thousand tonnes.",
+  "start": 769.11,
+  "end": 774.46
+ },
+ {
+  "i": 188,
+  "text": "One platform is the hotel: the living quarters, with five hundred and sixty beds.",
+  "start": 774.71,
+  "end": 778.58
+ },
+ {
+  "i": 189,
+  "text": "The next is the drilling platform, with forty-eight well slots for the wells.",
+  "start": 778.83,
+  "end": 782.37
+ },
+ {
+  "i": 190,
+  "text": "Then the processing platform, where the oil is cleaned.",
+  "start": 782.62,
+  "end": 785.46
+ },
+ {
+  "i": 191,
+  "text": "And the riser platform, where the pipelines come and go.",
+  "start": 785.71,
+  "end": 788.58
+ },
+ {
+  "i": 192,
+  "text": "A second phase added another processing platform, and wells on the seabed further out.",
+  "start": 788.83,
+  "end": 793.27
+ },
+ {
+  "i": 193,
+  "text": "Every well ends at the top in a Christmas tree: a stack of valves that controls the flow.",
+  "start": 793.52,
+  "end": 798.17
+ },
+ {
+  "i": 194,
+  "text": "Under the seabed, the oil is pushed out by the pressure of the reservoir itself.",
+  "start": 798.42,
+  "end": 802.42
+ },
+ {
+  "i": 195,
+  "text": "But as oil comes out, that pressure drops.",
+  "start": 802.67,
+  "end": 805.12
+ },
+ {
+  "i": 196,
+  "text": "So at Sverdrup, other wells pump seawater down into the reservoir, under the oil.",
+  "start": 805.37,
+  "end": 809.59
+ },
+ {
+  "i": 197,
+  "text": "The water keeps the pressure up, and sweeps the oil towards the production wells, like a squeegee.",
+  "start": 809.84,
+  "end": 814.62
+ },
+ {
+  "i": 198,
+  "text": "Some wells also get gas pumped into them, deep down.",
+  "start": 814.87,
+  "end": 818.03
+ },
+ {
+  "i": 199,
+  "text": "The bubbles make the oil lighter, so it rises up the well more easily.",
+  "start": 818.28,
+  "end": 822.37
+ },
+ {
+  "i": 200,
+  "text": "New wells keep being drilled from the platform itself, all through its life.",
+  "start": 822.62,
+  "end": 826.71
+ },
+ {
+  "i": 201,
+  "text": "It has its own derrick, that can skid from slot to slot over the wells.",
+  "start": 826.96,
+  "end": 830.56
+ },
+ {
+  "i": 202,
+  "text": "What comes up isn't clean oil, though.",
+  "start": 830.81,
+  "end": 832.86
+ },
+ {
+  "i": 203,
+  "text": "It's a hot, foaming mix of oil, gas, water and sand.",
+  "start": 833.11,
+  "end": 836.79
+ },
+ {
+  "i": 204,
+  "text": "So it goes into separators: huge horizontal tanks, the size of a bus.",
+  "start": 837.04,
+  "end": 841.3
+ },
+ {
+  "i": 205,
+  "text": "Inside, the flow slows down, and gravity does the work.",
+  "start": 841.55,
+  "end": 844.63
+ },
+ {
+  "i": 206,
+  "text": "Gas rises to the top.",
+  "start": 844.88,
+  "end": 846.34
+ },
+ {
+  "i": 207,
+  "text": "Water sinks to the bottom.",
+  "start": 846.59,
+  "end": 847.87
+ },
+ {
+  "i": 208,
+  "text": "And the oil floats in the middle, where it's drawn off.",
+  "start": 848.12,
+  "end": 850.56
+ },
+ {
+  "i": 209,
+  "text": "That happens in stages, each at a lower pressure, so more gas bubbles out each time.",
+  "start": 850.81,
+  "end": 855.07
+ },
+ {
+  "i": 210,
+  "text": "The water is cleaned, and the gas is dried and compressed.",
+  "start": 855.32,
+  "end": 858.43
+ },
+ {
+  "i": 211,
+  "text": "Then everything leaves through pipelines on the seabed.",
+  "start": 858.68,
+  "end": 861.37
+ },
+ {
+  "i": 212,
+  "text": "The oil goes two hundred and eighty-three kilometres to the Mongstad terminal near Bergen, in a pipe almost a metre wide.",
+  "start": 861.62,
+  "end": 867.95
+ },
+ {
+  "i": 213,
+  "text": "On the way it dips more than five hundred metres deep, through a trench in the seabed.",
+  "start": 868.2,
+  "end": 872.24
+ },
+ {
+  "i": 214,
+  "text": "At Mongstad, the oil is stored in huge caverns blasted into the rock, and loaded onto tankers or sent into the refinery there.",
+  "start": 872.49,
+  "end": 879.47
+ },
+ {
+  "i": 215,
+  "text": "A barrel, by the way, is a hundred and fifty-nine litres.",
+  "start": 879.72,
+  "end": 882.55
+ },
+ {
+  "i": 216,
+  "text": "The gas goes into a separate pipeline, to a gas plant on the Norwegian coast.",
+  "start": 882.8,
+  "end": 887.12
+ },
+ {
+  "i": 217,
+  "text": "A process plant full of oil and gas is dangerous, so it's built around safety.",
+  "start": 887.37,
+  "end": 891.85
+ },
+ {
+  "i": 218,
+  "text": "High above the platform stands the flare tower.",
+  "start": 892.1,
+  "end": 894.71
+ },
+ {
+  "i": 219,
+  "text": "In an emergency, the gas in the plant is dumped to the flare, and burned off safely, far from the people.",
+  "start": 894.96,
+  "end": 899.96
+ },
+ {
+  "i": 220,
+  "text": "Norway has banned routine flaring since the nineteen seventies, so on a normal day you'd only see a small pilot flame.",
+  "start": 900.21,
+  "end": 906.34
+ },
+ {
+  "i": 221,
+  "text": "All over the plant are gas detectors and fire detectors.",
+  "start": 906.59,
+  "end": 909.46
+ },
+ {
+  "i": 222,
+  "text": "If one trips, emergency shutdown valves slam shut, and cut the plant into small sections, so a leak can't feed a fire.",
+  "start": 909.71,
+  "end": 916.14
+ },
+ {
+  "i": 223,
+  "text": "Fire walls separate the process area from the living quarters, and water deluge systems can drench the deck.",
+  "start": 916.39,
+  "end": 922.39
+ },
+ {
+  "i": 224,
+  "text": "Running all of this takes a lot of power: pumps, compressors, heaters.",
+  "start": 922.64,
+  "end": 926.65
+ },
+ {
+  "i": 225,
+  "text": "Most offshore platforms make their own electricity, by burning gas in turbines, like jet engines bolted to the deck.",
+  "start": 926.9,
+  "end": 932.73
+ },
+ {
+  "i": 226,
+  "text": "Johan Sverdrup doesn't.",
+  "start": 932.98,
+  "end": 934.41
+ },
+ {
+  "i": 227,
+  "text": "It gets its power from shore, through cables two hundred kilometres long, from Norway's mostly hydroelectric grid.",
+  "start": 934.66,
+  "end": 941.01
+ },
+ {
+  "i": 228,
+  "text": "That cuts the carbon emissions from producing each barrel to among the lowest in the world.",
+  "start": 941.26,
+  "end": 945.4
+ },
+ {
+  "i": 229,
+  "text": "At its peak, this one field has produced about a quarter of all Norway's oil and gas.",
+  "start": 945.65,
+  "end": 950.2
+ },
+ {
+  "i": 230,
+  "text": "And the field is watched from below, too.",
+  "start": 950.45,
+  "end": 952.53
+ },
+ {
+  "i": 231,
+  "text": "On the seabed above the reservoir lie about three hundred and eighty kilometres of fibre-optic seismic cables.",
+  "start": 952.78,
+  "end": 958.41
+ },
+ {
+  "i": 232,
+  "text": "They carry more than six thousand five hundred sensors.",
+  "start": 958.66,
+  "end": 961.52
+ },
+ {
+  "i": 233,
+  "text": "Every so often, a ship fires its airguns over the field, and the cables listen.",
+  "start": 961.77,
+  "end": 966.12
+ },
+ {
+  "i": 234,
+  "text": "By comparing surveys over the years, engineers can see the injected water creeping through the rock, and find the oil it has missed.",
+  "start": 966.37,
+  "end": 972.85
+ },
+ {
+  "i": 235,
+  "text": "So how do you put a platform this big in the middle of the sea?",
+  "start": 973.1,
+  "end": 976.01
+ },
+ {
+  "i": 236,
+  "text": "In pieces.",
+  "start": 976.56,
+  "end": 977.34
+ },
+ {
+  "i": 237,
+  "text": "The jackets are built on land, lying on their sides.",
+  "start": 977.89,
+  "end": 980.78
+ },
+ {
+  "i": 238,
+  "text": "They're slid onto giant barges, towed out, and set down on the seabed.",
+  "start": 981.03,
+  "end": 984.89
+ },
+ {
+  "i": 239,
+  "text": "Then steel piles are driven deep into the seabed through sleeves in the legs, to pin them down.",
+  "start": 985.14,
+  "end": 990.19
+ },
+ {
+  "i": 240,
+  "text": "The pipelines are laid by special ships.",
+  "start": 990.44,
+  "end": 992.62
+ },
+ {
+  "i": 241,
+  "text": "On board, a production line welds the pipe together, joint by joint, and checks every weld.",
+  "start": 992.87,
+  "end": 997.9
+ },
+ {
+  "i": 242,
+  "text": "As the ship creeps forward, the finished pipe slides off the back, in a long curve down to the seabed.",
+  "start": 998.15,
+  "end": 1003.18
+ },
+ {
+  "i": 243,
+  "text": "The pipe is wrapped in concrete, so it's heavy enough to stay put on the bottom.",
+  "start": 1003.43,
+  "end": 1007.23
+ },
+ {
+  "i": 244,
+  "text": "The decks, called topsides, are built separately, in shipyards, and fitted out with all the machinery.",
+  "start": 1007.48,
+  "end": 1012.43
+ },
+ {
+  "i": 245,
+  "text": "Then comes the lift.",
+  "start": 1012.68,
+  "end": 1013.76
+ },
+ {
+  "i": 246,
+  "text": "This is Pioneering Spirit, the biggest construction ship ever built.",
+  "start": 1014.01,
+  "end": 1018.15
+ },
+ {
+  "i": 247,
+  "text": "It has two hulls, with a gap between them at the bow.",
+  "start": 1018.4,
+  "end": 1021.21
+ },
+ {
+  "i": 248,
+  "text": "It backs up to a barge carrying a topside, and slides it into the gap.",
+  "start": 1021.46,
+  "end": 1025.46
+ },
+ {
+  "i": 249,
+  "text": "Then lifting beams grab the topside, and the whole ship rises, lifting it off the barge.",
+  "start": 1025.71,
+  "end": 1030.84
+ },
+ {
+  "i": 250,
+  "text": "At the field, it backs up to the waiting jacket, and lowers the topside onto it.",
+  "start": 1031.09,
+  "end": 1035.2
+ },
+ {
+  "i": 251,
+  "text": "In twenty eighteen, it lifted the Sverdrup drilling platform, twenty-two thousand tonnes, in about three hours.",
+  "start": 1035.45,
+  "end": 1041.58
+ },
+ {
+  "i": 252,
+  "text": "The next year, it set the processing topside: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.",
+  "start": 1041.83,
+  "end": 1048.66
+ },
+ {
+  "i": 253,
+  "text": "Concrete platforms are built a different way.",
+  "start": 1048.91,
+  "end": 1051.21
+ },
+ {
+  "i": 254,
+  "text": "Troll A was built in a deep Norwegian fjord, floating on its own hollow base.",
+  "start": 1051.46,
+  "end": 1056.36
+ },
+ {
+  "i": 255,
+  "text": "The bottom was cast in a dry dock, then floated out into the fjord.",
+  "start": 1056.61,
+  "end": 1060.29
+ },
+ {
+  "i": 256,
+  "text": "There the concrete legs were cast without stopping, day and night, with the moulds climbing up a little every hour.",
+  "start": 1060.54,
+  "end": 1066.07
+ },
+ {
+  "i": 257,
+  "text": "As it grew, it was sunk deeper and deeper into the fjord, so the workers could keep building at the waterline.",
+  "start": 1066.32,
+  "end": 1071.79
+ },
+ {
+  "i": 258,
+  "text": "Then the steel deck was floated in over the top, and fixed onto the legs.",
+  "start": 1072.04,
+  "end": 1075.61
+ },
+ {
+  "i": 259,
+  "text": "When it was finished, it stood four hundred and seventy-two metres tall.",
+  "start": 1075.86,
+  "end": 1079.38
+ },
+ {
+  "i": 260,
+  "text": "In nineteen ninety-five, tugboats towed it two hundred kilometres out to sea, slower than walking pace, for about a week.",
+  "start": 1079.63,
+  "end": 1086.01
+ },
+ {
+  "i": 261,
+  "text": "Then they filled its legs with water, and it sank, slowly, onto the seabed, three hundred and three metres down.",
+  "start": 1086.26,
+  "end": 1092.31
+ },
+ {
+  "i": 262,
+  "text": "Skirts under its base pushed thirty-six metres into the seabed, to hold it there.",
+  "start": 1092.56,
+  "end": 1096.75
+ },
+ {
+  "i": 263,
+  "text": "It's the tallest thing humans have ever moved.",
+  "start": 1097.0,
+  "end": 1099.58
+ },
+ {
+  "i": 264,
+  "text": "A platform like this never stops.",
+  "start": 1099.83,
+  "end": 1102.18
+ },
+ {
+  "i": 265,
+  "text": "It runs day and night, all year round.",
+  "start": 1102.43,
+  "end": 1104.78
+ },
+ {
+  "i": 266,
+  "text": "In Norway, most offshore workers spend two weeks on the platform, then four weeks at home.",
+  "start": 1105.03,
+  "end": 1110.06
+ },
+ {
+  "i": 267,
+  "text": "They work twelve-hour shifts, every day, day or night.",
+  "start": 1110.31,
+  "end": 1113.41
+ },
+ {
+  "i": 268,
+  "text": "So every job on board needs three people, rotating through.",
+  "start": 1113.66,
+  "end": 1116.81
+ },
+ {
+  "i": 269,
+  "text": "They fly out by helicopter, and land on the helideck.",
+  "start": 1117.06,
+  "end": 1119.79
+ },
+ {
+  "i": 270,
+  "text": "Johan Sverdrup is about a hundred and fifty kilometres west of Stavanger, so the flight takes under an hour.",
+  "start": 1120.04,
+  "end": 1125.42
+ },
+ {
+  "i": 271,
+  "text": "Everyone wears a survival suit on the way out, in case the helicopter has to land on the sea.",
+  "start": 1125.67,
+  "end": 1130.53
+ },
+ {
+  "i": 272,
+  "text": "The living quarters are like a hotel, with cabins, a canteen, a gym, and laundry.",
+  "start": 1130.78,
+  "end": 1135.79
+ },
+ {
+  "i": 273,
+  "text": "Cooks and cleaners keep it running.",
+  "start": 1136.04,
+  "end": 1137.8
+ },
+ {
+  "i": 274,
+  "text": "In the control room, operators watch every valve, pump and pressure on screens, around the clock.",
+  "start": 1138.05,
+  "end": 1143.31
+ },
+ {
+  "i": 275,
+  "text": "Out on the plant, process technicians walk the decks, checking for leaks, noises and anything that looks wrong.",
+  "start": 1143.56,
+  "end": 1149.27
+ },
+ {
+  "i": 276,
+  "text": "Mechanics, electricians and crane operators keep the machinery running.",
+  "start": 1149.52,
+  "end": 1153.2
+ },
+ {
+  "i": 277,
+  "text": "Supply ships bring food, fuel, drill pipe and chemicals, and carry waste back to shore.",
+  "start": 1153.45,
+  "end": 1158.71
+ },
+ {
+  "i": 278,
+  "text": "Johan Sverdrup is also watched from an operations centre on land, where experts follow the field in real time.",
+  "start": 1158.96,
+  "end": 1165.07
+ },
+ {
+  "i": 279,
+  "text": "And safety runs through everything.",
+  "start": 1165.32,
+  "end": 1167.04
+ },
+ {
+  "i": 280,
+  "text": "Everyone gets survival training before they ever go offshore.",
+  "start": 1167.29,
+  "end": 1170.44
+ },
+ {
+  "i": 281,
+  "text": "There are regular drills, so everyone knows where to go if an alarm sounds.",
+  "start": 1170.69,
+  "end": 1174.69
+ },
+ {
+  "i": 282,
+  "text": "And if the platform ever has to be abandoned, there are lifeboats, hanging ready, pointing down at the sea.",
+  "start": 1174.94,
+  "end": 1180.64
+ },
+ {
+  "i": 283,
+  "text": "Oil fields don't last forever.",
+  "start": 1180.89,
+  "end": 1182.58
+ },
+ {
+  "i": 284,
+  "text": "After a few decades, the oil runs low, and the platform has to go.",
+  "start": 1182.83,
+  "end": 1186.54
+ },
+ {
+  "i": 285,
+  "text": "First, every well is plugged and abandoned.",
+  "start": 1186.79,
+  "end": 1189.27
+ },
+ {
+  "i": 286,
+  "text": "Long plugs of cement are pumped into the well, at several depths, to seal it for good.",
+  "start": 1189.52,
+  "end": 1194.27
+ },
+ {
+  "i": 287,
+  "text": "Then the casing is cut off below the seabed, and the wellhead is lifted away.",
+  "start": 1194.52,
+  "end": 1198.4
+ },
+ {
+  "i": 288,
+  "text": "After that, the platform itself comes apart.",
+  "start": 1198.65,
+  "end": 1200.86
+ },
+ {
+  "i": 289,
+  "text": "In twenty seventeen, Pioneering Spirit lifted the topside of Shell's Brent Delta platform, off its three concrete legs, in one piece.",
+  "start": 1201.11,
+  "end": 1208.61
+ },
+ {
+  "i": 290,
+  "text": "Twenty-four thousand tonnes, lifted off in about ten seconds.",
+  "start": 1208.86,
+  "end": 1211.62
+ },
+ {
+  "i": 291,
+  "text": "It was carried to a yard in England, where almost all of it is being recycled.",
+  "start": 1211.87,
+  "end": 1215.65
+ },
+ {
+  "i": 292,
+  "text": "Johan Sverdrup is expected to keep producing for decades.",
+  "start": 1215.9,
+  "end": 1218.72
+ },
+ {
+  "i": 293,
+  "text": "But one day, it too will be taken apart, piece by piece.",
+  "start": 1218.97,
+  "end": 1222.19
+ },
+ {
+  "i": 294,
+  "text": "So that's how an oil rig works.",
+  "start": 1222.44,
+  "end": 1224.21
+ },
+ {
+  "i": 295,
+  "text": "Sound waves find the trap.",
+  "start": 1224.46,
+  "end": 1226.04
+ },
+ {
+  "i": 296,
+  "text": "A floating rig, held still by computers, drills through kilometres of rock, with mud holding back the pressure.",
+  "start": 1226.29,
+  "end": 1231.89
+ },
+ {
+  "i": 297,
+  "text": "A stack of valves on the seabed stands guard.",
+  "start": 1232.14,
+  "end": 1234.74
+ },
+ {
+  "i": 298,
+  "text": "And a platform the size of a town separates the oil, and sends it ashore through the seabed.",
+  "start": 1234.99,
+  "end": 1240.06
+ },
+ {
+  "i": 299,
+  "text": "If you learned something, like and subscribe for more machines, explained.",
+  "start": 1240.31,
+  "end": 1243.62
+ }
+]
