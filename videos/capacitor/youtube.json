@@ -1,0 +1,27 @@
+{
+  "file": "capacitor.mp4",
+  "title": "AC Humming but the Fan Won't Spin? It's Often This $20 Part",
+  "description": "Why is your AC humming while the outdoor fan won't spin? Very often it's the run capacitor, a little metal can next to the contactor.\n\nWhat it does: your house feeds the outdoor fan motor and (in most homes) the compressor with single-phase power. On one winding, that only makes a magnetic field that flips back and forth, so the motor can't tell which way to turn and just hums. Each motor has a second winding fed through the capacitor, which shifts the current in that winding out of step. The two windings then pull one after the other, the field turns, and the motor starts and keeps running. Most units use one dual capacitor for both motors: terminals marked C (common), HERM (compressor) and FAN, for example 45 + 5 µF.\n\nWhy it dies: inside are strips of metal-coated film rolled up tight in oil. Heat slowly wears them out, and a metal box in the summer sun gets very hot. As the capacitance drops, the motors struggle and run hot, and in the end they only hum.\n\nThe signs: the outdoor fan won't start or spins slowly, the unit hums and shuts off, or the air indoors stays warm. A healthy capacitor has a flat top; a bad one often bulges or leaks oil. A technician measures it with a meter: within the label's tolerance (often ±6%) is fine, below that it gets replaced. In the video, a 45 µF side reads 38, about 15% low.\n\nSafety: the part itself is cheap (often $10 to $40), but don't touch it. Even with the power off, a capacitor can hold a dangerous charge. Switch off the breaker and the outdoor disconnect, and let a technician discharge it and swap it.\n\nThis is a general explainer, not repair instructions. Units differ, so have a qualified HVAC technician diagnose and fix yours.\n\nIf you learned something, hit like and subscribe.\n\n#hvac #airconditioner #capacitor #homemaintenance #howitworks #shorts",
+  "tags": [
+    "ac capacitor",
+    "run capacitor",
+    "dual run capacitor",
+    "ac fan not spinning",
+    "ac humming",
+    "ac not cooling",
+    "outdoor fan won't start",
+    "hvac",
+    "air conditioner",
+    "bulging capacitor",
+    "psc motor",
+    "home maintenance",
+    "how it works",
+    "how sht works",
+    "shorts"
+  ],
+  "categoryId": "28",
+  "privacy": "private",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "thumbnail": "thumbnail.png"
+}
