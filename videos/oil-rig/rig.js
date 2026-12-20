@@ -428,7 +428,7 @@ function viewP(t, o = {}) {
   // a supply ship alongside and a helicopter on its way in
   if (o.ship) { const L = lit('ship'), sx = lerp(260, 60, clamp(o.ship)), sy = -95; above += K.poly([[sx - 40, sy - 9, 0.5], [sx + 34, sy - 9, 0.5], [sx + 44, sy, 0.5], [sx + 34, sy + 9, 0.5], [sx - 40, sy + 9, 0.5]], fillFor('mid', 0.9), lw('hi', 1.2)) + S.box(sx - 40, sx + 34, sy - 9, sy + 9, 0.5, 6, 'mid', L) + S.box(sx + 18, sx + 32, sy - 7, sy + 7, 6, 15, 'hi', L);
     for (let k = 0; k < 4; k++) above += S.box(sx - 36 + k * 12, sx - 27 + k * 12, sy - 6, sy + 6, 6, 10, 'lo', false); }
-  if (o.heliT !== undefined) { const a = clamp(o.heliT), e = a * a * (3 - 2 * a), hp = [lerp(-420, PX.lq, e), lerp(-200, -4, e), lerp(140, DECK + 49, e)], HL = lit('helicopter');
+  if (o.heliOn) { const a = clamp(o.heliT), e = a * a * (3 - 2 * a), hp = [lerp(-420, PX.lq, e), lerp(-200, -4, e), lerp(140, DECK + 49, e)], HL = lit('helicopter');
     above += S.box(hp[0] - 6, hp[0] + 5, hp[1] - 2, hp[1] + 2, hp[2], hp[2] + 4, 'hi', HL) + K.line([[hp[0] + 5, hp[1], hp[2] + 2.5], [hp[0] + 16, hp[1], hp[2] + 3.5]], lw('hi', 2)) + S.box(hp[0] + 15, hp[0] + 17, hp[1] - 0.4, hp[1] + 0.4, hp[2] + 2.5, hp[2] + 6, 'hi', HL);
     const ra = t * 25; above += K.line([[hp[0] + 11 * Math.cos(ra), hp[1] + 11 * Math.sin(ra), hp[2] + 5.5], [hp[0] - 11 * Math.cos(ra), hp[1] - 11 * Math.sin(ra), hp[2] + 5.5]], lw('hi', 1.4)) + K.line([[hp[0] + 11 * Math.cos(ra + 1.57), hp[1] + 11 * Math.sin(ra + 1.57), hp[2] + 5.5], [hp[0] - 11 * Math.cos(ra + 1.57), hp[1] - 11 * Math.sin(ra + 1.57), hp[2] + 5.5]], lw('hi', 1.4)); }
   return s + above;
@@ -456,7 +456,7 @@ function viewG(t, o = {}) {
   // the trap: gas cap and oil in the reservoir sand under the dome, above the spill line; water below
   { const top = x => gZ(G_RES, x), bot = x => gZ(G_RES + 1, x), clip = (lo, hi) => { const q = xs.filter(x => top(x) > lo); if (q.length < 2) return '';
       return q.map(x => [x, ysF - 0.05, top(x)]).concat(q.slice().reverse().map(x => [x, ysF - 0.05, Math.max(lo, bot(x))])); };
-    const oi = clamp(o.oil === undefined ? 1 : o.oil), OL = lit('oil') || lit('trap'), GLt = lit('gas') || lit('trap');
+    const oi = clamp(o.fill === undefined ? 1 : o.fill), OL = lit('oil') || lit('trap'), GLt = lit('gas') || lit('trap');
     if (oi > 0.01) { const ow = lerp(-205, G_OWC, oi), q = clip(ow); if (q) s += K.poly(q, OL ? PAL.lit : mix(PAL.lit, PAL.ground, 0.45), `fill-opacity="${f(0.4 + 0.6 * oi)}" ${lw('hi', 1)}`);
       const g = clip(G_GOC); if (g && oi > 0.6) s += K.poly(g, GLt ? PAL.line : mix(PAL.line, PAL.ground, 0.35), `fill-opacity="${f((oi - 0.6) / 0.4)}" ${lw('hi', 1)}`); }
     for (let k = 0; k < 260; k++) { const x = X0 + 4 + hash(k * 1.9) * (X1 - X0 - 8), z = bot(x) + hash(k * 3.7) * (top(x) - bot(x)); s += dotAt(K, [x, ysF - 0.1, z], 0.9, PAL.ground, 'fill-opacity="0.5"'); }
@@ -470,7 +470,7 @@ function viewG(t, o = {}) {
   // appraisal well into the crest
   if (o.well) { const d = clamp(o.well), zEnd = lerp(SS, gZ(G_RES + 1, GB.CX) + 6, d); s += K.line([[GB.CX, ysF - 0.5, SS], [GB.CX, ysF - 0.5, zEnd]], `stroke="${PAL.lit}" stroke-width="2.4" vector-effect="non-scaling-stroke"`) + S.box(GB.CX - 8, GB.CX + 8, ysF - 8, ysF + 8, SS, SS + 6, 'mid', lit('well')) + lattice(K, C, GB.CX, ysF, SS + 6, SS + 30, 6, 2, { step: 6, tone: 'hi', sw: 1 }).front; }
   // the survey: a ship towing an airgun array and streamers of hydrophones; a sound pulse and its echoes
-  if (o.ship !== undefined) { const sx = lerp(X1 + 30, X0 + 160, clamp(o.ship)), y = ysF, SL = lit('ship'), z = SS;
+  if (o.survey) { const sx = lerp(X1 + 30, X0 + 160, clamp(o.ship)), y = ysF, SL = lit('ship'), z = SS;
     s += K.poly([[sx - 18, y - 4, z], [sx + 14, y - 4, z], [sx + 20, y, z], [sx + 14, y + 4, z], [sx - 18, y + 4, z]], fillFor('mid', 0.9), lw('hi', 1.2)) + S.box(sx - 18, sx + 14, y - 4, y + 4, z, z + 4, 'mid', SL) + S.box(sx + 4, sx + 12, y - 3, y + 3, z + 4, z + 10, 'hi', SL) + S.box(sx - 16, sx - 8, y - 3, y + 3, z + 4, z + 6, 'lo', SL);
     const gx = sx - 28, GLt = lit('guns'); s += K.line([[sx - 18, y, z + 1], [gx, y, z - 2]], lw('mid', 0.9)); for (let k = 0; k < 3; k++) s += S.tube([gx - 3, y - 4 + k * 4, z - 2], [gx + 3, y - 4 + k * 4, z - 2], 0.9, 'hi', GLt);
     const STl = lit('streamer'); for (let k = 0; k < 4; k++) { const yy = y - 15 + k * 10, x1 = gx - 12, x2 = Math.max(X0 + 2, gx - 200); s += K.line([[sx - 18, y, z + 1], [x1, yy, z - 2], [x2, yy, z - 2]], STl ? `stroke="${PAL.lit}" stroke-width="1.6" vector-effect="non-scaling-stroke"` : lw('hi', 1.1)); for (let j = 0; j < 12; j++) s += dotAt(K, [lerp(x1, x2, j / 11), yy, z - 2], 1.1, STl ? PAL.lit : PAL.line); }
@@ -626,7 +626,7 @@ const IPT = { jacket: [0, 0, -50], topside: [0, 0, 40], ship: [190, 0, 30], slot
   piles: [-24, -24, ISEA + 8], hammer: [-24, -24, -60], legs: [0, 0, -40], seabed: [0, -100, ISEA], water: [0, -150, 0], barge: [-60, 120, 4] };
 function viewI(t, o = {}) {
   const K = KI, C = CAM_I, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
-  const ps = clamp(o.ps || 0), top = clamp(o.top || 0), carry = clamp(o.carry || 0), lay = o.lay === undefined ? -1 : clamp(o.lay), pile = clamp(o.pile || 0), gbs = o.legs === 'gbs';
+  const ps = clamp(o.ps || 0), top = clamp(o.top || 0), carry = clamp(o.carry || 0), lay = o.layOn ? clamp(o.lay || 0) : -1, pile = clamp(o.pile || 0), gbs = o.legs === 'gbs';
   const DECK = 24, shipX = 61 + (1 - ps) * 420;    // slot centre over the jacket when ps = 1
   let under = '', above = '';
   under += K.poly([[-360, -340, ISEA], [560, -340, ISEA], [560, 160, ISEA], [-360, 160, ISEA]], mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
@@ -634,9 +634,9 @@ function viewI(t, o = {}) {
   // the support: a steel jacket with piles, or (Brent Delta) three concrete legs on a cell base
   if (!gbs) { const L = lit('jacket'), j1 = lattice(K, C, 0, 0, ISEA, 0, 56, 32, { step: 20, tone: 'mid', lit: L }), j2 = lattice(K, C, 0, 0, 0, DECK, 32, 30, { step: 24, tone: 'hi', lit: L });
     under += j1.back + j1.front; above += j2.back + j2.front;
-    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const px = sx * 31, py = sy * 31, PL = lit('piles'), d = o.pile === undefined ? 1 : pile;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const px = sx * 31, py = sy * 31, PL = lit('piles'), d = o.pileOn ? pile : 1;
       under += S.box(px - 3, px + 3, py - 3, py + 3, ISEA, ISEA + 10, 'mid', PL) + K.line([[px, py, ISEA + 10 + (1 - d) * 40], [px, py, ISEA - 30 * d]], PL ? `stroke="${PAL.lit}" stroke-width="2.4" vector-effect="non-scaling-stroke"` : lw('hi', 1.6)); }
-    if (o.pile !== undefined && pile < 1) { const hz = ISEA + 10 + (1 - pile) * 40 + 1.5 * Math.abs(Math.sin(t * 6)), HL = lit('hammer'); under += S.box(-34, -28, -34, -28, hz, hz + 12, 'hi', HL) + K.line([[-31, -31, hz + 12], [-31, -31, 0]], lw('lo', 1)); } }
+    if (o.pileOn && pile < 1) { const hz = ISEA + 10 + (1 - pile) * 40 + 1.5 * Math.abs(Math.sin(t * 6)), HL = lit('hammer'); under += S.box(-34, -28, -34, -28, hz, hz + 12, 'hi', HL) + K.line([[-31, -31, hz + 12], [-31, -31, 0]], lw('lo', 1)); } }
   else { const L = lit('legs'); under += S.box(-60, 60, -60, 60, ISEA, ISEA + 40, 'mid', L);
     for (const [lx, ly] of [[-22, -16], [22, -16], [0, 22]]) { under += S.tube([lx, ly, ISEA + 40], [lx * 0.8, ly * 0.8, 0], 10, 'mid', L); above += S.tube([lx * 0.8, ly * 0.8, 0], [lx * 0.8, ly * 0.8, DECK], 9, 'hi', L); } }
   // pipelay ship: pipe joints welded in a line on deck, out over a curved stinger, an S-curve down to the seabed
@@ -654,7 +654,7 @@ function viewI(t, o = {}) {
     for (let k = 0; k < 4; k++) q += K.line([[tx - 34, -24.1, tz + 1.5 + k * 1.6], [tx + 34, -24.1, tz + 1.5 + k * 1.6]], lw('hi', 0.8, 0.6)); return q; })();
   // Pioneering Spirit: twin hulls joined aft, a 122 m slot in the bow, lifting beams along both sides of the slot
   let ship = '', near = '';
-  if (o.ps !== undefined) { const L = lit('ship'), x0 = shipX - 122, BL = lit('beams'), z0 = -16, z1 = 14;
+  if (o.psOn) { const L = lit('ship'), x0 = shipX - 122, BL = lit('beams'), z0 = -16, z1 = 14;
     const hullPoly = z => [[x0, -62, z], [x0 + 382, -62, z], [x0 + 382, 62, z], [x0, 62, z], [x0, 29.5, z], [x0 + 122, 29.5, z], [x0 + 122, -29.5, z], [x0, -29.5, z]];
     under += K.poly(hullPoly(z0), fillFor('mid', 0.9), lw('mid', 1));
     ship += S.box(x0, x0 + 122, 29.5, 62, z0, z1, 'mid', L) + S.box(x0 + 122, x0 + 382, -62, 62, z0, z1, 'mid', L);
@@ -668,7 +668,7 @@ function viewI(t, o = {}) {
   const sea = K.poly([[-360, -340, 0], [560, -340, 0], [560, 160, 0], [-360, 160, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
   let waves = ''; for (let k = 0; k < 40; k++) { const x = -350 + hash(k * 1.7) * 900, y = -330 + hash(k * 5.1) * 480, d = 5 * Math.sin(t * 0.8 + k); waves += K.line([[x + d, y, 0.2], [x + d + 12, y, 0.2]], lw('lo', 1, 0.6)); }
   // draw order: the ship's far hull goes behind the topside; the near hull (y < 0) in front of it
-  return under + sea + waves + above + ship + topside + near;
+  return under + sea + waves + above + ship + (o.noTop ? '' : topside) + near;
 }
 
 // ---- T: Troll A, built standing up in a fjord, then towed out (metres; 472 m tall, 303 m water at the field) ---------
@@ -699,7 +699,7 @@ function viewT(t, o = {}) {
     const mid = tp[2] > 0 && b[2] < 0 ? lerp(0, 1, (0 - b[2]) / (tp[2] - b[2])) : null;
     if (mid !== null) { const m = [lerp(b[0], tp[0], mid), lerp(b[1], tp[1], mid), 0]; uLegs += S.tube(b, m, 11, 'mid', LL); aLegs += S.tube(m, tp, 10, 'hi', LL); }
     else if (tp[2] <= 0) uLegs += S.tube(b, tp, 11, 'mid', LL); else aLegs += S.tube(b, tp, 10, 'hi', LL);
-    if (slip < 1 && o.slip !== undefined) aLegs += S.box(tp[0] - 13, tp[0] + 13, tp[1] - 13, tp[1] + 13, tp[2], tp[2] + 6, 'hi', lit('slip')); }
+    if (slip < 1 && o.slipOn) aLegs += S.box(tp[0] - 13, tp[0] + 13, tp[1] - 13, tp[1] + 13, tp[2], tp[2] + 6, 'hi', lit('slip')); }
   s += uLegs;
   // sea surface
   s += K.poly([[-500, -320, 0], [800, -320, 0], [800, 150, 0], [-500, 150, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
@@ -711,7 +711,7 @@ function viewT(t, o = {}) {
     above += S.box(dx - 50, dx + 50, -40, 40, dzz, dzz + 14, 'mid', DL) + S.box(dx - 44, dx, -36, 30, dzz + 14, dzz + 36, 'mid', DL) + S.box(dx + 6, dx + 44, -30, 20, dzz + 14, dzz + 28, 'hi', DL);
     const fl = lattice(K, C, dx + 40, 30, dzz + 14, dzz + 70, 8, 3, { step: 8, tone: 'hi', sw: 1 }); above += fl.back + fl.front; }
   // tugs on long lines, pulling at less than walking pace
-  if (o.tow !== undefined) for (const [i, ty] of [[0, -60], [1, 0], [2, 60]]) { const tx = X + 240 + i * 30, TL = lit('tugs');
+  if (o.tugs) for (const [i, ty] of [[0, -60], [1, 0], [2, 60]]) { const tx = X + 240 + i * 30, TL = lit('tugs');
     above += S.box(tx - 14, tx + 14, ty - 5, ty + 5, -2, 4, 'mid', TL) + S.box(tx + 2, tx + 10, ty - 3, ty + 3, 4, 10, 'hi', TL) + K.line([[X + 70, ty * 0.5, 2], [tx - 14, ty, 2]], lw('hi', 1.1));
     above += K.line([[tx - 16, ty, 0.3], [tx - 40 - 10 * Math.sin(t + i), ty + 2, 0.3]], lw('lo', 1.2, 0.8)); }
   return s + above;
