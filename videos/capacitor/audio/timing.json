@@ -3,126 +3,126 @@
   "i": 0,
   "text": "Why is your AC humming, but the fan won't spin?",
   "start": 0.0,
-  "end": 2.37
+  "end": 3.08
  },
  {
   "i": 1,
   "text": "Very often, it's this little can: the run capacitor.",
-  "start": 2.62,
-  "end": 5.65
+  "start": 3.33,
+  "end": 6.36
  },
  {
   "i": 2,
   "text": "Your house gives the fan motor and the compressor single-phase power.",
-  "start": 5.9,
-  "end": 9.28
+  "start": 6.61,
+  "end": 9.99
  },
  {
   "i": 3,
   "text": "And on its own, that only makes a magnetic field that flips back and forth.",
-  "start": 9.53,
-  "end": 13.5
+  "start": 10.24,
+  "end": 14.37
  },
  {
   "i": 4,
   "text": "It can't tell the motor which way to turn, so it just hums.",
-  "start": 13.75,
-  "end": 16.77
+  "start": 14.62,
+  "end": 18.13
  },
  {
   "i": 5,
   "text": "So each motor has a second winding, fed through the capacitor.",
-  "start": 17.02,
-  "end": 20.31
+  "start": 18.38,
+  "end": 21.67
  },
  {
   "i": 6,
   "text": "The capacitor pushes the current in that winding out of step.",
-  "start": 20.56,
-  "end": 23.52
+  "start": 21.92,
+  "end": 25.08
  },
  {
   "i": 7,
   "text": "Now the two windings pull one after the other, the field turns, and it drags the motor round.",
-  "start": 23.77,
-  "end": 28.9
+  "start": 25.33,
+  "end": 30.44
  },
  {
   "i": 8,
   "text": "One can usually does both jobs: one side for the compressor, the other for the fan.",
-  "start": 29.15,
-  "end": 33.44
+  "start": 30.69,
+  "end": 34.98
  },
  {
   "i": 9,
   "text": "Inside are long strips of metal-coated film, rolled up tight in oil.",
-  "start": 33.69,
-  "end": 37.26
+  "start": 35.23,
+  "end": 38.8
  },
  {
   "i": 10,
   "text": "Heat slowly wears them out, and a metal box in the summer sun is a lot of heat.",
-  "start": 37.51,
-  "end": 41.88
+  "start": 39.05,
+  "end": 43.42
  },
  {
   "i": 11,
   "text": "As it weakens, the motors struggle, run hot, and in the end they only hum.",
-  "start": 42.13,
-  "end": 46.12
+  "start": 43.67,
+  "end": 47.66
  },
  {
   "i": 12,
   "text": "So if the outdoor fan won't start, or the unit hums and shuts off, check the capacitor.",
-  "start": 46.37,
-  "end": 50.86
+  "start": 47.91,
+  "end": 52.4
  },
  {
   "i": 13,
   "text": "A healthy one has a flat top.",
-  "start": 51.11,
-  "end": 52.84
+  "start": 52.65,
+  "end": 54.44
  },
  {
   "i": 14,
   "text": "A bad one often bulges, or leaks oil.",
-  "start": 53.09,
-  "end": 55.62
+  "start": 54.69,
+  "end": 57.22
  },
  {
   "i": 15,
   "text": "A technician checks it with a meter, and this one should read forty-five, but reads thirty-eight.",
-  "start": 55.87,
-  "end": 60.71
+  "start": 57.47,
+  "end": 62.31
  },
  {
   "i": 16,
   "text": "The part itself is cheap.",
-  "start": 60.96,
-  "end": 62.43
+  "start": 62.56,
+  "end": 64.14
  },
  {
   "i": 17,
   "text": "But don't touch it.",
-  "start": 62.68,
-  "end": 63.63
+  "start": 64.39,
+  "end": 65.51
  },
  {
   "i": 18,
   "text": "Even with the power off, it can hold a dangerous charge.",
-  "start": 63.88,
-  "end": 66.8
+  "start": 65.76,
+  "end": 68.68
  },
  {
   "i": 19,
   "text": "Switch off the breaker and the outdoor disconnect, and let a technician swap it.",
-  "start": 67.05,
-  "end": 71.0
+  "start": 68.93,
+  "end": 72.88
  },
  {
   "i": 20,
   "text": "Like and subscribe for more machines, explained.",
-  "start": 71.25,
-  "end": 74.06
+  "start": 73.13,
+  "end": 75.94
  }
 ]
