@@ -531,6 +531,94 @@ function viewS(t, o = {}) {
   return s;
 }
 
-const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA, viewG, KG, GPT, CAM_G, GB, viewS, KS, SPT, CAM_S };
+// ---- R: the family of offshore rigs, left to right into deeper water (metres; depths compressed past ~150 m) --------
+const CAM_R = camera(-9, 8), KR = kit(CAM_R);
+const RX = { jackup: -640, hibernia: -470, jacket: -310, trolla: -150, semi: 30, tlp: 210, spar: 380, drillship: 510, fpso: 840 };
+const rSea = x => -lerp(70, 520, clamp((x + 700) / 1600));   // seabed depth under x
+const RPT = Object.fromEntries(Object.entries(RX).map(([k, x]) => [k, [x, 0, 20]]));
+Object.assign(RPT, { seabed: [0, -60, rSea(0)], water: [0, -120, 0], shuttle: [1170, 0, 10], history: [-640, 0, 30], fixed: [-310, 0, 0], floating: [380, 0, 0], all: [80, 0, -100] });
+function viewR(t, o = {}) {
+  const K = KR, C = CAM_R, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const show = k => o.only ? (o.only[k] !== undefined ? o.only[k] : 0.25) : 1;
+  const heave = k => (o.heave ? 1.2 * Math.sin(t * 2 * Math.PI / 10 + RX[k] * 0.01) : 0);
+  let under = '', above = '';
+  // sloping seabed
+  const xs = range(-760, 1340, 40);
+  under += K.poly(xs.map(x => [x, -110, rSea(x)]).concat(xs.slice().reverse().map(x => [x, 110, rSea(x)])), mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
+  for (let k = 0; k < 80; k++) { const x = -750 + hash(k) * 1720, y = -100 + hash(k * 3.3) * 200; under += K.line([[x, y, rSea(x)], [x + 8, y, rSea(x + 8)]], lw('lo', 0.8, 0.45)); }
+  const grp = (k, q) => { const a = show(k); return a >= 0.999 ? q : `<g opacity="${f(a)}">${q}</g>`; };
+  const deckBlock = (x, w, d, z0, h, L, der = true) => { let q = S.box(x - w / 2, x + w / 2, -d / 2, d / 2, z0, z0 + h, 'mid', L) + S.box(x - w / 2 + 4, x - 2, -d / 2 + 3, d / 2 - 6, z0 + h, z0 + h + 8, 'mid', L);
+    if (der) { const dl = lattice(K, C, x + w / 4, 0, z0 + h, z0 + h + 40, 10, 3, { step: 8, tone: 'hi', lit: L, sw: 1 }); q += dl.back + dl.front; } return q; };
+  const moor = (pts, L) => pts.map(([a, b]) => { const n = 16, q = range(0, 1, n).map(u => { const p = [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)]; p[2] -= 30 * Math.sin(Math.PI * u) * 0.4; return p; }); return K.line(q, L ? `stroke="${PAL.lit}" stroke-width="1.4" vector-effect="non-scaling-stroke"` : lw('lo', 1, 0.85)); }).join('');
+  // jack-up: three legs on the seabed, hull jacked up clear of the waves, cantilever derrick
+  { const k = 'jackup', x = RX[k], L = lit(k), sb = rSea(x); let u = '', a = '';
+    for (const [lx, ly] of [[-24, -22], [-24, 22], [26, 0]]) { const l1 = lattice(K, C, x + lx, ly, sb, 0, 7, 7, { step: 8, tone: 'mid', lit: L, sw: 1 }), l2 = lattice(K, C, x + lx, ly, 0, 70, 7, 7, { step: 8, tone: 'hi', lit: L, sw: 1.1 }); u += l1.back + l1.front + S.box(x + lx - 7, x + lx + 7, ly - 7, ly + 7, sb, sb + 4, 'mid', L); a += l2.back + l2.front; }
+    a = S.box(x - 34, x + 34, -30, 30, 22, 32, 'mid', L) + a + deckBlock(x - 30, 22, 22, 32, 6, L, true).replace(/^/, '') + S.box(x - 14, x + 4, -24, -6, 32, 46, 'hi', L);
+    under += grp(k, u); above += grp(k, a); }
+  // Hibernia: a concrete gravity base with a toothed ice wall at the waterline
+  { const k = 'hibernia', x = RX[k], L = lit(k), sb = rSea(x); let u = S.tube([x, 0, sb], [x, 0, sb + 70], 52, 'mid', L), a = '';
+    const tooth = range(0, 2 * Math.PI, 32).slice(0, 32).map((q, i) => { const r = i % 2 ? 44 : 52; return [x + r * Math.cos(q), r * Math.sin(q), -10]; });
+    u += S.tube([x, 0, sb + 70], [x, 0, -10], 46, 'mid', L);
+    a += S.tube([x, 0, -10], [x, 0, 12], 44, 'mid', L) + K.poly(tooth, fillFor('mid', 0.95), lw('hi', 1.2)) + K.poly(tooth.map(p => [p[0], p[1], 12]), fillFor('hi', 0.9), L ? LITS : lw('hi', 1.2));
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) a += S.tube([x + sx * 16, sy * 16, 12], [x + sx * 16, sy * 16, 40], 7, 'mid', L);
+    a += deckBlock(x, 80, 64, 40, 14, L);
+    under += grp(k, u); above += grp(k, a); }
+  // steel jacket
+  { const k = 'jacket', x = RX[k], L = lit(k), sb = rSea(x), j1 = lattice(K, C, x, 0, sb, 0, 60, 34, { step: 20, tone: 'mid', lit: L }), j2 = lattice(K, C, x, 0, 0, 22, 34, 30, { step: 22, tone: 'hi', lit: L });
+    under += grp(k, j1.back + j1.front); above += grp(k, j2.back + j2.front + deckBlock(x, 64, 50, 22, 16, L)); }
+  // Troll A: four tall concrete legs on a cellular base, the tallest thing ever moved (472 m; drawn to the same depth scale)
+  { const k = 'trolla', x = RX[k], L = lit(k), sb = rSea(x); let u = S.box(x - 48, x + 48, -48, 48, sb, sb + 36, 'mid', L), a = '';
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) u += K.poly(range(0, 2 * Math.PI, 16).map(q => [x - 36 + i * 24 + 11 * Math.cos(q), -36 + j * 24 + 11 * Math.sin(q), sb + 36]), 'none', lw('mid', 0.9, 0.8));
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { u += S.tube([x + sx * 22, sy * 22, sb + 36], [x + sx * 14, sy * 14, 0], 12, 'mid', L); a += S.tube([x + sx * 14, sy * 14, 0], [x + sx * 13, sy * 13, 30], 9, 'hi', L); }
+    a += deckBlock(x, 66, 56, 30, 14, L, false) + S.box(x + 10, x + 30, -10, 10, 44, 58, 'mid', L);
+    under += grp(k, u); above += grp(k, a); }
+  // semi-submersible: pontoons and columns, moored with eight lines
+  { const k = 'semi', x = RX[k], L = lit(k), sb = rSea(x), h = heave(k); let u = '', a = '';
+    for (const y of [-26, 26]) u += S.box(x - 50, x + 50, y - 8, y + 8, -24 + h, -14 + h, 'mid', L);
+    for (const cx of [-36, 36]) for (const cy of [-26, 26]) { u += S.box(x + cx - 7, x + cx + 7, cy - 7, cy + 7, -14 + h, 0, 'mid', L); a += S.box(x + cx - 7, x + cx + 7, cy - 7, cy + 7, h, 18 + h, 'mid', L); }
+    a += deckBlock(x, 90, 70, 18 + h, 10, L);
+    u += moor([[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([sx, sy]) => [[[x + sx * 43, sy * 33, -10 + h], [x + sx * 190, sy * 100, sb]], [[x + sx * 43, sy * 20, -10 + h], [x + sx * 210, sy * 40, sb]]]), L);
+    u += K.line([[x + 20, 0, -14 + h], [x + 20, 0, sb + 6]], lw('hi', 1.2)) + S.box(x + 16, x + 24, -4, 4, sb, sb + 6, 'mid', L);
+    under += grp(k, u); above += grp(k, a); }
+  // tension-leg platform: buoyant hull pulled down by taut vertical tendons
+  { const k = 'tlp', x = RX[k], L = lit(k), sb = rSea(x); let u = '', a = '';
+    for (const y of [-30, 30]) u += S.box(x - 38, x + 38, y - 7, y + 7, -30, -20, 'mid', L);
+    for (const cx of [-30, 30]) for (const cy of [-30, 30]) { u += S.tube([x + cx, cy, -30], [x + cx, cy, 0], 9, 'mid', L) + K.line([[x + cx, cy, -30], [x + cx, cy, sb + 6]], L ? `stroke="${PAL.lit}" stroke-width="2" vector-effect="non-scaling-stroke"` : lw('hi', 1.4)) + S.box(x + cx - 8, x + cx + 8, cy - 8, cy + 8, sb, sb + 6, 'mid', L);
+      a += S.tube([x + cx, cy, 0], [x + cx, cy, 20], 9, 'mid', L); }
+    a += deckBlock(x, 84, 84, 20, 12, L); under += grp(k, u); above += grp(k, a); }
+  // spar: one deep floating cylinder like a fishing float, moored on lines
+  { const k = 'spar', x = RX[k], L = lit(k), sb = rSea(x), h = heave(k) * 0.4; let u = S.tube([x, 0, -200 + h], [x, 0, 0], 20, 'mid', L), a = S.tube([x, 0, 0], [x, 0, 16 + h], 20, 'mid', L);
+    for (let i = 1; i < 6; i++) u += K.line(range(-Math.PI * 0.75, Math.PI * 0.25, 20).map(q => [x + 20.2 * Math.cos(q), 20.2 * Math.sin(q), -200 + i * 33 + h]), lw('lo', 0.9, 0.8));
+    a += deckBlock(x, 60, 56, 16 + h, 12, L);
+    u += moor([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => [[x + sx * 14, sy * 14, -60 + h], [x + sx * 150, sy * 90, sb]]), L);
+    under += grp(k, u); above += grp(k, a); }
+  // drillship: holds position with thrusters, drills through a moonpool
+  { const k = 'drillship', x = RX[k], L = lit(k), sb = rSea(x), h = heave(k); let u = '', a = '';
+    const hull = (z) => [[x - 110, -20, z], [x + 90, -20, z], [x + 116, 0, z], [x + 90, 20, z], [x - 110, 20, z]];
+    u += K.poly(hull(-12 + h), fillFor('mid', 0.9), lw('mid', 1));
+    a += S.box(x - 110, x + 90, -20, 20, -12 + h, 6 + h, 'mid', L) + K.poly(hull(6 + h), fillFor('mid', 1), L ? LITS : lw('hi', 1.2));
+    a += S.box(x + 66, x + 96, -16, 16, 6 + h, 30 + h, 'hi', L) + deckBlock(x - 10, 34, 30, 6 + h, 8, L) + S.box(x - 90, x - 40, -16, 16, 6 + h, 12 + h, 'lo', L);
+    u += K.line([[x - 4, 0, -12 + h], [x - 4, 0, sb + 10]], lw('hi', 1.3)) + S.box(x - 9, x + 1, -5, 5, sb, sb + 10, 'mid', L);
+    if (o.dp) for (const tx of [-90, -60, 40, 70]) u += K.line([[x + tx, 0, -13], [x + tx - 20 * Math.sin(t + tx), 0, -16]], `stroke="${PAL.lit}" stroke-width="2" stroke-opacity="0.8" vector-effect="non-scaling-stroke"`);
+    under += grp(k, u); above += grp(k, a); }
+  // FPSO: a ship with a process plant on deck, turret-moored at the bow (west), risers to the wells; a shuttle tanker astern
+  { const k = 'fpso', x = RX[k], L = lit(k), sb = rSea(x), X = d => x - d; let u = '', a = '';
+    const hull = (z) => [[X(-140), -28, z], [X(120), -28, z], [X(150), 0, z], [X(120), 28, z], [X(-140), 28, z]];
+    u += K.poly(hull(-18), fillFor('mid', 0.9), lw('mid', 1)); a += S.box(X(120), X(-140), -28, 28, -18, 8, 'mid', L) + K.poly(hull(8), fillFor('mid', 1), L ? LITS : lw('hi', 1.2));
+    for (let i = 0; i < 6; i++) a += S.box(X(-86 + i * 32), X(-110 + i * 32), -22, 22, 8, 20 + (i % 2) * 6, 'mid', L);
+    a += S.box(X(-116), X(-140), -22, 22, 8, 36, 'hi', L) + S.tube([X(110), 0, -18], [X(110), 0, 14], 10, 'hi', L);
+    const fb = lattice(K, C, X(-132), 0, 36, 76, 6, 2, { step: 8, tone: 'hi', sw: 1 }); a += fb.back + fb.front;
+    u += moor([[0, -1], [1, -1], [1, 1], [0, 1], [1, 0]].map(([sx, sy]) => [[X(110), sy * 8, -18], [X(110 + sx * 120 + 40), sy * 120, sb]]), L);
+    for (let i = 0; i < 3; i++) u += K.line(range(0, 1, 20).map((q, j, A) => [X(100 - i * 6) + 40 * Math.sin(Math.PI * q), 0, lerp(-18, sb, q)]), lw('hi', 1.1));
+    if (o.shuttle) { const SL = lit('shuttle'), sx = x + 330 + (1 - clamp(o.shuttle)) * 200; a += S.box(sx - 100, sx + 110, -20, 20, -12, 8, 'mid', SL) + S.box(sx + 90, sx + 110, -16, 16, 8, 30, 'hi', SL) + K.line([[X(-140), 0, 6], [sx - 100, 0, 6]], lw('hi', 1.2));
+      if (clamp(o.oilXfer || 0) > 0.01) a += S.flow([[X(-140), 3, 7], [sx - 100, 3, 7]], PAL.lit, t, 2.2, clamp(o.oilXfer), 20); }
+    under += grp(k, u); above += grp(k, a); }
+  // the sea surface between the two layers
+  const sea = K.poly([[-760, -120, 0], [1340, -120, 0], [1340, 120, 0], [-760, 120, 0]], SEA, `fill-opacity="0.4" ${lw('lo', 1, 0.6)}`);
+  let waves = ''; for (let k = 0; k < 60; k++) { const x = -750 + hash(k * 1.7) * 1900, y = -110 + hash(k * 5.1) * 220, d = 5 * Math.sin(t * 0.8 + k); waves += K.line([[x + d, y, 0.2], [x + d + 14, y, 0.2]], lw('lo', 1, 0.6)); }
+  return under + sea + waves + above;
+}
+
+const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA, viewG, KG, GPT, CAM_G, GB, viewS, KS, SPT, CAM_S, viewR, KR, RPT, CAM_R, RX, rSea };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rig = api;
 })(typeof window !== 'undefined' ? window : globalThis);
