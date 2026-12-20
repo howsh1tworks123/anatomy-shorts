@@ -434,6 +434,103 @@ function viewP(t, o = {}) {
   return s + above;
 }
 
-const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA };
+// ---- G: geology block and a seismic survey (schematic; x east, y north, z up, seabed z = 0, sea surface z = 60) ----
+const CAM_G = camera(-28, 20), KG = kit(CAM_G);
+const GB = { X0: -220, X1: 220, Y0: -110, Y1: 110, ZB: -280, SS: 60, CX: 40 };
+const gAnti = (x, A) => A * Math.exp(-(((x - GB.CX) / 115) ** 2));
+const GL = [[0, 0], [-34, 4], [-70, 10], [-104, 18], [-140, 34], [-162, 40], [-200, 42], [-228, 30], [-250, 20], [-262, 14]];   // [base depth, anticline height]
+const gZ = (i, x) => i >= GL.length ? GB.ZB : GL[i][0] + gAnti(x, GL[i][1]);
+const G_CAP = 4, G_RES = 5, G_SRC = 8, G_OWC = -178, G_GOC = -150;
+const GPT = { block: [0, -110, -120], cap: [40, -110, -126], res: [40, -110, -150], gas: [40, -110, -126], oil: [40, -110, -165], water: [-90, -110, -175], source: [-60, -110, -255],
+  trap: [40, -110, -140], ship: [0, -110, 62], guns: [0, -110, 58], streamer: [-120, -110, 58], seabed: [0, 0, 0], sea: [100, -110, 40], well: [40, -110, -60] };
+function viewG(t, o = {}) {
+  const K = KG, C = CAM_G, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const { X0, X1, Y0, Y1, ZB, SS } = GB, xs = range(X0, X1, 60), ysF = Y0;
+  let s = '';
+  const band = (i, fill, st = '') => K.poly(xs.map(x => [x, ysF, gZ(i, x)]).concat(xs.slice().reverse().map(x => [x, ysF, gZ(i + 1, x)])), fill, st);
+  const side = (i, fill, st = '') => K.poly([[X0, Y0, gZ(i, X0)], [X0, Y1, gZ(i, X0)], [X0, Y1, gZ(i + 1, X0)], [X0, Y0, gZ(i + 1, X0)]], fill, st);
+  const tone = i => i === G_CAP ? mix(PAL.ground, '#000000', 0.22) : i === G_SRC ? mix(PAL.ground, '#000000', 0.32) : mix(PAL.ground, PAL.dim, 0.04 + 0.05 * (i % 2));
+  for (let i = 0; i < GL.length; i++) { const L = (i === G_CAP && lit('cap')) || (i === G_SRC && lit('source')), st = L ? `stroke="${PAL.lit}" stroke-width="2.2" vector-effect="non-scaling-stroke"` : lw('lo', 0.9, 0.8);
+    s += side(i, tone(i), st) + (i === G_RES ? band(i, mix(PAL.dim, PAL.ground, 0.62), st) : band(i, tone(i), st));
+    if (i !== G_RES) for (let k = 0; k < 16; k++) { const x = X0 + 8 + hash(k + i * 17) * (X1 - X0 - 30), z = (gZ(i, x) + gZ(i + 1, x)) / 2 + (hash(k * 3 + i) - 0.5) * 0.6 * (gZ(i, x) - gZ(i + 1, x)); s += K.line([[x, ysF - 0.1, z], [x + 10, ysF - 0.1, z + (gZ(i, x + 10) - gZ(i, x))]], lw('lo', 0.7, 0.45)); } }
+  // the trap: gas cap and oil in the reservoir sand under the dome, above the spill line; water below
+  { const top = x => gZ(G_RES, x), bot = x => gZ(G_RES + 1, x), clip = (lo, hi) => { const q = xs.filter(x => top(x) > lo); if (q.length < 2) return '';
+      return q.map(x => [x, ysF - 0.05, top(x)]).concat(q.slice().reverse().map(x => [x, ysF - 0.05, Math.max(lo, bot(x))])); };
+    const oi = clamp(o.oil === undefined ? 1 : o.oil), OL = lit('oil') || lit('trap'), GLt = lit('gas') || lit('trap');
+    if (oi > 0.01) { const ow = lerp(-205, G_OWC, oi), q = clip(ow); if (q) s += K.poly(q, OL ? PAL.lit : mix(PAL.lit, PAL.ground, 0.45), `fill-opacity="${f(0.4 + 0.6 * oi)}" ${lw('hi', 1)}`);
+      const g = clip(G_GOC); if (g && oi > 0.6) s += K.poly(g, GLt ? PAL.line : mix(PAL.line, PAL.ground, 0.35), `fill-opacity="${f((oi - 0.6) / 0.4)}" ${lw('hi', 1)}`); }
+    for (let k = 0; k < 260; k++) { const x = X0 + 4 + hash(k * 1.9) * (X1 - X0 - 8), z = bot(x) + hash(k * 3.7) * (top(x) - bot(x)); s += dotAt(K, [x, ysF - 0.1, z], 0.9, PAL.ground, 'fill-opacity="0.5"'); }
+    if (o.migrate) for (let k = 0; k < 5; k++) { const x0 = -150 + k * 45, pts = range(0, 1, 12).map(a => { const x = lerp(x0, GB.CX + (x0 - GB.CX) * 0.15, a); return [x, ysF - 0.3, lerp(gZ(G_SRC, x0) + 3, gZ(G_RES, x) - 4, a)]; }); s += S.flow(pts, PAL.lit, t, 1.8, clamp(o.migrate), 10); } }
+  // seabed top and outline
+  s += K.poly([[X0, Y0, 0], [X1, Y0, 0], [X1, Y1, 0], [X0, Y1, 0]], mix(PAL.ground, PAL.dim, 0.12), lw('hi', 1.2));
+  s += K.poly([[X0, Y0, 0], [X1, Y0, 0], [X1, Y0, ZB], [X0, Y0, ZB]], 'none', lw('hi', 1.4)) + K.poly([[X0, Y0, 0], [X0, Y1, 0], [X0, Y1, ZB], [X0, Y0, ZB]], 'none', lw('hi', 1.4));
+  // water: front face tint and the surface
+  s += K.poly([[X0, Y0, 0], [X1, Y0, 0], [X1, Y0, SS], [X0, Y0, SS]], SEA, 'fill-opacity="0.35"') + K.poly([[X0, Y0, 0], [X0, Y1, 0], [X0, Y1, SS], [X0, Y0, SS]], SEA, 'fill-opacity="0.25"');
+  s += K.poly([[X0, Y0, SS], [X1, Y0, SS], [X1, Y1, SS], [X0, Y1, SS]], SEA, `fill-opacity="0.3" ${lw('lo', 1, 0.8)}`);
+  // appraisal well into the crest
+  if (o.well) { const d = clamp(o.well), zEnd = lerp(SS, gZ(G_RES + 1, GB.CX) + 6, d); s += K.line([[GB.CX, ysF - 0.5, SS], [GB.CX, ysF - 0.5, zEnd]], `stroke="${PAL.lit}" stroke-width="2.4" vector-effect="non-scaling-stroke"`) + S.box(GB.CX - 8, GB.CX + 8, ysF - 8, ysF + 8, SS, SS + 6, 'mid', lit('well')) + lattice(K, C, GB.CX, ysF, SS + 6, SS + 30, 6, 2, { step: 6, tone: 'hi', sw: 1 }).front; }
+  // the survey: a ship towing an airgun array and streamers of hydrophones; a sound pulse and its echoes
+  if (o.ship !== undefined) { const sx = lerp(X1 + 30, X0 + 160, clamp(o.ship)), y = ysF, SL = lit('ship'), z = SS;
+    s += K.poly([[sx - 18, y - 4, z], [sx + 14, y - 4, z], [sx + 20, y, z], [sx + 14, y + 4, z], [sx - 18, y + 4, z]], fillFor('mid', 0.9), lw('hi', 1.2)) + S.box(sx - 18, sx + 14, y - 4, y + 4, z, z + 4, 'mid', SL) + S.box(sx + 4, sx + 12, y - 3, y + 3, z + 4, z + 10, 'hi', SL) + S.box(sx - 16, sx - 8, y - 3, y + 3, z + 4, z + 6, 'lo', SL);
+    const gx = sx - 28, GLt = lit('guns'); s += K.line([[sx - 18, y, z + 1], [gx, y, z - 2]], lw('mid', 0.9)); for (let k = 0; k < 3; k++) s += S.tube([gx - 3, y - 4 + k * 4, z - 2], [gx + 3, y - 4 + k * 4, z - 2], 0.9, 'hi', GLt);
+    const STl = lit('streamer'); for (let k = 0; k < 4; k++) { const yy = y - 15 + k * 10, x1 = gx - 12, x2 = Math.max(X0 + 2, gx - 200); s += K.line([[sx - 18, y, z + 1], [x1, yy, z - 2], [x2, yy, z - 2]], STl ? `stroke="${PAL.lit}" stroke-width="1.6" vector-effect="non-scaling-stroke"` : lw('hi', 1.1)); for (let j = 0; j < 12; j++) s += dotAt(K, [lerp(x1, x2, j / 11), yy, z - 2], 1.1, STl ? PAL.lit : PAL.line); }
+    const pulse = clamp(o.pulse || 0); if (pulse > 0.01) for (let k = 0; k < 3; k++) { const a = (t * 0.5 + k / 3) % 1, R = a * 200; const arc = range(Math.PI, 2 * Math.PI, 40).map(q => [gx + R * Math.cos(q), y - 0.4, z - 2 + R * Math.sin(q)]).filter(p => p[2] > ZB && p[0] > X0 && p[0] < X1);
+      s += K.line(arc, `stroke="${PAL.line}" stroke-width="1.5" stroke-opacity="${f(pulse * (1 - a))}" vector-effect="non-scaling-stroke"`); }
+    const rays = clamp(o.rays || 0); if (rays > 0.01) for (const [i, d] of [[3, 40], [G_CAP, 70], [G_RES + 1, 110], [7, 150]]) { const xr = gx - d / 2, zr = gZ(i, xr), pts = [[gx, y - 0.6, z - 2], [xr, y - 0.6, zr], [gx - d, y - 0.6, z - 2]];
+      s += K.line(pts, `stroke="${PAL.lit}" stroke-width="1.4" stroke-opacity="${f(rays * 0.9)}" vector-effect="non-scaling-stroke"`) + dotAt(K, pts[1], 2, PAL.lit, `fill-opacity="${f(rays)}"`); } }
+  return s;
+}
+
+// ---- S: the process train on the platform (schematic, metres): tree, separators, pumps, compressor, injection ------
+const CAM_S = camera(-30, 26), KS = kit(CAM_S);
+const SPT = { tree: [-52, -10, 8], manifold: [-38, -10, 4], sep: [-5, -5, 8], sep2: [31, -5, 7], pump: [50, -12, 3], comp: [12, 20, 6], export: [66, -12, 3], gasexport: [66, 20, 4],
+  lift: [-40, 24, 4], water: [-10, -22, 3], inj: [-34, -24, 3], injtree: [-52, -24, 6], esd: [-44, -10, 4], flare: [40, 26, 14], deck: [0, 0, 0], weir: [9, -5, 6] };
+function viewS(t, o = {}) {
+  const K = KS, C = CAM_S, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const fl = clamp(o.flow === undefined ? 1 : o.flow), esd = clamp(o.esd || 0), on = fl * (1 - esd), gl = clamp(o.lift || 0), wi = clamp(o.inj || 0);
+  let s = '';
+  // deck plate with grating lines and a kerb
+  s += S.box(-62, 70, -32, 32, -1.2, 0, 'lo', false);
+  for (let k = 0; k <= 26; k++) s += K.line([[-62 + k * 5.08, -32, 0.02], [-62 + k * 5.08, 32, 0.02]], lw('lo', 0.6, 0.5));
+  const line = (pts, key, col, a, w = 1.4) => { const L = lit(key); let q = K.line(pts, L ? `stroke="${PAL.lit}" stroke-width="${w + 1.4}" vector-effect="non-scaling-stroke" stroke-linejoin="round"` : lw('hi', w + 0.6)); if (a > 0.01) q += S.flow(pts, col, t, 2.2, a, 14); return q; };
+  const valve = (p, key, shut) => { const L = lit(key) || lit('esd'), c = K.P(p), r = 2.6; return `<path d="M${f(c[0] - r)},${f(c[1] - r * 0.7)} L${f(c[0] + r)},${f(c[1] + r * 0.7)} L${f(c[0] + r)},${f(c[1] - r * 0.7)} L${f(c[0] - r)},${f(c[1] + r * 0.7)} Z" fill="${shut > 0.5 ? PAL.lit : L ? PAL.lit : PAL.ground}" stroke="${L || shut > 0.5 ? PAL.lit : PAL.line}" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`; };
+  s += S.box(38, 42, 24, 28, 0, 2, 'mid', lit('flare')) + S.box(4, 22, 14, 26, 0, 10, 'mid', lit('comp')) + S.tube([22, 20, 5], [27, 20, 5], 3, 'hi', lit('comp')) + S.tube([13, 26, 10], [13, 26, 14], 1.2, 'mid', lit('comp'));
+  // Christmas trees: production and injection
+  const tree = (x, y, key) => { const L = lit(key); let q = S.box(x - 3, x + 3, y - 3, y + 3, 0, 2, 'mid', L); for (let k = 0; k < 3; k++) q += S.box(x - 2, x + 2, y - 2, y + 2, 2 + k * 3, 4.6 + k * 3, 'hi', L) + S.tube([x - 4, y, 3.3 + k * 3], [x - 2, y, 3.3 + k * 3], 1.1, 'mid', L);
+    q += S.box(x - 1.2, x + 1.2, y - 1.2, y + 1.2, 11, 13, 'mid', L) + S.tube([x + 2, y, 7.3], [x + 7, y, 7.3], 0.9, 'hi', L); return q; };
+  s += tree(-52, -10, 'tree') + tree(-52, -24, 'injtree');
+  // manifold and lines into the first-stage separator
+  s += line([[-45, -10, 7.3], [-38, -10, 7.3], [-38, -10, 4], [-27, -5, 4], [-27, -5, 8]], 'manifold', PAL.lit, on);
+  s += valve([-42, -10, 7.3], 'esd', esd);
+  // separators: horizontal vessels, the first one cut open: water at the bottom, oil above, gas on top, a weir
+  const SL = lit('sep'); s += S.box(-24, -20, -9, -1, 0, 3, 'mid', false) + S.box(10, 14, -9, -1, 0, 3, 'mid', false) + S.tube([-25, -5, 8], [15, -5, 8], 5.5, 'hi', SL);
+  { const y = -10.6, Z = (x, z) => [x, y, z], lv = clamp(o.levels === undefined ? 1 : o.levels), wz = 2.5 + 2 * lv, oz = wz + 3.4 * lv;
+    s += K.poly([Z(-23, 3), Z(13, 3), Z(13, 13), Z(-23, 13)], mix(PAL.ground, '#000000', 0.3), lw('hi', 1.2));
+    s += K.poly([Z(-23, 3), Z(9, 3), Z(9, wz), Z(-23, wz)], lit('water') ? PAL.lit : mix(PAL.dim, PAL.ground, 0.4), '');
+    s += K.poly([Z(-23, wz), Z(9, wz), Z(9, oz), Z(-23, oz)], lit('oil') ? PAL.lit : mix(PAL.lit, PAL.ground, 0.4), '');
+    s += K.poly([Z(9.5, 3), Z(13, 3), Z(13, 3 + 3 * lv), Z(9.5, 3 + 3 * lv)], lit('oil') ? PAL.lit : mix(PAL.lit, PAL.ground, 0.4), '');
+    s += K.line([Z(9, 3), Z(9, 9.4)], lit('weir') ? `stroke="${PAL.lit}" stroke-width="2.6" vector-effect="non-scaling-stroke"` : lw('hi', 2));     // weir plate
+    s += K.line([Z(-21, 6), Z(-21, 12)], lw('hi', 1.6)) + K.line([Z(-21, 6), Z(-17, 6)], lw('hi', 1.2));                                         // inlet diverter
+    for (let k = 0; k < 18; k++) { const a = (t * 0.25 + hash(k)) % 1, x = -20 + hash(k * 3) * 26; if (lv > 0.5) s += dotAt(K, Z(x, lerp(oz - 0.5, 12.5, a)), 0.5, PAL.line, `fill-opacity="${f((1 - a) * on)}"`); }
+    for (let k = 0; k < 10; k++) { const a = (t * 0.2 + hash(k * 5)) % 1, x = -20 + hash(k * 7) * 26; s += dotAt(K, Z(x, lerp(oz - 0.4, wz + 0.2, a)), 0.45, PAL.dim, `fill-opacity="${f((1 - a) * on)}"`); } }
+  s += S.box(25, 28, -8, -2, 0, 3, 'mid', false) + S.box(36, 39, -8, -2, 0, 3, 'mid', false) + S.tube([22, -5, 7], [41, -5, 7], 3.8, 'hi', lit('sep2'));
+  // oil: sep 1 -> sep 2 -> export pump -> pipeline
+  s += line([[13, -5, 3.5], [18, -5, 3.5], [18, -5, 5], [22, -5, 5]], 'oilline', PAL.lit, on) + line([[41, -5, 4], [46, -12, 3], [50, -12, 3]], 'oilline', PAL.lit, on);
+  s += S.box(47, 54, -15, -9, 0, 5, 'mid', lit('pump')) + S.tube([47, -12, 3], [44, -12, 3], 1.5, 'hi', lit('pump'));
+  s += line([[54, -12, 3], [66, -12, 3], [66, -12, -1.2], [70, -12, -1.2]], 'export', PAL.lit, on); s += valve([61, -12, 3], 'esd', esd);
+  // gas: off the top to the compressor; out to export, some back down to the well as gas lift
+  s += line([[-5, -5, 13.5], [-5, -5, 18], [5, 20, 18], [5, 20, 8]], 'gasline', PAL.line, on) + line([[31, -5, 10.8], [31, -5, 18], [10, 20, 18]], 'gasline', PAL.line, on);
+  s += line([[27, 20, 5], [66, 20, 5], [66, 20, -1.2], [70, 20, -1.2]], 'gasexport', PAL.line, on); s += valve([58, 20, 5], 'esd', esd);
+  s += line([[4, 22, 4], [-40, 24, 4], [-48, -8, 4], [-50, -10, 4]], 'lift', PAL.line, on * gl, 1.1);
+  s += line([[40, 26, 0], [40, 26, 14]], 'flare', PAL.line, 0, 1.4) + S.box(38, 42, 24, 28, 0, 2, 'mid', lit('flare'));   // line up to the flare boom
+  // water: off the bottom to the hydrocyclones, then the injection pump and back down an injection well
+  s += line([[-15, -5, 2.7], [-15, -10, 2], [-10, -22, 2]], 'water', PAL.dim, on);
+  for (let k = 0; k < 3; k++) s += S.tube([-12 + k * 3, -22, 0], [-12 + k * 3, -22, 7], 1.1, 'hi', lit('water'));
+  s += line([[-12, -22, 2], [-30, -24, 2]], 'water', PAL.dim, wi) + S.box(-36, -28, -27, -21, 0, 5, 'mid', lit('inj'));
+  s += line([[-36, -24, 2.5], [-45, -24, 7.3]], 'inj', PAL.dim, wi);
+  return s;
+}
+
+const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA, viewG, KG, GPT, CAM_G, GB, viewS, KS, SPT, CAM_S };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rig = api;
 })(typeof window !== 'undefined' ? window : globalThis);
