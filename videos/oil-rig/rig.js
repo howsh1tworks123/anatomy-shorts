@@ -619,6 +619,104 @@ function viewR(t, o = {}) {
   return under + sea + waves + above;
 }
 
-const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA, viewG, KG, GPT, CAM_G, GB, viewS, KS, SPT, CAM_S, viewR, KR, RPT, CAM_R, RX, rSea };
+// ---- I: installing and removing topsides (metres). A jacket at x = 0 in 115 m of water; Pioneering Spirit, the
+// 382 m twin-hulled lift ship, slides its bow slot round the jacket; a pipelay ship off to one side.
+const CAM_I = camera(-30, 18), KI = kit(CAM_I), ISEA = -115;
+const IPT = { jacket: [0, 0, -50], topside: [0, 0, 40], ship: [190, 0, 30], slot: [60, 0, 26], beams: [40, -32, 30], pipelay: [-170, -260, 10], pipe: [-120, -200, -60], stinger: [-110, -260, -4],
+  piles: [-24, -24, ISEA + 8], hammer: [-24, -24, -60], legs: [0, 0, -40], seabed: [0, -100, ISEA], water: [0, -150, 0], barge: [-60, 120, 4] };
+function viewI(t, o = {}) {
+  const K = KI, C = CAM_I, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const ps = clamp(o.ps || 0), top = clamp(o.top || 0), carry = clamp(o.carry || 0), lay = o.lay === undefined ? -1 : clamp(o.lay), pile = clamp(o.pile || 0), gbs = o.legs === 'gbs';
+  const DECK = 24, shipX = 61 + (1 - ps) * 420;    // slot centre over the jacket when ps = 1
+  let under = '', above = '';
+  under += K.poly([[-360, -340, ISEA], [560, -340, ISEA], [560, 160, ISEA], [-360, 160, ISEA]], mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
+  for (let k = 0; k < 50; k++) { const x = -350 + hash(k) * 900, y = -330 + hash(k * 3.3) * 480; under += K.line([[x, y, ISEA], [x + 8, y, ISEA]], lw('lo', 0.8, 0.45)); }
+  // the support: a steel jacket with piles, or (Brent Delta) three concrete legs on a cell base
+  if (!gbs) { const L = lit('jacket'), j1 = lattice(K, C, 0, 0, ISEA, 0, 56, 32, { step: 20, tone: 'mid', lit: L }), j2 = lattice(K, C, 0, 0, 0, DECK, 32, 30, { step: 24, tone: 'hi', lit: L });
+    under += j1.back + j1.front; above += j2.back + j2.front;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const px = sx * 31, py = sy * 31, PL = lit('piles'), d = o.pile === undefined ? 1 : pile;
+      under += S.box(px - 3, px + 3, py - 3, py + 3, ISEA, ISEA + 10, 'mid', PL) + K.line([[px, py, ISEA + 10 + (1 - d) * 40], [px, py, ISEA - 30 * d]], PL ? `stroke="${PAL.lit}" stroke-width="2.4" vector-effect="non-scaling-stroke"` : lw('hi', 1.6)); }
+    if (o.pile !== undefined && pile < 1) { const hz = ISEA + 10 + (1 - pile) * 40 + 1.5 * Math.abs(Math.sin(t * 6)), HL = lit('hammer'); under += S.box(-34, -28, -34, -28, hz, hz + 12, 'hi', HL) + K.line([[-31, -31, hz + 12], [-31, -31, 0]], lw('lo', 1)); } }
+  else { const L = lit('legs'); under += S.box(-60, 60, -60, 60, ISEA, ISEA + 40, 'mid', L);
+    for (const [lx, ly] of [[-22, -16], [22, -16], [0, 22]]) { under += S.tube([lx, ly, ISEA + 40], [lx * 0.8, ly * 0.8, 0], 10, 'mid', L); above += S.tube([lx * 0.8, ly * 0.8, 0], [lx * 0.8, ly * 0.8, DECK], 9, 'hi', L); } }
+  // pipelay ship: pipe joints welded in a line on deck, out over a curved stinger, an S-curve down to the seabed
+  if (lay >= 0) { const L = lit('pipelay'), sx = -60 - lay * 200, sy = -260, PL = lit('pipe');
+    const sbEnd = 420; under += K.line([[sx - 60, sy, ISEA + 1], [sx - 60 + sbEnd, sy, ISEA + 1]].map((p, i) => i ? [Math.min(p[0], 420), p[1], p[2]] : p), PL ? `stroke="${PAL.lit}" stroke-width="3" vector-effect="non-scaling-stroke"` : lw('hi', 2.4));
+    const curve = range(0, 1, 30).map(u => [sx - 60 - 140 * u, sy, -4 - (ISEA + 4) * -1 * (u * u * (3 - 2 * u))]);
+    under += K.line(curve.map(p => [p[0], p[1], Math.max(ISEA + 1, -4 + (ISEA + 5) * ((sx - 60 - p[0]) / 140) ** 1.5)]), PL ? `stroke="${PAL.lit}" stroke-width="3" vector-effect="non-scaling-stroke"` : lw('hi', 2.4));
+    under += K.line(range(0, 1, 12).map(u => [sx - 60 - 40 * u, sy, -2 - 16 * u * u]), lw('mid', 6, 0.6));          // the stinger
+    above += S.box(sx - 60, sx + 80, sy - 14, sy + 14, -6, 6, 'mid', L) + S.box(sx + 50, sx + 80, sy - 12, sy + 12, 6, 24, 'hi', L) + S.box(sx - 50, sx + 40, sy - 3, sy + 3, 6, 10, 'mid', L);
+    for (let k = 0; k < 6; k++) above += S.tube([sx - 40 + k * 4, sy + 7, 7], [sx + 30 + k * 4 - 40, sy + 7 + 0, 7], 0.9, 'hi', PL);
+    for (let k = 0; k < 5; k++) above += S.box(sx - 40 + k * 18, sx - 36 + k * 18, sy - 5, sy + 5, 10, 16, 'lo', L); }
+  // the topside: modules on a deck frame; rides on the jacket, or on the ship's lifting beams
+  const tz = DECK + top * 22, tx = carry * (shipX - 61);
+  const topside = (() => { const L = lit('topside'); let q = S.box(tx - 34, tx + 34, -24, 24, tz, tz + 8, 'mid', L) + S.box(tx - 30, tx - 2, -20, 20, tz + 8, tz + 24, 'mid', L) + S.box(tx + 2, tx + 30, -18, 8, tz + 8, tz + 20, 'mid', L) + S.box(tx - 24, tx - 6, -12, 12, tz + 24, tz + 32, 'hi', L);
+    for (let k = 0; k < 4; k++) q += K.line([[tx - 34, -24.1, tz + 1.5 + k * 1.6], [tx + 34, -24.1, tz + 1.5 + k * 1.6]], lw('hi', 0.8, 0.6)); return q; })();
+  // Pioneering Spirit: twin hulls joined aft, a 122 m slot in the bow, lifting beams along both sides of the slot
+  let ship = '', near = '';
+  if (o.ps !== undefined) { const L = lit('ship'), x0 = shipX - 122, BL = lit('beams'), z0 = -16, z1 = 14;
+    const hullPoly = z => [[x0, -62, z], [x0 + 382, -62, z], [x0 + 382, 62, z], [x0, 62, z], [x0, 29.5, z], [x0 + 122, 29.5, z], [x0 + 122, -29.5, z], [x0, -29.5, z]];
+    under += K.poly(hullPoly(z0), fillFor('mid', 0.9), lw('mid', 1));
+    ship += S.box(x0, x0 + 122, 29.5, 62, z0, z1, 'mid', L) + S.box(x0 + 122, x0 + 382, -62, 62, z0, z1, 'mid', L);
+    ship += K.poly([[x0, 29.5, z1], [x0 + 122, 29.5, z1], [x0 + 122, -29.5, z1], [x0 + 382, -29.5, z1], [x0 + 382, 62, z1], [x0, 62, z1]], fillFor('mid', 1), L ? LITS : lw('hi', 1.2));
+    ship += S.box(x0 + 330, x0 + 380, -40, 40, z1, z1 + 34, 'hi', L) + S.box(x0 + 300, x0 + 330, -50, 50, z1, z1 + 12, 'mid', L);
+    const crane = (cx, cy) => S.tube([cx, cy, z1], [cx, cy, z1 + 10], 4, 'mid', L) + K.line([[cx, cy, z1 + 8], [cx - 40, cy, z1 + 60]], lw('hi', 2.2)); ship += crane(x0 + 200, 50);
+    near += S.box(x0, x0 + 122, -62, -29.5, z0, z1, 'mid', L) + crane(x0 + 200, -50);
+    for (let k = 7; k >= 0; k--) for (const sd of [1, -1]) { const bx = x0 + 8 + k * 14.5, bz = z1 + 2 + top * 8, b = S.box(bx, bx + 6, sd > 0 ? 22 : -37, sd > 0 ? 37 : -22, z1, bz + 6, 'mid', BL); if (sd > 0) ship += b; else near += b; } }
+  // barges carrying a topside or bringing scrap home
+  if (o.barge) { const bx = -60, by = 120; above += S.box(bx - 60, bx + 60, by - 20, by + 20, -4, 4, 'mid', lit('barge')); }
+  const sea = K.poly([[-360, -340, 0], [560, -340, 0], [560, 160, 0], [-360, 160, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
+  let waves = ''; for (let k = 0; k < 40; k++) { const x = -350 + hash(k * 1.7) * 900, y = -330 + hash(k * 5.1) * 480, d = 5 * Math.sin(t * 0.8 + k); waves += K.line([[x + d, y, 0.2], [x + d + 12, y, 0.2]], lw('lo', 1, 0.6)); }
+  // draw order: the ship's far hull goes behind the topside; the near hull (y < 0) in front of it
+  return under + sea + waves + above + ship + topside + near;
+}
+
+// ---- T: Troll A, built standing up in a fjord, then towed out (metres; 472 m tall, 303 m water at the field) ---------
+const CAM_T = camera(-26, 12), KT = kit(CAM_T);
+const TPT = { base: [0, 0, -330], cells: [0, 0, -310], skirts: [0, 0, -360], legs: [0, 0, -150], deck: [0, 0, 40], tugs: [260, -40, 4], fjord: [-200, 220, 60], water: [0, -200, 0], slip: [24, -24, -80] };
+function viewT(t, o = {}) {
+  const K = KT, C = CAM_T, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const slip = clamp(o.slip === undefined ? 1 : o.slip), sink = clamp(o.sink || 0), deck = clamp(o.deck === undefined ? 1 : o.deck), tow = clamp(o.tow || 0), fjord = clamp(o.fjord === undefined ? 1 : o.fjord), seated = clamp(o.seated || 0);
+  // the structure floats: draught grows as the legs rise and when ballasted for deck mating; at the field it sits on the seabed
+  const draft = lerp(60, 200, slip) + sink * 90, zOff = lerp(-draft, -330 + 0, seated) + (seated ? 0 : 0), X = tow * 520;
+  const Z = z => z + (seated > 0 ? lerp(-draft, -303 - 36 + 36, seated) + 0 : -draft) + 0;
+  let s = '', above = '';
+  // fjord walls (two steep rock faces) fading as the tow heads out
+  if (fjord > 0.01) { let q = ''; for (const sy of [1]) { const y0 = 150; q += K.poly([[-500, y0, -420], [700, y0, -420], [700, y0, 180], [-500, y0, 260]], mix(PAL.ground, PAL.dim, 0.1), lw('lo', 1, 0.7));
+      for (let k = 0; k < 30; k++) { const x = -480 + hash(k) * 1160, z = -380 + hash(k * 3) * 520; q += K.line([[x, y0, z], [x + 20 + 30 * hash(k * 7), y0, z + 10 * (hash(k * 9) - 0.5)]], lw('lo', 0.8, 0.6)); } }
+    s += `<g opacity="${f(fjord)}">${q}</g>`; }
+  // seabed at the field once seated
+  if (seated > 0.01) s += `<g opacity="${f(seated)}">` + K.poly([[-300, -260, -303], [500, -260, -303], [500, 140, -303], [-300, 140, -303]], mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6)) + '</g>';
+  const base = Z(0), L = lit('base');
+  // the cell base with its skirts (the skirts sink 36 m into the clay at the field)
+  s += S.box(X - 70, X + 70, -60, 60, base - 36, base, 'lo', lit('skirts')) + S.box(X - 70, X + 70, -60, 60, base, base + 36, 'mid', L);
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) s += K.poly(range(0, 2 * Math.PI, 16).map(q => [X - 56 + i * 28 + 13 * Math.cos(q), -42 + j * 28 + 13 * Math.sin(q), base + 36.05]), lit('cells') ? PAL.lit : 'none', lw('mid', 0.9, 0.8));
+  // four legs, slipformed upward continuously
+  const legTop = base + 36 + slip * (Z(0) < 0 ? 380 : 380);
+  const legs = []; for (const [sx, sy] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) legs.push([sx, sy]);
+  let uLegs = '', aLegs = '';
+  for (const [sx, sy] of legs) { const b = [X + sx * 30, sy * 28, base + 36], tp = [X + sx * 16, sy * 14, legTop], LL = lit('legs') || lit('slip');
+    const mid = tp[2] > 0 && b[2] < 0 ? lerp(0, 1, (0 - b[2]) / (tp[2] - b[2])) : null;
+    if (mid !== null) { const m = [lerp(b[0], tp[0], mid), lerp(b[1], tp[1], mid), 0]; uLegs += S.tube(b, m, 11, 'mid', LL); aLegs += S.tube(m, tp, 10, 'hi', LL); }
+    else if (tp[2] <= 0) uLegs += S.tube(b, tp, 11, 'mid', LL); else aLegs += S.tube(b, tp, 10, 'hi', LL);
+    if (slip < 1 && o.slip !== undefined) aLegs += S.box(tp[0] - 13, tp[0] + 13, tp[1] - 13, tp[1] + 13, tp[2], tp[2] + 6, 'hi', lit('slip')); }
+  s += uLegs;
+  // sea surface
+  s += K.poly([[-500, -320, 0], [800, -320, 0], [800, 150, 0], [-500, 150, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
+  for (let k = 0; k < 40; k++) { const x = -480 + hash(k * 1.7) * 1260, y = -300 + hash(k * 5.1) * 440, d = 5 * Math.sin(t * 0.8 + k); s += K.line([[x + d, y, 0.2], [x + d + 14, y, 0.2]], lw('lo', 1, 0.6)); }
+  above += aLegs;
+  // the deck: floated in on barges, then the structure rises under it as ballast is pumped out
+  if (deck > 0.01) { const dz = legTop + 2, DL = lit('deck'), dx = X + (1 - deck) * -260, dzz = deck < 1 ? 14 : dz;
+    if (deck < 1) for (const by of [-40, 40]) above += S.box(dx - 60, dx + 60, by - 14, by + 14, -6, 6, 'mid', lit('barges'));
+    above += S.box(dx - 50, dx + 50, -40, 40, dzz, dzz + 14, 'mid', DL) + S.box(dx - 44, dx, -36, 30, dzz + 14, dzz + 36, 'mid', DL) + S.box(dx + 6, dx + 44, -30, 20, dzz + 14, dzz + 28, 'hi', DL);
+    const fl = lattice(K, C, dx + 40, 30, dzz + 14, dzz + 70, 8, 3, { step: 8, tone: 'hi', sw: 1 }); above += fl.back + fl.front; }
+  // tugs on long lines, pulling at less than walking pace
+  if (o.tow !== undefined) for (const [i, ty] of [[0, -60], [1, 0], [2, 60]]) { const tx = X + 240 + i * 30, TL = lit('tugs');
+    above += S.box(tx - 14, tx + 14, ty - 5, ty + 5, -2, 4, 'mid', TL) + S.box(tx + 2, tx + 10, ty - 3, ty + 3, 4, 10, 'hi', TL) + K.line([[X + 70, ty * 0.5, 2], [tx - 14, ty, 2]], lw('hi', 1.1));
+    above += K.line([[tx - 16, ty, 0.3], [tx - 40 - 10 * Math.sin(t + i), ty + 2, 0.3]], lw('lo', 1.2, 0.8)); }
+  return s + above;
+}
+
+const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA, viewG, KG, GPT, CAM_G, GB, viewS, KS, SPT, CAM_S, viewR, KR, RPT, CAM_R, RX, rSea, viewI, KI, IPT, CAM_I, viewT, KT, TPT, CAM_T };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rig = api;
 })(typeof window !== 'undefined' ? window : globalThis);
