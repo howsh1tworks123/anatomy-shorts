@@ -21,7 +21,7 @@ def ending(a, sr):
     win = int(.01*sr); e = np.sqrt(np.convolve(a**2, np.ones(win)/win, 'same'))[::win]; v = np.nonzero(e > 0.06*e.max())[0]
     last = e[max(0, v[-1]-12):v[-1]+1]; return (len(e)-1-v[-1])*0.01, last[-1]/max(last.max(), 1e-9)
 for i in idx:
-    line = T[i]['text']; f = out / f"l-{hashlib.sha1(line.encode()).hexdigest()[:12]}.wav"
+    line = T[i].get('say', T[i]['text']); f = out / f"l-{hashlib.sha1(T[i].get('raw', T[i]['text']).encode()).hexdigest()[:12]}.wav"   # {shown|spoken}: speak the spoken words, key by the raw line
     takes = []
     for k in range(N):
         ws, sr = m.generate_voice_clone(text=line, language="English", voice_clone_prompt=p)

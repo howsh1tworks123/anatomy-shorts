@@ -1,0 +1,120 @@
+[
+ {
+  "i": 0,
+  "text": "How does a 3D printer turn a spool of plastic into a boat?",
+  "raw": "How does a {3D|three D} printer turn a spool of plastic into a boat?",
+  "say": "How does a three D printer turn a spool of plastic into a boat?",
+  "start": 0.0,
+  "end": 3.26
+ },
+ {
+  "i": 1,
+  "text": "It draws it, one thin layer at a time.",
+  "start": 3.41,
+  "end": 5.8
+ },
+ {
+  "i": 2,
+  "text": "First, a program called a slicer cuts the model into flat slices, each just 0.2 millimetre thick.",
+  "raw": "First, a program called a slicer cuts the model into flat slices, each just {0.2|two tenths of a} millimetre thick.",
+  "say": "First, a program called a slicer cuts the model into flat slices, each just two tenths of a millimetre thick.",
+  "start": 5.95,
+  "end": 12.17
+ },
+ {
+  "i": 3,
+  "text": "For this little boat, that's 240 layers.",
+  "raw": "For this little boat, that's {240|two hundred and forty} layers.",
+  "say": "For this little boat, that's two hundred and forty layers.",
+  "start": 12.32,
+  "end": 14.72
+ },
+ {
+  "i": 4,
+  "text": "Then it writes every layer as a list of moves: go here, and push out this much plastic.",
+  "start": 14.87,
+  "end": 19.58
+ },
+ {
+  "i": 5,
+  "text": "The plastic comes in as a thread, 1.75 millimetres thick.",
+  "raw": "The plastic comes in as a thread, {1.75|one point seven five} millimetres thick.",
+  "say": "The plastic comes in as a thread, one point seven five millimetres thick.",
+  "start": 19.73,
+  "end": 23.42
+ },
+ {
+  "i": 6,
+  "text": "Two gears grip it and push it down into the hot end.",
+  "start": 23.57,
+  "end": 26.45
+ },
+ {
+  "i": 7,
+  "text": "At the bottom, a heater block holds the nozzle at about 210 degrees, hot enough to melt it.",
+  "raw": "At the bottom, a heater block holds the nozzle at about {210|two hundred and ten} degrees, hot enough to melt it.",
+  "say": "At the bottom, a heater block holds the nozzle at about two hundred and ten degrees, hot enough to melt it.",
+  "start": 26.6,
+  "end": 32.11
+ },
+ {
+  "i": 8,
+  "text": "Just above, a thin neck and cooling fins keep the plastic solid until the last moment, so it can't jam.",
+  "start": 32.26,
+  "end": 37.87
+ },
+ {
+  "i": 9,
+  "text": "And out of a hole just 0.4 millimetres wide comes a line of melted plastic.",
+  "raw": "And out of a hole just {0.4|zero point four} millimetres wide comes a line of melted plastic.",
+  "say": "And out of a hole just zero point four millimetres wide comes a line of melted plastic.",
+  "start": 38.02,
+  "end": 43.02
+ },
+ {
+  "i": 10,
+  "text": "Motors pull belts that move the nozzle left and right, and the bed back and forth.",
+  "start": 43.17,
+  "end": 47.25
+ },
+ {
+  "i": 11,
+  "text": "They turn in tiny steps, about a hundredth of a millimetre each.",
+  "start": 47.4,
+  "end": 50.37
+ },
+ {
+  "i": 12,
+  "text": "A fan cools every line the moment it's laid, so it sets right where it lands.",
+  "start": 50.52,
+  "end": 54.81
+ },
+ {
+  "i": 13,
+  "text": "When a layer is done, the nozzle rises 0.2 millimetre and starts the next one on top.",
+  "raw": "When a layer is done, the nozzle rises {0.2|two tenths of a} millimetre and starts the next one on top.",
+  "say": "When a layer is done, the nozzle rises two tenths of a millimetre and starts the next one on top.",
+  "start": 54.96,
+  "end": 59.9
+ },
+ {
+  "i": 14,
+  "text": "Solid walls outside, but inside it's mostly air: a thin criss-cross holds it up and saves plastic.",
+  "start": 60.05,
+  "end": 66.01
+ },
+ {
+  "i": 15,
+  "text": "240 layers later, you have a boat.",
+  "raw": "{240|Two hundred and forty} layers later, you have a boat.",
+  "say": "Two hundred and forty layers later, you have a boat.",
+  "start": 66.16,
+  "end": 68.56
+ },
+ {
+  "i": 16,
+  "text": "Like and subscribe for more machines, explained.",
+  "start": 68.71,
+  "end": 71.15
+ }
+]
