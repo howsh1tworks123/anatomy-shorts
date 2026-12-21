@@ -252,7 +252,7 @@ That happens in stages, each at a lower pressure, so more gas bubbles out each t
 The water is cleaned, and the gas is dried and compressed.
 Then everything leaves through pipelines on the seabed.
 The oil goes two hundred and eighty-three kilometres to the Mongstad terminal near Bergen, in a pipe almost a metre wide.
-On the way it dips more than five hundred metres deep, through a trench in the seabed.
+On the way it dips more than five hundred metres below the surface, where it crosses a deep trench in the seabed.
 At Mongstad, the oil is stored in huge caverns blasted into the rock, and loaded onto tankers or sent into the refinery there.
 A barrel, by the way, is a hundred and fifty-nine litres.
 The gas goes into a separate pipeline, to a gas plant on the Norwegian coast.
@@ -268,7 +268,7 @@ Most offshore platforms make their own electricity, by burning gas in turbines, 
 Johan Sverdrup doesn't.
 It gets its power from shore, through cables two hundred kilometres long, from Norway's mostly hydroelectric grid.
 That cuts the carbon emissions from producing each barrel to among the lowest in the world.
-At its peak, this one field has produced about a quarter of all Norway's oil and gas.
+At its peak, this one field has produced about a third of all Norway's oil.
 And the field is watched from below, too.
 On the seabed above the reservoir lie about three hundred and eighty kilometres of fibre-optic seismic cables.
 They carry more than six thousand five hundred sensors.
@@ -311,7 +311,7 @@ In Norway, most offshore workers spend two weeks on the platform, then four week
 They work twelve-hour shifts, every day, day or night.
 So every job on board needs three people, rotating through.
 They fly out by helicopter, and land on the helideck.
-Johan Sverdrup is about a hundred and fifty kilometres west of Stavanger, so the flight takes under an hour.
+Johan Sverdrup is about a hundred and forty kilometres west of Stavanger, so the flight takes under an hour.
 Everyone wears a survival suit on the way out, in case the helicopter has to land on the sea.
 The living quarters are like a hotel, with cabins, a canteen, a gym, and laundry.
 Cooks and cleaners keep it running.
