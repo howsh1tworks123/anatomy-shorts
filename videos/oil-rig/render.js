@@ -9,8 +9,10 @@ const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['e
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 // long videos end on the end card (no loop)
-const FPS = 30, LOOP0 = 0, LOOPD = 0, TAIL = +(process.env.TAIL || 4), DUR = timing[timing.length - 1].end + TAIL;
-const W = 1920, H = 1080, FX = 40, FY = 128, FW = 1840, FH = 808;
+// VERT=1: the vertical Short (1080x1920); after the last word the picture crossfades into frame 0, so it loops
+const VERT = !!process.env.VERT;
+const FPS = 30, LOOP0 = VERT ? 0.35 : 0, LOOPD = VERT ? 0.65 : 0, TAIL = VERT ? LOOP0 + LOOPD : +(process.env.TAIL || 4), DUR = timing[timing.length - 1].end + TAIL;
+const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FX = 40, FY = VERT ? 330 : 128, FW = VERT ? 1000 : 1840, FH = VERT ? 1110 : 808;
 const VIEWS = ['D', 'W', 'B', 'P', 'G', 'S', 'R', 'I', 'T', 'J'];
 // STORY=story-build.js renders another story (its own TITLE lines, NOEND to skip the end card) over AUDIO_DIR
 const STORY = process.env.STORY || 'story.js';
@@ -32,12 +34,14 @@ ${VIEWS.concat('Z').map(v => `<svg id="w${v}" x="${FX}" y="${FY}" width="${FW}" 
 </g></svg>
 <svg id="ui" width="${W}" height="${H}"></svg></body></html>`;
 const client = () => {
-  const FKL = window.Rig, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS } = window.LAYOUT;
+  const FKL = window.Rig, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W } = window.LAYOUT, CX = W / 2;
+  // a vertical frame shows less width: a shot keeps its centre and shows VW of its 16:9 width (cam.vw overrides)
+  const VW = VERT ? (window.VW || 0.5) : 1;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   const lerp = (a, b, u) => a + (b - a) * u;
   const L = window.TIMING, Wd = window.WORDS, B = window.BEATS;
-  const LEND = L[L.length - 1].end, DUR = LEND + (window.NOEND ? 2 : 4);
+  const LEND = L[L.length - 1].end, DUR = VERT ? LEND + LOOP0 + LOOPD : LEND + (window.NOEND ? 2 : 4);
   const wordAt = (line, w) => { const x = Wd.find(q => q.line === line && q.w.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(w)); if (!x) throw new Error('no word ' + w + ' in line ' + line); return x.start; };
   const beatStart = b => b.word ? wordAt(b.line, b.word) - 0.2 : b.line === 0 ? 0 : L[b.line].start - 0.15;
   const beatEnd = k => k + 1 < B.length ? beatStart(B[k + 1]) : DUR;
@@ -68,11 +72,11 @@ const client = () => {
   let FIT = null;
   const fitBox = () => { if (FIT) return FIT; const g = document.getElementById('gP'); g.innerHTML = FKL.viewP(0, {}); const q = g.getBBox(); g.innerHTML = '';
     const pad = 60, w = Math.max(q.width + 2 * pad, (q.height + 2 * pad) * FW / FH), h = w * FH / FW; return FIT = [q.x + q.width / 2 - w / 2, q.y + q.height / 2 - h / 2 - 0.12 * h, w, h]; };
-  const camBox = (v, c) => { if (c.fit) return fitBox().slice(); const w = c.w, h = w * FH / FW; return [c.p[0] - w / 2, c.p[1] - h / 2, w, h]; };
+  const camBox = (v, c) => { if (c.fit) return fitBox().slice(); const w = c.w * (VERT ? (c.vw || VW) : 1), h = w * FH / FW; return [c.p[0] - w / 2, c.p[1] - h / 2, w, h]; };
   const T = (x, y, size, txt, { w = 600, fill = '#a7d4e4', anchor = 'start', ls = 0.06, op = 1, stroke = false } = {}) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-weight="${w}" font-size="${size}" fill="${fill}" fill-opacity="${op}" letter-spacing="${(size * ls).toFixed(2)}"${stroke ? ` stroke="#1c4286" stroke-width="${size * 0.18}" stroke-linejoin="round" paint-order="stroke"` : ''}>${txt}</text>`;
   const chunks = []; let cur = [];
-  Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === (w.line <= window.INTRO_END ? 3 : 6) || end) { chunks.push(cur); cur = []; } });
+  Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === (w.line <= window.INTRO_END ? 3 : VERT ? 4 : 6) || end) { chunks.push(cur); cur = []; } });
   // the state of one beat at time t
   const optsOf = (k, t) => {
     const b = B[k], o = Object.assign({}, b.o || {}); o.lit = Object.assign({}, (b.o || {}).lit || {});
@@ -134,16 +138,17 @@ const client = () => {
     const scr = (v, lb, box) => { const q = lb.proj ? lb.at : K[v].P(lb.at); return [FX + (q[0] - box[0]) / box[2] * FW, FY + (q[1] - box[1]) / box[3] * FH]; };
     let ui = `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="none" stroke="#a7d4e4" stroke-opacity="0.45" stroke-width="2"/>`;
     for (const [px, py, dx, dy] of [[FX, FY, 1, 1], [FX + FW, FY, -1, 1], [FX, FY + FH, 1, -1], [FX + FW, FY + FH, -1, -1]]) ui += `<path d="M${px} ${py + dy * 34}V${py}H${px + dx * 34}" fill="none" stroke="#f5ecc2" stroke-width="5"/>`;
-    ui += T(FX + 4, 50, 26, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, 50, 26, 'OFFSHORE  /  OIL RIG', { anchor: 'end', ls: 0.12, fill: '#f3a257', w: 800 });
+    const HY = VERT ? 160 : 50, TY = VERT ? 236 : 108; ui += T(FX + 4, HY, VERT ? 28 : 26, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, HY, VERT ? 28 : 26, 'OFFSHORE  /  OIL RIG', { anchor: 'end', ls: 0.12, fill: '#f3a257', w: 800 });
     const ch = b.chapter, title = ch === 0 ? window.CH[0] : `${String(ch).padStart(2, '0')}  ${window.CH[ch]}`;
-    ui += T(FX, 108, 54, title, { w: 800, fill: '#f5ecc2', ls: 0.03 });
-    if (b.stamp) { const a = Math.min(1, since / 0.25), tw = title.length * 25.5 + 36; ui += T(FX + tw, 108, 54, b.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
-    else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) { const tw = title.length * 25.5 + 36; ui += T(FX + tw, 108, 54, pb.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: 1 - since / 0.25 }); }
+    ui += T(FX, TY, 54, title, { w: 800, fill: '#f5ecc2', ls: 0.03 });
+    const SX = VERT ? FX : FX + title.length * 25.5 + 36, SY = VERT ? TY + 62 : TY, SS = VERT ? 46 : 54;
+    if (b.stamp) { const a = Math.min(1, since / 0.25); ui += T(SX, SY, SS, b.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
+    else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) { ui += T(SX, SY, SS, pb.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: 1 - since / 0.25 }); }
     // big title over the opening shot
     // the question from frame 0 (no fade-in), held through the hook, then it fades
     if (k <= 1) { const a = k === 0 ? 1 : 1 - sm(since / 0.6);
       // centred, inside the middle 608 px, so YouTube's vertical crop of the intro keeps it whole
-      if (a > 0.01 && window.TITLE) ui += `<g opacity="${a.toFixed(3)}">` + window.TITLE.map(([tx, y, sz, col]) => T(960, FY + y, sz, tx, { w: 800, fill: col, ls: 0.03, anchor: 'middle', stroke: true })).join('') + `</g>`;
+      if (a > 0.01 && window.TITLE) ui += `<g opacity="${a.toFixed(3)}">` + window.TITLE.map(([tx, y, sz, col]) => T(CX, FY + y, sz, tx, { w: 800, fill: col, ls: 0.03, anchor: 'middle', stroke: true })).join('') + `</g>`;
       else if (a > 0.01) ui += `<g opacity="${a.toFixed(3)}">` + T(960, FY + 100, 60, 'HOW DOES AN', { w: 800, fill: '#f5ecc2', ls: 0.04, anchor: 'middle', stroke: true }) + T(960, FY + 230, 140, 'OIL RIG', { w: 800, fill: '#f5ecc2', ls: 0.02, anchor: 'middle', stroke: true }) + T(960, FY + 360, 140, 'WORK?', { w: 800, fill: '#f3a257', ls: 0.02, anchor: 'middle', stroke: true }) + `</g>`; }
     // readouts at the bottom of the frame
     { const rv = b.readout ? b : out > 0 && pb.readout ? pb : null, rop = rv === b ? 0.9 : 0.9 * out;
@@ -161,25 +166,30 @@ const client = () => {
     if (out > 0) ui += callouts(pb, switching ? vbPrev : vb, out);
     if (POP) { const d = t - POP.s, Ln = POP.len; if (d > 0 && d < Ln) { const ein = sm(d / 0.7), eout = sm((d - (Ln - 0.8)) / 0.8), a = ein * (1 - eout);
       const xs = FX + FW - 600, ys = FY + 30 + 24 * (1 - ein) - 12 * eout; ui += `<g opacity="${a.toFixed(3)}">` + cta(xs, ys, 0.9, (d - 1.4) / 0.9) + `</g>`; } }
-    if (b.cta && t < LEND + 0.3) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(960 - 280, FY + FH - 130, 1, (since - 2.4) / 0.9) + `</g>`; }
+    if (b.cta && t < LEND + (VERT ? LOOP0 + LOOPD : 0.3)) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(CX - 280, FY + FH - 130, 1, (since - 2.4) / 0.9) + `</g>`; }
     // caption
     let ci = -1; for (let i = 0; i < chunks.length; i++) if (t >= chunks[i][0].start - 0.08) ci = i;
     if (ci >= 0) { const chk = chunks[ci], last = chk[chk.length - 1]; const nextStart = ci + 1 < chunks.length ? chunks[ci + 1][0].start - 0.08 : 1e9;
       if (t < Math.min(nextStart, last.end + 0.7)) {
         let on = -1; chk.forEach((w, j) => { if (t >= w.start - 0.03) on = j; }); if (on >= 0 && t > chk[on].end + 0.25) on = -1;
         const spans = chk.map((w, j) => `<tspan fill="${j === on ? '#f3a257' : '#f5ecc2'}">${w.w.replace(/&/g, '&amp;')}</tspan>`).join(' ');
-        ui += `<text x="960" y="1018" text-anchor="middle" font-weight="800" font-size="58" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${spans}</text>`; } }
-    if (t > LEND + 0.3 && !window.NOEND) { const a = Math.min(1, (t - LEND - 0.3) / 0.8);
+        ui += `<text x="${CX}" y="${VERT ? FY + FH + 120 : 1018}" text-anchor="middle" font-weight="800" font-size="${VERT ? 64 : 58}" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${spans}</text>`; } }
+    if (t > LEND + 0.3 && !window.NOEND && !VERT) { const a = Math.min(1, (t - LEND - 0.3) / 0.8);
       ui += `<g opacity="${a.toFixed(3)}"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#1c4286" fill-opacity="0.82"/>` + T(960, 520, 130, 'HOW SH*T WORKS', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.04 }) + T(960, 590, 40, 'MACHINES, EXPLAINED', { anchor: 'middle', ls: 0.14 }) + cta(960 - 280, 650, 1, 1) + `</g>`; }
     document.getElementById('ui').innerHTML = ui;
+    { const lp = document.getElementById('loop'), e = LEND + LOOP0;
+      if (lp) lp.style.opacity = t <= e ? '0' : Math.min(1, (t - e) / (LOOPD - 2 / FPS)).toFixed(3); }
   };
 };
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
   for (const p of LIBS) await pg.addScriptTag({ path: p }); await pg.addScriptTag({ path: path.join(here, STORY) });
-  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS }]);
+  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W }]);
   await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(() => document.fonts.ready);
+  // the Short: a lossless copy of frame 0 on top of the page, for the loop at the end
+  if (VERT) { await pg.evaluate(() => window.frame(0)); const first = await pg.screenshot({ type: 'png' });
+    await pg.evaluate(async src => { const im = document.createElement('img'); im.id = 'loop'; im.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;opacity:0'; im.src = src; document.body.appendChild(im); await im.decode(); }, 'data:image/png;base64,' + first.toString('base64')); }
   const stills = arg('--stills');
   if (stills) { const sd = path.resolve(here, arg('--stilldir') || 'stills'); fs.mkdirSync(sd, { recursive: true });
     for (const t of stills.split(',').map(Number)) { await pg.evaluate(t => window.frame(t), t); const f = path.join(sd, `t${t.toFixed(2)}.png`); await pg.screenshot({ path: f }); console.log(f); }
