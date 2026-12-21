@@ -1,4 +1,5 @@
 # How does an oil rig work? Long form (16:9), aim 20+ min. Lines starting with # are chapter marks; narrate.py skips them.
+# Narrate with: TAILMAX=0.05 GAP=0.15 LEADMAX=0.15 PAUSEMAX=0.12 (even ~0.33 s between sentences; the user picked this over 0.46 s).
 # Truth model: real rigs. Drilling: Odfjell's Deepsea Atlantic (GVA 7500 semi-submersible, dual derrick, dynamic
 # positioning), which drilled the Johan Sverdrup wells. Production: Equinor's Johan Sverdrup field centre (North Sea).
 # Other examples: Troll A (concrete gravity base), Hibernia (ice wall), Perdido (spar), Johan Castberg (FPSO),
