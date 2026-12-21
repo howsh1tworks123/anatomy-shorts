@@ -87,30 +87,30 @@
 "w": "North",
 "line": 0,
 "start": 2.36,
-"end": 2.56
+"end": 2.54
 },
 {
 "w": "Sea?",
 "line": 0,
-"start": 2.56,
+"start": 2.54,
 "end": 2.92
 },
 {
 "w": "This",
 "line": 1,
-"start": 3.48,
+"start": 3.5,
 "end": 3.68
 },
 {
 "w": "is",
 "line": 1,
 "start": 3.68,
-"end": 3.92
+"end": 3.9
 },
 {
 "w": "Johan",
 "line": 1,
-"start": 3.92,
+"start": 3.9,
 "end": 4.42
 },
 {
@@ -176,7 +176,7 @@
 {
 "w": "It",
 "line": 2,
-"start": 7.1,
+"start": 7.08,
 "end": 7.24
 },
 {
@@ -201,30 +201,30 @@
 "w": "land,",
 "line": 2,
 "start": 7.84,
-"end": 8.12
+"end": 8.1
 },
 {
 "w": "in",
 "line": 2,
-"start": 8.12,
+"start": 8.1,
 "end": 8.36
 },
 {
 "w": "giant",
 "line": 2,
 "start": 8.36,
-"end": 8.6
+"end": 8.58
 },
 {
 "w": "pieces,",
 "line": 2,
-"start": 8.6,
-"end": 9.0
+"start": 8.58,
+"end": 8.98
 },
 {
 "w": "and",
 "line": 2,
-"start": 9.0,
+"start": 8.98,
 "end": 9.44
 },
 {
@@ -254,2581 +254,4273 @@
 {
 "w": "It",
 "line": 3,
-"start": 10.72,
-"end": 10.92
-},
-{
-"w": "started",
-"line": 3,
-"start": 10.92,
-"end": 11.2
-},
-{
-"w": "on",
-"line": 3,
-"start": 11.2,
-"end": 11.48
-},
-{
-"w": "the",
-"line": 3,
-"start": 11.48,
-"end": 11.62
-},
-{
-"w": "seabed.",
-"line": 3,
-"start": 11.62,
-"end": 11.96
-},
-{
-"w": "In",
-"line": 4,
-"start": 12.4,
-"end": 12.52
-},
-{
-"w": "twenty",
-"line": 4,
-"start": 12.52,
-"end": 12.79
-},
-{
-"w": "fifteen,",
-"line": 4,
-"start": 12.79,
-"end": 13.06
-},
-{
-"w": "a",
-"line": 4,
-"start": 13.54,
-"end": 13.72
-},
-{
-"w": "steel",
-"line": 4,
-"start": 13.72,
-"end": 14.02
-},
-{
-"w": "drilling",
-"line": 4,
-"start": 14.02,
-"end": 14.36
-},
-{
-"w": "template",
-"line": 4,
-"start": 14.36,
-"end": 14.72
-},
-{
-"w": "was",
-"line": 4,
-"start": 14.72,
-"end": 14.96
-},
-{
-"w": "lowered",
-"line": 4,
-"start": 14.96,
-"end": 15.26
-},
-{
-"w": "to",
-"line": 4,
-"start": 15.26,
-"end": 15.48
-},
-{
-"w": "the",
-"line": 4,
-"start": 15.48,
-"end": 15.62
-},
-{
-"w": "bottom,",
-"line": 4,
-"start": 15.62,
-"end": 15.94
-},
-{
-"w": "right",
-"line": 4,
-"start": 15.94,
-"end": 16.28
-},
-{
-"w": "where",
-"line": 4,
-"start": 16.28,
-"end": 16.5
-},
-{
-"w": "the",
-"line": 4,
-"start": 16.5,
-"end": 16.72
-},
-{
-"w": "wells",
-"line": 4,
-"start": 16.72,
-"end": 16.86
-},
-{
-"w": "would",
-"line": 4,
-"start": 16.86,
-"end": 17.12
-},
-{
-"w": "go.",
-"line": 4,
-"start": 17.12,
-"end": 17.5
-},
-{
-"w": "The",
-"line": 5,
-"start": 17.94,
-"end": 18.06
-},
-{
-"w": "next",
-"line": 5,
-"start": 18.06,
-"end": 18.28
-},
-{
-"w": "year,",
-"line": 5,
-"start": 18.28,
-"end": 18.58
-},
-{
-"w": "Deepsea",
-"line": 5,
-"start": 18.8,
-"end": 19.14
-},
-{
-"w": "Atlantic",
-"line": 5,
-"start": 19.14,
-"end": 19.56
-},
-{
-"w": "began",
-"line": 5,
-"start": 19.56,
-"end": 20.0
-},
-{
-"w": "drilling",
-"line": 5,
-"start": 20.0,
-"end": 20.46
-},
-{
-"w": "through",
-"line": 5,
-"start": 20.46,
-"end": 20.8
-},
-{
-"w": "it,",
-"line": 5,
-"start": 20.8,
-"end": 21.1
-},
-{
-"w": "long",
-"line": 5,
-"start": 21.24,
-"end": 21.52
-},
-{
-"w": "before",
-"line": 5,
-"start": 21.52,
-"end": 21.9
-},
-{
-"w": "there",
-"line": 5,
-"start": 21.9,
-"end": 22.06
-},
-{
-"w": "was",
-"line": 5,
-"start": 22.06,
-"end": 22.16
-},
-{
-"w": "a",
-"line": 5,
-"start": 22.16,
-"end": 22.36
-},
-{
-"w": "platform",
-"line": 5,
-"start": 22.36,
-"end": 22.58
-},
-{
-"w": "to",
-"line": 5,
-"start": 22.58,
-"end": 22.88
-},
-{
-"w": "connect",
-"line": 5,
-"start": 22.88,
-"end": 23.06
-},
-{
-"w": "the",
-"line": 5,
-"start": 23.06,
-"end": 23.24
-},
-{
-"w": "wells",
-"line": 5,
-"start": 23.24,
-"end": 23.44
-},
-{
-"w": "to.",
-"line": 5,
-"start": 23.44,
-"end": 23.82
-},
-{
-"w": "Then",
-"line": 6,
-"start": 24.38,
-"end": 24.56
-},
-{
-"w": "came",
-"line": 6,
-"start": 24.56,
-"end": 24.78
-},
-{
-"w": "the",
-"line": 6,
-"start": 24.78,
-"end": 24.94
-},
-{
-"w": "legs.",
-"line": 6,
-"start": 24.94,
-"end": 25.22
-},
-{
-"w": "Each",
-"line": 7,
-"start": 25.22,
-"end": 25.96
-},
-{
-"w": "platform",
-"line": 7,
-"start": 25.96,
-"end": 26.44
-},
-{
-"w": "stands",
-"line": 7,
-"start": 26.44,
-"end": 26.8
-},
-{
-"w": "on",
-"line": 7,
-"start": 26.8,
-"end": 27.02
-},
-{
-"w": "a",
-"line": 7,
-"start": 27.02,
-"end": 27.14
-},
-{
-"w": "steel",
-"line": 7,
-"start": 27.14,
-"end": 27.36
-},
-{
-"w": "jacket,",
-"line": 7,
-"start": 27.36,
-"end": 27.7
-},
-{
-"w": "a",
-"line": 7,
-"start": 27.9,
-"end": 27.92
-},
-{
-"w": "lattice",
-"line": 7,
-"start": 27.92,
-"end": 28.24
-},
-{
-"w": "tower",
-"line": 7,
-"start": 28.24,
-"end": 28.5
-},
-{
-"w": "taller",
-"line": 7,
-"start": 28.5,
-"end": 28.76
-},
-{
-"w": "than",
-"line": 7,
-"start": 28.76,
-"end": 29.02
-},
-{
-"w": "the",
-"line": 7,
-"start": 29.02,
-"end": 29.16
-},
-{
-"w": "sea",
-"line": 7,
-"start": 29.16,
-"end": 29.38
-},
-{
-"w": "is",
-"line": 7,
-"start": 29.38,
-"end": 29.62
-},
-{
-"w": "deep.",
-"line": 7,
-"start": 29.62,
-"end": 29.88
-},
-{
-"w": "The",
-"line": 8,
-"start": 30.54,
-"end": 30.56
-},
-{
-"w": "biggest,",
-"line": 8,
-"start": 30.56,
-"end": 30.86
-},
-{
-"w": "for",
-"line": 8,
-"start": 30.86,
-"end": 31.16
-},
-{
-"w": "the",
-"line": 8,
-"start": 31.16,
-"end": 31.3
-},
-{
-"w": "riser",
-"line": 8,
-"start": 31.3,
-"end": 31.56
-},
-{
-"w": "platform,",
-"line": 8,
-"start": 31.56,
-"end": 32.08
-},
-{
-"w": "is",
-"line": 8,
-"start": 32.08,
-"end": 32.3
-},
-{
-"w": "a",
-"line": 8,
-"start": 32.3,
-"end": 32.512
-},
-{
-"w": "hundred",
-"line": 8,
-"start": 32.512,
-"end": 32.724
-},
-{
-"w": "and",
-"line": 8,
-"start": 32.724,
-"end": 32.936
-},
-{
-"w": "forty",
-"line": 8,
-"start": 32.936,
-"end": 33.148
-},
-{
-"w": "metres",
-"line": 8,
-"start": 33.148,
-"end": 33.36
-},
-{
-"w": "tall",
-"line": 8,
-"start": 33.36,
-"end": 33.78
-},
-{
-"w": "and",
-"line": 8,
-"start": 33.78,
-"end": 33.98
-},
-{
-"w": "weighs",
-"line": 8,
-"start": 33.98,
-"end": 34.16
-},
-{
-"w": "twenty-six",
-"line": 8,
-"start": 34.16,
-"end": 34.66
-},
-{
-"w": "thousand",
-"line": 8,
-"start": 34.66,
-"end": 35.22
-},
-{
-"w": "tonnes.",
-"line": 8,
-"start": 35.22,
-"end": 35.46
-},
-{
-"w": "It",
-"line": 9,
-"start": 36.04,
-"end": 36.12
-},
-{
-"w": "was",
-"line": 9,
-"start": 36.12,
-"end": 36.24
-},
-{
-"w": "built",
-"line": 9,
-"start": 36.24,
-"end": 36.54
-},
-{
-"w": "in",
-"line": 9,
-"start": 36.54,
-"end": 36.78
-},
-{
-"w": "Verdal,",
-"line": 9,
-"start": 36.78,
-"end": 37.38
-},
-{
-"w": "in",
-"line": 9,
-"start": 37.38,
-"end": 37.66
-},
-{
-"w": "the",
-"line": 9,
-"start": 37.66,
-"end": 37.78
-},
-{
-"w": "middle",
-"line": 9,
-"start": 37.78,
-"end": 37.92
-},
-{
-"w": "of",
-"line": 9,
-"start": 37.92,
-"end": 38.1
-},
-{
-"w": "Norway,",
-"line": 9,
-"start": 38.1,
-"end": 38.44
-},
-{
-"w": "and",
-"line": 9,
-"start": 38.44,
-"end": 39.06
-},
-{
-"w": "towed",
-"line": 9,
-"start": 39.06,
-"end": 39.3
-},
-{
-"w": "out",
-"line": 9,
-"start": 39.3,
-"end": 39.58
-},
-{
-"w": "lying",
-"line": 9,
-"start": 39.58,
-"end": 39.84
-},
-{
-"w": "on",
-"line": 9,
-"start": 39.84,
-"end": 40.06
-},
-{
-"w": "a",
-"line": 9,
-"start": 40.06,
-"end": 40.18
-},
-{
-"w": "barge.",
-"line": 9,
-"start": 40.18,
-"end": 40.54
-},
-{
-"w": "At",
-"line": 10,
-"start": 41.02,
-"end": 41.16
-},
-{
-"w": "the",
-"line": 10,
-"start": 41.16,
-"end": 41.32
-},
-{
-"w": "field,",
-"line": 10,
-"start": 41.32,
-"end": 41.6
-},
-{
-"w": "it",
-"line": 10,
-"start": 41.72,
-"end": 41.8
-},
-{
-"w": "was",
-"line": 10,
-"start": 41.8,
-"end": 41.92
-},
-{
-"w": "launched:",
-"line": 10,
-"start": 41.92,
-"end": 42.32
-},
-{
-"w": "it",
-"line": 10,
-"start": 42.56,
-"end": 42.62
-},
-{
-"w": "slid",
-"line": 10,
-"start": 42.62,
-"end": 42.9
-},
-{
-"w": "off",
-"line": 10,
-"start": 42.9,
-"end": 43.14
-},
-{
-"w": "the",
-"line": 10,
-"start": 43.14,
-"end": 43.34
-},
-{
-"w": "end",
-"line": 10,
-"start": 43.34,
-"end": 43.48
-},
-{
-"w": "of",
-"line": 10,
-"start": 43.48,
-"end": 43.58
-},
-{
-"w": "the",
-"line": 10,
-"start": 43.58,
-"end": 43.7
-},
-{
-"w": "barge",
-"line": 10,
-"start": 43.7,
-"end": 44.1
-},
-{
-"w": "and",
-"line": 10,
-"start": 44.1,
-"end": 44.26
-},
-{
-"w": "splashed",
-"line": 10,
-"start": 44.26,
-"end": 44.72
-},
-{
-"w": "into",
-"line": 10,
-"start": 44.72,
-"end": 44.92
-},
-{
-"w": "the",
-"line": 10,
-"start": 44.92,
-"end": 45.1
-},
-{
-"w": "sea.",
-"line": 10,
-"start": 45.1,
-"end": 45.42
-},
-{
-"w": "Tanks",
-"line": 11,
-"start": 46.24,
-"end": 46.24
-},
-{
-"w": "strapped",
-"line": 11,
-"start": 46.24,
-"end": 46.56
-},
-{
-"w": "to",
-"line": 11,
-"start": 46.56,
-"end": 46.8
-},
-{
-"w": "its",
-"line": 11,
-"start": 46.8,
-"end": 46.92
-},
-{
-"w": "legs",
-"line": 11,
-"start": 46.92,
-"end": 47.22
-},
-{
-"w": "kept",
-"line": 11,
-"start": 47.22,
-"end": 47.46
-},
-{
-"w": "it",
-"line": 11,
-"start": 47.46,
-"end": 47.62
-},
-{
-"w": "afloat.",
-"line": 11,
-"start": 47.62,
-"end": 47.94
-},
-{
-"w": "Then",
-"line": 12,
-"start": 48.6,
-"end": 48.76
-},
-{
-"w": "the",
-"line": 12,
-"start": 48.76,
-"end": 48.92
-},
-{
-"w": "crane",
-"line": 12,
-"start": 48.92,
-"end": 49.14
-},
-{
-"w": "ship",
-"line": 12,
-"start": 49.14,
-"end": 49.42
-},
-{
-"w": "Thialf",
-"line": 12,
-"start": 49.42,
-"end": 49.94
+"start": 10.76,
+"end": 10.94
 },
 {
 "w": "took",
-"line": 12,
-"start": 49.94,
-"end": 50.12
+"line": 3,
+"start": 10.94,
+"end": 11.08
 },
 {
-"w": "hold",
+"w": "a",
+"line": 3,
+"start": 11.08,
+"end": 11.22
+},
+{
+"w": "whole",
+"line": 3,
+"start": 11.22,
+"end": 11.42
+},
+{
+"w": "fleet",
+"line": 3,
+"start": 11.42,
+"end": 11.72
+},
+{
+"w": "to",
+"line": 3,
+"start": 11.72,
+"end": 11.88
+},
+{
+"w": "do",
+"line": 3,
+"start": 11.88,
+"end": 12.02
+},
+{
+"w": "it:",
+"line": 3,
+"start": 12.02,
+"end": 12.16
+},
+{
+"w": "crane",
+"line": 3,
+"start": 12.4,
+"end": 12.44
+},
+{
+"w": "ships,",
+"line": 3,
+"start": 12.44,
+"end": 12.74
+},
+{
+"w": "barges,",
+"line": 3,
+"start": 13.12,
+"end": 13.36
+},
+{
+"w": "heavy",
+"line": 3,
+"start": 13.52,
+"end": 13.66
+},
+{
+"w": "transport",
+"line": 3,
+"start": 13.66,
+"end": 14.06
+},
+{
+"w": "ships,",
+"line": 3,
+"start": 14.06,
+"end": 14.5
+},
+{
+"w": "tugboats,",
+"line": 3,
+"start": 14.68,
+"end": 15.0
+},
+{
+"w": "a",
+"line": 3,
+"start": 15.32,
+"end": 15.36
+},
+{
+"w": "pipelayer",
+"line": 3,
+"start": 15.36,
+"end": 15.82
+},
+{
+"w": "and",
+"line": 3,
+"start": 15.96,
+"end": 16.08
+},
+{
+"w": "a",
+"line": 3,
+"start": 16.08,
+"end": 16.18
+},
+{
+"w": "cable",
+"line": 3,
+"start": 16.18,
+"end": 16.32
+},
+{
+"w": "ship.",
+"line": 3,
+"start": 16.32,
+"end": 16.6
+},
+{
+"w": "It",
+"line": 4,
+"start": 17.14,
+"end": 17.24
+},
+{
+"w": "started",
+"line": 4,
+"start": 17.24,
+"end": 17.5
+},
+{
+"w": "on",
+"line": 4,
+"start": 17.5,
+"end": 17.8
+},
+{
+"w": "the",
+"line": 4,
+"start": 17.8,
+"end": 17.94
+},
+{
+"w": "seabed.",
+"line": 4,
+"start": 17.94,
+"end": 18.26
+},
+{
+"w": "In",
+"line": 5,
+"start": 18.72,
+"end": 18.84
+},
+{
+"w": "twenty",
+"line": 5,
+"start": 18.84,
+"end": 19.1
+},
+{
+"w": "fifteen,",
+"line": 5,
+"start": 19.1,
+"end": 19.36
+},
+{
+"w": "a",
+"line": 5,
+"start": 19.86,
+"end": 20.04
+},
+{
+"w": "steel",
+"line": 5,
+"start": 20.04,
+"end": 20.34
+},
+{
+"w": "drilling",
+"line": 5,
+"start": 20.34,
+"end": 20.68
+},
+{
+"w": "template",
+"line": 5,
+"start": 20.68,
+"end": 21.04
+},
+{
+"w": "was",
+"line": 5,
+"start": 21.04,
+"end": 21.28
+},
+{
+"w": "lowered",
+"line": 5,
+"start": 21.28,
+"end": 21.58
+},
+{
+"w": "to",
+"line": 5,
+"start": 21.58,
+"end": 21.8
+},
+{
+"w": "the",
+"line": 5,
+"start": 21.8,
+"end": 21.94
+},
+{
+"w": "bottom,",
+"line": 5,
+"start": 21.94,
+"end": 22.26
+},
+{
+"w": "right",
+"line": 5,
+"start": 22.26,
+"end": 22.6
+},
+{
+"w": "where",
+"line": 5,
+"start": 22.6,
+"end": 22.82
+},
+{
+"w": "the",
+"line": 5,
+"start": 22.82,
+"end": 23.02
+},
+{
+"w": "wells",
+"line": 5,
+"start": 23.02,
+"end": 23.18
+},
+{
+"w": "would",
+"line": 5,
+"start": 23.18,
+"end": 23.44
+},
+{
+"w": "go.",
+"line": 5,
+"start": 23.44,
+"end": 23.8
+},
+{
+"w": "The",
+"line": 6,
+"start": 24.26,
+"end": 24.4
+},
+{
+"w": "crane",
+"line": 6,
+"start": 24.4,
+"end": 24.6
+},
+{
+"w": "ship",
+"line": 6,
+"start": 24.6,
+"end": 24.9
+},
+{
+"w": "Thialf",
+"line": 6,
+"start": 24.9,
+"end": 25.36
+},
+{
+"w": "set",
+"line": 6,
+"start": 25.36,
+"end": 25.58
+},
+{
+"w": "it",
+"line": 6,
+"start": 25.58,
+"end": 25.72
+},
+{
+"w": "down:",
+"line": 6,
+"start": 25.72,
+"end": 26.0
+},
+{
+"w": "a",
+"line": 6,
+"start": 26.2,
+"end": 26.3
+},
+{
+"w": "two-hundred-and-eighty-tonne",
+"line": 6,
+"start": 26.3,
+"end": 27.34
+},
+{
+"w": "steel",
+"line": 6,
+"start": 27.34,
+"end": 27.7
+},
+{
+"w": "frame",
+"line": 6,
+"start": 27.7,
+"end": 28.06
+},
+{
+"w": "with",
+"line": 6,
+"start": 28.06,
+"end": 28.3
+},
+{
+"w": "slots",
+"line": 6,
+"start": 28.3,
+"end": 28.6
+},
+{
+"w": "for",
+"line": 6,
+"start": 28.6,
+"end": 28.9
+},
+{
+"w": "eight",
+"line": 6,
+"start": 28.9,
+"end": 29.12
+},
+{
+"w": "wells.",
+"line": 6,
+"start": 29.12,
+"end": 29.44
+},
+{
+"w": "The",
+"line": 7,
+"start": 30.0,
+"end": 30.12
+},
+{
+"w": "next",
+"line": 7,
+"start": 30.12,
+"end": 30.36
+},
+{
+"w": "year,",
+"line": 7,
+"start": 30.36,
+"end": 30.62
+},
+{
+"w": "Deepsea",
+"line": 7,
+"start": 30.82,
+"end": 31.22
+},
+{
+"w": "Atlantic",
+"line": 7,
+"start": 31.22,
+"end": 31.62
+},
+{
+"w": "began",
+"line": 7,
+"start": 31.62,
+"end": 32.06
+},
+{
+"w": "drilling",
+"line": 7,
+"start": 32.06,
+"end": 32.52
+},
+{
+"w": "through",
+"line": 7,
+"start": 32.52,
+"end": 32.88
+},
+{
+"w": "it,",
+"line": 7,
+"start": 32.88,
+"end": 33.14
+},
+{
+"w": "long",
+"line": 7,
+"start": 33.14,
+"end": 33.58
+},
+{
+"w": "before",
+"line": 7,
+"start": 33.58,
+"end": 33.96
+},
+{
+"w": "there",
+"line": 7,
+"start": 33.96,
+"end": 34.12
+},
+{
+"w": "was",
+"line": 7,
+"start": 34.12,
+"end": 34.24
+},
+{
+"w": "a",
+"line": 7,
+"start": 34.24,
+"end": 34.38
+},
+{
+"w": "platform",
+"line": 7,
+"start": 34.38,
+"end": 34.7
+},
+{
+"w": "to",
+"line": 7,
+"start": 34.7,
+"end": 34.94
+},
+{
+"w": "connect",
+"line": 7,
+"start": 34.94,
+"end": 35.14
+},
+{
+"w": "the",
+"line": 7,
+"start": 35.14,
+"end": 35.3
+},
+{
+"w": "wells",
+"line": 7,
+"start": 35.3,
+"end": 35.48
+},
+{
+"w": "to.",
+"line": 7,
+"start": 35.48,
+"end": 35.9
+},
+{
+"w": "Then",
+"line": 8,
+"start": 36.44,
+"end": 36.62
+},
+{
+"w": "came",
+"line": 8,
+"start": 36.62,
+"end": 36.84
+},
+{
+"w": "the",
+"line": 8,
+"start": 36.84,
+"end": 37.0
+},
+{
+"w": "legs.",
+"line": 8,
+"start": 37.0,
+"end": 37.26
+},
+{
+"w": "Each",
+"line": 9,
+"start": 37.88,
+"end": 38.04
+},
+{
+"w": "platform",
+"line": 9,
+"start": 38.04,
+"end": 38.5
+},
+{
+"w": "stands",
+"line": 9,
+"start": 38.5,
+"end": 38.86
+},
+{
+"w": "on",
+"line": 9,
+"start": 38.86,
+"end": 39.08
+},
+{
+"w": "a",
+"line": 9,
+"start": 39.08,
+"end": 39.24
+},
+{
+"w": "steel",
+"line": 9,
+"start": 39.24,
+"end": 39.4
+},
+{
+"w": "jacket,",
+"line": 9,
+"start": 39.4,
+"end": 39.76
+},
+{
+"w": "a",
+"line": 9,
+"start": 39.96,
+"end": 40.0
+},
+{
+"w": "lattice",
+"line": 9,
+"start": 40.0,
+"end": 40.3
+},
+{
+"w": "tower",
+"line": 9,
+"start": 40.3,
+"end": 40.54
+},
+{
+"w": "taller",
+"line": 9,
+"start": 40.54,
+"end": 40.82
+},
+{
+"w": "than",
+"line": 9,
+"start": 40.82,
+"end": 41.08
+},
+{
+"w": "the",
+"line": 9,
+"start": 41.08,
+"end": 41.2
+},
+{
+"w": "sea",
+"line": 9,
+"start": 41.2,
+"end": 41.42
+},
+{
+"w": "is",
+"line": 9,
+"start": 41.42,
+"end": 41.7
+},
+{
+"w": "deep.",
+"line": 9,
+"start": 41.7,
+"end": 41.94
+},
+{
+"w": "The",
+"line": 10,
+"start": 42.52,
+"end": 42.64
+},
+{
+"w": "biggest,",
+"line": 10,
+"start": 42.64,
+"end": 42.92
+},
+{
+"w": "for",
+"line": 10,
+"start": 42.92,
+"end": 43.22
+},
+{
+"w": "the",
+"line": 10,
+"start": 43.22,
+"end": 43.34
+},
+{
+"w": "riser",
+"line": 10,
+"start": 43.34,
+"end": 43.62
+},
+{
+"w": "platform,",
+"line": 10,
+"start": 43.62,
+"end": 44.14
+},
+{
+"w": "is",
+"line": 10,
+"start": 44.14,
+"end": 44.36
+},
+{
+"w": "a",
+"line": 10,
+"start": 44.36,
+"end": 44.572
+},
+{
+"w": "hundred",
+"line": 10,
+"start": 44.572,
+"end": 44.784
+},
+{
+"w": "and",
+"line": 10,
+"start": 44.784,
+"end": 44.996
+},
+{
+"w": "forty",
+"line": 10,
+"start": 44.996,
+"end": 45.208
+},
+{
+"w": "metres",
+"line": 10,
+"start": 45.208,
+"end": 45.42
+},
+{
+"w": "tall",
+"line": 10,
+"start": 45.42,
+"end": 45.84
+},
+{
+"w": "and",
+"line": 10,
+"start": 45.84,
+"end": 46.04
+},
+{
+"w": "weighs",
+"line": 10,
+"start": 46.04,
+"end": 46.22
+},
+{
+"w": "twenty-six",
+"line": 10,
+"start": 46.22,
+"end": 46.74
+},
+{
+"w": "thousand",
+"line": 10,
+"start": 46.74,
+"end": 47.26
+},
+{
+"w": "tonnes.",
+"line": 10,
+"start": 47.26,
+"end": 47.52
+},
+{
+"w": "It",
+"line": 11,
+"start": 48.1,
+"end": 48.18
+},
+{
+"w": "was",
+"line": 11,
+"start": 48.18,
+"end": 48.3
+},
+{
+"w": "built",
+"line": 11,
+"start": 48.3,
+"end": 48.6
+},
+{
+"w": "in",
+"line": 11,
+"start": 48.6,
+"end": 48.84
+},
+{
+"w": "Verdal,",
+"line": 11,
+"start": 48.84,
+"end": 49.4
+},
+{
+"w": "in",
+"line": 11,
+"start": 49.4,
+"end": 49.72
+},
+{
+"w": "the",
+"line": 11,
+"start": 49.72,
+"end": 49.84
+},
+{
+"w": "middle",
+"line": 11,
+"start": 49.84,
+"end": 49.98
+},
+{
+"w": "of",
+"line": 11,
+"start": 49.98,
+"end": 50.18
+},
+{
+"w": "Norway,",
+"line": 11,
+"start": 50.18,
+"end": 50.52
+},
+{
+"w": "and",
+"line": 11,
+"start": 50.52,
+"end": 51.12
+},
+{
+"w": "towed",
+"line": 11,
+"start": 51.12,
+"end": 51.36
+},
+{
+"w": "out",
+"line": 11,
+"start": 51.36,
+"end": 51.64
+},
+{
+"w": "lying",
+"line": 11,
+"start": 51.64,
+"end": 51.9
+},
+{
+"w": "on",
+"line": 11,
+"start": 51.9,
+"end": 52.12
+},
+{
+"w": "a",
+"line": 11,
+"start": 52.12,
+"end": 52.24
+},
+{
+"w": "barge.",
+"line": 11,
+"start": 52.24,
+"end": 52.62
+},
+{
+"w": "When",
 "line": 12,
-"start": 50.12,
-"end": 50.34
+"start": 53.02,
+"end": 53.18
+},
+{
+"w": "it",
+"line": 12,
+"start": 53.18,
+"end": 53.28
+},
+{
+"w": "was",
+"line": 12,
+"start": 53.28,
+"end": 53.42
+},
+{
+"w": "finished,",
+"line": 12,
+"start": 53.42,
+"end": 53.76
+},
+{
+"w": "it",
+"line": 12,
+"start": 54.02,
+"end": 54.08
+},
+{
+"w": "was",
+"line": 12,
+"start": 54.08,
+"end": 54.16
+},
+{
+"w": "skidded",
+"line": 12,
+"start": 54.16,
+"end": 54.54
+},
+{
+"w": "out",
+"line": 12,
+"start": 54.54,
+"end": 54.7
 },
 {
 "w": "of",
 "line": 12,
-"start": 50.34,
-"end": 50.48
+"start": 54.7,
+"end": 54.82
 },
 {
 "w": "the",
 "line": 12,
-"start": 50.48,
-"end": 50.6
+"start": 54.82,
+"end": 54.92
 },
 {
-"w": "top,",
+"w": "yard",
 "line": 12,
-"start": 50.6,
-"end": 50.84
+"start": 54.92,
+"end": 55.3
 },
 {
-"w": "flooded",
+"w": "onto",
 "line": 12,
-"start": 51.08,
-"end": 51.16
+"start": 55.3,
+"end": 55.64
+},
+{
+"w": "H-851,",
+"line": 12,
+"start": 55.64,
+"end": 56.88
+},
+{
+"w": "one",
+"line": 12,
+"start": 57.16,
+"end": 57.24
+},
+{
+"w": "of",
+"line": 12,
+"start": 57.24,
+"end": 57.34
 },
 {
 "w": "the",
 "line": 12,
-"start": 51.16,
-"end": 51.4
+"start": 57.34,
+"end": 57.46
 },
 {
-"w": "tanks,",
+"w": "biggest",
 "line": 12,
-"start": 51.4,
-"end": 51.72
+"start": 57.46,
+"end": 57.72
+},
+{
+"w": "barges",
+"line": 12,
+"start": 57.72,
+"end": 58.18
+},
+{
+"w": "in",
+"line": 12,
+"start": 58.18,
+"end": 58.34
+},
+{
+"w": "the",
+"line": 12,
+"start": 58.34,
+"end": 58.44
+},
+{
+"w": "world,",
+"line": 12,
+"start": 58.44,
+"end": 58.8
+},
+{
+"w": "two",
+"line": 12,
+"start": 59.06,
+"end": 59.264
+},
+{
+"w": "hundred",
+"line": 12,
+"start": 59.264,
+"end": 59.468
 },
 {
 "w": "and",
 "line": 12,
-"start": 51.72,
-"end": 52.0
+"start": 59.468,
+"end": 59.672
 },
 {
-"w": "stood",
+"w": "sixty",
 "line": 12,
-"start": 52.0,
-"end": 52.22
-},
-{
-"w": "it",
-"line": 12,
-"start": 52.22,
-"end": 52.36
-},
-{
-"w": "upright.",
-"line": 12,
-"start": 52.36,
-"end": 52.72
-},
-{
-"w": "Slowly,",
-"line": 13,
-"start": 52.72,
-"end": 53.56
-},
-{
-"w": "it",
-"line": 13,
-"start": 53.94,
-"end": 54.02
-},
-{
-"w": "was",
-"line": 13,
-"start": 54.02,
-"end": 54.12
-},
-{
-"w": "lowered",
-"line": 13,
-"start": 54.12,
-"end": 54.36
-},
-{
-"w": "a",
-"line": 13,
-"start": 54.36,
-"end": 54.553
-},
-{
-"w": "hundred",
-"line": 13,
-"start": 54.553,
-"end": 54.747
+"start": 59.672,
+"end": 59.876
 },
 {
 "w": "metres",
-"line": 13,
-"start": 54.747,
-"end": 54.94
+"line": 12,
+"start": 59.876,
+"end": 60.08
 },
 {
-"w": "down,",
-"line": 13,
-"start": 54.94,
-"end": 55.4
+"w": "long.",
+"line": 12,
+"start": 60.08,
+"end": 60.56
 },
 {
-"w": "onto",
+"w": "Then",
 "line": 13,
-"start": 55.4,
-"end": 55.8
+"start": 61.18,
+"end": 61.32
+},
+{
+"w": "tugboats",
+"line": 13,
+"start": 61.32,
+"end": 61.82
+},
+{
+"w": "towed",
+"line": 13,
+"start": 61.82,
+"end": 62.1
+},
+{
+"w": "it",
+"line": 13,
+"start": 62.1,
+"end": 62.28
+},
+{
+"w": "down",
+"line": 13,
+"start": 62.28,
+"end": 62.46
 },
 {
 "w": "the",
 "line": 13,
-"start": 55.8,
-"end": 55.96
+"start": 62.46,
+"end": 62.62
 },
 {
-"w": "seabed.",
+"w": "coast",
 "line": 13,
-"start": 55.96,
-"end": 56.38
+"start": 62.62,
+"end": 62.88
 },
 {
-"w": "Then",
-"line": 14,
-"start": 56.82,
-"end": 56.94
+"w": "and",
+"line": 13,
+"start": 62.88,
+"end": 63.2
 },
 {
-"w": "twenty-four",
-"line": 14,
-"start": 56.94,
-"end": 57.44
+"w": "out",
+"line": 13,
+"start": 63.2,
+"end": 63.44
 },
 {
-"w": "steel",
-"line": 14,
-"start": 57.44,
-"end": 57.8
+"w": "to",
+"line": 13,
+"start": 63.44,
+"end": 63.62
 },
 {
-"w": "piles",
-"line": 14,
-"start": 57.8,
-"end": 58.12
+"w": "the",
+"line": 13,
+"start": 63.62,
+"end": 63.72
 },
 {
-"w": "were",
-"line": 14,
-"start": 58.12,
-"end": 58.36
+"w": "field.",
+"line": 13,
+"start": 63.72,
+"end": 64.04
 },
 {
-"w": "hammered",
+"w": "At",
 "line": 14,
-"start": 58.36,
-"end": 58.64
+"start": 64.6,
+"end": 64.78
 },
 {
-"w": "through",
+"w": "the",
 "line": 14,
-"start": 58.64,
-"end": 58.96
+"start": 64.78,
+"end": 64.94
 },
 {
-"w": "sleeves",
+"w": "field,",
 "line": 14,
-"start": 58.96,
-"end": 59.3
+"start": 64.94,
+"end": 65.26
 },
 {
-"w": "at",
+"w": "it",
 "line": 14,
-"start": 59.3,
-"end": 59.46
+"start": 65.32,
+"end": 65.44
 },
 {
-"w": "its",
+"w": "was",
 "line": 14,
-"start": 59.46,
-"end": 59.64
+"start": 65.44,
+"end": 65.54
 },
 {
-"w": "feet,",
+"w": "launched:",
 "line": 14,
-"start": 59.64,
-"end": 59.9
+"start": 65.54,
+"end": 65.92
 },
 {
-"w": "deep",
+"w": "it",
 "line": 14,
-"start": 60.04,
-"end": 60.28
+"start": 66.16,
+"end": 66.26
+},
+{
+"w": "slid",
+"line": 14,
+"start": 66.26,
+"end": 66.54
+},
+{
+"w": "off",
+"line": 14,
+"start": 66.54,
+"end": 66.78
+},
+{
+"w": "the",
+"line": 14,
+"start": 66.78,
+"end": 66.98
+},
+{
+"w": "end",
+"line": 14,
+"start": 66.98,
+"end": 67.1
+},
+{
+"w": "of",
+"line": 14,
+"start": 67.1,
+"end": 67.22
+},
+{
+"w": "the",
+"line": 14,
+"start": 67.22,
+"end": 67.36
+},
+{
+"w": "barge",
+"line": 14,
+"start": 67.36,
+"end": 67.7
+},
+{
+"w": "and",
+"line": 14,
+"start": 67.7,
+"end": 67.9
+},
+{
+"w": "splashed",
+"line": 14,
+"start": 67.9,
+"end": 68.34
 },
 {
 "w": "into",
 "line": 14,
-"start": 60.28,
-"end": 60.5
+"start": 68.34,
+"end": 68.58
 },
 {
 "w": "the",
 "line": 14,
-"start": 60.5,
-"end": 60.64
+"start": 68.58,
+"end": 68.74
 },
 {
-"w": "seabed,",
+"w": "sea.",
 "line": 14,
-"start": 60.64,
-"end": 61.04
+"start": 68.74,
+"end": 69.0
 },
 {
-"w": "to",
-"line": 14,
-"start": 61.04,
-"end": 61.24
+"w": "At",
+"line": 15,
+"start": 69.5,
+"end": 69.64
 },
 {
-"w": "pin",
-"line": 14,
-"start": 61.24,
-"end": 61.4
+"w": "the",
+"line": 15,
+"start": 69.64,
+"end": 69.84
 },
 {
-"w": "it",
-"line": 14,
-"start": 61.4,
-"end": 61.52
+"w": "stern,",
+"line": 15,
+"start": 69.84,
+"end": 70.1
+},
+{
+"w": "a",
+"line": 15,
+"start": 70.28,
+"end": 70.42
+},
+{
+"w": "giant",
+"line": 15,
+"start": 70.42,
+"end": 70.7
+},
+{
+"w": "hinged",
+"line": 15,
+"start": 70.7,
+"end": 71.08
+},
+{
+"w": "beam",
+"line": 15,
+"start": 71.08,
+"end": 71.48
+},
+{
+"w": "called",
+"line": 15,
+"start": 71.48,
+"end": 71.72
+},
+{
+"w": "a",
+"line": 15,
+"start": 71.72,
+"end": 71.9
+},
+{
+"w": "rocker",
+"line": 15,
+"start": 71.9,
+"end": 72.28
+},
+{
+"w": "arm",
+"line": 15,
+"start": 72.28,
+"end": 72.54
+},
+{
+"w": "tipped",
+"line": 15,
+"start": 72.54,
+"end": 72.76
 },
 {
 "w": "down",
-"line": 14,
-"start": 61.52,
-"end": 61.76
-},
-{
-"w": "for",
-"line": 14,
-"start": 61.76,
-"end": 62.0
-},
-{
-"w": "good.",
-"line": 14,
-"start": 62.0,
-"end": 62.26
-},
-{
-"w": "Meanwhile,",
 "line": 15,
-"start": 62.9,
-"end": 63.18
+"start": 72.76,
+"end": 73.22
+},
+{
+"w": "as",
+"line": 15,
+"start": 73.22,
+"end": 73.52
 },
 {
 "w": "the",
 "line": 15,
-"start": 63.48,
-"end": 63.48
+"start": 73.52,
+"end": 73.7
 },
 {
-"w": "decks",
+"w": "jacket",
 "line": 15,
-"start": 63.48,
-"end": 63.64
+"start": 73.7,
+"end": 74.02
 },
 {
-"w": "were",
+"w": "slid",
 "line": 15,
-"start": 63.64,
-"end": 63.84
-},
-{
-"w": "being",
-"line": 15,
-"start": 63.84,
-"end": 64.02
-},
-{
-"w": "built",
-"line": 15,
-"start": 64.02,
-"end": 64.24
-},
-{
-"w": "in",
-"line": 15,
-"start": 64.24,
-"end": 64.42
-},
-{
-"w": "yards",
-"line": 15,
-"start": 64.42,
-"end": 64.74
-},
-{
-"w": "all",
-"line": 15,
-"start": 64.74,
-"end": 65.16
+"start": 74.02,
+"end": 74.38
 },
 {
 "w": "over",
 "line": 15,
-"start": 65.16,
-"end": 65.38
+"start": 74.38,
+"end": 74.68
 },
 {
-"w": "the",
+"w": "it.",
 "line": 15,
-"start": 65.38,
-"end": 65.5
+"start": 74.68,
+"end": 75.0
 },
 {
-"w": "world.",
-"line": 15,
-"start": 65.5,
-"end": 65.78
-},
-{
-"w": "The",
+"w": "Tanks",
 "line": 16,
-"start": 66.3,
-"end": 66.44
+"start": 75.58,
+"end": 75.6
 },
 {
-"w": "riser",
+"w": "strapped",
 "line": 16,
-"start": 66.44,
-"end": 66.74
-},
-{
-"w": "and",
-"line": 16,
-"start": 66.74,
-"end": 66.94
-},
-{
-"w": "processing",
-"line": 16,
-"start": 66.94,
-"end": 67.38
-},
-{
-"w": "decks",
-"line": 16,
-"start": 67.38,
-"end": 67.72
-},
-{
-"w": "were",
-"line": 16,
-"start": 67.72,
-"end": 67.96
-},
-{
-"w": "built",
-"line": 16,
-"start": 67.96,
-"end": 68.18
-},
-{
-"w": "by",
-"line": 16,
-"start": 68.18,
-"end": 68.42
-},
-{
-"w": "Samsung,",
-"line": 16,
-"start": 68.42,
-"end": 68.76
-},
-{
-"w": "in",
-"line": 16,
-"start": 68.76,
-"end": 69.24
-},
-{
-"w": "South",
-"line": 16,
-"start": 69.24,
-"end": 69.44
-},
-{
-"w": "Korea.",
-"line": 16,
-"start": 69.44,
-"end": 69.82
-},
-{
-"w": "They",
-"line": 17,
-"start": 70.48,
-"end": 70.6
-},
-{
-"w": "came",
-"line": 17,
-"start": 70.6,
-"end": 70.78
+"start": 75.6,
+"end": 75.9
 },
 {
 "w": "to",
-"line": 17,
-"start": 70.78,
-"end": 70.98
-},
-{
-"w": "Norway",
-"line": 17,
-"start": 70.98,
-"end": 71.32
-},
-{
-"w": "on",
-"line": 17,
-"start": 71.32,
-"end": 71.54
-},
-{
-"w": "heavy",
-"line": 17,
-"start": 71.54,
-"end": 71.78
-},
-{
-"w": "transport",
-"line": 17,
-"start": 71.78,
-"end": 72.16
-},
-{
-"w": "ships,",
-"line": 17,
-"start": 72.16,
-"end": 72.62
-},
-{
-"w": "a",
-"line": 17,
-"start": 72.84,
-"end": 72.9
-},
-{
-"w": "voyage",
-"line": 17,
-"start": 72.9,
-"end": 73.16
-},
-{
-"w": "of",
-"line": 17,
-"start": 73.16,
-"end": 73.42
-},
-{
-"w": "about",
-"line": 17,
-"start": 73.42,
-"end": 73.66
-},
-{
-"w": "six",
-"line": 17,
-"start": 73.66,
-"end": 73.98
-},
-{
-"w": "weeks.",
-"line": 17,
-"start": 73.98,
-"end": 74.32
-},
-{
-"w": "The",
-"line": 18,
-"start": 74.84,
-"end": 75.02
-},
-{
-"w": "drilling",
-"line": 18,
-"start": 75.02,
-"end": 75.26
-},
-{
-"w": "deck",
-"line": 18,
-"start": 75.26,
-"end": 75.46
-},
-{
-"w": "was",
-"line": 18,
-"start": 75.46,
-"end": 75.64
-},
-{
-"w": "built",
-"line": 18,
-"start": 75.64,
-"end": 75.88
-},
-{
-"w": "in",
-"line": 18,
-"start": 75.88,
-"end": 76.08
-},
-{
-"w": "Haugesund,",
-"line": 18,
-"start": 76.08,
-"end": 76.7
-},
-{
-"w": "and",
-"line": 18,
-"start": 76.7,
-"end": 77.06
-},
-{
-"w": "the",
-"line": 18,
-"start": 77.06,
-"end": 77.18
-},
-{
-"w": "living",
-"line": 18,
-"start": 77.18,
-"end": 77.36
-},
-{
-"w": "quarters",
-"line": 18,
-"start": 77.36,
-"end": 77.62
-},
-{
-"w": "at",
-"line": 18,
-"start": 77.62,
-"end": 77.84
-},
-{
-"w": "Stord,",
-"line": 18,
-"start": 77.84,
-"end": 78.12
-},
-{
-"w": "on",
-"line": 18,
-"start": 78.12,
-"end": 78.52
-},
-{
-"w": "Norway's",
-"line": 18,
-"start": 78.52,
-"end": 79.06
-},
-{
-"w": "west",
-"line": 18,
-"start": 79.06,
-"end": 79.16
-},
-{
-"w": "coast.",
-"line": 18,
-"start": 79.16,
-"end": 79.48
-},
-{
-"w": "In",
-"line": 19,
-"start": 79.48,
-"end": 80.22
-},
-{
-"w": "April",
-"line": 19,
-"start": 80.22,
-"end": 80.44
-},
-{
-"w": "twenty",
-"line": 19,
-"start": 80.44,
-"end": 80.893
-},
-{
-"w": "eighteen,",
-"line": 19,
-"start": 80.893,
-"end": 81.347
-},
-{
-"w": "Thialf",
-"line": 19,
-"start": 81.347,
-"end": 81.8
-},
-{
-"w": "lifted",
-"line": 19,
-"start": 81.8,
-"end": 82.12
-},
-{
-"w": "the",
-"line": 19,
-"start": 82.12,
-"end": 82.26
-},
-{
-"w": "riser",
-"line": 19,
-"start": 82.26,
-"end": 82.56
-},
-{
-"w": "deck",
-"line": 19,
-"start": 82.56,
-"end": 82.76
-},
-{
-"w": "onto",
-"line": 19,
-"start": 82.76,
-"end": 83.02
+"line": 16,
+"start": 75.9,
+"end": 76.16
 },
 {
 "w": "its",
-"line": 19,
-"start": 83.02,
-"end": 83.26
+"line": 16,
+"start": 76.16,
+"end": 76.3
 },
 {
-"w": "jacket,",
-"line": 19,
-"start": 83.26,
-"end": 83.6
+"w": "legs",
+"line": 16,
+"start": 76.3,
+"end": 76.58
 },
 {
-"w": "one",
-"line": 19,
-"start": 83.74,
-"end": 84.0
-},
-{
-"w": "module",
-"line": 19,
-"start": 84.0,
-"end": 84.4
-},
-{
-"w": "at",
-"line": 19,
-"start": 84.4,
-"end": 84.58
-},
-{
-"w": "a",
-"line": 19,
-"start": 84.58,
-"end": 84.7
-},
-{
-"w": "time.",
-"line": 19,
-"start": 84.7,
-"end": 85.0
-},
-{
-"w": "Then",
-"line": 20,
-"start": 85.56,
-"end": 85.72
-},
-{
-"w": "came",
-"line": 20,
-"start": 85.72,
-"end": 86.06
-},
-{
-"w": "Pioneering",
-"line": 20,
-"start": 86.06,
-"end": 86.56
-},
-{
-"w": "Spirit.",
-"line": 20,
-"start": 86.56,
-"end": 87.02
-},
-{
-"w": "In",
-"line": 21,
-"start": 87.58,
-"end": 87.8
-},
-{
-"w": "June,",
-"line": 21,
-"start": 87.8,
-"end": 88.06
+"w": "kept",
+"line": 16,
+"start": 76.58,
+"end": 76.84
 },
 {
 "w": "it",
-"line": 21,
-"start": 88.2,
-"end": 88.24
+"line": 16,
+"start": 76.84,
+"end": 77.0
 },
 {
-"w": "lifted",
-"line": 21,
-"start": 88.24,
-"end": 88.48
-},
-{
-"w": "the",
-"line": 21,
-"start": 88.48,
-"end": 88.7
-},
-{
-"w": "whole",
-"line": 21,
-"start": 88.7,
-"end": 88.88
-},
-{
-"w": "drilling",
-"line": 21,
-"start": 88.88,
-"end": 89.18
-},
-{
-"w": "deck,",
-"line": 21,
-"start": 89.18,
-"end": 89.46
-},
-{
-"w": "twenty-two",
-"line": 21,
-"start": 89.68,
-"end": 89.94
-},
-{
-"w": "thousand",
-"line": 21,
-"start": 89.94,
-"end": 90.52
-},
-{
-"w": "tonnes,",
-"line": 21,
-"start": 90.52,
-"end": 90.72
-},
-{
-"w": "in",
-"line": 21,
-"start": 90.72,
-"end": 91.08
-},
-{
-"w": "one",
-"line": 21,
-"start": 91.08,
-"end": 91.34
-},
-{
-"w": "piece.",
-"line": 21,
-"start": 91.34,
-"end": 91.66
-},
-{
-"w": "In",
-"line": 22,
-"start": 92.2,
-"end": 92.36
-},
-{
-"w": "March",
-"line": 22,
-"start": 92.36,
-"end": 92.54
-},
-{
-"w": "twenty",
-"line": 22,
-"start": 92.54,
-"end": 92.83
-},
-{
-"w": "nineteen,",
-"line": 22,
-"start": 92.83,
-"end": 93.12
-},
-{
-"w": "it",
-"line": 22,
-"start": 93.22,
-"end": 93.54
-},
-{
-"w": "set",
-"line": 22,
-"start": 93.54,
-"end": 93.72
-},
-{
-"w": "the",
-"line": 22,
-"start": 93.72,
-"end": 93.88
-},
-{
-"w": "processing",
-"line": 22,
-"start": 93.88,
-"end": 94.3
-},
-{
-"w": "deck:",
-"line": 22,
-"start": 94.3,
-"end": 94.6
-},
-{
-"w": "almost",
-"line": 22,
-"start": 94.78,
-"end": 94.98
-},
-{
-"w": "twenty-six",
-"line": 22,
-"start": 94.98,
-"end": 95.54
-},
-{
-"w": "thousand",
-"line": 22,
-"start": 95.54,
-"end": 96.1
-},
-{
-"w": "tonnes,",
-"line": 22,
-"start": 96.1,
-"end": 96.34
-},
-{
-"w": "the",
-"line": 22,
-"start": 96.66,
-"end": 96.76
-},
-{
-"w": "heaviest",
-"line": 22,
-"start": 96.76,
-"end": 97.1
-},
-{
-"w": "lift",
-"line": 22,
-"start": 97.1,
-"end": 97.4
-},
-{
-"w": "ever",
-"line": 22,
-"start": 97.4,
-"end": 97.7
-},
-{
-"w": "made",
-"line": 22,
-"start": 97.7,
-"end": 97.94
-},
-{
-"w": "at",
-"line": 22,
-"start": 97.94,
-"end": 98.14
-},
-{
-"w": "sea.",
-"line": 22,
-"start": 98.14,
-"end": 98.4
-},
-{
-"w": "Days",
-"line": 23,
-"start": 99.02,
-"end": 99.14
-},
-{
-"w": "later,",
-"line": 23,
-"start": 99.14,
-"end": 99.46
-},
-{
-"w": "it",
-"line": 23,
-"start": 99.46,
-"end": 99.66
-},
-{
-"w": "brought",
-"line": 23,
-"start": 99.66,
-"end": 99.84
-},
-{
-"w": "the",
-"line": 23,
-"start": 99.84,
-"end": 100.02
-},
-{
-"w": "living",
-"line": 23,
-"start": 100.02,
-"end": 100.22
-},
-{
-"w": "quarters,",
-"line": 23,
-"start": 100.22,
-"end": 100.56
-},
-{
-"w": "eighteen",
-"line": 23,
-"start": 100.84,
-"end": 101.1
-},
-{
-"w": "thousand",
-"line": 23,
-"start": 101.1,
-"end": 101.66
-},
-{
-"w": "tonnes,",
-"line": 23,
-"start": 101.66,
-"end": 101.98
-},
-{
-"w": "and",
-"line": 23,
-"start": 102.2,
-"end": 102.34
-},
-{
-"w": "set",
-"line": 23,
-"start": 102.34,
-"end": 102.5
-},
-{
-"w": "them",
-"line": 23,
-"start": 102.5,
-"end": 102.66
-},
-{
-"w": "down",
-"line": 23,
-"start": 102.66,
-"end": 102.88
-},
-{
-"w": "in",
-"line": 23,
-"start": 102.88,
-"end": 103.1
-},
-{
-"w": "three",
-"line": 23,
-"start": 103.1,
-"end": 103.28
-},
-{
-"w": "and",
-"line": 23,
-"start": 103.28,
-"end": 103.42
-},
-{
-"w": "a",
-"line": 23,
-"start": 103.42,
-"end": 103.44
-},
-{
-"w": "half",
-"line": 23,
-"start": 103.44,
-"end": 103.62
-},
-{
-"w": "hours.",
-"line": 23,
-"start": 103.62,
-"end": 103.98
-},
-{
-"w": "Then",
-"line": 24,
-"start": 104.56,
-"end": 104.78
+"w": "afloat.",
+"line": 16,
+"start": 77.0,
+"end": 77.32
 },
 {
 "w": "Thialf",
-"line": 24,
-"start": 104.78,
-"end": 105.4
+"line": 17,
+"start": 78.1,
+"end": 78.44
+},
+{
+"w": "is",
+"line": 17,
+"start": 78.44,
+"end": 78.6
+},
+{
+"w": "a",
+"line": 17,
+"start": 78.6,
+"end": 78.74
+},
+{
+"w": "semi-submersible:",
+"line": 17,
+"start": 78.74,
+"end": 79.7
+},
+{
+"w": "it",
+"line": 17,
+"start": 79.86,
+"end": 79.96
+},
+{
+"w": "stands",
+"line": 17,
+"start": 79.96,
+"end": 80.26
+},
+{
+"w": "on",
+"line": 17,
+"start": 80.26,
+"end": 80.48
+},
+{
+"w": "two",
+"line": 17,
+"start": 80.48,
+"end": 80.74
+},
+{
+"w": "giant",
+"line": 17,
+"start": 80.74,
+"end": 81.08
+},
+{
+"w": "pontoons",
+"line": 17,
+"start": 81.08,
+"end": 81.62
+},
+{
+"w": "that",
+"line": 17,
+"start": 81.62,
+"end": 81.78
+},
+{
+"w": "ride",
+"line": 17,
+"start": 81.78,
+"end": 81.96
+},
+{
+"w": "below",
+"line": 17,
+"start": 81.96,
+"end": 82.24
+},
+{
+"w": "the",
+"line": 17,
+"start": 82.24,
+"end": 82.38
+},
+{
+"w": "waves,",
+"line": 17,
+"start": 82.38,
+"end": 82.7
+},
+{
+"w": "so",
+"line": 17,
+"start": 82.82,
+"end": 83.08
+},
+{
+"w": "it",
+"line": 17,
+"start": 83.08,
+"end": 83.22
+},
+{
+"w": "barely",
+"line": 17,
+"start": 83.22,
+"end": 83.48
+},
+{
+"w": "moves.",
+"line": 17,
+"start": 83.48,
+"end": 83.9
+},
+{
+"w": "Its",
+"line": 18,
+"start": 84.4,
+"end": 84.64
+},
+{
+"w": "two",
+"line": 18,
+"start": 84.64,
+"end": 84.9
+},
+{
+"w": "cranes",
+"line": 18,
+"start": 84.9,
+"end": 85.28
+},
+{
+"w": "can",
+"line": 18,
+"start": 85.28,
+"end": 85.48
+},
+{
+"w": "lift",
+"line": 18,
+"start": 85.48,
+"end": 85.66
+},
+{
+"w": "fourteen",
+"line": 18,
+"start": 85.66,
+"end": 86.14
+},
+{
+"w": "thousand",
+"line": 18,
+"start": 86.14,
+"end": 86.66
+},
+{
+"w": "tonnes",
+"line": 18,
+"start": 86.66,
+"end": 86.86
+},
+{
+"w": "together.",
+"line": 18,
+"start": 86.86,
+"end": 87.32
+},
+{
+"w": "Then",
+"line": 19,
+"start": 88.1,
+"end": 88.12
+},
+{
+"w": "the",
+"line": 19,
+"start": 88.12,
+"end": 88.3
+},
+{
+"w": "crane",
+"line": 19,
+"start": 88.3,
+"end": 88.54
+},
+{
+"w": "ship",
+"line": 19,
+"start": 88.54,
+"end": 88.82
+},
+{
+"w": "Thialf",
+"line": 19,
+"start": 88.82,
+"end": 89.32
+},
+{
+"w": "took",
+"line": 19,
+"start": 89.32,
+"end": 89.5
+},
+{
+"w": "hold",
+"line": 19,
+"start": 89.5,
+"end": 89.74
+},
+{
+"w": "of",
+"line": 19,
+"start": 89.74,
+"end": 89.86
+},
+{
+"w": "the",
+"line": 19,
+"start": 89.86,
+"end": 89.98
+},
+{
+"w": "top,",
+"line": 19,
+"start": 89.98,
+"end": 90.24
+},
+{
+"w": "flooded",
+"line": 19,
+"start": 90.4,
+"end": 90.54
+},
+{
+"w": "the",
+"line": 19,
+"start": 90.54,
+"end": 90.78
+},
+{
+"w": "tanks,",
+"line": 19,
+"start": 90.78,
+"end": 91.08
+},
+{
+"w": "and",
+"line": 19,
+"start": 91.28,
+"end": 91.38
+},
+{
+"w": "stood",
+"line": 19,
+"start": 91.38,
+"end": 91.6
+},
+{
+"w": "it",
+"line": 19,
+"start": 91.6,
+"end": 91.76
+},
+{
+"w": "upright.",
+"line": 19,
+"start": 91.76,
+"end": 92.1
+},
+{
+"w": "Slowly,",
+"line": 20,
+"start": 92.72,
+"end": 92.98
+},
+{
+"w": "it",
+"line": 20,
+"start": 93.32,
+"end": 93.4
+},
+{
+"w": "was",
+"line": 20,
+"start": 93.4,
+"end": 93.5
+},
+{
+"w": "lowered",
+"line": 20,
+"start": 93.5,
+"end": 93.74
+},
+{
+"w": "a",
+"line": 20,
+"start": 93.74,
+"end": 93.94
+},
+{
+"w": "hundred",
+"line": 20,
+"start": 93.94,
+"end": 94.14
+},
+{
+"w": "metres",
+"line": 20,
+"start": 94.14,
+"end": 94.34
+},
+{
+"w": "down,",
+"line": 20,
+"start": 94.34,
+"end": 94.76
+},
+{
+"w": "onto",
+"line": 20,
+"start": 94.76,
+"end": 95.16
+},
+{
+"w": "the",
+"line": 20,
+"start": 95.16,
+"end": 95.36
+},
+{
+"w": "seabed.",
+"line": 20,
+"start": 95.36,
+"end": 95.72
+},
+{
+"w": "Then",
+"line": 21,
+"start": 96.16,
+"end": 96.32
+},
+{
+"w": "twenty-four",
+"line": 21,
+"start": 96.32,
+"end": 96.8
+},
+{
+"w": "steel",
+"line": 21,
+"start": 96.8,
+"end": 97.18
+},
+{
+"w": "piles",
+"line": 21,
+"start": 97.18,
+"end": 97.52
+},
+{
+"w": "were",
+"line": 21,
+"start": 97.52,
+"end": 97.74
+},
+{
+"w": "hammered",
+"line": 21,
+"start": 97.74,
+"end": 98.04
+},
+{
+"w": "through",
+"line": 21,
+"start": 98.04,
+"end": 98.32
+},
+{
+"w": "sleeves",
+"line": 21,
+"start": 98.32,
+"end": 98.68
+},
+{
+"w": "at",
+"line": 21,
+"start": 98.68,
+"end": 98.86
+},
+{
+"w": "its",
+"line": 21,
+"start": 98.86,
+"end": 99.02
+},
+{
+"w": "feet,",
+"line": 21,
+"start": 99.02,
+"end": 99.28
+},
+{
+"w": "deep",
+"line": 21,
+"start": 99.42,
+"end": 99.66
+},
+{
+"w": "into",
+"line": 21,
+"start": 99.66,
+"end": 99.88
+},
+{
+"w": "the",
+"line": 21,
+"start": 99.88,
+"end": 100.0
+},
+{
+"w": "seabed,",
+"line": 21,
+"start": 100.0,
+"end": 100.4
+},
+{
+"w": "to",
+"line": 21,
+"start": 100.4,
+"end": 100.62
+},
+{
+"w": "pin",
+"line": 21,
+"start": 100.62,
+"end": 100.78
+},
+{
+"w": "it",
+"line": 21,
+"start": 100.78,
+"end": 100.9
+},
+{
+"w": "down",
+"line": 21,
+"start": 100.9,
+"end": 101.14
+},
+{
+"w": "for",
+"line": 21,
+"start": 101.14,
+"end": 101.38
+},
+{
+"w": "good.",
+"line": 21,
+"start": 101.38,
+"end": 101.62
+},
+{
+"w": "Each",
+"line": 22,
+"start": 102.22,
+"end": 102.44
+},
+{
+"w": "pile",
+"line": 22,
+"start": 102.44,
+"end": 102.74
+},
+{
+"w": "was",
+"line": 22,
+"start": 102.74,
+"end": 102.96
 },
 {
 "w": "lifted",
+"line": 22,
+"start": 102.96,
+"end": 103.26
+},
+{
+"w": "by",
+"line": 22,
+"start": 103.26,
+"end": 103.52
+},
+{
+"w": "crane,",
+"line": 22,
+"start": 103.52,
+"end": 103.92
+},
+{
+"w": "stabbed",
+"line": 22,
+"start": 104.46,
+"end": 104.56
+},
+{
+"w": "into",
+"line": 22,
+"start": 104.56,
+"end": 104.86
+},
+{
+"w": "its",
+"line": 22,
+"start": 104.86,
+"end": 105.04
+},
+{
+"w": "sleeve,",
+"line": 22,
+"start": 105.04,
+"end": 105.42
+},
+{
+"w": "and",
+"line": 22,
+"start": 105.6,
+"end": 105.72
+},
+{
+"w": "driven",
+"line": 22,
+"start": 105.72,
+"end": 105.94
+},
+{
+"w": "down",
+"line": 22,
+"start": 105.94,
+"end": 106.26
+},
+{
+"w": "by",
+"line": 22,
+"start": 106.26,
+"end": 106.46
+},
+{
+"w": "a",
+"line": 22,
+"start": 106.46,
+"end": 106.6
+},
+{
+"w": "hydraulic",
+"line": 22,
+"start": 106.6,
+"end": 106.96
+},
+{
+"w": "hammer",
+"line": 22,
+"start": 106.96,
+"end": 107.38
+},
+{
+"w": "hanging",
+"line": 22,
+"start": 107.38,
+"end": 107.66
+},
+{
+"w": "from",
+"line": 22,
+"start": 107.66,
+"end": 107.92
+},
+{
+"w": "the",
+"line": 22,
+"start": 107.92,
+"end": 108.04
+},
+{
+"w": "hook.",
+"line": 22,
+"start": 108.04,
+"end": 108.24
+},
+{
+"w": "Together,",
+"line": 23,
+"start": 108.78,
+"end": 109.08
+},
+{
+"w": "the",
+"line": 23,
+"start": 109.28,
+"end": 109.4
+},
+{
+"w": "piles",
+"line": 23,
+"start": 109.4,
+"end": 109.7
+},
+{
+"w": "weigh",
+"line": 23,
+"start": 109.7,
+"end": 109.9
+},
+{
+"w": "over",
+"line": 23,
+"start": 109.9,
+"end": 110.14
+},
+{
+"w": "nine",
+"line": 23,
+"start": 110.14,
+"end": 110.44
+},
+{
+"w": "thousand",
+"line": 23,
+"start": 110.44,
+"end": 110.86
+},
+{
+"w": "tonnes.",
+"line": 23,
+"start": 110.86,
+"end": 111.14
+},
+{
+"w": "Meanwhile,",
 "line": 24,
-"start": 105.4,
-"end": 105.7
+"start": 111.78,
+"end": 112.12
+},
+{
+"w": "the",
+"line": 24,
+"start": 112.46,
+"end": 112.46
+},
+{
+"w": "decks",
+"line": 24,
+"start": 112.46,
+"end": 112.62
+},
+{
+"w": "were",
+"line": 24,
+"start": 112.62,
+"end": 112.8
+},
+{
+"w": "being",
+"line": 24,
+"start": 112.8,
+"end": 113.0
+},
+{
+"w": "built",
+"line": 24,
+"start": 113.0,
+"end": 113.22
 },
 {
 "w": "in",
 "line": 24,
-"start": 105.7,
-"end": 105.88
+"start": 113.22,
+"end": 113.4
+},
+{
+"w": "yards",
+"line": 24,
+"start": 113.4,
+"end": 113.72
+},
+{
+"w": "all",
+"line": 24,
+"start": 113.72,
+"end": 114.12
+},
+{
+"w": "over",
+"line": 24,
+"start": 114.12,
+"end": 114.36
 },
 {
 "w": "the",
 "line": 24,
-"start": 105.88,
-"end": 106.0
-},
-{
-"w": "bridges,",
-"line": 24,
-"start": 106.0,
-"end": 106.22
-},
-{
-"w": "and",
-"line": 24,
-"start": 106.22,
-"end": 106.76
-},
-{
-"w": "the",
-"line": 24,
-"start": 106.76,
-"end": 106.88
-},
-{
-"w": "four",
-"line": 24,
-"start": 106.88,
-"end": 107.12
-},
-{
-"w": "platforms",
-"line": 24,
-"start": 107.12,
-"end": 107.64
-},
-{
-"w": "became",
-"line": 24,
-"start": 107.64,
-"end": 108.02
-},
-{
-"w": "one.",
-"line": 24,
-"start": 108.02,
-"end": 108.36
-},
-{
-"w": "Out",
-"line": 25,
-"start": 108.36,
-"end": 109.0
-},
-{
-"w": "on",
-"line": 25,
-"start": 109.0,
-"end": 109.18
-},
-{
-"w": "the",
-"line": 25,
-"start": 109.18,
-"end": 109.32
-},
-{
-"w": "seabed,",
-"line": 25,
-"start": 109.32,
-"end": 109.72
-},
-{
-"w": "the",
-"line": 25,
-"start": 109.98,
-"end": 110.02
-},
-{
-"w": "connections",
-"line": 25,
-"start": 110.02,
-"end": 110.34
-},
-{
-"w": "were",
-"line": 25,
-"start": 110.34,
-"end": 110.62
-},
-{
-"w": "going",
-"line": 25,
-"start": 110.62,
-"end": 110.88
-},
-{
-"w": "in.",
-"line": 25,
-"start": 110.88,
-"end": 111.22
-},
-{
-"w": "A",
-"line": 26,
-"start": 111.62,
-"end": 111.68
-},
-{
-"w": "pipelaying",
-"line": 26,
-"start": 111.68,
-"end": 112.2
-},
-{
-"w": "ship",
-"line": 26,
-"start": 112.2,
-"end": 112.46
-},
-{
-"w": "laid",
-"line": 26,
-"start": 112.46,
-"end": 112.68
-},
-{
-"w": "the",
-"line": 26,
-"start": 112.68,
-"end": 112.88
-},
-{
-"w": "oil",
-"line": 26,
-"start": 112.88,
-"end": 113.1
-},
-{
-"w": "pipeline,",
-"line": 26,
-"start": 113.1,
-"end": 113.64
-},
-{
-"w": "two",
-"line": 26,
-"start": 113.86,
-"end": 114.16
-},
-{
-"w": "hundred",
-"line": 26,
-"start": 114.16,
+"start": 114.36,
 "end": 114.46
 },
 {
-"w": "and",
-"line": 26,
+"w": "world.",
+"line": 24,
 "start": 114.46,
 "end": 114.76
 },
 {
-"w": "eighty-three",
-"line": 26,
-"start": 114.76,
-"end": 115.06
+"w": "The",
+"line": 25,
+"start": 115.32,
+"end": 115.42
 },
 {
-"w": "kilometres,",
-"line": 26,
-"start": 115.06,
-"end": 115.36
+"w": "riser",
+"line": 25,
+"start": 115.42,
+"end": 115.72
 },
 {
-"w": "all",
-"line": 26,
+"w": "and",
+"line": 25,
 "start": 115.72,
-"end": 115.82
+"end": 115.92
 },
 {
-"w": "the",
-"line": 26,
-"start": 115.82,
-"end": 115.96
+"w": "processing",
+"line": 25,
+"start": 115.92,
+"end": 116.36
 },
 {
-"w": "way",
+"w": "decks",
+"line": 25,
+"start": 116.36,
+"end": 116.66
+},
+{
+"w": "were",
+"line": 25,
+"start": 116.66,
+"end": 116.92
+},
+{
+"w": "built",
+"line": 25,
+"start": 116.92,
+"end": 117.14
+},
+{
+"w": "by",
+"line": 25,
+"start": 117.14,
+"end": 117.4
+},
+{
+"w": "Samsung,",
+"line": 25,
+"start": 117.4,
+"end": 117.74
+},
+{
+"w": "in",
+"line": 25,
+"start": 117.74,
+"end": 118.2
+},
+{
+"w": "South",
+"line": 25,
+"start": 118.2,
+"end": 118.4
+},
+{
+"w": "Korea.",
+"line": 25,
+"start": 118.4,
+"end": 118.8
+},
+{
+"w": "They",
 "line": 26,
-"start": 115.96,
-"end": 116.08
+"start": 119.48,
+"end": 119.58
+},
+{
+"w": "came",
+"line": 26,
+"start": 119.58,
+"end": 119.76
 },
 {
 "w": "to",
 "line": 26,
-"start": 116.08,
-"end": 116.28
+"start": 119.76,
+"end": 119.94
 },
 {
-"w": "Mongstad,",
+"w": "Norway",
 "line": 26,
-"start": 116.28,
-"end": 116.82
-},
-{
-"w": "near",
-"line": 26,
-"start": 117.04,
-"end": 117.16
-},
-{
-"w": "Bergen.",
-"line": 26,
-"start": 117.16,
-"end": 117.54
-},
-{
-"w": "Then",
-"line": 27,
-"start": 118.06,
-"end": 118.18
-},
-{
-"w": "a",
-"line": 27,
-"start": 118.18,
-"end": 118.32
-},
-{
-"w": "gas",
-"line": 27,
-"start": 118.32,
-"end": 118.54
-},
-{
-"w": "line,",
-"line": 27,
-"start": 118.54,
-"end": 118.88
-},
-{
-"w": "a",
-"line": 27,
-"start": 119.22,
-"end": 119.488
-},
-{
-"w": "hundred",
-"line": 27,
-"start": 119.488,
-"end": 119.756
-},
-{
-"w": "and",
-"line": 27,
-"start": 119.756,
-"end": 120.024
-},
-{
-"w": "fifty-six",
-"line": 27,
-"start": 120.024,
-"end": 120.292
-},
-{
-"w": "kilometres",
-"line": 27,
-"start": 120.292,
-"end": 120.56
-},
-{
-"w": "long.",
-"line": 27,
-"start": 120.56,
-"end": 121.06
-},
-{
-"w": "And",
-"line": 28,
-"start": 121.58,
-"end": 121.72
-},
-{
-"w": "a",
-"line": 28,
-"start": 121.72,
-"end": 121.84
-},
-{
-"w": "cable",
-"line": 28,
-"start": 121.84,
-"end": 122.1
-},
-{
-"w": "ship",
-"line": 28,
-"start": 122.1,
-"end": 122.38
-},
-{
-"w": "laid",
-"line": 28,
-"start": 122.38,
-"end": 122.7
-},
-{
-"w": "almost",
-"line": 28,
-"start": 122.7,
-"end": 123.06
-},
-{
-"w": "two",
-"line": 28,
-"start": 123.06,
-"end": 123.387
-},
-{
-"w": "hundred",
-"line": 28,
-"start": 123.387,
-"end": 123.713
-},
-{
-"w": "kilometres",
-"line": 28,
-"start": 123.713,
-"end": 124.04
-},
-{
-"w": "of",
-"line": 28,
-"start": 124.04,
-"end": 124.34
-},
-{
-"w": "power",
-"line": 28,
-"start": 124.34,
-"end": 124.62
-},
-{
-"w": "cable,",
-"line": 28,
-"start": 124.62,
-"end": 125.0
-},
-{
-"w": "out",
-"line": 28,
-"start": 125.0,
-"end": 125.32
-},
-{
-"w": "from",
-"line": 28,
-"start": 125.32,
-"end": 125.58
-},
-{
-"w": "shore.",
-"line": 28,
-"start": 125.58,
-"end": 125.9
-},
-{
-"w": "The",
-"line": 29,
-"start": 126.36,
-"end": 126.54
-},
-{
-"w": "power",
-"line": 29,
-"start": 126.54,
-"end": 126.82
-},
-{
-"w": "was",
-"line": 29,
-"start": 126.82,
-"end": 127.0
-},
-{
-"w": "switched",
-"line": 29,
-"start": 127.0,
-"end": 127.26
+"start": 119.94,
+"end": 120.28
 },
 {
 "w": "on",
-"line": 29,
-"start": 127.26,
-"end": 127.62
+"line": 26,
+"start": 120.28,
+"end": 120.52
 },
 {
-"w": "in",
-"line": 29,
-"start": 127.62,
-"end": 127.76
+"w": "heavy",
+"line": 26,
+"start": 120.52,
+"end": 120.74
 },
 {
-"w": "October",
-"line": 29,
-"start": 127.76,
-"end": 128.08
+"w": "transport",
+"line": 26,
+"start": 120.74,
+"end": 121.18
 },
 {
-"w": "twenty",
-"line": 29,
-"start": 128.08,
-"end": 128.38
-},
-{
-"w": "eighteen,",
-"line": 29,
-"start": 128.38,
-"end": 128.68
+"w": "ships,",
+"line": 26,
+"start": 121.18,
+"end": 121.6
 },
 {
 "w": "a",
-"line": 29,
-"start": 129.04,
-"end": 129.12
+"line": 26,
+"start": 121.84,
+"end": 121.88
 },
 {
-"w": "year",
-"line": 29,
-"start": 129.12,
-"end": 129.32
-},
-{
-"w": "before",
-"line": 29,
-"start": 129.32,
-"end": 129.64
-},
-{
-"w": "the",
-"line": 29,
-"start": 129.64,
-"end": 129.78
-},
-{
-"w": "first",
-"line": 29,
-"start": 129.78,
-"end": 129.98
-},
-{
-"w": "oil.",
-"line": 29,
-"start": 129.98,
-"end": 130.3
-},
-{
-"w": "Then",
-"line": 30,
-"start": 131.0,
-"end": 131.22
-},
-{
-"w": "came",
-"line": 30,
-"start": 131.22,
-"end": 131.48
-},
-{
-"w": "the",
-"line": 30,
-"start": 131.48,
-"end": 131.66
-},
-{
-"w": "hook-up:",
-"line": 30,
-"start": 131.66,
-"end": 131.96
-},
-{
-"w": "thousands",
-"line": 30,
-"start": 132.12,
-"end": 132.32
+"w": "voyage",
+"line": 26,
+"start": 121.88,
+"end": 122.12
 },
 {
 "w": "of",
-"line": 30,
-"start": 132.32,
+"line": 26,
+"start": 122.12,
+"end": 122.38
+},
+{
+"w": "about",
+"line": 26,
+"start": 122.38,
+"end": 122.62
+},
+{
+"w": "six",
+"line": 26,
+"start": 122.62,
+"end": 122.92
+},
+{
+"w": "weeks.",
+"line": 26,
+"start": 122.92,
+"end": 123.28
+},
+{
+"w": "The",
+"line": 27,
+"start": 123.86,
+"end": 124.0
+},
+{
+"w": "processing",
+"line": 27,
+"start": 124.0,
+"end": 124.44
+},
+{
+"w": "deck",
+"line": 27,
+"start": 124.44,
+"end": 124.68
+},
+{
+"w": "sat",
+"line": 27,
+"start": 124.68,
+"end": 124.94
+},
+{
+"w": "on",
+"line": 27,
+"start": 124.94,
+"end": 125.18
+},
+{
+"w": "a",
+"line": 27,
+"start": 125.18,
+"end": 125.3
+},
+{
+"w": "barge,",
+"line": 27,
+"start": 125.3,
+"end": 125.66
+},
+{
+"w": "on",
+"line": 27,
+"start": 125.66,
+"end": 125.9
+},
+{
+"w": "board",
+"line": 27,
+"start": 125.9,
+"end": 126.22
+},
+{
+"w": "Boka",
+"line": 27,
+"start": 126.22,
+"end": 126.62
+},
+{
+"w": "Vanguard,",
+"line": 27,
+"start": 126.62,
+"end": 127.08
+},
+{
+"w": "the",
+"line": 27,
+"start": 127.54,
+"end": 127.58
+},
+{
+"w": "biggest",
+"line": 27,
+"start": 127.58,
+"end": 127.86
+},
+{
+"w": "heavy",
+"line": 27,
+"start": 127.86,
+"end": 128.22
+},
+{
+"w": "transport",
+"line": 27,
+"start": 128.22,
+"end": 128.74
+},
+{
+"w": "ship",
+"line": 27,
+"start": 128.74,
+"end": 129.04
+},
+{
+"w": "in",
+"line": 27,
+"start": 129.04,
+"end": 129.26
+},
+{
+"w": "the",
+"line": 27,
+"start": 129.26,
+"end": 129.36
+},
+{
+"w": "world.",
+"line": 27,
+"start": 129.36,
+"end": 129.68
+},
+{
+"w": "It",
+"line": 28,
+"start": 130.06,
+"end": 130.26
+},
+{
+"w": "sinks",
+"line": 28,
+"start": 130.26,
+"end": 130.46
+},
+{
+"w": "its",
+"line": 28,
+"start": 130.46,
+"end": 130.66
+},
+{
+"w": "own",
+"line": 28,
+"start": 130.66,
+"end": 130.84
+},
+{
+"w": "deck",
+"line": 28,
+"start": 130.84,
+"end": 131.08
+},
+{
+"w": "under",
+"line": 28,
+"start": 131.08,
+"end": 131.28
+},
+{
+"w": "the",
+"line": 28,
+"start": 131.28,
+"end": 131.42
+},
+{
+"w": "water,",
+"line": 28,
+"start": 131.42,
+"end": 131.7
+},
+{
+"w": "so",
+"line": 28,
+"start": 131.7,
+"end": 131.96
+},
+{
+"w": "a",
+"line": 28,
+"start": 131.96,
+"end": 132.12
+},
+{
+"w": "barge",
+"line": 28,
+"start": 132.12,
+"end": 132.42
+},
+{
+"w": "can",
+"line": 28,
+"start": 132.42,
 "end": 132.6
 },
 {
-"w": "pipes,",
-"line": 30,
+"w": "float",
+"line": 28,
 "start": 132.6,
 "end": 132.86
 },
 {
-"w": "cables",
-"line": 30,
-"start": 133.1,
-"end": 133.24
+"w": "on,",
+"line": 28,
+"start": 132.86,
+"end": 133.2
 },
 {
 "w": "and",
-"line": 30,
-"start": 133.5,
-"end": 133.56
+"line": 28,
+"start": 133.2,
+"end": 133.48
 },
 {
-"w": "valves",
-"line": 30,
-"start": 133.56,
-"end": 133.8
+"w": "float",
+"line": 28,
+"start": 133.48,
+"end": 133.72
 },
 {
-"w": "to",
-"line": 30,
-"start": 133.8,
-"end": 134.02
+"w": "off.",
+"line": 28,
+"start": 133.72,
+"end": 134.06
 },
 {
-"w": "connect,",
-"line": 30,
-"start": 134.02,
-"end": 134.28
+"w": "The",
+"line": 29,
+"start": 134.52,
+"end": 134.64
 },
 {
-"w": "test",
-"line": 30,
-"start": 134.54,
-"end": 134.72
+"w": "drilling",
+"line": 29,
+"start": 134.64,
+"end": 134.88
+},
+{
+"w": "deck",
+"line": 29,
+"start": 134.88,
+"end": 135.1
+},
+{
+"w": "was",
+"line": 29,
+"start": 135.1,
+"end": 135.26
+},
+{
+"w": "built",
+"line": 29,
+"start": 135.26,
+"end": 135.5
+},
+{
+"w": "in",
+"line": 29,
+"start": 135.5,
+"end": 135.72
+},
+{
+"w": "Haugesund,",
+"line": 29,
+"start": 135.72,
+"end": 136.32
 },
 {
 "w": "and",
-"line": 30,
-"start": 135.02,
-"end": 135.08
+"line": 29,
+"start": 136.32,
+"end": 136.68
 },
 {
-"w": "start,",
+"w": "the",
+"line": 29,
+"start": 136.68,
+"end": 136.82
+},
+{
+"w": "living",
+"line": 29,
+"start": 136.82,
+"end": 137.0
+},
+{
+"w": "quarters",
+"line": 29,
+"start": 137.0,
+"end": 137.26
+},
+{
+"w": "at",
+"line": 29,
+"start": 137.26,
+"end": 137.46
+},
+{
+"w": "Stord,",
+"line": 29,
+"start": 137.46,
+"end": 137.76
+},
+{
+"w": "on",
+"line": 29,
+"start": 137.76,
+"end": 138.16
+},
+{
+"w": "Norway's",
+"line": 29,
+"start": 138.16,
+"end": 138.68
+},
+{
+"w": "west",
+"line": 29,
+"start": 138.68,
+"end": 138.8
+},
+{
+"w": "coast.",
+"line": 29,
+"start": 138.8,
+"end": 139.12
+},
+{
+"w": "In",
 "line": 30,
-"start": 135.08,
-"end": 135.42
+"start": 139.58,
+"end": 139.84
+},
+{
+"w": "April",
+"line": 30,
+"start": 139.84,
+"end": 140.08
+},
+{
+"w": "twenty",
+"line": 30,
+"start": 140.08,
+"end": 140.527
+},
+{
+"w": "eighteen,",
+"line": 30,
+"start": 140.527,
+"end": 140.973
+},
+{
+"w": "Thialf",
+"line": 30,
+"start": 140.973,
+"end": 141.42
+},
+{
+"w": "lifted",
+"line": 30,
+"start": 141.42,
+"end": 141.76
+},
+{
+"w": "the",
+"line": 30,
+"start": 141.76,
+"end": 141.9
+},
+{
+"w": "riser",
+"line": 30,
+"start": 141.9,
+"end": 142.18
+},
+{
+"w": "deck",
+"line": 30,
+"start": 142.18,
+"end": 142.4
+},
+{
+"w": "onto",
+"line": 30,
+"start": 142.4,
+"end": 142.64
+},
+{
+"w": "its",
+"line": 30,
+"start": 142.64,
+"end": 142.88
+},
+{
+"w": "jacket,",
+"line": 30,
+"start": 142.88,
+"end": 143.26
 },
 {
 "w": "one",
 "line": 30,
-"start": 135.62,
-"end": 135.82
+"start": 143.38,
+"end": 143.64
 },
 {
-"w": "system",
+"w": "module",
 "line": 30,
-"start": 135.82,
-"end": 136.16
+"start": 143.64,
+"end": 144.02
 },
 {
 "w": "at",
 "line": 30,
-"start": 136.16,
-"end": 136.34
+"start": 144.02,
+"end": 144.22
 },
 {
 "w": "a",
 "line": 30,
-"start": 136.34,
-"end": 136.44
+"start": 144.22,
+"end": 144.32
 },
 {
 "w": "time.",
 "line": 30,
-"start": 136.44,
-"end": 136.76
+"start": 144.32,
+"end": 144.64
 },
 {
-"w": "On",
+"w": "Then",
 "line": 31,
-"start": 136.76,
-"end": 137.4
+"start": 145.18,
+"end": 145.34
 },
 {
-"w": "the",
+"w": "came",
 "line": 31,
-"start": 137.4,
-"end": 137.5
+"start": 145.34,
+"end": 145.7
 },
 {
-"w": "fifth",
+"w": "Pioneering",
 "line": 31,
-"start": 137.5,
-"end": 137.9
+"start": 145.7,
+"end": 146.2
 },
 {
-"w": "of",
+"w": "Spirit.",
 "line": 31,
-"start": 137.9,
-"end": 137.96
+"start": 146.2,
+"end": 146.66
 },
 {
-"w": "October,",
-"line": 31,
-"start": 137.96,
-"end": 138.3
-},
-{
-"w": "twenty",
-"line": 31,
-"start": 138.3,
-"end": 138.61
-},
-{
-"w": "nineteen,",
-"line": 31,
-"start": 138.61,
-"end": 138.92
-},
-{
-"w": "the",
-"line": 31,
-"start": 139.3,
-"end": 139.38
-},
-{
-"w": "first",
-"line": 31,
-"start": 139.38,
-"end": 139.6
-},
-{
-"w": "oil",
-"line": 31,
-"start": 139.6,
-"end": 139.94
-},
-{
-"w": "flowed.",
-"line": 31,
-"start": 139.94,
-"end": 140.32
-},
-{
-"w": "It",
+"w": "It's",
 "line": 32,
-"start": 140.9,
-"end": 141.04
+"start": 147.24,
+"end": 147.44
 },
 {
-"w": "was",
+"w": "three",
 "line": 32,
-"start": 141.04,
-"end": 141.16
+"start": 147.44,
+"end": 147.676
 },
 {
-"w": "ahead",
+"w": "hundred",
 "line": 32,
-"start": 141.16,
-"end": 141.38
-},
-{
-"w": "of",
-"line": 32,
-"start": 141.38,
-"end": 141.54
-},
-{
-"w": "schedule,",
-"line": 32,
-"start": 141.54,
-"end": 141.92
+"start": 147.676,
+"end": 147.912
 },
 {
 "w": "and",
 "line": 32,
-"start": 141.92,
-"end": 142.32
+"start": 147.912,
+"end": 148.148
 },
 {
-"w": "tens",
+"w": "eighty-two",
 "line": 32,
-"start": 142.32,
-"end": 142.58
+"start": 148.148,
+"end": 148.384
+},
+{
+"w": "metres",
+"line": 32,
+"start": 148.384,
+"end": 148.62
+},
+{
+"w": "long",
+"line": 32,
+"start": 148.62,
+"end": 149.06
+},
+{
+"w": "and",
+"line": 32,
+"start": 149.06,
+"end": 149.36
+},
+{
+"w": "a",
+"line": 32,
+"start": 149.36,
+"end": 149.525
+},
+{
+"w": "hundred",
+"line": 32,
+"start": 149.525,
+"end": 149.69
+},
+{
+"w": "and",
+"line": 32,
+"start": 149.69,
+"end": 149.855
+},
+{
+"w": "twenty-four",
+"line": 32,
+"start": 149.855,
+"end": 150.02
+},
+{
+"w": "wide,",
+"line": 32,
+"start": 150.02,
+"end": 150.78
+},
+{
+"w": "with",
+"line": 32,
+"start": 150.78,
+"end": 151.18
+},
+{
+"w": "a",
+"line": 32,
+"start": 151.18,
+"end": 151.32
+},
+{
+"w": "slot",
+"line": 32,
+"start": 151.32,
+"end": 151.7
+},
+{
+"w": "cut",
+"line": 32,
+"start": 151.7,
+"end": 152.0
+},
+{
+"w": "into",
+"line": 32,
+"start": 152.0,
+"end": 152.3
+},
+{
+"w": "its",
+"line": 32,
+"start": 152.3,
+"end": 152.52
+},
+{
+"w": "bow.",
+"line": 32,
+"start": 152.52,
+"end": 152.78
+},
+{
+"w": "Instead",
+"line": 33,
+"start": 153.34,
+"end": 153.6
 },
 {
 "w": "of",
-"line": 32,
-"start": 142.58,
-"end": 142.84
+"line": 33,
+"start": 153.6,
+"end": 153.8
 },
 {
-"w": "billions",
-"line": 32,
-"start": 142.84,
-"end": 143.14
+"w": "cranes,",
+"line": 33,
+"start": 153.8,
+"end": 154.1
+},
+{
+"w": "it",
+"line": 33,
+"start": 154.3,
+"end": 154.36
+},
+{
+"w": "lifts",
+"line": 33,
+"start": 154.36,
+"end": 154.6
+},
+{
+"w": "with",
+"line": 33,
+"start": 154.6,
+"end": 154.84
+},
+{
+"w": "giant",
+"line": 33,
+"start": 154.84,
+"end": 155.24
+},
+{
+"w": "beams",
+"line": 33,
+"start": 155.24,
+"end": 155.66
+},
+{
+"w": "along",
+"line": 33,
+"start": 155.66,
+"end": 155.98
+},
+{
+"w": "both",
+"line": 33,
+"start": 155.98,
+"end": 156.28
+},
+{
+"w": "sides",
+"line": 33,
+"start": 156.28,
+"end": 156.62
 },
 {
 "w": "of",
-"line": 32,
-"start": 143.14,
-"end": 143.4
+"line": 33,
+"start": 156.62,
+"end": 156.8
 },
 {
-"w": "kroner",
-"line": 32,
-"start": 143.4,
-"end": 143.82
+"w": "the",
+"line": 33,
+"start": 156.8,
+"end": 156.92
 },
 {
-"w": "cheaper",
-"line": 32,
-"start": 143.94,
-"end": 144.2
+"w": "slot.",
+"line": 33,
+"start": 156.92,
+"end": 157.22
 },
 {
-"w": "than",
-"line": 32,
-"start": 144.2,
-"end": 144.46
+"w": "In",
+"line": 34,
+"start": 157.64,
+"end": 157.86
+},
+{
+"w": "June,",
+"line": 34,
+"start": 157.86,
+"end": 158.12
+},
+{
+"w": "it",
+"line": 34,
+"start": 158.22,
+"end": 158.32
+},
+{
+"w": "lifted",
+"line": 34,
+"start": 158.32,
+"end": 158.56
+},
+{
+"w": "the",
+"line": 34,
+"start": 158.56,
+"end": 158.76
+},
+{
+"w": "whole",
+"line": 34,
+"start": 158.76,
+"end": 158.96
+},
+{
+"w": "drilling",
+"line": 34,
+"start": 158.96,
+"end": 159.26
+},
+{
+"w": "deck,",
+"line": 34,
+"start": 159.26,
+"end": 159.54
+},
+{
+"w": "twenty-two",
+"line": 34,
+"start": 159.54,
+"end": 160.0
+},
+{
+"w": "thousand",
+"line": 34,
+"start": 160.0,
+"end": 160.58
+},
+{
+"w": "tonnes,",
+"line": 34,
+"start": 160.58,
+"end": 160.8
+},
+{
+"w": "in",
+"line": 34,
+"start": 160.8,
+"end": 161.14
+},
+{
+"w": "one",
+"line": 34,
+"start": 161.14,
+"end": 161.4
+},
+{
+"w": "piece.",
+"line": 34,
+"start": 161.4,
+"end": 161.76
+},
+{
+"w": "It",
+"line": 35,
+"start": 162.22,
+"end": 162.42
+},
+{
+"w": "picked",
+"line": 35,
+"start": 162.42,
+"end": 162.6
+},
+{
+"w": "the",
+"line": 35,
+"start": 162.6,
+"end": 162.76
+},
+{
+"w": "deck",
+"line": 35,
+"start": 162.76,
+"end": 162.94
+},
+{
+"w": "off",
+"line": 35,
+"start": 162.94,
+"end": 163.14
+},
+{
+"w": "a",
+"line": 35,
+"start": 163.14,
+"end": 163.32
+},
+{
+"w": "barge",
+"line": 35,
+"start": 163.32,
+"end": 163.62
+},
+{
+"w": "in",
+"line": 35,
+"start": 163.62,
+"end": 163.8
+},
+{
+"w": "a",
+"line": 35,
+"start": 163.8,
+"end": 163.92
+},
+{
+"w": "sheltered",
+"line": 35,
+"start": 163.92,
+"end": 164.22
+},
+{
+"w": "fjord,",
+"line": 35,
+"start": 164.22,
+"end": 164.7
+},
+{
+"w": "then",
+"line": 35,
+"start": 164.86,
+"end": 165.06
+},
+{
+"w": "carried",
+"line": 35,
+"start": 165.06,
+"end": 165.42
+},
+{
+"w": "it",
+"line": 35,
+"start": 165.42,
+"end": 165.58
+},
+{
+"w": "out",
+"line": 35,
+"start": 165.58,
+"end": 165.74
+},
+{
+"w": "to",
+"line": 35,
+"start": 165.74,
+"end": 165.88
+},
+{
+"w": "the",
+"line": 35,
+"start": 165.88,
+"end": 166.0
+},
+{
+"w": "field.",
+"line": 35,
+"start": 166.0,
+"end": 166.3
+},
+{
+"w": "In",
+"line": 36,
+"start": 166.72,
+"end": 166.96
+},
+{
+"w": "March",
+"line": 36,
+"start": 166.96,
+"end": 167.18
+},
+{
+"w": "twenty",
+"line": 36,
+"start": 167.18,
+"end": 167.47
+},
+{
+"w": "nineteen,",
+"line": 36,
+"start": 167.47,
+"end": 167.76
+},
+{
+"w": "it",
+"line": 36,
+"start": 167.8,
+"end": 168.18
+},
+{
+"w": "set",
+"line": 36,
+"start": 168.18,
+"end": 168.36
+},
+{
+"w": "the",
+"line": 36,
+"start": 168.36,
+"end": 168.52
+},
+{
+"w": "processing",
+"line": 36,
+"start": 168.52,
+"end": 168.96
+},
+{
+"w": "deck:",
+"line": 36,
+"start": 168.96,
+"end": 169.24
+},
+{
+"w": "almost",
+"line": 36,
+"start": 169.56,
+"end": 169.6
+},
+{
+"w": "twenty-six",
+"line": 36,
+"start": 169.6,
+"end": 170.18
+},
+{
+"w": "thousand",
+"line": 36,
+"start": 170.18,
+"end": 170.74
+},
+{
+"w": "tonnes,",
+"line": 36,
+"start": 170.74,
+"end": 170.96
+},
+{
+"w": "the",
+"line": 36,
+"start": 171.3,
+"end": 171.38
+},
+{
+"w": "heaviest",
+"line": 36,
+"start": 171.38,
+"end": 171.74
+},
+{
+"w": "lift",
+"line": 36,
+"start": 171.74,
+"end": 172.04
+},
+{
+"w": "ever",
+"line": 36,
+"start": 172.04,
+"end": 172.34
+},
+{
+"w": "made",
+"line": 36,
+"start": 172.34,
+"end": 172.56
+},
+{
+"w": "at",
+"line": 36,
+"start": 172.56,
+"end": 172.74
+},
+{
+"w": "sea.",
+"line": 36,
+"start": 172.74,
+"end": 173.06
+},
+{
+"w": "Days",
+"line": 37,
+"start": 173.64,
+"end": 173.78
+},
+{
+"w": "later,",
+"line": 37,
+"start": 173.78,
+"end": 174.08
+},
+{
+"w": "it",
+"line": 37,
+"start": 174.12,
+"end": 174.28
+},
+{
+"w": "brought",
+"line": 37,
+"start": 174.28,
+"end": 174.48
+},
+{
+"w": "the",
+"line": 37,
+"start": 174.48,
+"end": 174.66
+},
+{
+"w": "living",
+"line": 37,
+"start": 174.66,
+"end": 174.86
+},
+{
+"w": "quarters,",
+"line": 37,
+"start": 174.86,
+"end": 175.18
+},
+{
+"w": "eighteen",
+"line": 37,
+"start": 175.48,
+"end": 175.7
+},
+{
+"w": "thousand",
+"line": 37,
+"start": 175.7,
+"end": 176.32
+},
+{
+"w": "tonnes,",
+"line": 37,
+"start": 176.32,
+"end": 176.62
+},
+{
+"w": "and",
+"line": 37,
+"start": 176.84,
+"end": 176.96
+},
+{
+"w": "set",
+"line": 37,
+"start": 176.96,
+"end": 177.12
+},
+{
+"w": "them",
+"line": 37,
+"start": 177.12,
+"end": 177.3
+},
+{
+"w": "down",
+"line": 37,
+"start": 177.3,
+"end": 177.52
+},
+{
+"w": "in",
+"line": 37,
+"start": 177.52,
+"end": 177.72
+},
+{
+"w": "three",
+"line": 37,
+"start": 177.72,
+"end": 177.9
+},
+{
+"w": "and",
+"line": 37,
+"start": 177.9,
+"end": 178.04
+},
+{
+"w": "a",
+"line": 37,
+"start": 178.04,
+"end": 178.08
+},
+{
+"w": "half",
+"line": 37,
+"start": 178.08,
+"end": 178.26
+},
+{
+"w": "hours.",
+"line": 37,
+"start": 178.26,
+"end": 178.62
+},
+{
+"w": "Then",
+"line": 38,
+"start": 179.2,
+"end": 179.42
+},
+{
+"w": "Thialf",
+"line": 38,
+"start": 179.42,
+"end": 180.02
+},
+{
+"w": "lifted",
+"line": 38,
+"start": 180.02,
+"end": 180.34
+},
+{
+"w": "in",
+"line": 38,
+"start": 180.34,
+"end": 180.52
+},
+{
+"w": "the",
+"line": 38,
+"start": 180.52,
+"end": 180.64
+},
+{
+"w": "bridges,",
+"line": 38,
+"start": 180.64,
+"end": 180.86
+},
+{
+"w": "and",
+"line": 38,
+"start": 180.86,
+"end": 181.38
+},
+{
+"w": "the",
+"line": 38,
+"start": 181.38,
+"end": 181.5
+},
+{
+"w": "four",
+"line": 38,
+"start": 181.5,
+"end": 181.76
+},
+{
+"w": "platforms",
+"line": 38,
+"start": 181.76,
+"end": 182.26
+},
+{
+"w": "became",
+"line": 38,
+"start": 182.26,
+"end": 182.66
+},
+{
+"w": "one.",
+"line": 38,
+"start": 182.66,
+"end": 183.02
+},
+{
+"w": "Out",
+"line": 39,
+"start": 183.4,
+"end": 183.66
+},
+{
+"w": "on",
+"line": 39,
+"start": 183.66,
+"end": 183.82
+},
+{
+"w": "the",
+"line": 39,
+"start": 183.82,
+"end": 183.94
+},
+{
+"w": "seabed,",
+"line": 39,
+"start": 183.94,
+"end": 184.34
+},
+{
+"w": "the",
+"line": 39,
+"start": 184.56,
+"end": 184.66
+},
+{
+"w": "connections",
+"line": 39,
+"start": 184.66,
+"end": 184.96
+},
+{
+"w": "were",
+"line": 39,
+"start": 184.96,
+"end": 185.22
+},
+{
+"w": "going",
+"line": 39,
+"start": 185.22,
+"end": 185.48
+},
+{
+"w": "in.",
+"line": 39,
+"start": 185.48,
+"end": 185.78
+},
+{
+"w": "A",
+"line": 40,
+"start": 186.18,
+"end": 186.34
+},
+{
+"w": "pipelaying",
+"line": 40,
+"start": 186.34,
+"end": 186.8
+},
+{
+"w": "ship",
+"line": 40,
+"start": 186.8,
+"end": 187.08
+},
+{
+"w": "laid",
+"line": 40,
+"start": 187.08,
+"end": 187.32
+},
+{
+"w": "the",
+"line": 40,
+"start": 187.32,
+"end": 187.5
+},
+{
+"w": "oil",
+"line": 40,
+"start": 187.5,
+"end": 187.72
+},
+{
+"w": "pipeline,",
+"line": 40,
+"start": 187.72,
+"end": 188.26
+},
+{
+"w": "two",
+"line": 40,
+"start": 188.48,
+"end": 188.772
+},
+{
+"w": "hundred",
+"line": 40,
+"start": 188.772,
+"end": 189.064
+},
+{
+"w": "and",
+"line": 40,
+"start": 189.064,
+"end": 189.356
+},
+{
+"w": "eighty-three",
+"line": 40,
+"start": 189.356,
+"end": 189.648
+},
+{
+"w": "kilometres,",
+"line": 40,
+"start": 189.648,
+"end": 189.94
+},
+{
+"w": "all",
+"line": 40,
+"start": 190.26,
+"end": 190.46
+},
+{
+"w": "the",
+"line": 40,
+"start": 190.46,
+"end": 190.58
+},
+{
+"w": "way",
+"line": 40,
+"start": 190.58,
+"end": 190.7
+},
+{
+"w": "to",
+"line": 40,
+"start": 190.7,
+"end": 190.88
+},
+{
+"w": "Mongstad,",
+"line": 40,
+"start": 190.88,
+"end": 191.42
+},
+{
+"w": "near",
+"line": 40,
+"start": 191.64,
+"end": 191.8
+},
+{
+"w": "Bergen.",
+"line": 40,
+"start": 191.8,
+"end": 192.16
+},
+{
+"w": "It",
+"line": 41,
+"start": 192.16,
+"end": 192.78
+},
+{
+"w": "was",
+"line": 41,
+"start": 192.78,
+"end": 192.94
+},
+{
+"w": "Saipem's",
+"line": 41,
+"start": 192.94,
+"end": 193.76
+},
+{
+"w": "Castorone,",
+"line": 41,
+"start": 193.76,
+"end": 194.44
+},
+{
+"w": "welding",
+"line": 41,
+"start": 194.72,
+"end": 195.04
+},
+{
+"w": "new",
+"line": 41,
+"start": 195.04,
+"end": 195.36
+},
+{
+"w": "pipe",
+"line": 41,
+"start": 195.36,
+"end": 195.62
+},
+{
+"w": "onto",
+"line": 41,
+"start": 195.62,
+"end": 195.84
+},
+{
+"w": "the",
+"line": 41,
+"start": 195.84,
+"end": 196.02
+},
+{
+"w": "end,",
+"line": 41,
+"start": 196.02,
+"end": 196.36
+},
+{
+"w": "joint",
+"line": 41,
+"start": 196.62,
+"end": 196.76
+},
+{
+"w": "after",
+"line": 41,
+"start": 196.76,
+"end": 197.0
+},
+{
+"w": "joint,",
+"line": 41,
+"start": 197.0,
+"end": 197.46
+},
+{
+"w": "along",
+"line": 41,
+"start": 197.54,
+"end": 197.78
+},
+{
+"w": "a",
+"line": 41,
+"start": 197.78,
+"end": 197.96
+},
+{
+"w": "production",
+"line": 41,
+"start": 197.96,
+"end": 198.26
+},
+{
+"w": "line",
+"line": 41,
+"start": 198.26,
+"end": 198.64
+},
+{
+"w": "on",
+"line": 41,
+"start": 198.64,
+"end": 198.88
+},
+{
+"w": "deck.",
+"line": 41,
+"start": 198.88,
+"end": 199.16
+},
+{
+"w": "Supply",
+"line": 42,
+"start": 200.04,
+"end": 200.04
+},
+{
+"w": "ships",
+"line": 42,
+"start": 200.04,
+"end": 200.38
+},
+{
+"w": "kept",
+"line": 42,
+"start": 200.38,
+"end": 200.62
+},
+{
+"w": "bringing",
+"line": 42,
+"start": 200.62,
+"end": 200.9
+},
+{
+"w": "more",
+"line": 42,
+"start": 200.9,
+"end": 201.2
+},
+{
+"w": "pipe.",
+"line": 42,
+"start": 201.2,
+"end": 201.5
+},
+{
+"w": "Then",
+"line": 43,
+"start": 201.5,
+"end": 202.06
+},
+{
+"w": "a",
+"line": 43,
+"start": 202.06,
+"end": 202.2
+},
+{
+"w": "gas",
+"line": 43,
+"start": 202.2,
+"end": 202.46
+},
+{
+"w": "line,",
+"line": 43,
+"start": 202.46,
+"end": 202.8
+},
+{
+"w": "a",
+"line": 43,
+"start": 203.1,
+"end": 203.368
+},
+{
+"w": "hundred",
+"line": 43,
+"start": 203.368,
+"end": 203.636
+},
+{
+"w": "and",
+"line": 43,
+"start": 203.636,
+"end": 203.904
+},
+{
+"w": "fifty-six",
+"line": 43,
+"start": 203.904,
+"end": 204.172
+},
+{
+"w": "kilometres",
+"line": 43,
+"start": 204.172,
+"end": 204.44
+},
+{
+"w": "long.",
+"line": 43,
+"start": 204.44,
+"end": 204.98
+},
+{
+"w": "And",
+"line": 44,
+"start": 205.46,
+"end": 205.62
+},
+{
+"w": "a",
+"line": 44,
+"start": 205.62,
+"end": 205.74
+},
+{
+"w": "cable",
+"line": 44,
+"start": 205.74,
+"end": 206.0
+},
+{
+"w": "ship",
+"line": 44,
+"start": 206.0,
+"end": 206.3
+},
+{
+"w": "laid",
+"line": 44,
+"start": 206.3,
+"end": 206.58
+},
+{
+"w": "almost",
+"line": 44,
+"start": 206.58,
+"end": 206.98
+},
+{
+"w": "two",
+"line": 44,
+"start": 206.98,
+"end": 207.307
+},
+{
+"w": "hundred",
+"line": 44,
+"start": 207.307,
+"end": 207.633
+},
+{
+"w": "kilometres",
+"line": 44,
+"start": 207.633,
+"end": 207.96
+},
+{
+"w": "of",
+"line": 44,
+"start": 207.96,
+"end": 208.26
+},
+{
+"w": "power",
+"line": 44,
+"start": 208.26,
+"end": 208.52
+},
+{
+"w": "cable,",
+"line": 44,
+"start": 208.52,
+"end": 208.9
+},
+{
+"w": "out",
+"line": 44,
+"start": 208.9,
+"end": 209.22
+},
+{
+"w": "from",
+"line": 44,
+"start": 209.22,
+"end": 209.5
+},
+{
+"w": "shore.",
+"line": 44,
+"start": 209.5,
+"end": 209.82
+},
+{
+"w": "The",
+"line": 45,
+"start": 210.34,
+"end": 210.48
+},
+{
+"w": "ship,",
+"line": 45,
+"start": 210.48,
+"end": 210.7
+},
+{
+"w": "NKT",
+"line": 45,
+"start": 210.7,
+"end": 211.38
+},
+{
+"w": "Victoria,",
+"line": 45,
+"start": 211.38,
+"end": 211.82
+},
+{
+"w": "carried",
+"line": 45,
+"start": 211.82,
+"end": 212.46
+},
+{
+"w": "it",
+"line": 45,
+"start": 212.46,
+"end": 212.66
+},
+{
+"w": "coiled",
+"line": 45,
+"start": 212.66,
+"end": 213.1
+},
+{
+"w": "on",
+"line": 45,
+"start": 213.1,
+"end": 213.3
+},
+{
+"w": "two",
+"line": 45,
+"start": 213.3,
+"end": 213.56
+},
+{
+"w": "giant",
+"line": 45,
+"start": 213.56,
+"end": 213.94
+},
+{
+"w": "turntables,",
+"line": 45,
+"start": 213.94,
+"end": 214.56
+},
+{
+"w": "and",
+"line": 45,
+"start": 214.56,
+"end": 214.94
+},
+{
+"w": "unspooled",
+"line": 45,
+"start": 214.94,
+"end": 215.6
+},
+{
+"w": "it",
+"line": 45,
+"start": 215.6,
+"end": 215.68
+},
+{
+"w": "over",
+"line": 45,
+"start": 215.68,
+"end": 215.9
+},
+{
+"w": "the",
+"line": 45,
+"start": 215.9,
+"end": 216.12
+},
+{
+"w": "stern.",
+"line": 45,
+"start": 216.12,
+"end": 216.34
+},
+{
+"w": "The",
+"line": 46,
+"start": 216.88,
+"end": 217.0
+},
+{
+"w": "power",
+"line": 46,
+"start": 217.0,
+"end": 217.3
+},
+{
+"w": "was",
+"line": 46,
+"start": 217.3,
+"end": 217.48
+},
+{
+"w": "switched",
+"line": 46,
+"start": 217.48,
+"end": 217.74
+},
+{
+"w": "on",
+"line": 46,
+"start": 217.74,
+"end": 218.08
+},
+{
+"w": "in",
+"line": 46,
+"start": 218.08,
+"end": 218.24
+},
+{
+"w": "October",
+"line": 46,
+"start": 218.24,
+"end": 218.52
+},
+{
+"w": "twenty",
+"line": 46,
+"start": 218.52,
+"end": 218.88
+},
+{
+"w": "eighteen,",
+"line": 46,
+"start": 218.88,
+"end": 219.24
+},
+{
+"w": "a",
+"line": 46,
+"start": 219.5,
+"end": 219.6
+},
+{
+"w": "year",
+"line": 46,
+"start": 219.6,
+"end": 219.8
+},
+{
+"w": "before",
+"line": 46,
+"start": 219.8,
+"end": 220.1
+},
+{
+"w": "the",
+"line": 46,
+"start": 220.1,
+"end": 220.26
 },
 {
 "w": "first",
-"line": 32,
-"start": 144.46,
-"end": 144.7
+"line": 46,
+"start": 220.26,
+"end": 220.46
+},
+{
+"w": "oil.",
+"line": 46,
+"start": 220.46,
+"end": 220.78
+},
+{
+"w": "Then",
+"line": 47,
+"start": 221.34,
+"end": 221.64
+},
+{
+"w": "came",
+"line": 47,
+"start": 221.64,
+"end": 221.96
+},
+{
+"w": "the",
+"line": 47,
+"start": 221.96,
+"end": 222.12
+},
+{
+"w": "hook-up:",
+"line": 47,
+"start": 222.12,
+"end": 222.46
+},
+{
+"w": "thousands",
+"line": 47,
+"start": 222.58,
+"end": 222.8
+},
+{
+"w": "of",
+"line": 47,
+"start": 222.8,
+"end": 223.06
+},
+{
+"w": "pipes,",
+"line": 47,
+"start": 223.06,
+"end": 223.34
+},
+{
+"w": "cables",
+"line": 47,
+"start": 223.56,
+"end": 223.7
+},
+{
+"w": "and",
+"line": 47,
+"start": 223.98,
+"end": 224.02
+},
+{
+"w": "valves",
+"line": 47,
+"start": 224.02,
+"end": 224.26
+},
+{
+"w": "to",
+"line": 47,
+"start": 224.26,
+"end": 224.48
+},
+{
+"w": "connect,",
+"line": 47,
+"start": 224.48,
+"end": 224.76
+},
+{
+"w": "test",
+"line": 47,
+"start": 225.0,
+"end": 225.2
+},
+{
+"w": "and",
+"line": 47,
+"start": 225.48,
+"end": 225.54
+},
+{
+"w": "start,",
+"line": 47,
+"start": 225.54,
+"end": 225.9
+},
+{
+"w": "one",
+"line": 47,
+"start": 226.02,
+"end": 226.32
+},
+{
+"w": "system",
+"line": 47,
+"start": 226.32,
+"end": 226.62
+},
+{
+"w": "at",
+"line": 47,
+"start": 226.62,
+"end": 226.8
+},
+{
+"w": "a",
+"line": 47,
+"start": 226.8,
+"end": 226.94
+},
+{
+"w": "time.",
+"line": 47,
+"start": 226.94,
+"end": 227.24
+},
+{
+"w": "On",
+"line": 48,
+"start": 227.76,
+"end": 227.88
+},
+{
+"w": "the",
+"line": 48,
+"start": 227.88,
+"end": 227.98
+},
+{
+"w": "fifth",
+"line": 48,
+"start": 227.98,
+"end": 228.36
+},
+{
+"w": "of",
+"line": 48,
+"start": 228.36,
+"end": 228.4
+},
+{
+"w": "October,",
+"line": 48,
+"start": 228.4,
+"end": 228.74
+},
+{
+"w": "twenty",
+"line": 48,
+"start": 228.74,
+"end": 229.07
+},
+{
+"w": "nineteen,",
+"line": 48,
+"start": 229.07,
+"end": 229.4
+},
+{
+"w": "the",
+"line": 48,
+"start": 229.74,
+"end": 229.84
+},
+{
+"w": "first",
+"line": 48,
+"start": 229.84,
+"end": 230.08
+},
+{
+"w": "oil",
+"line": 48,
+"start": 230.08,
+"end": 230.38
+},
+{
+"w": "flowed.",
+"line": 48,
+"start": 230.38,
+"end": 230.78
+},
+{
+"w": "It",
+"line": 49,
+"start": 231.36,
+"end": 231.5
+},
+{
+"w": "was",
+"line": 49,
+"start": 231.5,
+"end": 231.62
+},
+{
+"w": "ahead",
+"line": 49,
+"start": 231.62,
+"end": 231.86
+},
+{
+"w": "of",
+"line": 49,
+"start": 231.86,
+"end": 232.0
+},
+{
+"w": "schedule,",
+"line": 49,
+"start": 232.0,
+"end": 232.38
+},
+{
+"w": "and",
+"line": 49,
+"start": 232.38,
+"end": 232.78
+},
+{
+"w": "tens",
+"line": 49,
+"start": 232.78,
+"end": 233.04
+},
+{
+"w": "of",
+"line": 49,
+"start": 233.04,
+"end": 233.32
+},
+{
+"w": "billions",
+"line": 49,
+"start": 233.32,
+"end": 233.6
+},
+{
+"w": "of",
+"line": 49,
+"start": 233.6,
+"end": 233.88
+},
+{
+"w": "kroner",
+"line": 49,
+"start": 233.88,
+"end": 234.3
+},
+{
+"w": "cheaper",
+"line": 49,
+"start": 234.42,
+"end": 234.68
+},
+{
+"w": "than",
+"line": 49,
+"start": 234.68,
+"end": 234.94
+},
+{
+"w": "first",
+"line": 49,
+"start": 234.94,
+"end": 235.18
 },
 {
 "w": "planned.",
-"line": 32,
-"start": 144.7,
-"end": 145.08
+"line": 49,
+"start": 235.18,
+"end": 235.56
 }
 ]

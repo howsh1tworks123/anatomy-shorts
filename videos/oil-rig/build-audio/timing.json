@@ -19,194 +19,306 @@
  },
  {
   "i": 3,
-  "text": "It started on the seabed.",
+  "text": "It took a whole fleet to do it: crane ships, barges, heavy transport ships, tugboats, a pipelayer and a cable ship.",
   "start": 10.69,
-  "end": 12.02
+  "end": 16.76
  },
  {
   "i": 4,
-  "text": "In twenty fifteen, a steel drilling template was lowered to the bottom, right where the wells would go.",
-  "start": 12.27,
-  "end": 17.59
+  "text": "It started on the seabed.",
+  "start": 17.01,
+  "end": 18.34
  },
  {
   "i": 5,
-  "text": "The next year, Deepsea Atlantic began drilling through it, long before there was a platform to connect the wells to.",
-  "start": 17.84,
-  "end": 23.92
+  "text": "In twenty fifteen, a steel drilling template was lowered to the bottom, right where the wells would go.",
+  "start": 18.59,
+  "end": 23.91
  },
  {
   "i": 6,
-  "text": "Then came the legs.",
-  "start": 24.17,
-  "end": 25.42
+  "text": "The crane ship Thialf set it down: a two-hundred-and-eighty-tonne steel frame with slots for eight wells.",
+  "raw": "The crane ship {Thialf|Tee-alf} set it down: a two-hundred-and-eighty-tonne steel frame with slots for eight wells.",
+  "say": "The crane ship Tee-alf set it down: a two-hundred-and-eighty-tonne steel frame with slots for eight wells.",
+  "start": 24.16,
+  "end": 29.65
  },
  {
   "i": 7,
-  "text": "Each platform stands on a steel jacket, a lattice tower taller than the sea is deep.",
-  "start": 25.67,
-  "end": 30.06
+  "text": "The next year, Deepsea Atlantic began drilling through it, long before there was a platform to connect the wells to.",
+  "start": 29.9,
+  "end": 35.98
  },
  {
   "i": 8,
-  "text": "The biggest, for the riser platform, is a hundred and forty metres tall and weighs twenty-six thousand tonnes.",
-  "start": 30.31,
-  "end": 35.65
+  "text": "Then came the legs.",
+  "start": 36.23,
+  "end": 37.48
  },
  {
   "i": 9,
-  "text": "It was built in Verdal, in the middle of Norway, and towed out lying on a barge.",
-  "raw": "It was built in {Verdal|Vair-dahl}, in the middle of Norway, and towed out lying on a barge.",
-  "say": "It was built in Vair-dahl, in the middle of Norway, and towed out lying on a barge.",
-  "start": 35.9,
-  "end": 40.64
+  "text": "Each platform stands on a steel jacket, a lattice tower taller than the sea is deep.",
+  "start": 37.73,
+  "end": 42.12
  },
  {
   "i": 10,
-  "text": "At the field, it was launched: it slid off the end of the barge and splashed into the sea.",
-  "start": 40.89,
-  "end": 45.6
+  "text": "The biggest, for the riser platform, is a hundred and forty metres tall and weighs twenty-six thousand tonnes.",
+  "start": 42.37,
+  "end": 47.71
  },
  {
   "i": 11,
-  "text": "Tanks strapped to its legs kept it afloat.",
-  "start": 45.85,
-  "end": 48.2
+  "text": "It was built in Verdal, in the middle of Norway, and towed out lying on a barge.",
+  "raw": "It was built in {Verdal|Vair-dahl}, in the middle of Norway, and towed out lying on a barge.",
+  "say": "It was built in Vair-dahl, in the middle of Norway, and towed out lying on a barge.",
+  "start": 47.96,
+  "end": 52.7
  },
  {
   "i": 12,
-  "text": "Then the crane ship Thialf took hold of the top, flooded the tanks, and stood it upright.",
-  "raw": "Then the crane ship {Thialf|Tee-alf} took hold of the top, flooded the tanks, and stood it upright.",
-  "say": "Then the crane ship Tee-alf took hold of the top, flooded the tanks, and stood it upright.",
-  "start": 48.45,
-  "end": 52.9
+  "text": "When it was finished, it was skidded out of the yard onto H-851, one of the biggest barges in the world, two hundred and sixty metres long.",
+  "raw": "When it was finished, it was skidded out of the yard onto {H-851|H eight fifty-one}, one of the biggest barges in the world, two hundred and sixty metres long.",
+  "say": "When it was finished, it was skidded out of the yard onto H eight fifty-one, one of the biggest barges in the world, two hundred and sixty metres long.",
+  "start": 52.95,
+  "end": 60.74
  },
  {
   "i": 13,
-  "text": "Slowly, it was lowered a hundred metres down, onto the seabed.",
-  "start": 53.15,
-  "end": 56.43
+  "text": "Then tugboats towed it down the coast and out to the field.",
+  "start": 60.99,
+  "end": 64.27
  },
  {
   "i": 14,
-  "text": "Then twenty-four steel piles were hammered through sleeves at its feet, deep into the seabed, to pin it down for good.",
-  "start": 56.68,
-  "end": 62.47
+  "text": "At the field, it was launched: it slid off the end of the barge and splashed into the sea.",
+  "start": 64.52,
+  "end": 69.23
  },
  {
   "i": 15,
-  "text": "Meanwhile, the decks were being built in yards all over the world.",
-  "start": 62.72,
-  "end": 65.95
+  "text": "At the stern, a giant hinged beam called a rocker arm tipped down as the jacket slid over it.",
+  "start": 69.48,
+  "end": 74.97
  },
  {
   "i": 16,
-  "text": "The riser and processing decks were built by Samsung, in South Korea.",
-  "start": 66.2,
-  "end": 70.11
+  "text": "Tanks strapped to its legs kept it afloat.",
+  "start": 75.22,
+  "end": 77.57
  },
  {
   "i": 17,
-  "text": "They came to Norway on heavy transport ships, a voyage of about six weeks.",
-  "start": 70.36,
-  "end": 74.54
+  "text": "Thialf is a semi-submersible: it stands on two giant pontoons that ride below the waves, so it barely moves.",
+  "raw": "{Thialf|Tee-alf} is a semi-submersible: it stands on two giant pontoons that ride below the waves, so it barely moves.",
+  "say": "Tee-alf is a semi-submersible: it stands on two giant pontoons that ride below the waves, so it barely moves.",
+  "start": 77.82,
+  "end": 84.16
  },
  {
   "i": 18,
-  "text": "The drilling deck was built in Haugesund, and the living quarters at Stord, on Norway's west coast.",
-  "raw": "The drilling deck was built in {Haugesund|Howgeh-soond}, and the living quarters at Stord, on Norway's west coast.",
-  "say": "The drilling deck was built in Howgeh-soond, and the living quarters at Stord, on Norway's west coast.",
-  "start": 74.79,
-  "end": 79.74
+  "text": "Its two cranes can lift fourteen thousand tonnes together.",
+  "start": 84.41,
+  "end": 87.58
  },
  {
   "i": 19,
-  "text": "In April twenty eighteen, Thialf lifted the riser deck onto its jacket, one module at a time.",
-  "raw": "In April twenty eighteen, {Thialf|Tee-alf} lifted the riser deck onto its jacket, one module at a time.",
-  "say": "In April twenty eighteen, Tee-alf lifted the riser deck onto its jacket, one module at a time.",
-  "start": 79.99,
-  "end": 85.09
+  "text": "Then the crane ship Thialf took hold of the top, flooded the tanks, and stood it upright.",
+  "raw": "Then the crane ship {Thialf|Tee-alf} took hold of the top, flooded the tanks, and stood it upright.",
+  "say": "Then the crane ship Tee-alf took hold of the top, flooded the tanks, and stood it upright.",
+  "start": 87.83,
+  "end": 92.28
  },
  {
   "i": 20,
-  "text": "Then came Pioneering Spirit.",
-  "start": 85.34,
-  "end": 87.24
+  "text": "Slowly, it was lowered a hundred metres down, onto the seabed.",
+  "start": 92.53,
+  "end": 95.81
  },
  {
   "i": 21,
-  "text": "In June, it lifted the whole drilling deck, twenty-two thousand tonnes, in one piece.",
-  "start": 87.49,
-  "end": 91.84
+  "text": "Then twenty-four steel piles were hammered through sleeves at its feet, deep into the seabed, to pin it down for good.",
+  "start": 96.06,
+  "end": 101.85
  },
  {
   "i": 22,
-  "text": "In March twenty nineteen, it set the processing deck: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.",
-  "start": 92.09,
-  "end": 98.58
+  "text": "Each pile was lifted by crane, stabbed into its sleeve, and driven down by a hydraulic hammer hanging from the hook.",
+  "start": 102.1,
+  "end": 108.41
  },
  {
   "i": 23,
-  "text": "Days later, it brought the living quarters, eighteen thousand tonnes, and set them down in three and a half hours.",
-  "start": 98.83,
-  "end": 104.17
+  "text": "Together, the piles weigh over nine thousand tonnes.",
+  "start": 108.66,
+  "end": 111.44
  },
  {
   "i": 24,
-  "text": "Then Thialf lifted in the bridges, and the four platforms became one.",
-  "raw": "Then {Thialf|Tee-alf} lifted in the bridges, and the four platforms became one.",
-  "say": "Then Tee-alf lifted in the bridges, and the four platforms became one.",
-  "start": 104.42,
-  "end": 108.47
+  "text": "Meanwhile, the decks were being built in yards all over the world.",
+  "start": 111.69,
+  "end": 114.92
  },
  {
   "i": 25,
-  "text": "Out on the seabed, the connections were going in.",
-  "start": 108.72,
-  "end": 111.21
+  "text": "The riser and processing decks were built by Samsung, in South Korea.",
+  "start": 115.17,
+  "end": 119.08
  },
  {
   "i": 26,
-  "text": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to Mongstad, near Bergen.",
-  "raw": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to {Mongstad|Mong-stad}, near Bergen.",
-  "say": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to Mong-stad, near Bergen.",
-  "start": 111.46,
-  "end": 117.69
+  "text": "They came to Norway on heavy transport ships, a voyage of about six weeks.",
+  "start": 119.33,
+  "end": 123.51
  },
  {
   "i": 27,
-  "text": "Then a gas line, a hundred and fifty-six kilometres long.",
-  "start": 117.94,
-  "end": 121.22
+  "text": "The processing deck sat on a barge, on board Boka Vanguard, the biggest heavy transport ship in the world.",
+  "start": 123.76,
+  "end": 129.76
  },
  {
   "i": 28,
-  "text": "And a cable ship laid almost two hundred kilometres of power cable, out from shore.",
-  "start": 121.47,
-  "end": 126.05
+  "text": "It sinks its own deck under the water, so a barge can float on, and float off.",
+  "start": 130.01,
+  "end": 134.17
  },
  {
   "i": 29,
-  "text": "The power was switched on in October twenty eighteen, a year before the first oil.",
-  "start": 126.3,
-  "end": 130.59
+  "text": "The drilling deck was built in Haugesund, and the living quarters at Stord, on Norway's west coast.",
+  "raw": "The drilling deck was built in {Haugesund|Howgeh-soond}, and the living quarters at Stord, on Norway's west coast.",
+  "say": "The drilling deck was built in Howgeh-soond, and the living quarters at Stord, on Norway's west coast.",
+  "start": 134.42,
+  "end": 139.37
  },
  {
   "i": 30,
-  "text": "Then came the hook-up: thousands of pipes, cables and valves to connect, test and start, one system at a time.",
-  "start": 130.84,
-  "end": 136.88
+  "text": "In April twenty eighteen, Thialf lifted the riser deck onto its jacket, one module at a time.",
+  "raw": "In April twenty eighteen, {Thialf|Tee-alf} lifted the riser deck onto its jacket, one module at a time.",
+  "say": "In April twenty eighteen, Tee-alf lifted the riser deck onto its jacket, one module at a time.",
+  "start": 139.62,
+  "end": 144.72
  },
  {
   "i": 31,
-  "text": "On the fifth of October, twenty nineteen, the first oil flowed.",
-  "start": 137.13,
-  "end": 140.55
+  "text": "Then came Pioneering Spirit.",
+  "start": 144.97,
+  "end": 146.87
  },
  {
   "i": 32,
+  "text": "It's three hundred and eighty-two metres long and a hundred and twenty-four wide, with a slot cut into its bow.",
+  "start": 147.12,
+  "end": 152.96
+ },
+ {
+  "i": 33,
+  "text": "Instead of cranes, it lifts with giant beams along both sides of the slot.",
+  "start": 153.21,
+  "end": 157.31
+ },
+ {
+  "i": 34,
+  "text": "In June, it lifted the whole drilling deck, twenty-two thousand tonnes, in one piece.",
+  "start": 157.56,
+  "end": 161.91
+ },
+ {
+  "i": 35,
+  "text": "It picked the deck off a barge in a sheltered fjord, then carried it out to the field.",
+  "start": 162.16,
+  "end": 166.47
+ },
+ {
+  "i": 36,
+  "text": "In March twenty nineteen, it set the processing deck: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.",
+  "start": 166.72,
+  "end": 173.21
+ },
+ {
+  "i": 37,
+  "text": "Days later, it brought the living quarters, eighteen thousand tonnes, and set them down in three and a half hours.",
+  "start": 173.46,
+  "end": 178.8
+ },
+ {
+  "i": 38,
+  "text": "Then Thialf lifted in the bridges, and the four platforms became one.",
+  "raw": "Then {Thialf|Tee-alf} lifted in the bridges, and the four platforms became one.",
+  "say": "Then Tee-alf lifted in the bridges, and the four platforms became one.",
+  "start": 179.05,
+  "end": 183.1
+ },
+ {
+  "i": 39,
+  "text": "Out on the seabed, the connections were going in.",
+  "start": 183.35,
+  "end": 185.84
+ },
+ {
+  "i": 40,
+  "text": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to Mongstad, near Bergen.",
+  "raw": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to {Mongstad|Mong-stad}, near Bergen.",
+  "say": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to Mong-stad, near Bergen.",
+  "start": 186.09,
+  "end": 192.32
+ },
+ {
+  "i": 41,
+  "text": "It was Saipem's Castorone, welding new pipe onto the end, joint after joint, along a production line on deck.",
+  "raw": "It was Saipem's {Castorone|Kastoh-roh-neh}, welding new pipe onto the end, joint after joint, along a production line on deck.",
+  "say": "It was Saipem's Kastoh-roh-neh, welding new pipe onto the end, joint after joint, along a production line on deck.",
+  "start": 192.57,
+  "end": 199.35
+ },
+ {
+  "i": 42,
+  "text": "Supply ships kept bringing more pipe.",
+  "start": 199.6,
+  "end": 201.6
+ },
+ {
+  "i": 43,
+  "text": "Then a gas line, a hundred and fifty-six kilometres long.",
+  "start": 201.85,
+  "end": 205.13
+ },
+ {
+  "i": 44,
+  "text": "And a cable ship laid almost two hundred kilometres of power cable, out from shore.",
+  "start": 205.38,
+  "end": 209.96
+ },
+ {
+  "i": 45,
+  "text": "The ship, NKT Victoria, carried it coiled on two giant turntables, and unspooled it over the stern.",
+  "raw": "The ship, {NKT Victoria|N K T Victoria}, carried it coiled on two giant turntables, and unspooled it over the stern.",
+  "say": "The ship, N K T Victoria, carried it coiled on two giant turntables, and unspooled it over the stern.",
+  "start": 210.21,
+  "end": 216.52
+ },
+ {
+  "i": 46,
+  "text": "The power was switched on in October twenty eighteen, a year before the first oil.",
+  "start": 216.77,
+  "end": 221.06
+ },
+ {
+  "i": 47,
+  "text": "Then came the hook-up: thousands of pipes, cables and valves to connect, test and start, one system at a time.",
+  "start": 221.31,
+  "end": 227.35
+ },
+ {
+  "i": 48,
+  "text": "On the fifth of October, twenty nineteen, the first oil flowed.",
+  "start": 227.6,
+  "end": 231.02
+ },
+ {
+  "i": 49,
   "text": "It was ahead of schedule, and tens of billions of kroner cheaper than first planned.",
-  "start": 140.8,
-  "end": 145.26
+  "start": 231.27,
+  "end": 235.73
  }
 ]
