@@ -31,6 +31,71 @@ function lattice(K, C, cx, cy, z0, z1, w0, w1, { step = 6, tone = 'hi', lit = fa
   return { back, front, corner };
 }
 
+// ---- the fleet that built Johan Sverdrup, in metres (x along the hull, bow toward xb). Each maker returns svg strings:
+// u (under the sea tint) and a (above it). Faces toward -x and -y are the ones the cameras see.
+function fleet(K, C, S, t) {
+  const bx = (xa, xb, y0, y1, z0, z1, tone, L) => S.box(Math.min(xa, xb), Math.max(xa, xb), y0, y1, z0, z1, tone, L);
+  const hull = (plan, z0, z1, tone, L) => S.ext(plan, ([u, v], w) => [u, v, w], z0, z1, tone, L);
+  // a ship's plan: square stern at xs, pointed bow at xb
+  const plan = (xs, xb, y0, y1, bowLen) => { const d = Math.sign(xb - xs), yc = (y0 + y1) / 2, xk = xb - d * bowLen; return [[xs, y0], [xk, y0], [xb, yc], [xk, y1], [xs, y1]]; };
+  const thin = (tone = 'hi', w = 0.8, op = 0.85) => lw(tone, w, op);
+  const litSt = (L, w = 1.4) => L ? `stroke="${PAL.lit}" stroke-width="${w + 0.8}" vector-effect="non-scaling-stroke" stroke-linecap="round"` : lw('hi', w);
+  // a row of windows along a face (a to b at height z)
+  const win = (a, b, n, h = 1.8) => { let s = ''; for (let i = 0; i < n; i++) { const u0 = (i + 0.2) / n, u1 = (i + 0.8) / n, p = add(a, scl(sub(b, a), u0)), q = add(a, scl(sub(b, a), u1));
+    s += K.poly([p, q, add(q, [0, 0, h]), add(p, [0, 0, h])], PAL.dim, 'fill-opacity="0.5" stroke="none"'); } return s; };
+  // a railing along a polyline at deck height
+  const rail = (pts, h = 1.2) => { let s = K.line(pts.map(p => add(p, [0, 0, h])), thin('hi', 0.6, 0.7)); for (let i = 0; i + 1 < pts.length; i++) { const L = Math.hypot(...sub(pts[i + 1], pts[i])), n = Math.max(1, Math.round(L / 6));
+    for (let k = 0; k <= n; k++) { const p = add(pts[i], scl(sub(pts[i + 1], pts[i]), k / n)); s += K.line([p, add(p, [0, 0, h])], thin('hi', 0.5, 0.6)); } } return s; };
+  // a helideck: octagon on posts with a ring and an H
+  const heli = (c, r) => { const oct = range(0, 2 * Math.PI, 8).slice(0, 8).map(a => [c[0] + r * Math.cos(a + Math.PI / 8), c[1] + r * Math.sin(a + Math.PI / 8), c[2]]);
+    let s = K.poly(oct, fillFor('mid', 0.95), lw('hi', 1.1)) + K.line(range(0, 2 * Math.PI, 33).map(a => [c[0] + r * 0.62 * Math.cos(a), c[1] + r * 0.62 * Math.sin(a), c[2] + 0.05]), lw('hi', 0.8, 0.8));
+    const h = r * 0.28; s += K.line([[c[0] - h, c[1] - h * 0.7, c[2] + 0.05], [c[0] + h, c[1] - h * 0.7, c[2] + 0.05]], lw('hi', 1)) + K.line([[c[0] - h, c[1] + h * 0.7, c[2] + 0.05], [c[0] + h, c[1] + h * 0.7, c[2] + 0.05]], lw('hi', 1)) + K.line([[c[0], c[1] - h * 0.7, c[2] + 0.05], [c[0], c[1] + h * 0.7, c[2] + 0.05]], lw('hi', 1));
+    return s; };
+  // a lattice boom: two chords from the foot points to the tip, laced in a zigzag
+  const boom = (b0, b1, tip, L, n = 12) => { const st = litSt(L, 1.5); let s = K.line([b0, tip], st) + K.line([b1, tip], st);
+    for (let i = 0; i < n; i++) { const p = add(b0, scl(sub(tip, b0), i / n)), q = add(b1, scl(sub(tip, b1), (i + 0.5) / n)), r = add(b0, scl(sub(tip, b0), (i + 1) / n)); s += K.line([p, q, r], L ? `stroke="${PAL.lit}" stroke-opacity="0.8" stroke-width="0.9" vector-effect="non-scaling-stroke"` : thin('hi', 0.7, 0.7)); }
+    return s; };
+  // a hook block hanging at p on a hoist line from the tip
+  const hoist = (tip, p, L) => K.line([tip, add(p, [0, 0, 4])], `stroke="${PAL.line}" stroke-width="1" vector-effect="non-scaling-stroke"`) + bx(p[0] - 1.6, p[0] + 1.6, p[1] - 1.2, p[1] + 1.2, p[2] + 1, p[2] + 4, 'hi', L) + K.line([add(p, [0, 0, 1]), p], lw('hi', 1.2));
+  // a wake trailing behind a moving hull (stern at s, heading dir along x)
+  const wake = (s, dir, w, len = 40) => { let q = ''; for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { const u = (t * 0.6 + k / 3) % 1, a = add(s, [-dir * (4 + u * len), sd * (w / 2 + u * len * 0.25), 0.3]), b = add(a, [-dir * 7, sd * 1.5, 0]);
+    q += K.line([a, b], `stroke="${PAL.line}" stroke-width="1.1" stroke-opacity="${f(0.75 * (1 - u))}" vector-effect="non-scaling-stroke"`); } return q; };
+  // a tow line sagging between two points
+  const tow = (a, b, sag = 3) => K.line(range(0, 1, 18).map(u => { const p = add(a, scl(sub(b, a), u)); return [p[0], p[1], Math.max(0.4, p[2] - sag * 4 * u * (1 - u))]; }), lw('hi', 1));
+  // a tug: 32 m, a high bow, wheelhouse forward, funnel, towing winch aft (returns its tow hook point too)
+  const tug = (x, y, dir, L, moving = true) => { const xs = x - dir * 16, xb = x + dir * 16;
+    let a = hull(plan(xs, xb, y - 5.5, y + 5.5, 7), -3, 2.5, 'mid', L);
+    a += bx(x + dir * 1, x + dir * 9, y - 3.6, y + 3.6, 2.5, 7.5, 'mid', L) + bx(x + dir * 2.5, x + dir * 8, y - 3, y + 3, 7.5, 10, 'hi', L);
+    a += win([Math.min(x + dir * 2.5, x + dir * 8), y - 3.05, 8], [Math.max(x + dir * 2.5, x + dir * 8), y - 3.05, 8], 3, 1.4);
+    a += S.tube([x - dir * 1.5, y, 7], [x - dir * 1.5, y, 11.5], 1.1, 'mid', L) + K.line([[x + dir * 5, y, 10], [x + dir * 5, y, 15]], thin()) + K.line([[x + dir * 5, y - 2, 14], [x + dir * 5, y + 2, 14]], thin());
+    a += bx(x - dir * 7, x - dir * 11, y - 2.5, y + 2.5, 2.5, 4.6, 'hi', L) + rail([[xs, y - 5.5, 2.5], [x + dir * 9, y - 5.5, 2.5]], 1);
+    if (moving) a += wake([xs, y, 0], dir, 11);
+    return { a, hook: [x - dir * 14, y, 4.2] }; };
+  // a platform supply vessel: 90 m, bridge and quarters forward, long open deck aft with cargo (pipe or containers)
+  const psv = (x, y, dir, L, cargo = 'pipe') => { const xs = x - dir * 45, xb = x + dir * 45;
+    let a = hull(plan(xs, xb, y - 10, y + 10, 16), -5, 4, 'mid', L);
+    a += bx(x + dir * 14, x + dir * 31, y - 9, y + 9, 4, 13, 'mid', L) + bx(x + dir * 16, x + dir * 30, y - 8, y + 8, 13, 17, 'hi', L);
+    a += win([Math.min(x + dir * 16, x + dir * 30), y - 8.05, 14.6], [Math.max(x + dir * 16, x + dir * 30), y - 8.05, 14.6], 6, 1.5) + win([Math.min(x + dir * 14, x + dir * 31), y - 9.05, 9], [Math.max(x + dir * 14, x + dir * 31), y - 9.05, 9], 7, 1.3);
+    a += K.line([[x + dir * 24, y, 17], [x + dir * 24, y, 25]], thin()) + rail([[xs, y - 10, 4], [x + dir * 14, y - 10, 4]], 1.2);
+    if (cargo === 'pipe') for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) a += S.tube([xs + dir * 3, y - 6 + k * 4, 5 + r * 1.9], [x + dir * 9, y - 6 + k * 4, 5 + r * 1.9], 0.9, 'hi', L);
+    else for (let k = 0; k < 5; k++) a += bx(xs + dir * (4 + k * 8), xs + dir * (10 + k * 8), y - 7, y + 3, 4, 7, 'hi', L);
+    a += wake([xs, y, 0], dir, 20);
+    return { a }; };
+  // a crawler crane on land at c (ground z): tracks, house, counterweight, a lattice boom to tip, backstays, the hoist
+  const crawler = (c, tip, L, hook) => { const [x, y, z] = c; let a = '';
+    for (const sy of [1, -1]) a += bx(x - 9, x + 9, y + sy * 3.2 - 1.6, y + sy * 3.2 + 1.6, z, z + 2.6, 'lo', L);
+    a += bx(x - 6, x + 6, y - 4.5, y + 4.5, z + 2.6, z + 8, 'mid', L) + bx(x - 11, x - 6, y - 4, y + 4, z + 3.2, z + 8.5, 'hi', L) + bx(x + 3, x + 7, y - 5.5, y - 2.5, z + 4.5, z + 9.5, 'hi', L);
+    const f0 = [x + 5, y - 2, z + 8], f1 = [x + 5, y + 2, z + 8], mast = [x - 5, y, z + 22];
+    a += K.line([[x - 9, y, z + 8.5], mast, tip], thin('hi', 0.8, 0.8)) + K.line([[x + 2, y, z + 8], mast], thin('hi', 0.9, 0.9)) + boom(f0, f1, tip, L, 10);
+    if (hook) a += hoist(tip, hook, false); return a; };
+  // a fabrication hall: walls with ribs, a pitched roof, a big door on the -x end
+  const shed = (x0, x1, y0, y1, z0, h, L) => { let a = S.box(x0, x1, y0, y1, z0, z0 + h, 'lo', L) + S.ext([[y0, z0 + h], [y1, z0 + h], [(y0 + y1) / 2, z0 + h * 1.25]], ([u, v], w) => [w, u, v], x0, x1, 'mid', L);
+    for (let x = x0 + 10; x < x1 - 1; x += 10) a += K.line([[x, y0 - 0.1, z0], [x, y0 - 0.1, z0 + h]], thin('mid', 0.6, 0.7));
+    a += K.poly([[x0 - 0.1, y0 + 10, z0], [x0 - 0.1, y1 - 10, z0], [x0 - 0.1, y1 - 10, z0 + h * 0.85], [x0 - 0.1, y0 + 10, z0 + h * 0.85]], 'none', lw('hi', 1, 0.8));
+    for (let k = 1; k < 6; k++) a += K.line([[x0 - 0.1, y0 + 10, z0 + h * 0.85 * k / 6], [x0 - 0.1, y1 - 10, z0 + h * 0.85 * k / 6]], thin('mid', 0.5, 0.6)); return a; };
+  return { bx, hull, plan, win, rail, heli, boom, hoist, wake, tow, tug, psv, crawler, shed, thin, litSt };
+}
+
 // ---- D: Deepsea Atlantic ----------------------------------------------------------------------------------
 // x along the pontoons (bow at +x), y across, z up from the pontoon keel. Operating draft 23 m. Deck box z 36..46.
 const CAM_D = camera(-36, 17), KD = kit(CAM_D);
@@ -638,31 +703,72 @@ const CAM_I = camera(-30, 18), KI = kit(CAM_I), ISEA = -115;
 const IPT = { jacket: [0, 0, -50], topside: [0, 0, 40], ship: [190, 0, 30], slot: [60, 0, 26], beams: [40, -32, 30], pipelay: [-170, -260, 10], pipe: [-120, -200, -60], stinger: [-110, -260, -4],
   piles: [-24, -24, ISEA + 8], hammer: [-24, -24, -60], legs: [0, 0, -40], seabed: [0, -100, ISEA], water: [0, -150, 0], barge: [-60, 120, 4] };
 function viewI(t, o = {}) {
-  const K = KI, C = CAM_I, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const K = KI, C = CAM_I, S = solids(K, C), F = fleet(K, C, S, t), lit = k => !!(o.lit && o.lit[k]);
   const ps = clamp(o.ps || 0), top = clamp(o.top || 0), carry = clamp(o.carry || 0), lay = o.layOn ? clamp(o.lay || 0) : -1, pile = clamp(o.pile || 0), gbs = o.legs === 'gbs';
   const DECK = 24, shipX = 61 + (1 - ps) * 420;    // slot centre over the jacket when ps = 1
   let under = '', above = '';
   under += K.poly([[-360, -340, ISEA], [560, -340, ISEA], [560, 160, ISEA], [-360, 160, ISEA]], mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
   for (let k = 0; k < 50; k++) { const x = -350 + hash(k) * 900, y = -330 + hash(k * 3.3) * 480; under += K.line([[x, y, ISEA], [x + 8, y, ISEA]], lw('lo', 0.8, 0.45)); }
   // the support: a steel jacket with piles, or (Brent Delta) three concrete legs on a cell base
-  if (!gbs) { const L = lit('jacket'), j1 = lattice(K, C, 0, 0, ISEA, 0, 56, 32, { step: 20, tone: 'mid', lit: L }), j2 = lattice(K, C, 0, 0, 0, DECK, 32, 30, { step: 24, tone: 'hi', lit: L });
+  if (o.noJacket) {} else if (!gbs) { const L = lit('jacket'), j1 = lattice(K, C, 0, 0, ISEA, 0, 56, 32, { step: 20, tone: 'mid', lit: L }), j2 = lattice(K, C, 0, 0, 0, DECK, 32, 30, { step: 24, tone: 'hi', lit: L });
     under += j1.back + j1.front; above += j2.back + j2.front;
     for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const px = sx * 31, py = sy * 31, PL = lit('piles'), d = o.pileOn ? pile : 1;
       under += S.box(px - 3, px + 3, py - 3, py + 3, ISEA, ISEA + 10, 'mid', PL) + K.line([[px, py, ISEA + 10 + (1 - d) * 40], [px, py, ISEA - 30 * d]], PL ? `stroke="${PAL.lit}" stroke-width="2.4" vector-effect="non-scaling-stroke"` : lw('hi', 1.6)); }
     if (o.pileOn && pile < 1) { const hz = ISEA + 10 + (1 - pile) * 40 + 1.5 * Math.abs(Math.sin(t * 6)), HL = lit('hammer'); under += S.box(-34, -28, -34, -28, hz, hz + 12, 'hi', HL) + K.line([[-31, -31, hz + 12], [-31, -31, 0]], lw('lo', 1)); } }
   else { const L = lit('legs'); under += S.box(-60, 60, -60, 60, ISEA, ISEA + 40, 'mid', L);
     for (const [lx, ly] of [[-22, -16], [22, -16], [0, 22]]) { under += S.tube([lx, ly, ISEA + 40], [lx * 0.8, ly * 0.8, 0], 10, 'mid', L); above += S.tube([lx * 0.8, ly * 0.8, 0], [lx * 0.8, ly * 0.8, DECK], 9, 'hi', L); } }
-  // pipelay ship: pipe joints welded in a line on deck, out over a curved stinger, an S-curve down to the seabed
-  if (lay >= 0) { const L = lit('pipelay'), sx = -60 - lay * 200, sy = -260, PL = lit('pipe');
-    const sbEnd = 420; under += K.line([[sx - 60, sy, ISEA + 1], [sx - 60 + sbEnd, sy, ISEA + 1]].map((p, i) => i ? [Math.min(p[0], 420), p[1], p[2]] : p), PL ? `stroke="${PAL.lit}" stroke-width="3" vector-effect="non-scaling-stroke"` : lw('hi', 2.4));
-    const curve = range(0, 1, 30).map(u => [sx - 60 - 140 * u, sy, -4 - (ISEA + 4) * -1 * (u * u * (3 - 2 * u))]);
-    under += K.line(curve.map(p => [p[0], p[1], Math.max(ISEA + 1, -4 + (ISEA + 5) * ((sx - 60 - p[0]) / 140) ** 1.5)]), PL ? `stroke="${PAL.lit}" stroke-width="3" vector-effect="non-scaling-stroke"` : lw('hi', 2.4));
-    under += K.line(range(0, 1, 12).map(u => [sx - 60 - 40 * u, sy, -2 - 16 * u * u]), lw('mid', 6, 0.6));          // the stinger
-    above += S.box(sx - 60, sx + 80, sy - 14, sy + 14, -6, 6, 'mid', L) + S.box(sx + 50, sx + 80, sy - 12, sy + 12, 6, 24, 'hi', L) + S.box(sx - 50, sx + 40, sy - 3, sy + 3, 6, 10, 'mid', L);
-    for (let k = 0; k < 6; k++) above += S.tube([sx - 40 + k * 4, sy + 7, 7], [sx + 30 + k * 4 - 40, sy + 7 + 0, 7], 0.9, 'hi', PL);
-    for (let k = 0; k < 5; k++) above += S.box(sx - 40 + k * 18, sx - 36 + k * 18, sy - 5, sy + 5, 10, 16, 'lo', L); }
+  // Castorone, the pipelayer: 330 x 39 m, bow toward +x. Pipe joints come up from the holds, are welded into one
+  // string along a covered firing line, leave over the stern stinger and hang in an S-curve to the seabed behind her.
+  let near2 = '';
+  if (lay >= 0) { const L = lit('pipelay'), PL = lit('pipe'), sx = -230 + lay * 160, sy = -260, xs = sx - 165, xb = sx + 165, B = 39, z0 = -12, z1 = 10;
+    const pst = PL ? `stroke="${PAL.lit}" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"` : lw('hi', 2.4);
+    // the laid pipe on the seabed, from far behind up to the touchdown point
+    const td = xs - 150; under += K.line([[-900, sy, ISEA + 1], [td, sy, ISEA + 1]], pst);
+    // the stinger: a curved truss from the stern, with rollers; then the free span down to the seabed
+    const sting = range(0, 1, 10).map(u => [xs - 60 * u, sy, 4 - 34 * u * u]);
+    for (const d of [-3, 3]) under += K.line(sting.map(p => [p[0], p[1] + d, p[2]]), lw('mid', 1.4));
+    for (let k = 1; k < 10; k++) { const p = sting[k]; under += K.line([[p[0], sy - 3, p[2]], [p[0], sy + 3, p[2]]], lw('mid', 0.9)) + K.line([[p[0], sy - 3, p[2]], [sting[k - 1][0], sy + 3, sting[k - 1][2] - 2]], lw('mid', 0.6, 0.6)); }
+    const se = sting[10], span = range(0, 1, 30).map(u => { const e = u * u * (3 - 2 * u); return [lerp(se[0], td, u), sy, lerp(se[2], ISEA + 1, e)]; });
+    under += K.line(sting.map(p => [p[0], p[1], p[2] + 1.2]), pst) + K.line(span, pst);
+    // hull with a pointed bow; the parts above water
+    const hullP = F.plan(xs, xb, sy - B / 2, sy + B / 2, 34);
+    under += K.poly(hullP.map(([x, y]) => [x, y, z0]), fillFor('mid', 0.9), lw('mid', 1));
+    above += F.hull(hullP, 0, z1, 'mid', L);
+    for (let k = 0; k < 14; k++) above += K.line([[xs + 10 + k * 20, sy - B / 2 - 0.1, 1], [xs + 10 + k * 20, sy - B / 2 - 0.1, z1 - 1]], lw('mid', 0.6, 0.6));
+    // pipe racks along both sides, pipe-handling cranes on pedestals
+    const PR = lit('pipes'); for (const yy of [sy + 12, sy - 12]) for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) above += S.tube([xs + 70, yy + (k - 1) * 2.2, z1 + 1 + r * 1.9], [xs + 210, yy + (k - 1) * 2.2, z1 + 1 + r * 1.9], 0.95, 'hi', PR);
+    for (const cxk of [xs + 100, xs + 190]) { const c0 = [cxk, sy + 16, z1]; above += S.tube(c0, add(c0, [0, 0, 10]), 2.2, 'mid', L) + S.box(cxk - 3, cxk + 3, sy + 13, sy + 19, z1 + 10, z1 + 15, 'hi', L) + F.boom([cxk - 1, sy + 14, z1 + 14], [cxk + 1, sy + 14, z1 + 14], [cxk - 30, sy - 2, z1 + 34], L, 8) + F.hoist([cxk - 30, sy - 2, z1 + 34], [cxk - 30, sy - 2, z1 + 12], false); }
+    // the covered firing line down the centre, where the welding stations are; it runs out to the stern
+    above += S.box(xs, xs + 250, sy - 6, sy + 6, z1, z1 + 9, 'mid', L);
+    for (let k = 0; k < 12; k++) above += K.line([[xs + 10 + k * 20, sy - 6.1, z1 + 0.5], [xs + 10 + k * 20, sy - 6.1, z1 + 8.5]], lw('mid', 0.6, 0.7));
+    above += F.win([xs + 6, sy - 6.1, z1 + 5.5], [xs + 244, sy - 6.1, z1 + 5.5], 24, 1.2);
+    above += S.box(xs + 200, xs + 225, sy - 9, sy + 9, z1 + 9, z1 + 24, 'mid', L);    // the tensioner tower
+    // the bow block: quarters, bridge, a helideck over the bow, a mast
+    above += S.box(xb - 80, xb - 34, sy - B / 2 + 1, sy + B / 2 - 1, z1, z1 + 26, 'hi', L) + S.box(xb - 74, xb - 42, sy - 14, sy + 14, z1 + 26, z1 + 33, 'hi', L);
+    for (let r = 0; r < 4; r++) above += F.win([xb - 80.1, sy - B / 2 + 3, z1 + 3 + r * 6], [xb - 80.1, sy + B / 2 - 3, z1 + 3 + r * 6], 9, 2) + F.win([xb - 78, sy - B / 2 + 0.9, z1 + 3 + r * 6], [xb - 36, sy - B / 2 + 0.9, z1 + 3 + r * 6], 10, 2);
+    above += F.win([xb - 74.1, sy - 12, z1 + 29], [xb - 74.1, sy + 12, z1 + 29], 6, 2.2) + F.heli([xb - 24, sy, z1 + 22], 13) + S.tube([xb - 58, sy + 8, z1 + 33], [xb - 58, sy + 8, z1 + 48], 0.8, 'hi', false);
+    above += S.tube([xb - 90, sy + 10, z1], [xb - 90, sy + 10, z1 + 20], 2.4, 'mid', L) + S.tube([xb - 90, sy - 10, z1], [xb - 90, sy - 10, z1 + 20], 2.4, 'mid', L);   // funnels
+    above += F.wake([xs, sy, 0], 1, B, 60);
+    // a supply ship alongside, bringing new pipe joints
+    if (o.psvOn) near2 += F.psv(sx + 60, sy - 52, 1, lit('psv'), 'pipe').a; }
+  // NKT Victoria, a cable layer: 140 x 31 m, two big turntables of coiled cable on deck, a tensioner, a chute at the stern
+  if (o.cableOn) { const cab = clamp(o.cab || 0), L = lit('cableship'), CL = lit('cable'), cy = -150, cx = -120 + cab * 120, xs = cx - 70, xb = cx + 70, B = 31, z1 = 8;
+    const cst = CL ? `stroke="${PAL.lit}" stroke-width="2.6" vector-effect="non-scaling-stroke" stroke-linecap="round"` : lw('hi', 2);
+    const td = xs - 90; under += K.line([[-900, cy, ISEA + 1], [td, cy, ISEA + 1]], cst) + K.line(range(0, 1, 24).map(u => [lerp(xs - 4, td, u), cy, lerp(-2, ISEA + 1, Math.sin(u * Math.PI / 2))]), cst);
+    const hp = F.plan(xs, xb, cy - B / 2, cy + B / 2, 22); under += K.poly(hp.map(([x, y]) => [x, y, -8]), fillFor('mid', 0.9), lw('mid', 1)); near2 += F.hull(hp, 0, z1, 'mid', L);
+    for (let k = 0; k < 6; k++) near2 += K.line([[xs + 10 + k * 20, cy - B / 2 - 0.1, 1], [xs + 10 + k * 20, cy - B / 2 - 0.1, z1 - 1]], lw('mid', 0.6, 0.6));
+    // the bridge block forward, with a helideck on top
+    near2 += S.box(xb - 52, xb - 24, cy - B / 2 + 1, cy + B / 2 - 1, z1, z1 + 20, 'hi', L);
+    for (let r = 0; r < 3; r++) near2 += F.win([xb - 52.1, cy - B / 2 + 3, z1 + 3 + r * 5.5], [xb - 52.1, cy + B / 2 - 3, z1 + 3 + r * 5.5], 8, 1.8) + F.win([xb - 50, cy - B / 2 + 0.9, z1 + 3 + r * 5.5], [xb - 26, cy - B / 2 + 0.9, z1 + 3 + r * 5.5], 6, 1.8);
+    near2 += F.heli([xb - 38, cy, z1 + 21], 11) + K.line([[xb - 30, cy + 8, z1 + 20], [xb - 30, cy + 8, z1 + 34]], F.thin());
+    // two turntables: low drums full of coiled cable, turning as it pays out
+    for (const tx of [cx - 32, cx + 4]) { near2 += S.tube([tx, cy, z1], [tx, cy, z1 + 5], 13, 'mid', L) + S.tube([tx, cy, z1 + 5], [tx, cy, z1 + 6], 4, 'hi', L);
+      for (let r = 0; r < 4; r++) near2 += K.line(range(0, 2 * Math.PI, 40).map(a => [tx + (6 + r * 1.8) * Math.cos(a + t * 0.6), cy + (6 + r * 1.8) * Math.sin(a + t * 0.6), z1 + 5.05]), CL ? `stroke="${PAL.lit}" stroke-width="0.9" stroke-opacity="0.9" vector-effect="non-scaling-stroke"` : lw('hi', 0.7, 0.75)); }
+    // the cable runs off the turntables through a tensioner to the stern chute
+    near2 += S.box(xs + 10, xs + 20, cy - 4, cy + 4, z1, z1 + 6, 'hi', L) + K.line([[cx - 32 - 6, cy, z1 + 5], [xs + 20, cy, z1 + 4], [xs + 10, cy, z1 + 4], [xs - 3, cy, z1 + 1], [xs - 4, cy, -2]], cst);
+    near2 += S.tube([xs - 2, cy - 4, z1 + 1], [xs - 2, cy + 4, z1 + 1], 4, 'mid', L) + F.wake([xs, cy, 0], 1, B, 50); }
   // the topside: modules on a deck frame; rides on the jacket, or on the ship's lifting beams
-  const tz = DECK + top * 22, tx = carry * (shipX - 61);
+  const tz = o.pick ? 9 + top * 14 : DECK + top * 22, tx = carry * (shipX - 61);
   const topside = (() => { const L = lit('topside'); let q = S.box(tx - 34, tx + 34, -24, 24, tz, tz + 8, 'mid', L) + S.box(tx - 30, tx - 2, -20, 20, tz + 8, tz + 24, 'mid', L) + S.box(tx + 2, tx + 30, -18, 8, tz + 8, tz + 20, 'mid', L) + S.box(tx - 24, tx - 6, -12, 12, tz + 24, tz + 32, 'hi', L);
     for (let k = 0; k < 4; k++) q += K.line([[tx - 34, -24.1, tz + 1.5 + k * 1.6], [tx + 34, -24.1, tz + 1.5 + k * 1.6]], lw('hi', 0.8, 0.6)); return q; })();
   // Pioneering Spirit: twin hulls joined aft, a 122 m slot in the bow, lifting beams along both sides of the slot
@@ -672,16 +778,24 @@ function viewI(t, o = {}) {
     under += K.poly(hullPoly(z0), fillFor('mid', 0.9), lw('mid', 1));
     ship += S.box(x0, x0 + 122, 29.5, 62, z0, z1, 'mid', L) + S.box(x0 + 122, x0 + 382, -62, 62, z0, z1, 'mid', L);
     ship += K.poly([[x0, 29.5, z1], [x0 + 122, 29.5, z1], [x0 + 122, -29.5, z1], [x0 + 382, -29.5, z1], [x0 + 382, 62, z1], [x0, 62, z1]], fillFor('mid', 1), L ? LITS : lw('hi', 1.2));
-    ship += S.box(x0 + 330, x0 + 380, -40, 40, z1, z1 + 34, 'hi', L) + S.box(x0 + 300, x0 + 330, -50, 50, z1, z1 + 12, 'mid', L);
+    ship += S.box(x0 + 330, x0 + 380, -40, 40, z1, z1 + 34, 'hi', L) + S.box(x0 + 300, x0 + 330, -50, 50, z1, z1 + 12, 'mid', L) + S.box(x0 + 340, x0 + 372, -30, 30, z1 + 34, z1 + 42, 'hi', L);
+    for (let r = 0; r < 5; r++) ship += F.win([x0 + 330 - 0.1, -38, z1 + 3 + r * 6], [x0 + 330 - 0.1, 38, z1 + 3 + r * 6], 16, 2.2) + F.win([x0 + 332, -40.1, z1 + 3 + r * 6], [x0 + 378, -40.1, z1 + 3 + r * 6], 9, 2.2);
+    ship += F.win([x0 + 340 - 0.1, -28, z1 + 37], [x0 + 340 - 0.1, 28, z1 + 37], 12, 2.4) + F.heli([x0 + 392, 0, z1 + 36], 15) + S.tube([x0 + 366, 24, z1 + 42], [x0 + 366, 24, z1 + 56], 1, 'hi', false);
+    for (const fy of [-46, 46]) ship += S.tube([x0 + 312, fy, z1 + 12], [x0 + 312, fy, z1 + 30], 3, 'mid', L);
+    for (let k = 0; k < 16; k++) ship += K.line([[x0 + 128 + k * 15, 62.1, z0 + 2], [x0 + 128 + k * 15, 62.1, z1 - 2]], lw('mid', 0.6, 0.5));
     const crane = (cx, cy) => S.tube([cx, cy, z1], [cx, cy, z1 + 10], 4, 'mid', L) + K.line([[cx, cy, z1 + 8], [cx - 40, cy, z1 + 60]], lw('hi', 2.2)); ship += crane(x0 + 200, 50);
     near += S.box(x0, x0 + 122, -62, -29.5, z0, z1, 'mid', L) + crane(x0 + 200, -50);
-    for (let k = 7; k >= 0; k--) for (const sd of [1, -1]) { const bx = x0 + 8 + k * 14.5, bz = z1 + 2 + top * 8, b = S.box(bx, bx + 6, sd > 0 ? 22 : -37, sd > 0 ? 37 : -22, z1, bz + 6, 'mid', BL); if (sd > 0) ship += b; else near += b; } }
+    for (let k = 0; k < 8; k++) near += K.line([[x0 + 6 + k * 15, -62.1, z0 + 2], [x0 + 6 + k * 15, -62.1, z1 - 2]], lw('mid', 0.6, 0.5));
+    for (let k = 7; k >= 0; k--) for (const sd of [1, -1]) { const bx = x0 + 8 + k * 14.5, bz = z1 + 2 + top * 8, b = S.box(bx, bx + 6, sd > 0 ? 22 : -37, sd > 0 ? 37 : -22, bz, bz + 6, 'mid', BL) + S.tube([bx + 3, sd * 33, z1], [bx + 3, sd * 33, bz], 1.6, 'hi', BL) + S.tube([bx + 3, sd * 26, z1], [bx + 3, sd * 26, bz], 1.6, 'hi', BL); if (sd > 0) ship += b; else near += b; } }
+  // the transport barge in the slot, in the fjord, under the deck being picked up
+  let slotBarge = ''; if (o.pick) { const bx = tx, BL = lit('barge'); slotBarge = S.box(bx - 60, bx + 60, -26, 26, -4, 5, 'mid', BL) + K.line([[bx - 60, -26.1, 2], [bx + 60, -26.1, 2]], lw('mid', 0.6, 0.6));
+    for (let k = 0; k < 6; k++) slotBarge += S.box(bx - 50 + k * 20, bx - 46 + k * 20, -22, 22, 5, 9 - (o.pick && top > 0.05 ? 0 : 0), 'lo', false); }
   // barges carrying a topside or bringing scrap home
   if (o.barge) { const bx = -60, by = 120; above += S.box(bx - 60, bx + 60, by - 20, by + 20, -4, 4, 'mid', lit('barge')); }
   const sea = K.poly([[-360, -340, 0], [560, -340, 0], [560, 160, 0], [-360, 160, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
   let waves = ''; for (let k = 0; k < 40; k++) { const x = -350 + hash(k * 1.7) * 900, y = -330 + hash(k * 5.1) * 480, d = 5 * Math.sin(t * 0.8 + k); waves += K.line([[x + d, y, 0.2], [x + d + 12, y, 0.2]], lw('lo', 1, 0.6)); }
   // draw order: the ship's far hull goes behind the topside; the near hull (y < 0) in front of it
-  return under + sea + waves + above + ship + (o.noTop ? '' : topside) + near;
+  return under + sea + waves + above + ship + slotBarge + (o.noTop ? '' : topside) + near + near2;
 }
 
 // ---- T: Troll A, built standing up in a fjord, then towed out (metres; 472 m tall, 303 m water at the field) ---------
@@ -746,10 +860,11 @@ function jPose(ln) {
   return { base: [0, 0, lerp(-6, JSEA, jEase(b))], th: Math.PI / 2 * jEase(b * 1.25), a, b };
 }
 function viewJ(t, o = {}) {
-  const K = KJ, C = CAM_J, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const K = KJ, C = CAM_J, S = solids(K, C), F = fleet(K, C, S, t), lit = k => !!(o.lit && o.lit[k]);
+  const loX = !o.loOn ? 0 : (1 - jEase(o.lo)) * 300;   // load-out: the jacket skids from the quay onto the barge
   const ln = o.ln === undefined ? 1 : clamp(o.ln), pile = clamp(o.pile === undefined ? 1 : o.pile), mods = o.mods || 0, haul = clamp(o.haul || 0);
   let under = '', above = '', far = '', farU = '';
-  under += K.poly([[-300, -260, JSEA], [460, -260, JSEA], [460, 260, JSEA], [-300, 260, JSEA]], mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
+  under += K.poly([[-300, -260, JSEA], [560, -260, JSEA], [560, 260, JSEA], [-300, 260, JSEA]], mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
   for (let k = 0; k < 50; k++) { const x = -290 + hash(k) * 740, y = -250 + hash(k * 3.3) * 500; under += K.line([[x, y, JSEA], [x + 8, y, JSEA]], lw('lo', 0.8, 0.45)); }
   // a line split at the sea surface: the part under water goes under the sea tint
   const seg = (p, q, stU, stA, to) => { if ((p[2] >= 0) === (q[2] >= 0)) { if (p[2] >= 0) to.a += K.line([p, q], stA); else to.u += K.line([p, q], stU); return; }
@@ -757,10 +872,11 @@ function viewJ(t, o = {}) {
   // ---- the jacket, posed: base point B, axis tilted up by th about y (th = 0 lying along +x, pi/2 standing)
   const P = { u: '', a: '' }; let J = null;
   if (!o.noJacket) { const ps = jPose(ln), B = ps.base, c = Math.cos(ps.th), s = Math.sin(ps.th), bob = ps.b <= 0 && ps.a >= 1 ? 0.8 * Math.sin(t * 1.3) : 0;
-    const W = (u, v, w) => [B[0] + u * c - w * s, B[1] + v, B[2] + bob + u * s + w * c];
+    const W = (u, v, w) => [B[0] + loX + u * c - w * s, B[1] + v, B[2] + bob + u * s + w * c];
     const hw = u => lerp(JW0, JW1, u / JH) / 2, L = lit('jacket');
     const stA = L ? `stroke="${PAL.lit}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"` : lw('hi', 1.4), stU = L ? `stroke="${PAL.lit}" stroke-opacity="0.75" stroke-width="1.8" vector-effect="non-scaling-stroke"` : lw('mid', 1.3);
     const sbA = L ? `stroke="${PAL.lit}" stroke-opacity="0.7" stroke-width="1.1" vector-effect="non-scaling-stroke"` : lw('hi', 0.9, 0.75), sbU = lw('mid', 0.9, 0.7);
+    J = { ps };
     const corner = (i, u) => { const h = hw(u), sv = [-1, 1, 1, -1][i], sw = [-1, -1, 1, 1][i]; return W(u, sv * h, sw * h); };
     const lv = [0, 24, 52, 84, 114, JH];
     for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; seg(corner(i, 0), corner(i, JH), stU, stA, P);
@@ -773,32 +889,86 @@ function viewJ(t, o = {}) {
       for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) for (let k = 0; k < 6; k++) { const ang = Math.atan2(sy, sx) + (k - 2.5) * 0.32, px = sx * 28 + 9 * Math.cos(ang), py = sy * 28 + 9 * Math.sin(ang), d = pile;
         P.u += S.box(px - 1.6, px + 1.6, py - 1.6, py + 1.6, JSEA, JSEA + 9, 'mid', PL) + K.line([[px, py, JSEA + 9 + (1 - d) * 34], [px, py, JSEA - 26 * d]], PL ? `stroke="${PAL.lit}" stroke-width="2.2" vector-effect="non-scaling-stroke"` : lw('hi', 1.4)); }
       if (pile > 0.01 && pile < 0.99) { const ang = Math.atan2(-1, -1) - 2.5 * 0.32, px = -28 + 9 * Math.cos(ang), py = -28 + 9 * Math.sin(ang), hz = JSEA + 9 + (1 - pile) * 34 + 1.2 * Math.abs(Math.sin(t * 6)), HL = lit('hammer');
-        P.u += S.box(px - 2.6, px + 2.6, py - 2.6, py + 2.6, hz, hz + 12, 'hi', HL) + K.line([[px, py, hz + 12], [px, py, -0.5]], lw('lo', 1)); P.a += K.line([[px, py, 0], [px, py, 40]], lw('lo', 1)); } }
-    J = { top: W(JH, 0, 0), topA: W(JH, -8, 0), topB: W(JH, 8, 0), ps }; }
-  // ---- the launch barge: a long flat barge with skid beams and a rocker at the stern; it recoils as the jacket goes
-  if (!o.noJacket && ln < 0.75) { const ps = J.ps, rec = 70 * jEase((ps.a - 0.5) / 0.5), x0 = 120 + rec, x1 = 320 + rec, BL = lit('barge'), fade = 1 - clamp((ln - 0.6) / 0.15);
-    let q = S.box(x0, x1, -26, 26, -6, 4, 'mid', BL); for (const y of [-14, 14]) q += S.box(x0, x1 - 20, y - 1.5, y + 1.5, 4, 5.5, 'hi', BL);
-    q += S.box(x0 - 2, x0 + 8, -16, 16, 4, 9, 'hi', lit('rocker'));
-    const wrap = fade < 1 ? s => `<g opacity="${f(fade)}">${s}</g>` : s => s; under += wrap(K.poly([[x0, -26, -6], [x1, -26, -6], [x1, 26, -6], [x0, 26, -6]], fillFor('mid', 0.9), lw('mid', 1))); above += wrap(q);
+        // a hydraulic hammer: ram housing, anvil sleeve over the pile, the hoses and hoist running up to the crane hook
+        P.u += S.tube([px, py, hz], [px, py, hz + 3], 3.4, 'hi', HL) + S.tube([px, py, hz + 3], [px, py, hz + 16], 2.6, 'hi', HL) + S.tube([px, py, hz + 16], [px, py, hz + 18], 3.2, 'mid', HL);
+        P.u += K.line([[px, py, hz + 18], [px, py, -0.5]], lw('hi', 1.1)) + K.line([[px + 1.6, py, hz + 12], [px + 1.6, py + 2, -0.5]], lw('mid', 0.8, 0.8));
+        J.hammer = [px, py, hz + 18]; } }
+    J.top = W(JH, 0, 0); J.topA = W(JH, -8, 0); J.topB = W(JH, 8, 0); }
+  // ---- the yard at Verdal (load-out only): a quay, a fabrication hall, crawler cranes either side of the jacket
+  let yard = '', front = '';
+  if (o.loOn) { const QX = 382, qz = 4, YL = lit('yard');
+    yard += S.box(QX, 900, -260, 260, -8, qz, 'lo', false);
+    for (let x = QX + 4; x < 900; x += 26) yard += K.line([[x, -259.9, qz - 1], [x, -259.9, qz - 7]], lw('lo', 0.6, 0.5));
+    for (const y of [-14, 14]) yard += S.box(QX, 700, y - 1.5, y + 1.5, qz, qz + 1.5, 'mid', false);     // skid tracks running out to the barge
+    for (let k = 0; k < 7; k++) yard += S.tube([QX + 1, -240 + k * 80, qz], [QX + 1, -240 + k * 80, qz + 1.6], 1, 'mid', false);   // bollards on the quay edge
+    yard += F.shed(640, 820, -60, 60, qz, 46, YL) + F.shed(660, 800, 90, 170, qz, 30, false);
+    const jx = 440 + (1 - jEase(o.lo)) * 300 - 300;   // the jacket's base end, as it moves
+    yard += F.crawler([470, 70, qz], [500, 30, 96], YL, [500, 30, 70]);
+    front += F.crawler([560, -80, qz], [575, -30, 100], YL, [575, -30, 74]);
+    for (let k = 0; k < 4; k++) yard += S.box(700 + k * 22, 716 + k * 22, -130, -110, qz, qz + 14, 'mid', false);   // stacked steel and site cabins
+  }
+  // ---- H-851, the launch barge: 260 x 63 m, skid beams, a rocker arm at the stern; it recoils as the jacket goes
+  if (!o.noJacket && ln < 0.75) { const ps = J.ps, rec = 70 * jEase((ps.a - 0.5) / 0.5), x0 = 120 + rec, x1 = x0 + 260, y0 = -31.5, y1 = 31.5, BL = lit('barge'), fade = 1 - clamp((ln - 0.6) / 0.15);
+    let q = S.box(x0, x1, y0, y1, -6, 4, 'mid', BL);
+    for (let k = 0; k < 9; k++) q += K.line([[x0 + 14 + k * 28, y0 - 0.1, -5], [x0 + 14 + k * 28, y0 - 0.1, 3]], lw('mid', 0.6, 0.6));    // bulkhead seams
+    for (let k = 0; k < 5; k++) q += K.line([[x0 + 3 + k * 0, y0 - 0.1, -4 + k * 1.6], [x0 + 6, y0 - 0.1, -4 + k * 1.6]], lw('hi', 0.6, 0.7));      // draft marks
+    for (const y of [-14, 14]) q += S.box(x0 + 2, x1 - 30, y - 1.6, y + 1.6, 4, 5.6, 'hi', BL);
+    for (let k = 0; k < 6; k++) for (const y of [-24, 24]) q += K.poly([[x1 - 60 - k * 30, y - 3, 4.05], [x1 - 52 - k * 30, y - 3, 4.05], [x1 - 52 - k * 30, y + 3, 4.05], [x1 - 60 - k * 30, y + 3, 4.05]], fillFor('hi', 0.6), lw('mid', 0.7, 0.7));   // hatches
+    for (let k = 0; k < 8; k++) for (const y of [y0 + 1.5, y1 - 1.5]) q += S.tube([x0 + 20 + k * 32, y, 4], [x0 + 20 + k * 32, y, 5.6], 0.8, 'hi', false);   // bollards
+    // the rocker arm: a long beam on a hinge at the stern, it tips as the jacket slides off
+    const rk = 0.25 * jEase((ps.a - 0.05) / 0.5), RL = lit('rocker');
+    q += S.box(x0 - 1, x0 + 6, -20, 20, 4, 8, 'hi', RL) + K.line([[x0 + 2, -20, 8], [x0 + 2 - 30 * Math.cos(rk), -20, 8 - 30 * Math.sin(rk)]], RL ? `stroke="${PAL.lit}" stroke-width="2.6" vector-effect="non-scaling-stroke"` : lw('hi', 2)) + K.line([[x0 + 2, 20, 8], [x0 + 2 - 30 * Math.cos(rk), 20, 8 - 30 * Math.sin(rk)]], RL ? `stroke="${PAL.lit}" stroke-width="2.6" vector-effect="non-scaling-stroke"` : lw('hi', 2));
+    // the tow bridle at the bow: two wires to a towing plate
+    const bp = [x1 + 22, 0, 2.5]; q += K.line([[x1, y0 + 6, 4.5], bp, [x1, y1 - 6, 4.5]], lw('hi', 1)) + S.box(bp[0] - 1.5, bp[0] + 1.5, -1.5, 1.5, 2, 3.5, 'hi', false);
+    const wrap = fade < 1 ? s => `<g opacity="${f(fade)}">${s}</g>` : s => s; under += wrap(K.poly([[x0, y0, -6], [x1, y0, -6], [x1, y1, -6], [x0, y1, -6]], fillFor('mid', 0.9), lw('mid', 1))); above += wrap(q);
+    // tugboats towing it out along the coast: a lead tug and two on the quarters, tow lines to the bridle
+    if (o.tugs) { const TG = lit('tugs'); for (const [dx, dy] of [[150, 40], [120, -40], [190, 0]]) { const tg = F.tug(x1 + dx, dy, 1, TG); above += F.tow(bp, tg.hook, 4) + tg.a; }
+      for (let k = 0; k < 4; k++) { const u = (t * 0.4 + k / 4) % 1; for (const sd of [-1, 1]) above += K.line([[x0 - 10 - u * 120, sd * (34 + u * 30), 0.3], [x0 - 22 - u * 120, sd * (35 + u * 30), 0.3]], `stroke="${PAL.line}" stroke-width="1.1" stroke-opacity="${f(0.7 * (1 - u))}" vector-effect="non-scaling-stroke"`); } }
     // the splash where the base hits the water
     if (ps.a > 0.45 && ps.a < 1) { const sp = (ps.a - 0.45) / 0.55; for (let k = 0; k < 3; k++) { const R = 8 + (sp + k * 0.25) * 60; above += K.line(range(0, 2 * Math.PI, 40).map(qq => [20 + R * Math.cos(qq), R * 0.8 * Math.sin(qq), 0.3]), `stroke="${PAL.line}" stroke-width="1.4" stroke-opacity="${f((1 - sp) * (1 - k * 0.3))}" vector-effect="non-scaling-stroke"`); } } }
-  // ---- Thialf: a semi-submersible crane ship, two pontoons, six columns, box deck, two big cranes facing the jacket
-  if (o.thialf) { const TL = lit('thialf'), cx = 30, cy = 160, z0 = -30, d0 = 18, d1 = 32;
-    for (const py of [cy - 32, cy + 32]) { farU += S.box(cx - 100, cx + 100, py - 12, py + 12, z0, z0 + 12, 'lo', TL); for (const px of [-80, 0, 80]) { const q = S.box(cx + px - 9, cx + px + 9, py - 9, py + 9, z0 + 12, d0, 'mid', TL); farU += q; } }
-    far += S.box(cx - 100, cx + 100, cy - 44, cy + 44, d0, d1, 'mid', TL) + S.box(cx - 100, cx - 60, cy - 30, cy + 30, d1, d1 + 22, 'hi', TL) + S.box(cx + 70, cx + 96, cy - 10, cy + 30, d1, d1 + 8, 'lo', TL);
-    // cranes: a revolving house and a lattice boom; the hooks go to the jacket top while it is being stood up, or to a deck module
-    const CL = lit('cranes'), hookTo = [];
+  // ---- Thialf: a semi-submersible crane vessel, 202 x 88 m, stern toward the jacket. Two pontoons ride below the waves,
+  // four columns each carry the deck; two 7,100 t cranes stand on the stern corners, the quarters and helideck at the bow
+  const TH = { cx: 30, y0: 62, y1: 262, z0: -30, d0: 16, d1: 30 };
+  const thialfHooks = [];
+  if (o.thialf || o.tmplOn || o.fleet) { const TL = lit('thialf'), { cx, y0, y1, z0, d0, d1 } = TH;
+    for (const px of [cx + 32, cx - 32]) { farU += F.hull(F.plan(y0 + 4, y1 + 6, px - 11, px + 11, 14).map(([u, v]) => [v, u]), z0, z0 + 13, 'lo', TL);
+      for (const py of [y0 + 10, y1 - 4]) farU += S.tube([px, py, z0 + 1], [px, py, z0 - 5], 3.6, 'lo', false);   // thrusters under the pontoons
+      for (const py of [y0 + 22, y0 + 74, y0 + 126, y0 + 178]) farU += S.tube([px, py, z0 + 13], [px, py, d0], 9, 'mid', TL); }
+    far += S.box(cx - 44, cx + 44, y0, y1, d0, d1, 'mid', TL);
+    for (let k = 0; k < 12; k++) far += K.line([[cx - 44.1, y0 + 8 + k * 16, d0 + 1], [cx - 44.1, y0 + 8 + k * 16, d1 - 1]], lw('mid', 0.6, 0.6));
+    far += K.line([[cx - 44.1, y0, d1 - 3], [cx - 44.1, y1, d1 - 3]], lw('mid', 0.6, 0.6)) + F.rail([[cx - 44, y0, d1], [cx - 44, y1, d1]], 1.3) + F.rail([[cx - 44, y0, d1], [cx + 44, y0, d1]], 1.3);
+    for (let k = 0; k < 4; k++) far += K.poly([[cx - 20, y0 + 40 + k * 26, d1 + 0.05], [cx + 20, y0 + 40 + k * 26, d1 + 0.05], [cx + 20, y0 + 56 + k * 26, d1 + 0.05], [cx - 20, y0 + 56 + k * 26, d1 + 0.05]], fillFor('hi', 0.5), lw('mid', 0.7, 0.7));
+    // the bow block: quarters for over 700 people, a bridge on top, the helideck cantilevered over the bow
+    const qy0 = y1 - 50; far += S.box(cx - 40, cx + 40, qy0, y1, d1, d1 + 26, 'hi', TL) + S.box(cx - 30, cx + 30, qy0 + 8, y1 - 4, d1 + 26, d1 + 34, 'hi', TL);
+    for (let r = 0; r < 4; r++) far += F.win([cx - 40.1, qy0 + 2, d1 + 3 + r * 6], [cx - 40.1, y1 - 2, d1 + 3 + r * 6], 10, 2.2) + F.win([cx - 38, qy0 - 0.1, d1 + 3 + r * 6], [cx + 38, qy0 - 0.1, d1 + 3 + r * 6], 14, 2.2);
+    far += F.win([cx - 28, qy0 + 7.9, d1 + 29], [cx + 28, qy0 + 7.9, d1 + 29], 12, 2.4) + S.tube([cx + 24, y1 - 14, d1 + 34], [cx + 24, y1 - 14, d1 + 52], 1, 'hi', false) + F.heli([cx - 22, y1 + 6, d1 + 36], 13);
+    far += S.tube([cx + 34, qy0 - 8, d1], [cx + 34, qy0 - 8, d1 + 22], 2.6, 'mid', false) + S.tube([cx - 34, qy0 - 8, d1], [cx - 34, qy0 - 8, d1 + 22], 2.6, 'mid', false);   // exhaust stacks
+    // cranes: a revolving house on a pedestal, an A-frame behind, a lattice boom luffed by wires to its tip
+    const CL = lit('cranes');
     const busy = J && J.ps.a >= 0.9 && ln < 0.999 && !o.noJacket;
     const mk = mods > 0.001 && mods < 2.999 ? Math.floor(mods) : -1, mp = [[0, 0, 35], [-13, 0, 51], [17, -5, 47]], mdz = mk >= 0 ? (1 - jEase(mods - mk)) * 70 : 0;
-    for (const [k, hx] of [[0, cx - 30], [1, cx + 60]]) { const hy = cy - 40, hz = d1; far += S.box(hx - 12, hx + 12, hy - 10, hy + 10, hz, hz + 14, 'hi', CL);
+    const tm = o.tmplOn ? clamp(o.tdown || 0) : -1;
+    for (const [k, hx] of [[0, cx - 30], [1, cx + 30]]) { const hy = y0 + 18, hz = d1;
+      far += S.tube([hx, hy, hz], [hx, hy, hz + 6], 11, 'mid', CL) + S.box(hx - 12, hx + 12, hy - 4, hy + 18, hz + 6, hz + 22, 'hi', CL) + F.win([hx - 12.1, hy - 2, hz + 15], [hx - 12.1, hy + 6, hz + 15], 3, 2);
+      far += K.line([[hx - 9, hy + 18, hz + 22], [hx, hy + 12, hz + 48], [hx + 9, hy + 18, hz + 22]], lw('hi', 1.4));   // A-frame
       let hook = null; if (busy) hook = k ? J.topB : J.topA; if (mk >= 0 && k === 0) hook = add(mp[mk], [0, 0, mdz]);
-      const tip = hook ? [hook[0] + (k ? 12 : -12), hook[1] + 18, Math.max(hook[2] + 46, 90)] : [hx - 40, hy - 70, 150];
-      const b0 = [hx, hy - 8, hz + 10], b1 = [hx, hy - 8 + (k ? 6 : -6), hz + 10];
-      far += K.line([b0, tip], CL ? `stroke="${PAL.lit}" stroke-width="2.4" vector-effect="non-scaling-stroke"` : lw('hi', 2)) + K.line([[hx + 6, hy - 8, hz + 10], tip], lw('hi', 1.2, 0.8));
-      for (let n = 1; n < 8; n++) { const p = add(b0, scl(sub(tip, b0), n / 8)), q = add([hx + 6, hy - 8, hz + 10], scl(sub(tip, [hx + 6, hy - 8, hz + 10]), n / 8)); far += K.line([p, q], lw('hi', 0.7, 0.7)); }
-      far += K.line([[hx, hy + 6, hz + 14], tip], lw('lo', 0.9, 0.8));
-      if (hook) hookTo.push([tip, hook]); }
-    for (const [tip, hook] of hookTo) { const st = `stroke="${PAL.line}" stroke-width="1.1" vector-effect="non-scaling-stroke"`; if (hook[2] >= 0) above += K.line([tip, hook], st); else { const u = tip[2] / (tip[2] - hook[2]), m = add(tip, scl(sub(hook, tip), u)); above += K.line([tip, m], st); under += K.line([m, hook], lw('mid', 1)); } } }
+      if (tm >= 0 && k === 0) hook = [-20, -10, lerp(30, JSEA + 10, jEase(tm))];
+      if (J && J.hammer && k === 1) hook = J.hammer;
+      const tip = hook ? [hook[0] + (k ? 10 : -10), hook[1] + 14, Math.max(hook[2] + 40, 96)] : [hx + (k ? 30 : -30), hy - 60, 130];
+      const b0 = [hx - 7, hy - 2, hz + 12], b1 = [hx + 7, hy - 2, hz + 12];
+      far += F.boom(b0, b1, tip, CL, 14) + K.line([[hx, hy + 12, hz + 48], tip], lw('lo', 0.9, 0.85)) + K.line([[hx + 2, hy + 12, hz + 48], add(tip, [0, 0, -2])], lw('lo', 0.7, 0.7));
+      if (hook) thialfHooks.push([tip, hook]); else { const hp = add(tip, [0, 0, -40]); far += F.hoist(tip, hp, false); } }
+    for (const [tip, hook] of thialfHooks) { const st = `stroke="${PAL.line}" stroke-width="1.1" vector-effect="non-scaling-stroke"`;
+      if (hook[2] >= 0) above += K.line([tip, hook], st) + S.box(hook[0] - 1.6, hook[0] + 1.6, hook[1] - 1.2, hook[1] + 1.2, hook[2] + 2, hook[2] + 5, 'hi', false);
+      else { const u = tip[2] / (tip[2] - hook[2]), m = add(tip, scl(sub(hook, tip), u)); above += K.line([tip, m], st); under += K.line([m, hook], lw('mid', 1)); } }
+    // the drilling template, 2015: a 280 t frame with eight well slots, lowered to the seabed on one crane
+    if (tm >= 0) { const z = lerp(30, JSEA + 10, jEase(tm)) - 10, L = lit('template'), cx0 = -20, cy0 = -10; let q = '';
+      q += S.box(cx0 - 16, cx0 + 16, cy0 - 5, cy0 + 5, z, z + 3, 'mid', L) + S.box(cx0 - 16, cx0 + 16, cy0 - 5, cy0 + 5, z + 7, z + 9, 'mid', L);
+      for (let k = 0; k < 4; k++) for (const sy of [-1, 1]) q += S.tube([cx0 - 12 + k * 8, cy0 + sy * 2.4, z + 3], [cx0 - 12 + k * 8, cy0 + sy * 2.4, z + 7], 1.4, 'hi', L);
+      for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) q += K.line([[cx0 + sx * 16, cy0 + sy * 5, z + 9], [cx0, cy0, z + 10]], lw('hi', 0.8, 0.8));
+      if (z + 10 < 0) under += q; else above += q; } }
+  // ---- a platform supply vessel standing by
+  if (o.psv) above += F.psv(-120, -150, 1, lit('psv'), 'pipe').a;
   // ---- the riser deck lifted on in modules (mods 0..3); each comes down on a hook from the crane
   let topsd = '';
   if (mods > 0.001) { const L = lit('deck'), DZ = 25, parts = [[-30, 30, -24, 24, 0, 10], [-28, 2, -20, 20, 10, 26], [6, 28, -18, 8, 10, 22]];
@@ -806,17 +976,43 @@ function viewJ(t, o = {}) {
       topsd += S.box(x0, x1, y0, y1, DZ + z0 + dz, DZ + z1 + dz, k ? 'mid' : 'mid', L);
       if (k === 0) for (let r = 0; r < 4; r++) topsd += K.line([[x0, y0 - 0.1, DZ + 1.5 + r * 2.2 + dz], [x1, y0 - 0.1, DZ + 1.5 + r * 2.2 + dz]], lw('hi', 0.8, 0.6));
     } }
-  // ---- a heavy transport ship bringing a deck from Korea (shown on its own)
+  // ---- a heavy transport ship: open deck, the bridge block on one bow corner, buoyancy casings at the stern.
+  // It can sink its deck (sink 0..1) so a barge floats on, then rise again with the barge on top.
+  const htv = (x, y, sink, SL) => { const L = 275, B = 70, xb = x - 140, xs = x + 135, dz = -16 * sink, z0 = -10 + dz, z1 = 8 + dz; let u = '', a = '';
+    const hullS = F.hull(F.plan(xs, xb, y - B / 2, y + B / 2, 10), z0, z1, 'mid', SL); if (z1 < 0.5) u += hullS; else a += hullS;
+    if (z1 >= 0.5) { for (let k = 0; k < 10; k++) a += K.line([[xb + 20 + k * 26, y - B / 2 - 0.1, z0 + 11], [xb + 20 + k * 26, y - B / 2 - 0.1, z1 - 0.5]], lw('mid', 0.6, 0.6));
+      a += F.rail([[xb + 10, y - B / 2, z1], [xs, y - B / 2, z1]], 1.2); }
+    // bridge block: decks of windows, a funnel and a mast; it stays above water when the deck is down
+    const bx0 = xb + 6, bx1 = xb + 36, by0 = y + 6, by1 = y + B / 2 - 2; a += S.box(bx0, bx1, by0, by1, z1, 32, 'hi', SL) + S.box(bx0 + 4, bx1 - 4, by0 + 4, by1 - 2, 32, 38, 'hi', SL);
+    for (let r = 0; r < 3; r++) a += F.win([bx0 - 0.1, by0 + 2, Math.max(z1, 0) + 3 + r * 7], [bx0 - 0.1, by1 - 2, Math.max(z1, 0) + 3 + r * 7], 8, 2) + F.win([bx0 + 1, by0 - 0.1, Math.max(z1, 0) + 3 + r * 7], [bx1 - 1, by0 - 0.1, Math.max(z1, 0) + 3 + r * 7], 8, 2);
+    a += F.win([bx0 + 4.9, by0 + 6, 35], [bx0 + 4.9, by1 - 4, 35], 7, 2) + S.tube([bx1 - 8, by1 - 8, 38], [bx1 - 8, by1 - 8, 46], 2.4, 'mid', SL) + K.line([[bx0 + 14, by0 + 14, 38], [bx0 + 14, by0 + 14, 52]], F.thin()) + K.line([[bx0 + 14, by0 + 10, 49], [bx0 + 14, by0 + 18, 49]], F.thin());
+    // buoyancy casings on the stern corners (they keep her stable with the deck under water)
+    for (const yy of [y - B / 2 + 2, y + B / 2 - 14]) a += S.box(xs - 22, xs - 2, yy, yy + 12, z1, 26, 'mid', SL);
+    return { u, a, deck: z1 }; };
   let ship = '';
-  if (o.shipOn) { const SL = lit('ship'), x = lerp(520, -20, jEase(haul)), y = -10, z0 = -10, z1 = 8;
-    under += K.poly([[x - 140, y - 35, z0], [x + 135, y - 35, z0], [x + 135, y + 35, z0], [x - 140, y + 35, z0]], fillFor('mid', 0.9), lw('mid', 1));
-    ship += S.box(x - 140, x + 135, y - 35, y + 35, z0, z1, 'mid', SL) + S.box(x - 140, x - 110, y - 30, y + 30, z1, z1 + 26, 'hi', SL) + S.box(x + 115, x + 135, y - 35, y - 20, z1, z1 + 10, 'lo', SL) + S.box(x + 115, x + 135, y + 20, y + 35, z1, z1 + 10, 'lo', SL);
-    const TL = lit('topside'), tz = z1 + 4; ship += S.box(x - 70, x + 90, y - 26, y + 26, z1, tz, 'lo', false) + S.box(x - 60, x + 80, y - 24, y + 24, tz, tz + 10, 'mid', TL) + S.box(x - 56, x + 10, y - 20, y + 20, tz + 10, tz + 28, 'mid', TL) + S.box(x + 16, x + 76, y - 18, y + 8, tz + 10, tz + 24, 'mid', TL) + S.box(x - 40, x - 10, y - 12, y + 12, tz + 28, tz + 36, 'hi', TL);
-    for (let k = 0; k < 4; k++) ship += K.line([[x - 60, y - 24.1, tz + 1.5 + k * 2], [x + 80, y - 24.1, tz + 1.5 + k * 2]], lw('hi', 0.8, 0.6)); }
-  const sea = K.poly([[-300, -260, 0], [460, -260, 0], [460, 260, 0], [-300, 260, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
+  if (o.shipOn) { const SL = lit('ship'), x = lerp(520, -20, jEase(haul)), y = -10, h = htv(x, y, 0, SL); under += K.poly([[x - 140, y - 35, -10], [x + 135, y - 35, -10], [x + 135, y + 35, -10], [x - 140, y + 35, -10]], fillFor('mid', 0.9), lw('mid', 1));
+    ship += h.a; const z1 = h.deck, TL = lit('topside'), tz = z1 + 4;
+    ship += S.box(x - 70, x + 90, y - 26, y + 26, z1, tz, 'lo', false);
+    for (let k = 0; k < 9; k++) ship += K.line([[x - 66 + k * 19, y - 26, tz], [x - 60 + k * 19, y - 30, z1]], lw('hi', 0.8, 0.8));    // sea-fastening struts
+    ship += S.box(x - 60, x + 80, y - 24, y + 24, tz, tz + 10, 'mid', TL) + S.box(x - 56, x + 10, y - 20, y + 20, tz + 10, tz + 28, 'mid', TL) + S.box(x + 16, x + 76, y - 18, y + 8, tz + 10, tz + 24, 'mid', TL) + S.box(x - 40, x - 10, y - 12, y + 12, tz + 28, tz + 36, 'hi', TL);
+    for (let k = 0; k < 4; k++) ship += K.line([[x - 60, y - 24.1, tz + 1.5 + k * 2], [x + 80, y - 24.1, tz + 1.5 + k * 2]], lw('hi', 0.8, 0.6));
+    ship += F.wake([x + 135, y, 0], -1, 70, 80); }
+  // ---- float-on (fo 0..1): Boka Vanguard sinks her deck, a barge with the processing deck floats over it, she rises
+  if (o.foOn) { const fo = clamp(o.fo || 0), SL = lit('ship'), x = 40, y = -10, sink = fo < 0.3 ? jEase(fo / 0.3) : fo < 0.7 ? 1 : 1 - jEase((fo - 0.7) / 0.3), h = htv(x, y, sink, SL);
+    under += h.u; ship += h.a;
+    const bxc = lerp(420, x - 5, jEase((fo - 0.25) / 0.42)), bz = Math.max(0, h.deck + 6) - 6, BL = lit('barge'), TL = lit('topside');
+    let q = S.box(bxc - 75, bxc + 75, y - 25, y + 25, bz - 4, bz + 6, 'mid', BL); const tz = bz + 6;
+    q += S.box(bxc - 62, bxc + 62, y - 23, y + 23, tz, tz + 10, 'mid', TL) + S.box(bxc - 58, bxc + 4, y - 20, y + 20, tz + 10, tz + 30, 'mid', TL) + S.box(bxc + 10, bxc + 58, y - 18, y + 10, tz + 10, tz + 26, 'mid', TL) + S.box(bxc - 40, bxc - 14, y - 10, y + 10, tz + 30, tz + 40, 'hi', TL);
+    for (let k = 0; k < 4; k++) q += K.line([[bxc - 62, y - 23.1, tz + 1.5 + k * 2], [bxc + 62, y - 23.1, tz + 1.5 + k * 2]], lw('hi', 0.8, 0.6));
+    if (fo > 0.2 && fo < 0.75) for (const [dx, dy] of [[40, -40], [40, 40]]) { const tg = F.tug(bxc + dx, y + dy, -1, false, true); q += F.tow([bxc + dx - 30, y + dy * 0.62, 6], tg.hook, 2) + tg.a; }
+    ship += q; }
+  // ---- the fleet together: Thialf, a heavy transport ship, tugs and a supply ship (shown on its own)
+  if (o.fleet) { const h = htv(330, -150, 0, lit('ship')); ship += h.a; ship += F.psv(-120, -150, 1, lit('psv'), 'containers').a;
+    for (const [x, y] of [[120, -40], [170, -70]]) ship += F.tug(x, y, 1, lit('tugs')).a; }
+  const sea = K.poly([[-300, -260, 0], [560, -260, 0], [560, 260, 0], [-300, 260, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
   let waves = ''; for (let k = 0; k < 40; k++) { const x = -290 + hash(k * 1.7) * 740, y = -250 + hash(k * 5.1) * 500, d = 5 * Math.sin(t * 0.8 + k); waves += K.line([[x + d, y, 0.2], [x + d + 12, y, 0.2]], lw('lo', 1, 0.6)); }
   // far (Thialf, behind the jacket) first; then the jacket's underwater part, the sea, the parts above water
-  return farU + under + P.u + sea + waves + far + above + P.a + topsd + ship;
+  return farU + under + P.u + sea + waves + yard + far + above + P.a + topsd + ship + front;
 }
 
 const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA, viewG, KG, GPT, CAM_G, GB, viewS, KS, SPT, CAM_S, viewR, KR, RPT, CAM_R, RX, rSea, viewI, KI, IPT, CAM_I, viewT, KT, TPT, CAM_T, viewJ, KJ, JPT, CAM_J, jPose, JSEA };

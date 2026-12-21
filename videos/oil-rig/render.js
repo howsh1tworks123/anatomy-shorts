@@ -47,7 +47,7 @@ const client = () => {
   // continuous drawing state: each key eases toward its beat's target, integrated once so every render is identical
   const SM = { mud: 3, dp: 3, td: 1.2, heave: 2, depth: 1.2, comp: 2, plug: 2, kick: 2, mwd: 3, inj: 2, prodflow: 2, pipeRam: 2.5, shear: 2.5, annular: 2.5, cap: 1.2, capShut: 3, buckle: 2,
     leak: 2, unlatch: 1.5, p2: 2, oil: 2, gas: 2, power: 2, seismic: 2, flare: 2, heliT: 0.9, ship: 0.9, migrate: 2, fill: 1.5, well: 1.2, pulse: 3, rays: 2, flow: 2, esd: 4, lift: 2,
-    levels: 1.5, shuttle: 1, oilXfer: 2, ps: 0.9, top: 1.2, carry: 3, lay: 0.6, pile: 1, slip: 0.8, sink: 1, deck: 3, tow: 0.6, fjord: 1.5, seated: 0.8, stands: 2, spinV: 1.5, ln: 2.5, mods: 2.5, haul: 2.5, build: 2.5 };
+    levels: 1.5, shuttle: 1, oilXfer: 2, ps: 0.9, top: 1.2, carry: 3, lay: 0.6, pile: 1, slip: 0.8, sink: 1, deck: 3, tow: 0.6, fjord: 1.5, seated: 0.8, stands: 2, spinV: 1.5, ln: 2.5, mods: 2.5, haul: 2.5, build: 2.5, lo: 1.5, tdown: 1.5, fo: 1.2, cab: 0.8 };
   const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N); let th = 0; const DEF = { depth: 1, p2: 1, flow: 1, levels: 1, slip: 1, deck: 1, fjord: 1, td: 0.2, fill: 1, stands: 1, ln: 1, build: 99 }; for (const k in SM) ST8[k] = new Float64Array(N);
   { const v = {}; const tgt = (b, k, t) => { const since = t - beatStart(b);
       let j = B.indexOf(b); for (; j >= 0; j--) if (B[j][k] !== undefined) break; if (j < 0) return DEF[k] !== undefined ? DEF[k] : 0;
