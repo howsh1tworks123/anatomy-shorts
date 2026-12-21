@@ -7,7 +7,7 @@
   const at = (v, q, w) => ({ p: P(v, q), w });
   // cameras
   const FULLP = { fit: 'P', pad: 0.16, dy: -0.17 };
-  const QBED = at('Q', [0, -60, 105], 330), PSPOOL = at('P', [-30, 0, 520], 300), PGANT = at('P', [-90, -60, 170], 470), PMOTOR = at('P', [-232, -52, 164], 150), PBOAT = at('P', [0, -60, 125], 320);
+  const QBED = at('Q', [0, -60, 105], 330), PSPOOL = at('P', [-75, 25, 505], 320), PGANT = at('P', [-90, -60, 170], 470), PMOTOR = at('P', [-232, -52, 164], 150), PBOAT = at('P', [0, -60, 125], 320);
   const SBOAT = at('S', [0, 0, 22], 120), SLIFT = at('S', [50, 0, 22], 190), SCODE = at('S', [-85, 47, 52], 120);
   const HGEAR = at('H', [0, 0, 78], 70), HBLOCK = at('H', [3, 0, 14], 62), HNECK = at('H', [-4, 0, 38], 90), HTIP = at('H', [3, 0, 1], 22), HALL = { fit: 'H', pad: 0.03 };
   const LTOP = at('L', [3.2, 2.2, 0.4], 10), LWIDE = at('L', [3.8, 3.8, 0.2], 13);
