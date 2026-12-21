@@ -1419,388 +1419,596 @@
  },
  {
   "i": 236,
-  "text": "In pieces.",
-  "start": 978.66,
-  "end": 979.44
+  "text": "It was built on land, in giant pieces, and carried out to sea.",
+  "start": 978.36,
+  "end": 981.79
  },
  {
   "i": 237,
-  "text": "The jackets are built on land, lying on their sides.",
-  "start": 979.99,
-  "end": 982.88
+  "text": "It took a whole fleet to do it: crane ships, barges, heavy transport ships, tugboats, a pipelayer and a cable ship.",
+  "start": 982.04,
+  "end": 988.11
  },
  {
   "i": 238,
-  "text": "They're slid onto giant barges, towed out, and set down on the seabed.",
-  "start": 983.13,
-  "end": 986.99
+  "text": "It started on the seabed.",
+  "start": 988.36,
+  "end": 989.69
  },
  {
   "i": 239,
-  "text": "Then steel piles are driven deep into the seabed through sleeves in the legs, to pin them down.",
-  "start": 987.24,
-  "end": 992.29
+  "text": "In twenty fifteen, a steel drilling template was lowered to the bottom, right where the wells would go.",
+  "start": 989.94,
+  "end": 995.26
  },
  {
   "i": 240,
-  "text": "The pipelines are laid by special ships.",
-  "start": 992.54,
-  "end": 994.72
+  "text": "The crane ship Thialf set it down: a two-hundred-and-eighty-tonne steel frame with slots for eight wells.",
+  "raw": "The crane ship {Thialf|Tee-alf} set it down: a two-hundred-and-eighty-tonne steel frame with slots for eight wells.",
+  "say": "The crane ship Tee-alf set it down: a two-hundred-and-eighty-tonne steel frame with slots for eight wells.",
+  "start": 995.51,
+  "end": 1001.0
  },
  {
   "i": 241,
-  "text": "On board, a production line welds the pipe together, joint by joint, and checks every weld.",
-  "start": 994.97,
-  "end": 1000.0
+  "text": "The next year, Deepsea Atlantic began drilling through it, long before there was a platform to connect the wells to.",
+  "start": 1001.25,
+  "end": 1007.33
  },
  {
   "i": 242,
-  "text": "As the ship creeps forward, the finished pipe slides off the back, in a long curve down to the seabed.",
-  "start": 1000.25,
-  "end": 1005.28
+  "text": "Then came the legs.",
+  "start": 1007.58,
+  "end": 1008.83
  },
  {
   "i": 243,
-  "text": "The pipe is wrapped in concrete, so it's heavy enough to stay put on the bottom.",
-  "start": 1005.53,
-  "end": 1009.33
+  "text": "Each platform stands on a steel jacket, a lattice tower taller than the sea is deep.",
+  "start": 1009.08,
+  "end": 1013.47
  },
  {
   "i": 244,
-  "text": "The decks, called topsides, are built separately, in shipyards, and fitted out with all the machinery.",
-  "start": 1009.58,
-  "end": 1014.53
+  "text": "The biggest, for the riser platform, is a hundred and forty metres tall and weighs twenty-six thousand tonnes.",
+  "start": 1013.72,
+  "end": 1019.06
  },
  {
   "i": 245,
-  "text": "Then comes the lift.",
-  "start": 1014.78,
-  "end": 1015.86
+  "text": "It was built in Verdal, in the middle of Norway, and towed out lying on a barge.",
+  "raw": "It was built in {Verdal|Vair-dahl}, in the middle of Norway, and towed out lying on a barge.",
+  "say": "It was built in Vair-dahl, in the middle of Norway, and towed out lying on a barge.",
+  "start": 1019.31,
+  "end": 1024.05
  },
  {
   "i": 246,
-  "text": "This is Pioneering Spirit, the biggest construction ship ever built.",
-  "start": 1016.11,
-  "end": 1020.25
+  "text": "When it was finished, it was skidded out of the yard onto H-851, one of the biggest barges in the world, two hundred and sixty metres long.",
+  "raw": "When it was finished, it was skidded out of the yard onto {H-851|H eight fifty-one}, one of the biggest barges in the world, two hundred and sixty metres long.",
+  "say": "When it was finished, it was skidded out of the yard onto H eight fifty-one, one of the biggest barges in the world, two hundred and sixty metres long.",
+  "start": 1024.3,
+  "end": 1032.09
  },
  {
   "i": 247,
-  "text": "It has two hulls, with a gap between them at the bow.",
-  "start": 1020.5,
-  "end": 1023.31
+  "text": "Then tugboats towed it down the coast and out to the field.",
+  "start": 1032.34,
+  "end": 1035.62
  },
  {
   "i": 248,
-  "text": "It backs up to a barge carrying a topside, and slides it into the gap.",
-  "start": 1023.56,
-  "end": 1027.56
+  "text": "At the field, it was launched: it slid off the end of the barge and splashed into the sea.",
+  "start": 1035.87,
+  "end": 1040.58
  },
  {
   "i": 249,
-  "text": "Then lifting beams grab the topside, and the whole ship rises, lifting it off the barge.",
-  "start": 1027.81,
-  "end": 1032.94
+  "text": "At the stern, a giant hinged beam called a rocker arm tipped down as the jacket slid over it.",
+  "start": 1040.83,
+  "end": 1046.32
  },
  {
   "i": 250,
-  "text": "At the field, it backs up to the waiting jacket, and lowers the topside onto it.",
-  "start": 1033.19,
-  "end": 1037.3
+  "text": "Tanks strapped to its legs kept it afloat.",
+  "start": 1046.57,
+  "end": 1048.92
  },
  {
   "i": 251,
-  "text": "In twenty eighteen, it lifted the Sverdrup drilling platform, twenty-two thousand tonnes, in about three hours.",
-  "start": 1037.55,
-  "end": 1043.68
+  "text": "Thialf is a semi-submersible: it stands on two giant pontoons that ride below the waves, so it barely moves.",
+  "raw": "{Thialf|Tee-alf} is a semi-submersible: it stands on two giant pontoons that ride below the waves, so it barely moves.",
+  "say": "Tee-alf is a semi-submersible: it stands on two giant pontoons that ride below the waves, so it barely moves.",
+  "start": 1049.17,
+  "end": 1055.51
  },
  {
   "i": 252,
-  "text": "The next year, it set the processing topside: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.",
-  "start": 1043.93,
-  "end": 1050.76
+  "text": "Its two cranes can lift fourteen thousand tonnes together.",
+  "start": 1055.76,
+  "end": 1058.93
  },
  {
   "i": 253,
-  "text": "Concrete platforms are built a different way.",
-  "start": 1051.01,
-  "end": 1053.31
+  "text": "Then the crane ship Thialf took hold of the top, flooded the tanks, and stood it upright.",
+  "raw": "Then the crane ship {Thialf|Tee-alf} took hold of the top, flooded the tanks, and stood it upright.",
+  "say": "Then the crane ship Tee-alf took hold of the top, flooded the tanks, and stood it upright.",
+  "start": 1059.18,
+  "end": 1063.63
  },
  {
   "i": 254,
-  "text": "Troll A was built in a deep Norwegian fjord, floating on its own hollow base.",
-  "raw": "{Troll A|Troll Ay} was built in a deep Norwegian fjord, floating on its own hollow base.",
-  "say": "Troll Ay was built in a deep Norwegian fjord, floating on its own hollow base.",
-  "start": 1053.56,
-  "end": 1058.46
+  "text": "Slowly, it was lowered a hundred metres down, onto the seabed.",
+  "start": 1063.88,
+  "end": 1067.16
  },
  {
   "i": 255,
-  "text": "The bottom was cast in a dry dock, then floated out into the fjord.",
-  "start": 1058.71,
-  "end": 1062.39
+  "text": "Then twenty-four steel piles were hammered through sleeves at its feet, deep into the seabed, to pin it down for good.",
+  "start": 1067.41,
+  "end": 1073.2
  },
  {
   "i": 256,
-  "text": "There the concrete legs were cast without stopping, day and night, with the moulds climbing up a little every hour.",
-  "start": 1062.64,
-  "end": 1068.17
+  "text": "Each pile was lifted by crane, stabbed into its sleeve, and driven down by a hydraulic hammer hanging from the hook.",
+  "start": 1073.45,
+  "end": 1079.76
  },
  {
   "i": 257,
-  "text": "As it grew, it was sunk deeper and deeper into the fjord, so the workers could keep building at the waterline.",
-  "start": 1068.42,
-  "end": 1073.89
+  "text": "Together, the piles weigh over nine thousand tonnes.",
+  "start": 1080.01,
+  "end": 1082.79
  },
  {
   "i": 258,
-  "text": "Then the steel deck was floated in over the top, and fixed onto the legs.",
-  "start": 1074.14,
-  "end": 1077.71
+  "text": "Meanwhile, the decks were being built in yards all over the world.",
+  "start": 1083.04,
+  "end": 1086.27
  },
  {
   "i": 259,
-  "text": "When it was finished, it stood four hundred and seventy-two metres tall.",
-  "start": 1077.96,
-  "end": 1081.48
+  "text": "The riser and processing decks were built by Samsung, in South Korea.",
+  "start": 1086.52,
+  "end": 1090.43
  },
  {
   "i": 260,
-  "text": "In nineteen ninety-five, tugboats towed it two hundred kilometres out to sea, slower than walking pace, for about a week.",
-  "start": 1081.73,
-  "end": 1088.11
+  "text": "They came to Norway on heavy transport ships, a voyage of about six weeks.",
+  "start": 1090.68,
+  "end": 1094.86
  },
  {
   "i": 261,
-  "text": "Then they filled its legs with water, and it sank, slowly, onto the seabed, three hundred and three metres down.",
-  "start": 1088.36,
-  "end": 1094.41
+  "text": "The processing deck sat on a barge, on board Boka Vanguard, the biggest heavy transport ship in the world.",
+  "start": 1095.11,
+  "end": 1101.11
  },
  {
   "i": 262,
-  "text": "Skirts under its base pushed thirty-six metres into the seabed, to hold it there.",
-  "start": 1094.66,
-  "end": 1098.85
+  "text": "It sinks its own deck under the water, so a barge can float on, and float off.",
+  "start": 1101.36,
+  "end": 1105.52
  },
  {
   "i": 263,
-  "text": "It's the tallest thing humans have ever moved.",
-  "start": 1099.1,
-  "end": 1101.68
+  "text": "The drilling deck was built in Haugesund, and the living quarters at Stord, on Norway's west coast.",
+  "raw": "The drilling deck was built in {Haugesund|Howgeh-soond}, and the living quarters at Stord, on Norway's west coast.",
+  "say": "The drilling deck was built in Howgeh-soond, and the living quarters at Stord, on Norway's west coast.",
+  "start": 1105.77,
+  "end": 1110.72
  },
  {
   "i": 264,
-  "text": "A platform like this never stops.",
-  "start": 1101.93,
-  "end": 1104.28
+  "text": "In April twenty eighteen, Thialf lifted the riser deck onto its jacket, one module at a time.",
+  "raw": "In April twenty eighteen, {Thialf|Tee-alf} lifted the riser deck onto its jacket, one module at a time.",
+  "say": "In April twenty eighteen, Tee-alf lifted the riser deck onto its jacket, one module at a time.",
+  "start": 1110.97,
+  "end": 1116.07
  },
  {
   "i": 265,
-  "text": "It runs day and night, all year round.",
-  "start": 1104.53,
-  "end": 1106.88
+  "text": "Then came Pioneering Spirit.",
+  "start": 1116.32,
+  "end": 1118.22
  },
  {
   "i": 266,
-  "text": "In Norway, most offshore workers spend two weeks on the platform, then four weeks at home.",
-  "start": 1107.13,
-  "end": 1112.16
+  "text": "It's three hundred and eighty-two metres long and a hundred and twenty-four wide, with a slot cut into its bow.",
+  "start": 1118.47,
+  "end": 1124.31
  },
  {
   "i": 267,
-  "text": "They work twelve-hour shifts, every day, day or night.",
-  "start": 1112.41,
-  "end": 1115.51
+  "text": "Instead of cranes, it lifts with giant beams along both sides of the slot.",
+  "start": 1124.56,
+  "end": 1128.66
  },
  {
   "i": 268,
-  "text": "So every job on board needs three people, rotating through.",
-  "start": 1115.76,
-  "end": 1118.91
+  "text": "In June, it lifted the whole drilling deck, twenty-two thousand tonnes, in one piece.",
+  "start": 1128.91,
+  "end": 1133.26
  },
  {
   "i": 269,
-  "text": "They fly out by helicopter, and land on the helideck.",
-  "start": 1119.16,
-  "end": 1121.89
+  "text": "It picked the deck off a barge in a sheltered fjord, then carried it out to the field.",
+  "start": 1133.51,
+  "end": 1137.82
  },
  {
   "i": 270,
-  "text": "Johan Sverdrup is about a hundred and forty kilometres west of Stavanger, so the flight takes under an hour.",
-  "start": 1122.14,
-  "end": 1128.23
+  "text": "In March twenty nineteen, it set the processing deck: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.",
+  "start": 1138.07,
+  "end": 1144.56
  },
  {
   "i": 271,
-  "text": "Everyone wears a survival suit on the way out, in case the helicopter has to land on the sea.",
-  "start": 1128.48,
-  "end": 1133.34
+  "text": "Days later, it brought the living quarters, eighteen thousand tonnes, and set them down in three and a half hours.",
+  "start": 1144.81,
+  "end": 1150.15
  },
  {
   "i": 272,
-  "text": "The living quarters are like a hotel, with cabins, a canteen, a gym, and laundry.",
-  "start": 1133.59,
-  "end": 1138.6
+  "text": "Then Thialf lifted in the bridges, and the four platforms became one.",
+  "raw": "Then {Thialf|Tee-alf} lifted in the bridges, and the four platforms became one.",
+  "say": "Then Tee-alf lifted in the bridges, and the four platforms became one.",
+  "start": 1150.4,
+  "end": 1154.45
  },
  {
   "i": 273,
-  "text": "Cooks and cleaners keep it running.",
-  "start": 1138.85,
-  "end": 1140.61
+  "text": "Out on the seabed, the connections were going in.",
+  "start": 1154.7,
+  "end": 1157.19
  },
  {
   "i": 274,
-  "text": "In the control room, operators watch every valve, pump and pressure on screens, around the clock.",
-  "start": 1140.86,
-  "end": 1146.12
+  "text": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to Mongstad, near Bergen.",
+  "raw": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to {Mongstad|Mong-stad}, near Bergen.",
+  "say": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to Mong-stad, near Bergen.",
+  "start": 1157.44,
+  "end": 1163.67
  },
  {
   "i": 275,
-  "text": "Out on the plant, process technicians walk the decks, checking for leaks, noises and anything that looks wrong.",
-  "start": 1146.37,
-  "end": 1152.08
+  "text": "It was Saipem's Castorone, welding new pipe onto the end, joint after joint, along a production line on deck.",
+  "raw": "It was Saipem's {Castorone|Kastoh-roh-neh}, welding new pipe onto the end, joint after joint, along a production line on deck.",
+  "say": "It was Saipem's Kastoh-roh-neh, welding new pipe onto the end, joint after joint, along a production line on deck.",
+  "start": 1163.92,
+  "end": 1170.7
  },
  {
   "i": 276,
-  "text": "Mechanics, electricians and crane operators keep the machinery running.",
-  "start": 1152.33,
-  "end": 1156.01
+  "text": "Supply ships kept bringing more pipe.",
+  "start": 1170.95,
+  "end": 1172.95
  },
  {
   "i": 277,
-  "text": "Supply ships bring food, fuel, drill pipe and chemicals, and carry waste back to shore.",
-  "start": 1156.26,
-  "end": 1161.52
+  "text": "Then a gas line, a hundred and fifty-six kilometres long.",
+  "start": 1173.2,
+  "end": 1176.48
  },
  {
   "i": 278,
-  "text": "Johan Sverdrup is also watched from an operations centre on land, where experts follow the field in real time.",
-  "start": 1161.77,
-  "end": 1167.88
+  "text": "And a cable ship laid almost two hundred kilometres of power cable, out from shore.",
+  "start": 1176.73,
+  "end": 1181.31
  },
  {
   "i": 279,
-  "text": "And safety runs through everything.",
-  "start": 1168.13,
-  "end": 1169.85
+  "text": "The ship, NKT Victoria, carried it coiled on two giant turntables, and unspooled it over the stern.",
+  "raw": "The ship, {NKT Victoria|N K T Victoria}, carried it coiled on two giant turntables, and unspooled it over the stern.",
+  "say": "The ship, N K T Victoria, carried it coiled on two giant turntables, and unspooled it over the stern.",
+  "start": 1181.56,
+  "end": 1187.87
  },
  {
   "i": 280,
-  "text": "Everyone gets survival training before they ever go offshore.",
-  "start": 1170.1,
-  "end": 1173.25
+  "text": "The power was switched on in October twenty eighteen, a year before the first oil.",
+  "start": 1188.12,
+  "end": 1192.41
  },
  {
   "i": 281,
-  "text": "There are regular drills, so everyone knows where to go if an alarm sounds.",
-  "start": 1173.5,
-  "end": 1177.5
+  "text": "Then came the hook-up: thousands of pipes, cables and valves to connect, test and start, one system at a time.",
+  "start": 1192.66,
+  "end": 1198.7
  },
  {
   "i": 282,
-  "text": "And if the platform ever has to be abandoned, there are lifeboats, hanging ready, pointing down at the sea.",
-  "start": 1177.75,
-  "end": 1183.45
+  "text": "On the fifth of October, twenty nineteen, the first oil flowed.",
+  "start": 1198.95,
+  "end": 1202.37
  },
  {
   "i": 283,
-  "text": "Oil fields don't last forever.",
-  "start": 1183.7,
-  "end": 1185.39
+  "text": "It was ahead of schedule, and tens of billions of kroner cheaper than first planned.",
+  "start": 1202.62,
+  "end": 1207.08
  },
  {
   "i": 284,
-  "text": "After a few decades, the oil runs low, and the platform has to go.",
-  "start": 1185.64,
-  "end": 1189.35
+  "text": "Concrete platforms are built a different way.",
+  "start": 1207.33,
+  "end": 1209.63
  },
  {
   "i": 285,
-  "text": "First, every well is plugged and abandoned.",
-  "start": 1189.6,
-  "end": 1192.08
+  "text": "Troll A was built in a deep Norwegian fjord, floating on its own hollow base.",
+  "raw": "{Troll A|Troll Ay} was built in a deep Norwegian fjord, floating on its own hollow base.",
+  "say": "Troll Ay was built in a deep Norwegian fjord, floating on its own hollow base.",
+  "start": 1209.88,
+  "end": 1214.78
  },
  {
   "i": 286,
-  "text": "Long plugs of cement are pumped into the well, at several depths, to seal it for good.",
-  "start": 1192.33,
-  "end": 1197.08
+  "text": "The bottom was cast in a dry dock, then floated out into the fjord.",
+  "start": 1215.03,
+  "end": 1218.71
  },
  {
   "i": 287,
-  "text": "Then the casing is cut off below the seabed, and the wellhead is lifted away.",
-  "start": 1197.33,
-  "end": 1201.21
+  "text": "There the concrete legs were cast without stopping, day and night, with the moulds climbing up a little every hour.",
+  "start": 1218.96,
+  "end": 1224.49
  },
  {
   "i": 288,
-  "text": "After that, the platform itself comes apart.",
-  "start": 1201.46,
-  "end": 1203.67
+  "text": "As it grew, it was sunk deeper and deeper into the fjord, so the workers could keep building at the waterline.",
+  "start": 1224.74,
+  "end": 1230.21
  },
  {
   "i": 289,
-  "text": "In twenty seventeen, Pioneering Spirit lifted the topside of Shell's Brent Delta platform, off its three concrete legs, in one piece.",
-  "start": 1203.92,
-  "end": 1211.42
+  "text": "Then the steel deck was floated in over the top, and fixed onto the legs.",
+  "start": 1230.46,
+  "end": 1234.03
  },
  {
   "i": 290,
-  "text": "Twenty-four thousand tonnes, lifted off in about ten seconds.",
-  "start": 1211.67,
-  "end": 1214.43
+  "text": "When it was finished, it stood four hundred and seventy-two metres tall.",
+  "start": 1234.28,
+  "end": 1237.8
  },
  {
   "i": 291,
-  "text": "It was carried to a yard in England, where almost all of it is being recycled.",
-  "start": 1214.68,
-  "end": 1218.46
+  "text": "In nineteen ninety-five, tugboats towed it two hundred kilometres out to sea, slower than walking pace, for about a week.",
+  "start": 1238.05,
+  "end": 1244.43
  },
  {
   "i": 292,
-  "text": "Johan Sverdrup is expected to keep producing for decades.",
-  "start": 1218.71,
-  "end": 1221.53
+  "text": "Then they filled its legs with water, and it sank, slowly, onto the seabed, three hundred and three metres down.",
+  "start": 1244.68,
+  "end": 1250.73
  },
  {
   "i": 293,
-  "text": "But one day, it too will be taken apart, piece by piece.",
-  "start": 1221.78,
-  "end": 1225.0
+  "text": "Skirts under its base pushed thirty-six metres into the seabed, to hold it there.",
+  "start": 1250.98,
+  "end": 1255.17
  },
  {
   "i": 294,
-  "text": "So that's how an oil rig works.",
-  "start": 1225.25,
-  "end": 1227.02
+  "text": "It's the tallest thing humans have ever moved.",
+  "start": 1255.42,
+  "end": 1258.0
  },
  {
   "i": 295,
-  "text": "Sound waves find the trap.",
-  "start": 1227.27,
-  "end": 1228.85
+  "text": "A platform like this never stops.",
+  "start": 1258.25,
+  "end": 1260.6
  },
  {
   "i": 296,
-  "text": "A floating rig, held still by computers, drills through kilometres of rock, with mud holding back the pressure.",
-  "start": 1229.1,
-  "end": 1234.7
+  "text": "It runs day and night, all year round.",
+  "start": 1260.85,
+  "end": 1263.2
  },
  {
   "i": 297,
-  "text": "A stack of valves on the seabed stands guard.",
-  "start": 1234.95,
-  "end": 1237.55
+  "text": "In Norway, most offshore workers spend two weeks on the platform, then four weeks at home.",
+  "start": 1263.45,
+  "end": 1268.48
  },
  {
   "i": 298,
-  "text": "And a platform the size of a town separates the oil, and sends it ashore through the seabed.",
-  "start": 1237.8,
-  "end": 1242.87
+  "text": "They work twelve-hour shifts, every day, day or night.",
+  "start": 1268.73,
+  "end": 1271.83
  },
  {
   "i": 299,
+  "text": "So every job on board needs three people, rotating through.",
+  "start": 1272.08,
+  "end": 1275.23
+ },
+ {
+  "i": 300,
+  "text": "They fly out by helicopter, and land on the helideck.",
+  "start": 1275.48,
+  "end": 1278.21
+ },
+ {
+  "i": 301,
+  "text": "Johan Sverdrup is about a hundred and forty kilometres west of Stavanger, so the flight takes under an hour.",
+  "start": 1278.46,
+  "end": 1284.55
+ },
+ {
+  "i": 302,
+  "text": "Everyone wears a survival suit on the way out, in case the helicopter has to land on the sea.",
+  "start": 1284.8,
+  "end": 1289.66
+ },
+ {
+  "i": 303,
+  "text": "The living quarters are like a hotel, with cabins, a canteen, a gym, and laundry.",
+  "start": 1289.91,
+  "end": 1294.92
+ },
+ {
+  "i": 304,
+  "text": "Cooks and cleaners keep it running.",
+  "start": 1295.17,
+  "end": 1296.93
+ },
+ {
+  "i": 305,
+  "text": "In the control room, operators watch every valve, pump and pressure on screens, around the clock.",
+  "start": 1297.18,
+  "end": 1302.44
+ },
+ {
+  "i": 306,
+  "text": "Out on the plant, process technicians walk the decks, checking for leaks, noises and anything that looks wrong.",
+  "start": 1302.69,
+  "end": 1308.4
+ },
+ {
+  "i": 307,
+  "text": "Mechanics, electricians and crane operators keep the machinery running.",
+  "start": 1308.65,
+  "end": 1312.33
+ },
+ {
+  "i": 308,
+  "text": "Supply ships bring food, fuel, drill pipe and chemicals, and carry waste back to shore.",
+  "start": 1312.58,
+  "end": 1317.84
+ },
+ {
+  "i": 309,
+  "text": "Johan Sverdrup is also watched from an operations centre on land, where experts follow the field in real time.",
+  "start": 1318.09,
+  "end": 1324.2
+ },
+ {
+  "i": 310,
+  "text": "And safety runs through everything.",
+  "start": 1324.45,
+  "end": 1326.17
+ },
+ {
+  "i": 311,
+  "text": "Everyone gets survival training before they ever go offshore.",
+  "start": 1326.42,
+  "end": 1329.57
+ },
+ {
+  "i": 312,
+  "text": "There are regular drills, so everyone knows where to go if an alarm sounds.",
+  "start": 1329.82,
+  "end": 1333.82
+ },
+ {
+  "i": 313,
+  "text": "And if the platform ever has to be abandoned, there are lifeboats, hanging ready, pointing down at the sea.",
+  "start": 1334.07,
+  "end": 1339.77
+ },
+ {
+  "i": 314,
+  "text": "Oil fields don't last forever.",
+  "start": 1340.02,
+  "end": 1341.71
+ },
+ {
+  "i": 315,
+  "text": "After a few decades, the oil runs low, and the platform has to go.",
+  "start": 1341.96,
+  "end": 1345.67
+ },
+ {
+  "i": 316,
+  "text": "First, every well is plugged and abandoned.",
+  "start": 1345.92,
+  "end": 1348.4
+ },
+ {
+  "i": 317,
+  "text": "Long plugs of cement are pumped into the well, at several depths, to seal it for good.",
+  "start": 1348.65,
+  "end": 1353.4
+ },
+ {
+  "i": 318,
+  "text": "Then the casing is cut off below the seabed, and the wellhead is lifted away.",
+  "start": 1353.65,
+  "end": 1357.53
+ },
+ {
+  "i": 319,
+  "text": "After that, the platform itself comes apart.",
+  "start": 1357.78,
+  "end": 1359.99
+ },
+ {
+  "i": 320,
+  "text": "In twenty seventeen, Pioneering Spirit lifted the topside of Shell's Brent Delta platform, off its three concrete legs, in one piece.",
+  "start": 1360.24,
+  "end": 1367.74
+ },
+ {
+  "i": 321,
+  "text": "Twenty-four thousand tonnes, lifted off in about ten seconds.",
+  "start": 1367.99,
+  "end": 1370.75
+ },
+ {
+  "i": 322,
+  "text": "It was carried to a yard in England, where almost all of it is being recycled.",
+  "start": 1371.0,
+  "end": 1374.78
+ },
+ {
+  "i": 323,
+  "text": "Johan Sverdrup is expected to keep producing for decades.",
+  "start": 1375.03,
+  "end": 1377.85
+ },
+ {
+  "i": 324,
+  "text": "But one day, it too will be taken apart, piece by piece.",
+  "start": 1378.1,
+  "end": 1381.32
+ },
+ {
+  "i": 325,
+  "text": "So that's how an oil rig works.",
+  "start": 1381.57,
+  "end": 1383.34
+ },
+ {
+  "i": 326,
+  "text": "Sound waves find the trap.",
+  "start": 1383.59,
+  "end": 1385.17
+ },
+ {
+  "i": 327,
+  "text": "A floating rig, held still by computers, drills through kilometres of rock, with mud holding back the pressure.",
+  "start": 1385.42,
+  "end": 1391.02
+ },
+ {
+  "i": 328,
+  "text": "A stack of valves on the seabed stands guard.",
+  "start": 1391.27,
+  "end": 1393.87
+ },
+ {
+  "i": 329,
+  "text": "And a platform the size of a town separates the oil, and sends it ashore through the seabed.",
+  "start": 1394.12,
+  "end": 1399.19
+ },
+ {
+  "i": 330,
   "text": "If you learned something, like and subscribe for more machines, explained.",
-  "start": 1243.12,
-  "end": 1246.43
+  "start": 1399.44,
+  "end": 1402.75
  }
 ]

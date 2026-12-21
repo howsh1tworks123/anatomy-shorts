@@ -275,24 +275,56 @@ They carry more than six thousand five hundred sensors.
 Every so often, a ship fires its airguns over the field, and the cables listen.
 By comparing surveys over the years, engineers can see the injected water creeping through the rock, and find the oil it has missed.
 # CH6 BUILDING AND INSTALLING
+# (the Johan Sverdrup build cut, scripts/oil-rig-build.md lines 2-49, with its sources; same takes)
 So how do you put a platform this big in the middle of the sea?
-In pieces.
-The jackets are built on land, lying on their sides.
-They're slid onto giant barges, towed out, and set down on the seabed.
-Then steel piles are driven deep into the seabed through sleeves in the legs, to pin them down.
-The pipelines are laid by special ships.
-On board, a production line welds the pipe together, joint by joint, and checks every weld.
-As the ship creeps forward, the finished pipe slides off the back, in a long curve down to the seabed.
-The pipe is wrapped in concrete, so it's heavy enough to stay put on the bottom.
-The decks, called topsides, are built separately, in shipyards, and fitted out with all the machinery.
-Then comes the lift.
-This is Pioneering Spirit, the biggest construction ship ever built.
-It has two hulls, with a gap between them at the bow.
-It backs up to a barge carrying a topside, and slides it into the gap.
-Then lifting beams grab the topside, and the whole ship rises, lifting it off the barge.
-At the field, it backs up to the waiting jacket, and lowers the topside onto it.
-In twenty eighteen, it lifted the Sverdrup drilling platform, twenty-two thousand tonnes, in about three hours.
-The next year, it set the processing topside: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.
+It was built on land, in giant pieces, and carried out to sea.
+It took a whole fleet to do it: crane ships, barges, heavy transport ships, tugboats, a pipelayer and a cable ship.
+It started on the seabed.
+In twenty fifteen, a steel drilling template was lowered to the bottom, right where the wells would go.
+The crane ship {Thialf|Tee-alf} set it down: a two-hundred-and-eighty-tonne steel frame with slots for eight wells.
+The next year, Deepsea Atlantic began drilling through it, long before there was a platform to connect the wells to.
+Then came the legs.
+Each platform stands on a steel jacket, a lattice tower taller than the sea is deep.
+The biggest, for the riser platform, is a hundred and forty metres tall and weighs twenty-six thousand tonnes.
+It was built in {Verdal|Vair-dahl}, in the middle of Norway, and towed out lying on a barge.
+When it was finished, it was skidded out of the yard onto {H-851|H eight fifty-one}, one of the biggest barges in the world, two hundred and sixty metres long.
+Then tugboats towed it down the coast and out to the field.
+At the field, it was launched: it slid off the end of the barge and splashed into the sea.
+At the stern, a giant hinged beam called a rocker arm tipped down as the jacket slid over it.
+Tanks strapped to its legs kept it afloat.
+{Thialf|Tee-alf} is a semi-submersible: it stands on two giant pontoons that ride below the waves, so it barely moves.
+Its two cranes can lift fourteen thousand tonnes together.
+Then the crane ship {Thialf|Tee-alf} took hold of the top, flooded the tanks, and stood it upright.
+Slowly, it was lowered a hundred metres down, onto the seabed.
+Then twenty-four steel piles were hammered through sleeves at its feet, deep into the seabed, to pin it down for good.
+Each pile was lifted by crane, stabbed into its sleeve, and driven down by a hydraulic hammer hanging from the hook.
+Together, the piles weigh over nine thousand tonnes.
+Meanwhile, the decks were being built in yards all over the world.
+The riser and processing decks were built by Samsung, in South Korea.
+They came to Norway on heavy transport ships, a voyage of about six weeks.
+The processing deck sat on a barge, on board Boka Vanguard, the biggest heavy transport ship in the world.
+It sinks its own deck under the water, so a barge can float on, and float off.
+The drilling deck was built in {Haugesund|Howgeh-soond}, and the living quarters at Stord, on Norway's west coast.
+In April twenty eighteen, {Thialf|Tee-alf} lifted the riser deck onto its jacket, one module at a time.
+Then came Pioneering Spirit.
+It's three hundred and eighty-two metres long and a hundred and twenty-four wide, with a slot cut into its bow.
+Instead of cranes, it lifts with giant beams along both sides of the slot.
+In June, it lifted the whole drilling deck, twenty-two thousand tonnes, in one piece.
+It picked the deck off a barge in a sheltered fjord, then carried it out to the field.
+In March twenty nineteen, it set the processing deck: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.
+Days later, it brought the living quarters, eighteen thousand tonnes, and set them down in three and a half hours.
+Then {Thialf|Tee-alf} lifted in the bridges, and the four platforms became one.
+Out on the seabed, the connections were going in.
+A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to {Mongstad|Mong-stad}, near Bergen.
+It was Saipem's {Castorone|Kastoh-roh-neh}, welding new pipe onto the end, joint after joint, along a production line on deck.
+Supply ships kept bringing more pipe.
+Then a gas line, a hundred and fifty-six kilometres long.
+And a cable ship laid almost two hundred kilometres of power cable, out from shore.
+The ship, {NKT Victoria|N K T Victoria}, carried it coiled on two giant turntables, and unspooled it over the stern.
+The power was switched on in October twenty eighteen, a year before the first oil.
+Then came the hook-up: thousands of pipes, cables and valves to connect, test and start, one system at a time.
+On the fifth of October, twenty nineteen, the first oil flowed.
+It was ahead of schedule, and tens of billions of kroner cheaper than first planned.
 Concrete platforms are built a different way.
 {Troll A|Troll Ay} was built in a deep Norwegian fjord, floating on its own hollow base.
 The bottom was cast in a dry dock, then floated out into the fjord.
