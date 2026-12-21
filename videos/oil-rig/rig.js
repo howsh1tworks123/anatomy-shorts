@@ -49,6 +49,10 @@ function viewD(t, o = {}) {
   const sb = DW.SEA, G = [[-120, -90, sb], [120, -90, sb], [120, 90, sb], [-120, 90, sb]];
   s += K.poly(G, mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
   for (let k = 0; k < 40; k++) { const x = -110 + hash(k) * 220, y = -80 + hash(k * 3.3) * 160; s += K.line([[x, y, sb], [x + 3 + 4 * hash(k * 7), y, sb]], lw('lo', 0.8, 0.5)); }
+  // o.tmpl: the steel drilling template on the seabed, a frame with well slots the rig drills through
+  if (o.tmpl) { const TL = lit('template'); s += S.box(-16, 16, -11, 11, sb, sb + 2.4, 'mid', TL);
+    for (const x of [-10.5, -3.5, 3.5, 10.5]) for (const y of [-5, 5]) s += K.line(range(0, 2 * Math.PI, 16).map(q => [x + 2 * Math.cos(q), y + 2 * Math.sin(q), sb + 2.45]), TL ? `stroke="${PAL.ground}" stroke-width="1.2" vector-effect="non-scaling-stroke"` : lw('hi', 1));
+    for (const [x, y] of [[-16, -11], [16, -11], [16, 11], [-16, 11]]) s += S.box(x - 1.2, x + 1.2, y - 1.2, y + 1.2, sb, sb + 4, 'hi', TL); }
   { const BL = lit('bop'), z0 = sb, c = [0, 0];
     s += S.box(-6, 6, -6, 6, z0, z0 + 1.2, 'mid', false);                 // template / guide base
     s += S.box(-4, 4, -4, 4, z0 + 1.2, z0 + 3, 'mid', BL);                // wellhead connector
@@ -358,34 +362,43 @@ function viewP(t, o = {}) {
   const K = KP, C = CAM_P, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
   const p2 = clamp(o.p2 === undefined ? 1 : o.p2), oil = clamp(o.oil || 0), gas = clamp(o.gas || 0), pw = clamp(o.power || 0), seis = clamp(o.seismic || 0), inj = clamp(o.inj || 0);
   let s = '', above = '';
+  // o.build: the field centre going up in stages (undefined = finished): jackets RP, D, P1, LQ; then the decks in the
+  // order they were set (RP Apr 2018, D Jun 2018, P1 Mar 2019, LQ Mar 2019); then the bridges
+  const BLD = o.build === undefined ? 99 : o.build, JI = { rp: 0, d: 1, p1: 2, lq: 3, p2: -1 }, TI = { rp: 4, d: 5, p1: 6, lq: 7 };
+  const jv = k => k === 'p2' ? 1 : clamp(BLD - JI[k]), tv = k => clamp(BLD - TI[k]), bv = clamp(BLD - 8);
+  const drop = (k, q) => { const a = tv(k); if (a >= 0.999) return q; if (a <= 0.001) return ''; const e = a * a * (3 - 2 * a), d = sub(K.P([0, 0, (1 - e) * 60]), K.P([0, 0, 0]));
+    return `<g opacity="${f(Math.min(1, e * 2))}" transform="translate(${f(d[0])},${f(d[1])})">${q}</g>`; };
   // seabed
   s += K.poly([[-330, -260, PSEA], [380, -260, PSEA], [380, 120, PSEA], [-330, 120, PSEA]], mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
   for (let k = 0; k < 60; k++) { const x = -320 + hash(k) * 690, y = -250 + hash(k * 3.3) * 360; s += K.line([[x, y, PSEA], [x + 6 + 8 * hash(k * 7), y, PSEA]], lw('lo', 0.8, 0.45)); }
   // permanent seismic cables in rows on the seabed, sensors every so often; a pulse rings out when o.seismic
-  { const SL = lit('seismic') || seis > 0.01; for (let r = 0; r < 7; r++) { const y = -230 + r * 48, pts = [[-320, y, PSEA + 0.3], [370, y + 14, PSEA + 0.3]];
+  if (!o.noSeis) { const SL = lit('seismic') || seis > 0.01; for (let r = 0; r < 7; r++) { const y = -230 + r * 48, pts = [[-320, y, PSEA + 0.3], [370, y + 14, PSEA + 0.3]];
       s += K.line(pts, SL ? `stroke="${PAL.lit}" stroke-opacity="${f(0.5 + 0.5 * clamp(seis + (lit('seismic') ? 1 : 0)))}" stroke-width="1.4" vector-effect="non-scaling-stroke"` : lw('lo', 1, 0.8));
       for (let k = 0; k < 24; k++) { const a = k / 23; s += dotAt(K, [lerp(-320, 370, a), y + 14 * a, PSEA + 0.3], 1.1, SL ? PAL.lit : PAL.dim); } }
     if (seis > 0.01) for (let k = 0; k < 3; k++) { const a = ((t * 0.35 + k / 3) % 1), R = 30 + a * 260; s += K.line(range(0, 2 * Math.PI, 60).map(q => [-40 + R * Math.cos(q), -60 + R * 0.7 * Math.sin(q), PSEA + 0.5]), `stroke="${PAL.lit}" stroke-width="1.4" stroke-opacity="${f(seis * (1 - a))}" vector-effect="non-scaling-stroke"`); } }
   // export pipelines (oil, gas) and the power cable from shore, all running off east
   const pipe = (pts, key, col, on) => { const L = lit(key); let q = K.line(pts, L ? `stroke="${PAL.lit}" stroke-width="3.4" vector-effect="non-scaling-stroke" stroke-linecap="round"` : lw('hi', 2.6)); if (on > 0.01) q += S.flow(pts.map(p => [p[0], p[1], p[2] + 1]), col, t, 2.4, on, 30); return q; };
+  const pv = clamp((BLD - 8.6) / 0.4) || (lit('oilpipe') || lit('gaspipe') || lit('cable') ? 1 : 0), s0 = s; if (pv > 0.01) {
   s += pipe([[PX.rp + 10, -14, PSEA + 1.5], [PX.rp + 60, -70, PSEA + 1.5], [380, -210, PSEA + 1.5]], 'oilpipe', PAL.lit, oil);
   s += pipe([[PX.rp + 14, -6, PSEA + 1.5], [PX.rp + 90, -40, PSEA + 1.5], [380, -110, PSEA + 1.5]], 'gaspipe', PAL.line, gas);
   s += pipe([[PX.p2 + 12, 8, PSEA + 1], [PX.p2 + 70, 30, PSEA + 1], [380, 60, PSEA + 1]], 'cable', PAL.lit, pw);
+  if (pv < 1) s = s0 + `<g opacity="${f(pv)}">${s.slice(s0.length)}</g>`; }
   // jackets (under water first), then the sea surface, then everything above water
   const jk = { lq: [44, 22], d: [56, 30], p1: [62, 36], rp: [52, 28], p2: [58, 34] }, DECK = 22;
   const jW = (k, z) => lerp(jk[k][0], jk[k][1], (z - PSEA) / (DECK - PSEA));
   const jackets = {};
-  for (const k of Object.keys(PX)) { if (k === 'p2' && p2 < 0.02) continue; const L = lit('jacket') || lit(k);
+  for (const k of Object.keys(PX)) { if (k === 'p2' && p2 < 0.02) continue; if (jv(k) < 0.01) continue; const L = lit('jacket') || lit(k);
     jackets[k] = [lattice(K, C, PX[k], 0, PSEA, 0, jk[k][0], jW(k, 0), { step: 22, tone: 'mid', lit: L, sw: 1.3 }), lattice(K, C, PX[k], 0, 0, DECK, jW(k, 0), jk[k][1], { step: 22, tone: 'hi', lit: L, sw: 1.4 })];
-    s += jackets[k][0].back + jackets[k][0].front;
-    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) s += S.box(PX[k] + sx * jk[k][0] / 2 - 3, PX[k] + sx * jk[k][0] / 2 + 3, sy * jk[k][0] / 2 - 3, sy * jk[k][0] / 2 + 3, PSEA, PSEA + 4, 'mid', false); }  // pile sleeves
+    let q = jackets[k][0].back + jackets[k][0].front;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) q += S.box(PX[k] + sx * jk[k][0] / 2 - 3, PX[k] + sx * jk[k][0] / 2 + 3, sy * jk[k][0] / 2 - 3, sy * jk[k][0] / 2 + 3, PSEA, PSEA + 4, 'mid', false);  // pile sleeves
+    s += jv(k) < 1 ? `<g opacity="${f(jv(k))}">${q}</g>` : q; }
   // well conductors inside the drilling jacket; risers clamped to the riser platform's jacket
-  { const WL = lit('wells'); for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const x = PX.d - 7.5 + i * 3, y = -4.5 + j * 3; s += K.line([[x, y, PSEA], [x, y, DECK]], WL ? `stroke="${PAL.lit}" stroke-width="1.3" vector-effect="non-scaling-stroke"` : lw('lo', 0.9, 0.8)); }
+  if (jv('d') > 0.5) { const WL = lit('wells'); for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const x = PX.d - 7.5 + i * 3, y = -4.5 + j * 3; s += K.line([[x, y, PSEA], [x, y, DECK]], WL ? `stroke="${PAL.lit}" stroke-width="1.3" vector-effect="non-scaling-stroke"` : lw('lo', 0.9, 0.8)); }
     if (inj > 0.01) for (const x of [PX.d - 6, PX.d + 3]) s += S.flow([[x, -3, DECK], [x, -3, PSEA - 10]], PAL.dim, t, 2.2, inj, 22);
     const RL = lit('risers'); for (let i = 0; i < 5; i++) { const x = PX.rp - 12 + i * 6; s += K.line([[x, -16, PSEA + 1.5], [x, -14.5, DECK]], RL ? `stroke="${PAL.lit}" stroke-width="2" vector-effect="non-scaling-stroke"` : lw('hi', 1.4)); } }
   s += K.poly([[-330, -260, 0], [380, -260, 0], [380, 120, 0], [-330, 120, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
   for (let k = 0; k < 40; k++) { const x = -320 + hash(k * 1.7) * 690, y = -250 + hash(k * 5.1) * 360, d = 5 * Math.sin(t * 0.8 + k); s += K.line([[x + d, y, 0.2], [x + d + 12, y, 0.2]], lw('lo', 1, 0.6)); }
-  for (const k of Object.keys(jackets)) s += jackets[k][1].back + jackets[k][1].front;
+  for (const k of Object.keys(jackets)) { const q = jackets[k][1].back + jackets[k][1].front; s += jv(k) < 1 ? `<g opacity="${f(jv(k))}">${q}</g>` : q; }
   // topsides: a deck box with modules on it
   const deck = (k, w, d, h, L) => S.box(PX[k] - w / 2, PX[k] + w / 2, -d / 2, d / 2, DECK, DECK + h, 'mid', L);
   const modl = (x0, x1, y0, y1, z0, z1, L, tone = 'mid') => S.box(x0, x1, y0, y1, z0, z1, tone, L);
@@ -396,29 +409,29 @@ function viewP(t, o = {}) {
       for (let k = 0; k <= 10; k++) { const x = lerp(xa, xb, k / 10), x2 = lerp(xa, xb, (k + 1) / 10); q += K.line([[x, y, z0], [x, y, z1]], lw('mid', 0.8)); if (k < 10) q += K.line([[x, y, z0], [x2, y, z1]], lw('mid', 0.7, 0.7)); } }
     return q; };
   const BL = lit('bridge');
-  above += bridge(PX.lq + 17, PX.d - 27, BL) + bridge(PX.d + 27, PX.p1 - 33, BL) + bridge(PX.p1 + 33, PX.rp - 25, BL);
+  if (bv > 0.01) { const q = bridge(PX.lq + 17, PX.d - 27, BL) + bridge(PX.d + 27, PX.p1 - 33, BL) + bridge(PX.p1 + 33, PX.rp - 25, BL); above += bv < 1 ? `<g opacity="${f(bv)}">${q}</g>` : q; }
   if (p2 > 0.02) above += `<g opacity="${f(p2)}">` + bridge(PX.rp + 25, PX.p2 - 30, BL) + '</g>';
   // LQ: a block of cabins with window rows, helideck on top, lifeboats on the south side
-  { const L = lit('lq'), x = PX.lq; above += deck('lq', 34, 34, 4, L) + modl(x - 15, x + 15, -15, 15, DECK + 4, DECK + 40, L, 'hi');
+  { const above0 = above; above = '';  const L = lit('lq'), x = PX.lq; above += deck('lq', 34, 34, 4, L) + modl(x - 15, x + 15, -15, 15, DECK + 4, DECK + 40, L, 'hi');
     for (let r = 0; r < 9; r++) for (let k = 0; k < 9; k++) above += K.poly([[x - 13 + k * 3.1, -15.05, DECK + 7 + r * 3.8], [x - 11.4 + k * 3.1, -15.05, DECK + 7 + r * 3.8], [x - 11.4 + k * 3.1, -15.05, DECK + 9 + r * 3.8], [x - 13 + k * 3.1, -15.05, DECK + 9 + r * 3.8]], lit('lqwin') ? PAL.lit : mix(PAL.dim, PAL.ground, 0.3), '');
     const HL = lit('heli'), hc = [x, -4, DECK + 46], R = 14; above += S.box(x - 3, x + 3, -7, -1, DECK + 40, DECK + 45.5, 'mid', false);
     above += K.poly(range(0, 2 * Math.PI, 8).slice(0, 8).map(a => [hc[0] + R * Math.cos(a + Math.PI / 8), hc[1] + R * Math.sin(a + Math.PI / 8), hc[2]]), HL ? PAL.lit : fillFor('mid', 0.9), HL ? LITS : lw('hi', 1.3));
     above += K.line(range(0, 2 * Math.PI, 40).map(a => [hc[0] + 8 * Math.cos(a), hc[1] + 8 * Math.sin(a), hc[2] + 0.05]), HL ? `stroke="${PAL.ground}" stroke-width="1.4" vector-effect="non-scaling-stroke"` : lw('lit', 1.4));
     above += K.line([[hc[0] - 3, hc[1] - 4, hc[2] + 0.1], [hc[0] - 3, hc[1] + 4, hc[2] + 0.1]], lw('hi', 1.8)) + K.line([[hc[0] + 3, hc[1] - 4, hc[2] + 0.1], [hc[0] + 3, hc[1] + 4, hc[2] + 0.1]], lw('hi', 1.8)) + K.line([[hc[0] - 3, hc[1], hc[2] + 0.1], [hc[0] + 3, hc[1], hc[2] + 0.1]], lw('hi', 1.8));
     const LB = lit('boats'); for (let k = 0; k < 3; k++) { const bx = x - 12 + k * 9; above += K.line([[bx, -17, DECK + 10], [bx + 7, -17, DECK + 5]], lw('mid', 1.2)) + S.box(bx, bx + 7, -20, -17, DECK + 6, DECK + 9.5, 'hi', LB); }
-    above += crane(x + 16, 14, DECK + 4, 0.6, lit('cranes')); }
+    above += crane(x + 16, 14, DECK + 4, 0.6, lit('cranes'));  above = above0 + drop('lq', above); }
   // drilling platform: deck, drill floor, derrick and pipe deck
-  { const L = lit('d'), x = PX.d; above += deck('d', 54, 40, 8, L) + modl(x - 24, x - 4, -17, 17, DECK + 8, DECK + 20, L) + modl(x + 6, x + 24, -16, 0, DECK + 8, DECK + 16, L);
+  { const above0 = above; above = '';  const L = lit('d'), x = PX.d; above += deck('d', 54, 40, 8, L) + modl(x - 24, x - 4, -17, 17, DECK + 8, DECK + 20, L) + modl(x + 6, x + 24, -16, 0, DECK + 8, DECK + 16, L);
     above += modl(x - 8, x + 8, -8, 8, DECK + 20, DECK + 25, lit('derrick')); const dl = lattice(K, C, x, 0, DECK + 25, DECK + 75, 14, 5, { step: 7, tone: 'hi', lit: lit('derrick'), sw: 1.2 }); above += dl.back + dl.front + S.box(x - 3, x + 3, -3, 3, DECK + 75, DECK + 78, 'mid', lit('derrick'));
-    for (let k = 0; k < 6; k++) above += K.line([[x + 7 + k * 2.4, 4, DECK + 8.2], [x + 7 + k * 2.4, 16, DECK + 8.2]], lw('hi', 1.4)); above += crane(x - 24, -18, DECK + 20, Math.PI + 0.7, lit('cranes')); }
+    for (let k = 0; k < 6; k++) above += K.line([[x + 7 + k * 2.4, 4, DECK + 8.2], [x + 7 + k * 2.4, 16, DECK + 8.2]], lw('hi', 1.4)); above += crane(x - 24, -18, DECK + 20, Math.PI + 0.7, lit('cranes'));  above = above0 + drop('d', above); }
   // processing platform P1: three stacked module levels, pipe racks, vent stacks
-  { const L = lit('p1'), x = PX.p1, SP = lit('sep'); above += deck('p1', 66, 48, 6, L);
+  { const above0 = above; above = '';  const L = lit('p1'), x = PX.p1, SP = lit('sep'); above += deck('p1', 66, 48, 6, L);
     above += modl(x - 30, x - 4, -22, 22, DECK + 6, DECK + 18, L) + modl(x + 2, x + 30, -22, 4, DECK + 6, DECK + 20, L) + modl(x - 26, x - 6, -18, 10, DECK + 18, DECK + 28, L) + modl(x + 6, x + 28, -16, 2, DECK + 20, DECK + 30, L);
     for (let k = 0; k < 3; k++) above += S.tube([x - 28 + k * 9, -23.5, DECK + 12], [x - 22 + k * 9, -23.5, DECK + 12], 3, SP ? 'hi' : 'mid', SP);   // separator train
-    for (let k = 0; k < 4; k++) above += rail(x - 30, x + 30, -22.5, DECK + 7.5 + k * 2.6); above += S.tube([x + 24, 10, DECK + 6], [x + 24, 10, DECK + 42], 1.2, 'mid', false) + crane(x + 30, 22, DECK + 6, 0.4, lit('cranes')); }
+    for (let k = 0; k < 4; k++) above += rail(x - 30, x + 30, -22.5, DECK + 7.5 + k * 2.6); above += S.tube([x + 24, 10, DECK + 6], [x + 24, 10, DECK + 42], 1.2, 'mid', false) + crane(x + 30, 22, DECK + 6, 0.4, lit('cranes'));  above = above0 + drop('p1', above); }
   // riser platform: inlet manifolds, pig launchers; export lines down the jacket
-  { const L = lit('rp'), x = PX.rp; above += deck('rp', 50, 40, 6, L) + modl(x - 22, x + 2, -18, 18, DECK + 6, DECK + 16, L) + modl(x + 6, x + 22, -14, 10, DECK + 6, DECK + 13, L);
-    for (let k = 0; k < 4; k++) above += S.tube([x + 6, -16 + k * 4, DECK + 7], [x + 22, -16 + k * 4, DECK + 7], 1, 'hi', lit('risers')); above += crane(x - 24, 20, DECK + 6, Math.PI - 0.4, lit('cranes')); }
+  { const above0 = above; above = '';  const L = lit('rp'), x = PX.rp; above += deck('rp', 50, 40, 6, L) + modl(x - 22, x + 2, -18, 18, DECK + 6, DECK + 16, L) + modl(x + 6, x + 22, -14, 10, DECK + 6, DECK + 13, L);
+    for (let k = 0; k < 4; k++) above += S.tube([x + 6, -16 + k * 4, DECK + 7], [x + 22, -16 + k * 4, DECK + 7], 1, 'hi', lit('risers')); above += crane(x - 24, 20, DECK + 6, Math.PI - 0.4, lit('cranes'));  above = above0 + drop('rp', above); }
   // P2 with power-from-shore converter and the flare tower leaning out east
   if (p2 > 0.02) { const L = lit('p2'), x = PX.p2; let q = deck('p2', 60, 46, 6, L) + modl(x - 28, x, -21, 21, DECK + 6, DECK + 20, L) + modl(x + 4, x + 28, -20, 6, DECK + 6, DECK + 22, lit('comp')) + modl(x - 22, x - 4, -16, 8, DECK + 20, DECK + 30, L);
     const fl = lattice(K, C, x + 34, 0, DECK + 6, DECK + 120, 12, 4, { step: 10, tone: 'hi', lit: lit('flare'), sw: 1.1 }); q += S.box(x + 28, x + 40, -6, 6, DECK, DECK + 6, 'mid', false) + fl.back + fl.front;
@@ -717,6 +730,95 @@ function viewT(t, o = {}) {
   return s + above;
 }
 
-const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA, viewG, KG, GPT, CAM_G, GB, viewS, KS, SPT, CAM_S, viewR, KR, RPT, CAM_R, RX, rSea, viewI, KI, IPT, CAM_I, viewT, KT, TPT, CAM_T };
+// ---- J: building Johan Sverdrup (metres). The riser platform's jacket (140 m, 26,000 t, Kvaerner Verdal) arrives
+// lying on a launch barge, slides off its stern, floats on tanks at its base, and Heerema's crane ship Thialf stands
+// it up and lowers it to the seabed 115 m down; 24 piles pin it (six per corner). Then Thialf lifts the riser deck on
+// in modules. A heavy transport ship brings a deck from Korea. Jacket final position: base centre (0, 0, JSEA).
+const CAM_J = camera(-30, 16), KJ = kit(CAM_J), JSEA = -115, JH = 140, JW0 = 56, JW1 = 30;
+const JPT = { jacket: [0, 0, -50], top: [0, 0, 25], barge: [200, 0, 4], thialf: [30, 150, 30], cranes: [30, 110, 60], piles: [-28, -28, JSEA + 6],
+  deck: [0, 0, 32], seabed: [0, -60, JSEA], tanks: [0, 0, -10], ship: [0, -10, 20], water: [0, -120, 0], float: [70, 0, -6] };
+const jEase = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+// jacket pose from the launch (ln: 0 on the barge, 0.45 afloat) and the upending (0.5..1, base on the seabed)
+function jPose(ln) {
+  const a = clamp(ln / 0.45), b = clamp((ln - 0.5) / 0.5), bump = Math.sin(Math.PI * clamp((a - 0.15) / 0.85));
+  if (b <= 0) { const th = lerp(-Math.atan(13 / 140), 0, a) + 0.38 * bump, bz = lerp(32, -6, jEase((a - 0.1) / 0.9)) - 12 * bump;
+    return { base: [140 - 140 * jEase(a), 0, bz], th, a, b }; }
+  return { base: [0, 0, lerp(-6, JSEA, jEase(b))], th: Math.PI / 2 * jEase(b * 1.25), a, b };
+}
+function viewJ(t, o = {}) {
+  const K = KJ, C = CAM_J, S = solids(K, C), lit = k => !!(o.lit && o.lit[k]);
+  const ln = o.ln === undefined ? 1 : clamp(o.ln), pile = clamp(o.pile === undefined ? 1 : o.pile), mods = o.mods || 0, haul = clamp(o.haul || 0);
+  let under = '', above = '', far = '', farU = '';
+  under += K.poly([[-300, -260, JSEA], [460, -260, JSEA], [460, 260, JSEA], [-300, 260, JSEA]], mix(PAL.ground, PAL.dim, 0.08), lw('lo', 1, 0.6));
+  for (let k = 0; k < 50; k++) { const x = -290 + hash(k) * 740, y = -250 + hash(k * 3.3) * 500; under += K.line([[x, y, JSEA], [x + 8, y, JSEA]], lw('lo', 0.8, 0.45)); }
+  // a line split at the sea surface: the part under water goes under the sea tint
+  const seg = (p, q, stU, stA, to) => { if ((p[2] >= 0) === (q[2] >= 0)) { if (p[2] >= 0) to.a += K.line([p, q], stA); else to.u += K.line([p, q], stU); return; }
+    const u = p[2] / (p[2] - q[2]), m = [lerp(p[0], q[0], u), lerp(p[1], q[1], u), 0]; const [lo, hi] = p[2] < 0 ? [p, q] : [q, p]; to.u += K.line([lo, m], stU); to.a += K.line([m, hi], stA); };
+  // ---- the jacket, posed: base point B, axis tilted up by th about y (th = 0 lying along +x, pi/2 standing)
+  const P = { u: '', a: '' }; let J = null;
+  if (!o.noJacket) { const ps = jPose(ln), B = ps.base, c = Math.cos(ps.th), s = Math.sin(ps.th), bob = ps.b <= 0 && ps.a >= 1 ? 0.8 * Math.sin(t * 1.3) : 0;
+    const W = (u, v, w) => [B[0] + u * c - w * s, B[1] + v, B[2] + bob + u * s + w * c];
+    const hw = u => lerp(JW0, JW1, u / JH) / 2, L = lit('jacket');
+    const stA = L ? `stroke="${PAL.lit}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"` : lw('hi', 1.4), stU = L ? `stroke="${PAL.lit}" stroke-opacity="0.75" stroke-width="1.8" vector-effect="non-scaling-stroke"` : lw('mid', 1.3);
+    const sbA = L ? `stroke="${PAL.lit}" stroke-opacity="0.7" stroke-width="1.1" vector-effect="non-scaling-stroke"` : lw('hi', 0.9, 0.75), sbU = lw('mid', 0.9, 0.7);
+    const corner = (i, u) => { const h = hw(u), sv = [-1, 1, 1, -1][i], sw = [-1, -1, 1, 1][i]; return W(u, sv * h, sw * h); };
+    const lv = [0, 24, 52, 84, 114, JH];
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; seg(corner(i, 0), corner(i, JH), stU, stA, P);
+      for (let k = 0; k < lv.length; k++) { seg(corner(i, lv[k]), corner(j, lv[k]), sbU, sbA, P); if (k + 1 < lv.length) { seg(corner(i, lv[k]), corner(j, lv[k + 1]), sbU, sbA, P); seg(corner(j, lv[k]), corner(i, lv[k + 1]), sbU, sbA, P); } } }
+    // flotation tanks strapped to the base legs until it stands on the seabed
+    const tk = 1 - clamp((ps.b - 0.85) / 0.15), TL = lit('tanks');
+    if (tk > 0.01) for (const i of [0, 1, 2, 3]) { const a0 = corner(i, 4), a1 = corner(i, 30), q = S.tube(a0, a1, 4.2, 'hi', TL); const z = (a0[2] + a1[2]) / 2; if (z < 0) P.u += `<g opacity="${f(tk)}">${q}</g>`; else P.a += `<g opacity="${f(tk)}">${q}</g>`; }
+    // pile sleeves (six per corner) and piles, once it is standing on the seabed
+    if (ps.b >= 0.97) { const PL = lit('piles');
+      for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) for (let k = 0; k < 6; k++) { const ang = Math.atan2(sy, sx) + (k - 2.5) * 0.32, px = sx * 28 + 9 * Math.cos(ang), py = sy * 28 + 9 * Math.sin(ang), d = pile;
+        P.u += S.box(px - 1.6, px + 1.6, py - 1.6, py + 1.6, JSEA, JSEA + 9, 'mid', PL) + K.line([[px, py, JSEA + 9 + (1 - d) * 34], [px, py, JSEA - 26 * d]], PL ? `stroke="${PAL.lit}" stroke-width="2.2" vector-effect="non-scaling-stroke"` : lw('hi', 1.4)); }
+      if (pile > 0.01 && pile < 0.99) { const ang = Math.atan2(-1, -1) - 2.5 * 0.32, px = -28 + 9 * Math.cos(ang), py = -28 + 9 * Math.sin(ang), hz = JSEA + 9 + (1 - pile) * 34 + 1.2 * Math.abs(Math.sin(t * 6)), HL = lit('hammer');
+        P.u += S.box(px - 2.6, px + 2.6, py - 2.6, py + 2.6, hz, hz + 12, 'hi', HL) + K.line([[px, py, hz + 12], [px, py, -0.5]], lw('lo', 1)); P.a += K.line([[px, py, 0], [px, py, 40]], lw('lo', 1)); } }
+    J = { top: W(JH, 0, 0), topA: W(JH, -8, 0), topB: W(JH, 8, 0), ps }; }
+  // ---- the launch barge: a long flat barge with skid beams and a rocker at the stern; it recoils as the jacket goes
+  if (!o.noJacket && ln < 0.75) { const ps = J.ps, rec = 70 * jEase((ps.a - 0.5) / 0.5), x0 = 120 + rec, x1 = 320 + rec, BL = lit('barge'), fade = 1 - clamp((ln - 0.6) / 0.15);
+    let q = S.box(x0, x1, -26, 26, -6, 4, 'mid', BL); for (const y of [-14, 14]) q += S.box(x0, x1 - 20, y - 1.5, y + 1.5, 4, 5.5, 'hi', BL);
+    q += S.box(x0 - 2, x0 + 8, -16, 16, 4, 9, 'hi', lit('rocker'));
+    const wrap = fade < 1 ? s => `<g opacity="${f(fade)}">${s}</g>` : s => s; under += wrap(K.poly([[x0, -26, -6], [x1, -26, -6], [x1, 26, -6], [x0, 26, -6]], fillFor('mid', 0.9), lw('mid', 1))); above += wrap(q);
+    // the splash where the base hits the water
+    if (ps.a > 0.45 && ps.a < 1) { const sp = (ps.a - 0.45) / 0.55; for (let k = 0; k < 3; k++) { const R = 8 + (sp + k * 0.25) * 60; above += K.line(range(0, 2 * Math.PI, 40).map(qq => [20 + R * Math.cos(qq), R * 0.8 * Math.sin(qq), 0.3]), `stroke="${PAL.line}" stroke-width="1.4" stroke-opacity="${f((1 - sp) * (1 - k * 0.3))}" vector-effect="non-scaling-stroke"`); } } }
+  // ---- Thialf: a semi-submersible crane ship, two pontoons, six columns, box deck, two big cranes facing the jacket
+  if (o.thialf) { const TL = lit('thialf'), cx = 30, cy = 160, z0 = -30, d0 = 18, d1 = 32;
+    for (const py of [cy - 32, cy + 32]) { farU += S.box(cx - 100, cx + 100, py - 12, py + 12, z0, z0 + 12, 'lo', TL); for (const px of [-80, 0, 80]) { const q = S.box(cx + px - 9, cx + px + 9, py - 9, py + 9, z0 + 12, d0, 'mid', TL); farU += q; } }
+    far += S.box(cx - 100, cx + 100, cy - 44, cy + 44, d0, d1, 'mid', TL) + S.box(cx - 100, cx - 60, cy - 30, cy + 30, d1, d1 + 22, 'hi', TL) + S.box(cx + 70, cx + 96, cy - 10, cy + 30, d1, d1 + 8, 'lo', TL);
+    // cranes: a revolving house and a lattice boom; the hooks go to the jacket top while it is being stood up, or to a deck module
+    const CL = lit('cranes'), hookTo = [];
+    const busy = J && J.ps.a >= 0.9 && ln < 0.999 && !o.noJacket;
+    const mk = mods > 0.001 && mods < 2.999 ? Math.floor(mods) : -1, mp = [[0, 0, 35], [-13, 0, 51], [17, -5, 47]], mdz = mk >= 0 ? (1 - jEase(mods - mk)) * 70 : 0;
+    for (const [k, hx] of [[0, cx - 30], [1, cx + 60]]) { const hy = cy - 40, hz = d1; far += S.box(hx - 12, hx + 12, hy - 10, hy + 10, hz, hz + 14, 'hi', CL);
+      let hook = null; if (busy) hook = k ? J.topB : J.topA; if (mk >= 0 && k === 0) hook = add(mp[mk], [0, 0, mdz]);
+      const tip = hook ? [hook[0] + (k ? 12 : -12), hook[1] + 18, Math.max(hook[2] + 46, 90)] : [hx - 40, hy - 70, 150];
+      const b0 = [hx, hy - 8, hz + 10], b1 = [hx, hy - 8 + (k ? 6 : -6), hz + 10];
+      far += K.line([b0, tip], CL ? `stroke="${PAL.lit}" stroke-width="2.4" vector-effect="non-scaling-stroke"` : lw('hi', 2)) + K.line([[hx + 6, hy - 8, hz + 10], tip], lw('hi', 1.2, 0.8));
+      for (let n = 1; n < 8; n++) { const p = add(b0, scl(sub(tip, b0), n / 8)), q = add([hx + 6, hy - 8, hz + 10], scl(sub(tip, [hx + 6, hy - 8, hz + 10]), n / 8)); far += K.line([p, q], lw('hi', 0.7, 0.7)); }
+      far += K.line([[hx, hy + 6, hz + 14], tip], lw('lo', 0.9, 0.8));
+      if (hook) hookTo.push([tip, hook]); }
+    for (const [tip, hook] of hookTo) { const st = `stroke="${PAL.line}" stroke-width="1.1" vector-effect="non-scaling-stroke"`; if (hook[2] >= 0) above += K.line([tip, hook], st); else { const u = tip[2] / (tip[2] - hook[2]), m = add(tip, scl(sub(hook, tip), u)); above += K.line([tip, m], st); under += K.line([m, hook], lw('mid', 1)); } } }
+  // ---- the riser deck lifted on in modules (mods 0..3); each comes down on a hook from the crane
+  let topsd = '';
+  if (mods > 0.001) { const L = lit('deck'), DZ = 25, parts = [[-30, 30, -24, 24, 0, 10], [-28, 2, -20, 20, 10, 26], [6, 28, -18, 8, 10, 22]];
+    for (let k = 0; k < 3; k++) { const a = clamp(mods - k); if (a <= 0.001) continue; const dz = (1 - jEase(a)) * 70, [x0, x1, y0, y1, z0, z1] = parts[k];
+      topsd += S.box(x0, x1, y0, y1, DZ + z0 + dz, DZ + z1 + dz, k ? 'mid' : 'mid', L);
+      if (k === 0) for (let r = 0; r < 4; r++) topsd += K.line([[x0, y0 - 0.1, DZ + 1.5 + r * 2.2 + dz], [x1, y0 - 0.1, DZ + 1.5 + r * 2.2 + dz]], lw('hi', 0.8, 0.6));
+    } }
+  // ---- a heavy transport ship bringing a deck from Korea (shown on its own)
+  let ship = '';
+  if (o.shipOn) { const SL = lit('ship'), x = lerp(520, -20, jEase(haul)), y = -10, z0 = -10, z1 = 8;
+    under += K.poly([[x - 140, y - 35, z0], [x + 135, y - 35, z0], [x + 135, y + 35, z0], [x - 140, y + 35, z0]], fillFor('mid', 0.9), lw('mid', 1));
+    ship += S.box(x - 140, x + 135, y - 35, y + 35, z0, z1, 'mid', SL) + S.box(x - 140, x - 110, y - 30, y + 30, z1, z1 + 26, 'hi', SL) + S.box(x + 115, x + 135, y - 35, y - 20, z1, z1 + 10, 'lo', SL) + S.box(x + 115, x + 135, y + 20, y + 35, z1, z1 + 10, 'lo', SL);
+    const TL = lit('topside'), tz = z1 + 4; ship += S.box(x - 70, x + 90, y - 26, y + 26, z1, tz, 'lo', false) + S.box(x - 60, x + 80, y - 24, y + 24, tz, tz + 10, 'mid', TL) + S.box(x - 56, x + 10, y - 20, y + 20, tz + 10, tz + 28, 'mid', TL) + S.box(x + 16, x + 76, y - 18, y + 8, tz + 10, tz + 24, 'mid', TL) + S.box(x - 40, x - 10, y - 12, y + 12, tz + 28, tz + 36, 'hi', TL);
+    for (let k = 0; k < 4; k++) ship += K.line([[x - 60, y - 24.1, tz + 1.5 + k * 2], [x + 80, y - 24.1, tz + 1.5 + k * 2]], lw('hi', 0.8, 0.6)); }
+  const sea = K.poly([[-300, -260, 0], [460, -260, 0], [460, 260, 0], [-300, 260, 0]], SEA, `fill-opacity="0.42" ${lw('lo', 1, 0.6)}`);
+  let waves = ''; for (let k = 0; k < 40; k++) { const x = -290 + hash(k * 1.7) * 740, y = -250 + hash(k * 5.1) * 500, d = 5 * Math.sin(t * 0.8 + k); waves += K.line([[x + d, y, 0.2], [x + d + 12, y, 0.2]], lw('lo', 1, 0.6)); }
+  // far (Thialf, behind the jacket) first; then the jacket's underwater part, the sea, the parts above water
+  return farU + under + P.u + sea + waves + far + above + P.a + topsd + ship;
+}
+
+const api = { viewD, KD, DP, DW, CAM_D, lattice, viewW, KW, WP, CAM_W, WELL, wPath, WEND, viewB, KB, BPT, CAM_B, viewP, KP, PPT, CAM_P, PX, PSEA, viewG, KG, GPT, CAM_G, GB, viewS, KS, SPT, CAM_S, viewR, KR, RPT, CAM_R, RX, rSea, viewI, KI, IPT, CAM_I, viewT, KT, TPT, CAM_T, viewJ, KJ, JPT, CAM_J, jPose, JSEA };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rig = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -9,9 +9,11 @@ const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['e
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 // long videos end on the end card (no loop)
-const FPS = 30, LOOP0 = 0, LOOPD = 0, TAIL = 4, DUR = timing[timing.length - 1].end + TAIL;
+const FPS = 30, LOOP0 = 0, LOOPD = 0, TAIL = +(process.env.TAIL || 4), DUR = timing[timing.length - 1].end + TAIL;
 const W = 1920, H = 1080, FX = 40, FY = 128, FW = 1840, FH = 808;
-const VIEWS = ['D', 'W', 'B', 'P', 'G', 'S', 'R', 'I', 'T'];
+const VIEWS = ['D', 'W', 'B', 'P', 'G', 'S', 'R', 'I', 'T', 'J'];
+// STORY=story-build.js renders another story (its own TITLE lines, NOEND to skip the end card) over AUDIO_DIR
+const STORY = process.env.STORY || 'story.js';
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=block" rel="stylesheet">
@@ -35,7 +37,7 @@ const client = () => {
   const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   const lerp = (a, b, u) => a + (b - a) * u;
   const L = window.TIMING, Wd = window.WORDS, B = window.BEATS;
-  const LEND = L[L.length - 1].end, DUR = LEND + 4;
+  const LEND = L[L.length - 1].end, DUR = LEND + (window.NOEND ? 2 : 4);
   const wordAt = (line, w) => { const x = Wd.find(q => q.line === line && q.w.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(w)); if (!x) throw new Error('no word ' + w + ' in line ' + line); return x.start; };
   const beatStart = b => b.word ? wordAt(b.line, b.word) - 0.2 : b.line === 0 ? 0 : L[b.line].start - 0.15;
   const beatEnd = k => k + 1 < B.length ? beatStart(B[k + 1]) : DUR;
@@ -45,8 +47,8 @@ const client = () => {
   // continuous drawing state: each key eases toward its beat's target, integrated once so every render is identical
   const SM = { mud: 3, dp: 3, td: 1.2, heave: 2, depth: 1.2, comp: 2, plug: 2, kick: 2, mwd: 3, inj: 2, prodflow: 2, pipeRam: 2.5, shear: 2.5, annular: 2.5, cap: 1.2, capShut: 3, buckle: 2,
     leak: 2, unlatch: 1.5, p2: 2, oil: 2, gas: 2, power: 2, seismic: 2, flare: 2, heliT: 0.9, ship: 0.9, migrate: 2, fill: 1.5, well: 1.2, pulse: 3, rays: 2, flow: 2, esd: 4, lift: 2,
-    levels: 1.5, shuttle: 1, oilXfer: 2, ps: 0.9, top: 1.2, carry: 3, lay: 0.6, pile: 1, slip: 0.8, sink: 1, deck: 3, tow: 0.6, fjord: 1.5, seated: 0.8, stands: 2, spinV: 1.5 };
-  const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N); let th = 0; const DEF = { depth: 1, p2: 1, flow: 1, levels: 1, slip: 1, deck: 1, fjord: 1, td: 0.2, fill: 1, stands: 1 }; for (const k in SM) ST8[k] = new Float64Array(N);
+    levels: 1.5, shuttle: 1, oilXfer: 2, ps: 0.9, top: 1.2, carry: 3, lay: 0.6, pile: 1, slip: 0.8, sink: 1, deck: 3, tow: 0.6, fjord: 1.5, seated: 0.8, stands: 2, spinV: 1.5, ln: 2.5, mods: 2.5, haul: 2.5, build: 2.5 };
+  const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N); let th = 0; const DEF = { depth: 1, p2: 1, flow: 1, levels: 1, slip: 1, deck: 1, fjord: 1, td: 0.2, fill: 1, stands: 1, ln: 1, build: 99 }; for (const k in SM) ST8[k] = new Float64Array(N);
   { const v = {}; const tgt = (b, k, t) => { const since = t - beatStart(b);
       let j = B.indexOf(b); for (; j >= 0; j--) if (B[j][k] !== undefined) break; if (j < 0) return DEF[k] !== undefined ? DEF[k] : 0;
       const x = B[j][k]; if (!Array.isArray(x)) return x; if (j !== B.indexOf(b)) return x[1];
@@ -141,7 +143,8 @@ const client = () => {
     // the question from frame 0 (no fade-in), held through the hook, then it fades
     if (k <= 1) { const a = k === 0 ? 1 : 1 - sm(since / 0.6);
       // centred, inside the middle 608 px, so YouTube's vertical crop of the intro keeps it whole
-      if (a > 0.01) ui += `<g opacity="${a.toFixed(3)}">` + T(960, FY + 100, 60, 'HOW DOES AN', { w: 800, fill: '#f5ecc2', ls: 0.04, anchor: 'middle', stroke: true }) + T(960, FY + 230, 140, 'OIL RIG', { w: 800, fill: '#f5ecc2', ls: 0.02, anchor: 'middle', stroke: true }) + T(960, FY + 360, 140, 'WORK?', { w: 800, fill: '#f3a257', ls: 0.02, anchor: 'middle', stroke: true }) + `</g>`; }
+      if (a > 0.01 && window.TITLE) ui += `<g opacity="${a.toFixed(3)}">` + window.TITLE.map(([tx, y, sz, col]) => T(960, FY + y, sz, tx, { w: 800, fill: col, ls: 0.03, anchor: 'middle', stroke: true })).join('') + `</g>`;
+      else if (a > 0.01) ui += `<g opacity="${a.toFixed(3)}">` + T(960, FY + 100, 60, 'HOW DOES AN', { w: 800, fill: '#f5ecc2', ls: 0.04, anchor: 'middle', stroke: true }) + T(960, FY + 230, 140, 'OIL RIG', { w: 800, fill: '#f5ecc2', ls: 0.02, anchor: 'middle', stroke: true }) + T(960, FY + 360, 140, 'WORK?', { w: 800, fill: '#f3a257', ls: 0.02, anchor: 'middle', stroke: true }) + `</g>`; }
     // readouts at the bottom of the frame
     { const rv = b.readout ? b : out > 0 && pb.readout ? pb : null, rop = rv === b ? 0.9 : 0.9 * out;
       if (rv) ui += T(FX + 24, FY + FH - 22, 28, rv.readout, { ls: 0.1, op: rop, stroke: true }); }
@@ -166,7 +169,7 @@ const client = () => {
         let on = -1; chk.forEach((w, j) => { if (t >= w.start - 0.03) on = j; }); if (on >= 0 && t > chk[on].end + 0.25) on = -1;
         const spans = chk.map((w, j) => `<tspan fill="${j === on ? '#f3a257' : '#f5ecc2'}">${w.w.replace(/&/g, '&amp;')}</tspan>`).join(' ');
         ui += `<text x="960" y="1018" text-anchor="middle" font-weight="800" font-size="58" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${spans}</text>`; } }
-    if (t > LEND + 0.3) { const a = Math.min(1, (t - LEND - 0.3) / 0.8);
+    if (t > LEND + 0.3 && !window.NOEND) { const a = Math.min(1, (t - LEND - 0.3) / 0.8);
       ui += `<g opacity="${a.toFixed(3)}"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#1c4286" fill-opacity="0.82"/>` + T(960, 520, 130, 'HOW SH*T WORKS', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.04 }) + T(960, 590, 40, 'MACHINES, EXPLAINED', { anchor: 'middle', ls: 0.14 }) + cta(960 - 280, 650, 1, 1) + `</g>`; }
     document.getElementById('ui').innerHTML = ui;
   };
@@ -174,7 +177,7 @@ const client = () => {
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
-  for (const p of LIBS) await pg.addScriptTag({ path: p }); await pg.addScriptTag({ path: path.join(here, 'story.js') });
+  for (const p of LIBS) await pg.addScriptTag({ path: p }); await pg.addScriptTag({ path: path.join(here, STORY) });
   await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS }]);
   await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(() => document.fonts.ready);
   const stills = arg('--stills');

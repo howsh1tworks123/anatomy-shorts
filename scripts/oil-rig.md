@@ -63,7 +63,7 @@ Once oil is found, something more permanent moves in: the production platform.
 In the North Sea, the classic platform stands on a steel jacket.
 It's a lattice tower, pinned to the seabed with piles, holding the deck high above the waves.
 Norway also built platforms out of concrete.
-Troll A stands on a concrete base three hundred and sixty-nine metres tall, in three hundred and three metres of water.
+{Troll A|Troll Ay} stands on a concrete base three hundred and sixty-nine metres tall, in three hundred and three metres of water.
 Off Newfoundland, the Hibernia platform has a wall of sixteen concrete teeth around its base, to take the blow from icebergs.
 It's built to take a hit from one weighing six million tonnes.
 In really deep water, platforms float again.
@@ -226,7 +226,7 @@ When the wells are drilled, the floating rig leaves, and the production platform
 This is Johan Sverdrup's field centre.
 It's not one platform, but several, in about a hundred and fifteen metres of water, joined together by bridges.
 Each one stands on its own steel jacket.
-The processing jacket alone is a hundred and forty metres tall, and weighs twenty-six thousand tonnes.
+The riser platform's jacket alone is a hundred and forty metres tall, and weighs twenty-six thousand tonnes.
 One platform is the hotel: the living quarters, with five hundred and sixty beds.
 The next is the drilling platform, with forty-eight well slots for the wells.
 Then the processing platform, where the oil is cleaned.
@@ -294,7 +294,7 @@ At the field, it backs up to the waiting jacket, and lowers the topside onto it.
 In twenty eighteen, it lifted the Sverdrup drilling platform, twenty-two thousand tonnes, in about three hours.
 The next year, it set the processing topside: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.
 Concrete platforms are built a different way.
-Troll A was built in a deep Norwegian fjord, floating on its own hollow base.
+{Troll A|Troll Ay} was built in a deep Norwegian fjord, floating on its own hollow base.
 The bottom was cast in a dry dock, then floated out into the fjord.
 There the concrete legs were cast without stopping, day and night, with the moulds climbing up a little every hour.
 As it grew, it was sunk deeper and deeper into the fjord, so the workers could keep building at the waterline.

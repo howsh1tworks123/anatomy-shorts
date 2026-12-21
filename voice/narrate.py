@@ -51,13 +51,17 @@ def tighten(w, sr):
             k = j
         else: k += 1
     out.append(w[last:]); return np.concatenate(out)
+# {shown|spoken}: captions get the shown words, the voice reads the spoken ones (names it says wrong); the take is keyed
+# by the raw line, so a line without braces keeps its old take
+SAY = re.compile(r"\{([^|}]*)\|([^}]*)\}")
 parts, timing, t = [], [], 0.0
-for i, line in enumerate(lines):
-    f = out/f"l-{hashlib.sha1(line.encode()).hexdigest()[:12]}.wav"   # keyed by text: edits elsewhere keep finished lines
+for i, raw in enumerate(lines):
+    line, spoken = SAY.sub(r"\1", raw), SAY.sub(r"\2", raw)
+    f = out/f"l-{hashlib.sha1(raw.encode()).hexdigest()[:12]}.wav"   # keyed by text: edits elsewhere keep finished lines
     if not f.exists() and (out/f"line-{i:02d}.wav").exists(): f = out/f"line-{i:02d}.wav"
     if f.exists(): w, sr = sf.read(f, dtype="float32")
     else:
-        load(); ws, sr = m.generate_voice_clone(text=line, language="English", voice_clone_prompt=p)
+        load(); ws, sr = m.generate_voice_clone(text=spoken, language="English", voice_clone_prompt=p)
         w = np.asarray(ws[0], dtype=np.float32); sf.write(f, w, sr)
     w = tighten(w, sr)
     if LMAX > 0:                                     # LEADMAX: trim each take's own lead silence so joins between lines are even
