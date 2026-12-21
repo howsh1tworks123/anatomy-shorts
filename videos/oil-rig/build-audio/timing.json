@@ -1,0 +1,212 @@
+[
+ {
+  "i": 0,
+  "text": "How do you build a city of steel in the middle of the North Sea?",
+  "start": 0.0,
+  "end": 2.96
+ },
+ {
+  "i": 1,
+  "text": "This is Johan Sverdrup, and almost none of it was built out here.",
+  "start": 3.21,
+  "end": 6.59
+ },
+ {
+  "i": 2,
+  "text": "It was built on land, in giant pieces, and carried out to sea.",
+  "start": 6.84,
+  "end": 10.27
+ },
+ {
+  "i": 3,
+  "text": "It started on the seabed.",
+  "start": 10.52,
+  "end": 11.85
+ },
+ {
+  "i": 4,
+  "text": "In twenty fifteen, a steel drilling template was lowered to the bottom, right where the wells would go.",
+  "start": 12.1,
+  "end": 17.25
+ },
+ {
+  "i": 5,
+  "text": "The next year, Deepsea Atlantic began drilling through it, long before there was a platform to connect the wells to.",
+  "start": 17.5,
+  "end": 23.58
+ },
+ {
+  "i": 6,
+  "text": "Then came the legs.",
+  "start": 23.83,
+  "end": 25.08
+ },
+ {
+  "i": 7,
+  "text": "Each platform stands on a steel jacket, a lattice tower taller than the sea is deep.",
+  "start": 25.33,
+  "end": 29.72
+ },
+ {
+  "i": 8,
+  "text": "The biggest, for the riser platform, is a hundred and forty metres tall and weighs twenty-six thousand tonnes.",
+  "start": 29.97,
+  "end": 35.92
+ },
+ {
+  "i": 9,
+  "text": "It was built in Verdal, in the middle of Norway, and towed out lying on a barge.",
+  "raw": "It was built in {Verdal|Vair-dahl}, in the middle of Norway, and towed out lying on a barge.",
+  "say": "It was built in Vair-dahl, in the middle of Norway, and towed out lying on a barge.",
+  "start": 36.17,
+  "end": 40.91
+ },
+ {
+  "i": 10,
+  "text": "At the field, it was launched: it slid off the end of the barge and splashed into the sea.",
+  "start": 41.16,
+  "end": 45.87
+ },
+ {
+  "i": 11,
+  "text": "Tanks strapped to its legs kept it afloat.",
+  "start": 46.12,
+  "end": 48.47
+ },
+ {
+  "i": 12,
+  "text": "Then the crane ship Thialf took hold of the top, flooded the tanks, and stood it upright.",
+  "raw": "Then the crane ship {Thialf|Tee-alf} took hold of the top, flooded the tanks, and stood it upright.",
+  "say": "Then the crane ship Tee-alf took hold of the top, flooded the tanks, and stood it upright.",
+  "start": 48.72,
+  "end": 53.17
+ },
+ {
+  "i": 13,
+  "text": "Slowly, it was lowered a hundred metres down, onto the seabed.",
+  "start": 53.42,
+  "end": 56.7
+ },
+ {
+  "i": 14,
+  "text": "Then twenty-four steel piles were hammered through sleeves at its feet, deep into the seabed, to pin it down for good.",
+  "start": 56.95,
+  "end": 62.74
+ },
+ {
+  "i": 15,
+  "text": "Meanwhile, the decks were being built in yards all over the world.",
+  "start": 62.99,
+  "end": 66.22
+ },
+ {
+  "i": 16,
+  "text": "The riser and processing decks were built by Samsung, in South Korea.",
+  "start": 66.47,
+  "end": 70.38
+ },
+ {
+  "i": 17,
+  "text": "They came to Norway on heavy transport ships, a voyage of about six weeks.",
+  "start": 70.63,
+  "end": 74.81
+ },
+ {
+  "i": 18,
+  "text": "The drilling deck was built in Haugesund, and the living quarters at Stord, on Norway's west coast.",
+  "raw": "The drilling deck was built in {Haugesund|Howgeh-soond}, and the living quarters at Stord, on Norway's west coast.",
+  "say": "The drilling deck was built in Howgeh-soond, and the living quarters at Stord, on Norway's west coast.",
+  "start": 75.06,
+  "end": 80.21
+ },
+ {
+  "i": 19,
+  "text": "In April twenty eighteen, Thialf lifted the riser deck onto its jacket, one module at a time.",
+  "raw": "In April twenty eighteen, {Thialf|Tee-alf} lifted the riser deck onto its jacket, one module at a time.",
+  "say": "In April twenty eighteen, Tee-alf lifted the riser deck onto its jacket, one module at a time.",
+  "start": 80.46,
+  "end": 85.6
+ },
+ {
+  "i": 20,
+  "text": "Then came Pioneering Spirit.",
+  "start": 85.85,
+  "end": 87.75
+ },
+ {
+  "i": 21,
+  "text": "In June, it lifted the whole drilling deck, twenty-two thousand tonnes, in one piece.",
+  "start": 88.0,
+  "end": 92.35
+ },
+ {
+  "i": 22,
+  "text": "In March twenty nineteen, it set the processing deck: almost twenty-six thousand tonnes, the heaviest lift ever made at sea.",
+  "start": 92.6,
+  "end": 98.86
+ },
+ {
+  "i": 23,
+  "text": "Days later, it brought the living quarters, eighteen thousand tonnes, and set them down in three and a half hours.",
+  "start": 99.11,
+  "end": 104.45
+ },
+ {
+  "i": 24,
+  "text": "Then Thialf lifted in the bridges, and the four platforms became one.",
+  "raw": "Then {Thialf|Tee-alf} lifted in the bridges, and the four platforms became one.",
+  "say": "Then Tee-alf lifted in the bridges, and the four platforms became one.",
+  "start": 104.7,
+  "end": 108.75
+ },
+ {
+  "i": 25,
+  "text": "Out on the seabed, the connections were going in.",
+  "start": 109.0,
+  "end": 111.49
+ },
+ {
+  "i": 26,
+  "text": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to Mongstad, near Bergen.",
+  "raw": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to {Mongstad|Mong-stad}, near Bergen.",
+  "say": "A pipelaying ship laid the oil pipeline, two hundred and eighty-three kilometres, all the way to Mong-stad, near Bergen.",
+  "start": 111.74,
+  "end": 117.97
+ },
+ {
+  "i": 27,
+  "text": "Then a gas line, a hundred and fifty-six kilometres long.",
+  "start": 118.22,
+  "end": 121.5
+ },
+ {
+  "i": 28,
+  "text": "And a cable ship laid almost two hundred kilometres of power cable, out from shore.",
+  "start": 121.75,
+  "end": 125.83
+ },
+ {
+  "i": 29,
+  "text": "The power was switched on in October twenty eighteen, a year before the first oil.",
+  "start": 126.08,
+  "end": 130.37
+ },
+ {
+  "i": 30,
+  "text": "Then came the hook-up: thousands of pipes, cables and valves to connect, test and start, one system at a time.",
+  "start": 130.62,
+  "end": 136.06
+ },
+ {
+  "i": 31,
+  "text": "On the fifth of October, twenty nineteen, the first oil flowed.",
+  "start": 136.31,
+  "end": 139.73
+ },
+ {
+  "i": 32,
+  "text": "It was ahead of schedule, and tens of billions of kroner cheaper than first planned.",
+  "start": 139.98,
+  "end": 144.44
+ }
+]

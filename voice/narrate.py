@@ -70,7 +70,7 @@ for i, raw in enumerate(lines):
         if cut: w = w[cut:].copy(); r = np.linspace(0, 1, min(int(0.01*sr), len(w)), dtype=np.float32); w[:len(r)] *= r
     d = len(w)/sr
     pause = gap["long"] if i+1 in chstart or len(line.split()) <= 2 or i+1 < len(lines) and len(lines[i+1].split()) <= 2 else gap["short"]
-    timing.append({"i":i, "text":line, "start":round(t,3), "end":round(t+d,3)})
+    timing.append({"i":i, "text":line, **({"raw":raw, "say":spoken} if raw != line else {}), "start":round(t,3), "end":round(t+d,3)})
     parts += [w, np.zeros(int(sr*pause), dtype=np.float32)]; t += d + pause
     print(f"{i:02d} {d:5.2f}s {line}", flush=True)
 sf.write(out/"narration.wav", np.concatenate(parts), sr)
