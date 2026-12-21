@@ -25,6 +25,11 @@ def load():   # the model is loaded only when a line has to be recorded
     p = m.create_voice_clone_prompt(ref_audio=str(here/"voices/anatomy-male-a.wav"),
       ref_text=(here/"voices/anatomy-male-a.txt").read_text().strip(), x_vector_only_mode=False)
 gap = {"short":0.25, "long":0.55}
+# GAP / GAPLONG: the pause between lines (default 0.25 s, 0.55 s after a chapter or around a two-word line).
+# TAILMAX: trim each take's own trailing silence to this many seconds, so every sentence end is followed by the same
+# pause (only silence is removed, never the s or f at the end of a word; the last 10 ms fade out). 0 = keep as made.
+gap = {"short": float(os.environ.get("GAP", gap["short"])), "long": float(os.environ.get("GAPLONG", gap["long"]))}
+TMAX = float(os.environ.get("TAILMAX", "0"))
 # PAUSEMAX=0.12: silent runs inside a line (comma pauses the voice drags out) are cut down to this many seconds; only
 # silence is removed, with 10 ms crossfades, so the speech itself is never stretched. Long ones sound like drop-outs.
 PMAX = float(os.environ.get("PAUSEMAX", "0"))
@@ -68,6 +73,13 @@ for i, raw in enumerate(lines):
         hop = int(0.01*sr); e = np.sqrt(np.convolve(w**2, np.ones(hop)/hop, "same"))[::hop]; on = int(np.argmax(e > 0.03*e.max()))
         cut = max(0, on - int(LMAX/0.01))*hop
         if cut: w = w[cut:].copy(); r = np.linspace(0, 1, min(int(0.01*sr), len(w)), dtype=np.float32); w[:len(r)] *= r
+    if TMAX > 0:                                     # TAILMAX: trim the take's trailing silence (hiss band checked, as in tighten)
+        hop = int(0.01*sr); e = np.sqrt(np.convolve(w**2, np.ones(hop)/hop, "same"))[::hop]
+        W_ = np.fft.rfft(w); W_[np.fft.rfftfreq(len(w), 1/sr) < 2500] = 0; h = np.fft.irfft(W_, len(w))
+        eh = np.sqrt(np.convolve(h**2, np.ones(hop)/hop, "same"))[::hop]
+        v = np.nonzero((e >= 0.03*e.max()) | (eh >= 0.04*eh.max()))[0]
+        end = (v[-1] + 1 + int(TMAX/0.01))*hop if len(v) else len(w)
+        if end < len(w): w = w[:end].copy(); r = np.linspace(1, 0, min(int(0.01*sr), len(w)), dtype=np.float32); w[-len(r):] *= r
     d = len(w)/sr
     pause = gap["long"] if i+1 in chstart or len(line.split()) <= 2 or i+1 < len(lines) and len(lines[i+1].split()) <= 2 else gap["short"]
     timing.append({"i":i, "text":line, **({"raw":raw, "say":spoken} if raw != line else {}), "start":round(t,3), "end":round(t+d,3)})
