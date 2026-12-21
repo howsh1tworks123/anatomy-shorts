@@ -21,8 +21,8 @@
   const IFAR = at('I', [200, 0, 10], 720), ISLOT = at('I', [0, 0, 30], 260), IPIPE = at('I', [-170, -260, -40], 460);
   const SALL = pr([3, -2], 180);
   // the fleet: the yard, tugs, Thialf close up, the hammer, float-on, Castorone, the cable ship
-  const JFLEET = at('J', [100, 0, 10], 900), JTMPL = at('J', [10, 80, 0], 560), JLO = at('J', [420, 0, 20], 620), JTUG = at('J', [300, 0, 20], 640), JROCK = at('J', [110, 0, 5], 420),
-    JTHI = at('J', [30, 160, 0], 540), JCRANE = at('J', [20, 80, 60], 380), JHAM = at('J', [-20, 30, 0], 320), JFO = at('J', [120, -10, 10], 660);
+  const JFLEET = at('J', [90, -40, 10], 720), JTMPL = at('J', [10, 80, 0], 560), JLO = at('J', [420, 0, 20], 620), JTUG = at('J', [300, 0, 20], 640), JROCK = at('J', [110, 0, 5], 420),
+    JTHI = at('J', [30, 160, 0], 540), JCRANE = at('J', [20, 80, 60], 380), JHAM = at('J', [-30, -25, -60], 320), JFO = at('J', [120, -10, 10], 660);
   const IFAR2 = at('I', [200, 0, 10], 780), IPICK = at('I', [40, 0, 20], 380), ILAY = at('I', [-140, -260, -20], 580), ICAST = at('I', [-150, -260, 5], 400), IPSV = at('I', [-110, -300, 0], 360),
     ICAB = at('I', [-90, -150, -20], 440), ICAB2 = at('I', [-50, -150, 5], 280);
   const CH = ['BUILDING JOHAN SVERDRUP'];
