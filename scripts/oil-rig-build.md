@@ -17,7 +17,7 @@
 #   year before start-up. First oil 5 Oct 2019, ahead of plan; phase 1 cost fell from NOK 123 bn at approval to about
 #   NOK 83 bn.
 # CH0 BUILDING JOHAN SVERDRUP
-How do you build a city of steel in the middle of the North Sea?
+How do you build a city of steel, out in the middle of the North Sea?
 This is Johan Sverdrup, and almost none of it was built out here.
 It was built on land, in giant pieces, and carried out to sea.
 It started on the seabed.
