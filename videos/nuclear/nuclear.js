@@ -405,7 +405,7 @@ function viewV(t, o = {}) {
   for (let i = 0; i < 10; i++) { const u = mod(t * 1.2 + h1(i), 1), a = Math.PI / 2 - u * 4; s += X.glow([62 + 17 * Math.cos(a), -2, 26 + 17 * Math.sin(a)], 5, 0.4 * (1 - u), 'puff'); }
   return s; }
 
-const api = { viewN, viewO: viewN, viewA, viewD, viewB, viewH, viewC, viewE, viewR, viewM, viewW, viewT, viewK, viewX, viewV, splitCount, speedAt };
+const api = { viewN, viewO: viewN, viewA, viewD, viewB, viewH, viewC, viewE, viewR, viewM, viewW, viewT, viewK, viewX, viewV, splitCount, speedAt, lib: { tools, sm, h1, hv, mod, lerp3, sc, paint, EV, nucleus, at2, sprite, relax } };
 const XS = { N: CN, O: CN, A: CA, D: CD, B: CB, H: CH, C: CC, E: CE, R: CR, M: CM, W: CW, T: CT, K: CK, X: CX, V: CV }; for (const k in XS) api['K' + k] = { P: XS[k].P };
 root.Nuc = api;
 })(window);
