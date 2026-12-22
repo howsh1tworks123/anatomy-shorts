@@ -9,6 +9,8 @@ const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); retu
 // LOOP: after the last word the picture crossfades into an exact copy of frame 0, so the Short loops without a seam.
 const FPS = 30, LOOP0 = 0.35, LOOPD = 0.65, TAIL = LOOP0 + LOOPD, DUR = timing[timing.length - 1].end + TAIL;
 const W = 1080, H = 1920, FX = 40, FY = 330, FW = 1000, FH = 1110;
+// the live print, bottom left above the readout (the apps' own buttons cover the right edge)
+const PIP = { x: FX + 18, y: FY + FH - 70 - 350, w: 330, h: 350 };
 const VIEWS = ['P', 'Q', 'S', 'H', 'L'];
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -16,7 +18,7 @@ const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#1c4286}svg{display:block;position:absolute;left:0;top:0}text{font-family:'Barlow Condensed'}</style></head>
 <body><svg id="draw" width="${W}" height="${H}"><defs>
 <clipPath id="area"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}"/></clipPath>
-${VIEWS.concat('Z').map(v => hatch('hatch' + v)).join('')}
+${VIEWS.concat('Z', 'I').map(v => hatch('hatch' + v)).join('')}
 <radialGradient id="arcG"><stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.3" stop-color="#f3a257" stop-opacity="0.7"/><stop offset="1" stop-color="#f3a257" stop-opacity="0"/></radialGradient>
 <radialGradient id="lampG"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
 <radialGradient id="flameG"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.95"/><stop offset="0.35" stop-color="#f3a257" stop-opacity="0.8"/><stop offset="1" stop-color="#f3a257" stop-opacity="0"/></radialGradient>
@@ -26,10 +28,11 @@ ${VIEWS.concat('Z').map(v => hatch('hatch' + v)).join('')}
 </defs><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#grid)"/><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#grid5)"/>
 <g clip-path="url(#area)">
 ${VIEWS.concat('Z').map(v => `<svg id="w${v}" x="${FX}" y="${FY}" width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice"><g id="g${v}"></g></svg>`).join('\n')}
+<g id="pip" opacity="0"><rect x="${PIP.x}" y="${PIP.y}" width="${PIP.w}" height="${PIP.h}" fill="#17386f"/><svg id="wI" x="${PIP.x}" y="${PIP.y}" width="${PIP.w}" height="${PIP.h}" preserveAspectRatio="xMidYMid slice"><g id="gI"></g></svg></g>
 </g></svg>
 <svg id="ui" width="${W}" height="${H}"></svg></body></html>`;
 const client = () => {
-  const BR = window.Printer, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS } = window.LAYOUT;
+  const BR = window.Printer, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, PIP } = window.LAYOUT;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   const lerp = (a, b, u) => a + (b - a) * u;
@@ -43,7 +46,7 @@ const client = () => {
   // the press state, integrated once so every render is identical: each key follows its beat's target smoothly
   // th is the current's dash phase in mm, moving spd mm a second
   // hp and park follow their targets almost at once (they move with [from, to] ramps); the rest ease
-  const SM = { hp: 40, park: 40, infill: 3, slice: 40, lift: 3, path: 40, gcode: 3, heat: 3, air: 3, feed: 3, lp: 40, rise: 4, steps: 6, spd: 3 };
+  const SM = { hp: 40, park: 40, infill: 3, slice: 40, lift: 3, path: 40, gcode: 3, heat: 3, air: 3, feed: 3, lp: 40, rise: 4, steps: 6, spd: 3, pip: 10 };
   const DEF = { hp: 48, park: 1, heat: 1, infill: 1, lp: 5 };
   const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N), FD = new Float64Array(N); let th = 0, fd = 0; for (const k in SM) ST8[k] = new Float64Array(N);
   { const v = {}; const tgt = (b, k, t) => { const since = t - beatStart(b);
@@ -54,6 +57,9 @@ const client = () => {
     for (let n = 0; n < N; n++) { const t = n / FPS, b = B[beatAt(t)];
       for (const k in SM) { v[k] = lerp(v[k], tgt(b, k, t), 1 - Math.exp(-SM[k] / FPS)); ST8[k][n] = v[k]; }
       th += v.spd / FPS; TH[n] = th; fd += v.feed * 6 / FPS; FD[n] = fd; } }
+  // the print clock (story.js PRINT): one steady height for every shot
+  const PR = window.PRINT, PR0 = beatStart(PR.from), PR1 = beatStart(PR.to);
+  for (let n = 0; n < N; n++) { const t = n / FPS; if (t >= PR0) ST8.hp[n] = lerp(PR.hp[0], PR.hp[1], Math.min(1, (t - PR0) / (PR1 - PR0))); }
   const at = (arr, t) => arr[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
   const K = { P: BR.KP, Q: BR.KQ, S: BR.KS, H: BR.KH, L: BR.KL };
   const VIEW = { P: BR.viewP, Q: BR.viewQ, S: BR.viewS, H: BR.viewH, L: BR.viewL };
@@ -133,6 +139,10 @@ const client = () => {
       else { wz.setAttribute('opacity', '0'); gz.innerHTML = ''; } }
     for (const v of VIEWS) if (v !== b.view && v !== prevV) { document.getElementById('w' + v).setAttribute('opacity', '0'); document.getElementById('g' + v).innerHTML = ''; }
     const scr = (v, lb, box) => { const q = lb.proj ? lb.at : K[v].P(lb.at); return [FX + (q[0] - box[0]) / box[2] * FW, FY + (q[1] - box[1]) / box[3] * FH]; };
+    // the live print in the corner of the close-ups
+    const pa = at(ST8.pip, t), pg = document.getElementById('pip'); pg.setAttribute('opacity', pa > 0.01 ? pa.toFixed(3) : '0');
+    if (pa > 0.01) { const o2 = Object.assign({}, optsOf(k, t), { lit: { print: 1 }, steps: 0 }), c = PR.cam, h = c.w * PIP.h / PIP.w; render('P', t, o2, [c.p[0] - c.w / 2, c.p[1] - h / 2, c.w, h], 'I'); }
+    else document.getElementById('gI').innerHTML = '';
     let ui = `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="none" stroke="#a7d4e4" stroke-opacity="0.45" stroke-width="2"/>`;
     for (const [px, py, dx, dy] of [[FX, FY, 1, 1], [FX + FW, FY, -1, 1], [FX, FY + FH, 1, -1], [FX + FW, FY + FH, -1, -1]]) ui += `<path d="M${px} ${py + dy * 34}V${py}H${px + dx * 34}" fill="none" stroke="#f5ecc2" stroke-width="5"/>`;
     ui += T(FX + 4, 205, 28, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, 205, 28, M.tag, { anchor: 'end', ls: 0.12, fill: '#f3a257', w: 800 });
@@ -140,6 +150,8 @@ const client = () => {
     ui += T(FX, 290, 54, title, { w: 800, fill: '#f5ecc2', ls: 0.03 });
     if (b.stamp) { const a = Math.min(1, since / 0.25), tw = title.length * 25.5 + 36; ui += T(FX + tw, 290, 54, b.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
     else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) { const tw = title.length * 25.5 + 36; ui += T(FX + tw, 290, 54, pb.stamp, { w: 800, fill: '#f3a257', ls: 0.05, op: 1 - since / 0.25 }); }
+    if (pa > 0.01) ui += `<g opacity="${pa.toFixed(3)}"><rect x="${PIP.x}" y="${PIP.y}" width="${PIP.w}" height="${PIP.h}" fill="none" stroke="#f5ecc2" stroke-width="3"/><rect x="${PIP.x + 1.5}" y="${PIP.y + 1.5}" width="${PIP.w - 3}" height="50" fill="#122a57"/>` +
+      T(PIP.x + 16, PIP.y + 38, 34, 'LAYER ' + Math.round(at(ST8.hp, t) / 0.2) + ' / 240', { w: 800, fill: '#f3a257', ls: 0.04, stroke: true }) + '</g>';
     // big title over the opening shot
     // with M.q the hook is a question, fully on screen from frame 0 (people decide in the first two seconds)
     if (k <= M.titleBeats) { const a = k < M.titleBeats ? (M.q ? 1 : sm((t - 0.3) / 0.6)) : 1 - sm(since / 0.6);
@@ -177,7 +189,7 @@ const client = () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
   for (const p of [PLANE_JS, PRESS_JS, EVERY_JS, ENGINE_JS, BRAKES_JS, PADS_JS, START_JS, PRN_JS]) await pg.addScriptTag({ path: p });
-  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS }]);
+  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, PIP }]);
   await pg.addScriptTag({ path: path.join(here, 'story.js') });
   await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(() => document.fonts.ready);
   // a lossless copy of frame 0 on top of the page, for the loop at the end

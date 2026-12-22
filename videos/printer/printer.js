@@ -191,7 +191,7 @@ function viewP(t, o = {}) {
     }
   // ---- the top beam
   s += S.box(-215, 215, -10, 10, 420, 440, 'mid', false);
-  s += faceText(K, (u, v) => [u, -10.5, v], -120, 425, 11, 'HOW SH*T WORKS  MK1', { fill: PAL.dim, w: 800 });
+  if (!o.nobrand) s += faceText(K, (u, v) => [u, -10.5, v], -120, 425, 11, 'HOW SH*T WORKS  MK1', { fill: PAL.dim, w: 800 });
   // ---- the near column
   s += column(-1);
   // ---- X gantry: ends, rods, belt, motor
