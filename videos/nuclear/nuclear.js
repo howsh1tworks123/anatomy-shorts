@@ -63,20 +63,38 @@ const sprite = (X, r, types) => { const n = 60, P = []; for (let i = 0; i < n; i
 const at2 = (X, p, s, k = 1, op = 1) => { const q = X.P(p); return `<g transform="translate(${f(q[0])} ${f(q[1])})${k !== 1 ? ` scale(${k.toFixed(3)})` : ''}"${op < 1 ? ` opacity="${f(op)}"` : ''}>${s}</g>`; };
 const Umix = i => h1(i * 1.7) < 0.4 ? 'bP' : 'bN', U8mix = i => h1(i * 1.7) < 0.4 ? 'bB' : 'bG';
 
+// The splitting drop. Two round drops at distance d (in units of their radius), melted together by k, scaled so the
+// volume never changes, cut so 92 of 233 parts end on the light side. d = 0 is a ball; it grows into a pear, a
+// dumbbell and, at d = DS, a neck of zero width. After that the same formula gives two drops pulling back their tips.
+const DS = 2.5, KS = 0.81, R0 = 7.35, FL = 93.5 / 236;
+const RANK = (() => { const I = NUC.P.map((_, i) => i).sort((a, b) => NUC.P[a][0] - NUC.P[b][0]), M = []; I.forEach((i, k) => { const p = NUC.P[i]; M[i] = { q: (k + 0.5) / 236, rho: Math.min(1, Math.hypot(p[1], p[2]) / Math.sqrt(Math.max(4, R0 * R0 - p[0] * p[0]))), a: Math.atan2(p[2], p[1]) }; }); return M; })();
+const dropShape = (() => { let key = '', val = null; return (d, k) => { const id = d.toFixed(5) + '/' + k.toFixed(5); if (id === key) return val;
+  const NG = 90, build = s => { const xs = d > 0.02 ? clamp(s / (2 * d), -d / 2 - 1.6, d / 2 + 1.6) : 0, half = sg => { const c = sg * d / 2, w = 1.9, x0 = sg < 0 ? c - w : Math.max(xs, c - w - 0.6), x1 = sg < 0 ? Math.min(xs, c + w + 0.6) : c + w, X = [], R = [], V = [0]; let mx = 0;
+      for (let i = 0; i <= NG; i++) { const x = x0 + (x1 - x0) * i / NG, a = 1 + s / 2 - (x + d / 2) ** 2, b = 1 - s / 2 - (x - d / 2) ** 2, m = Math.max(a, b), r2 = Math.max(0, m + k * Math.log(1 + Math.exp(-Math.abs(a - b) / k))); X.push(x); R.push(r2); if (i) { const dv = (R[i - 1] + r2) / 2 * (x1 - x0) / NG; V.push(V[i - 1] + dv); mx += dv * (x + X[i - 1]) / 2; } }
+      return { X, R, V, v: V[NG], mx }; }; return [half(-1), half(1)]; };
+  let lo = -3, hi = 3, H; if (d < 0.05) H = build(0); else for (let i = 0; i < 26; i++) { const s = (lo + hi) / 2; H = build(s); if (H[0].v / (H[0].v + H[1].v) < FL) lo = s; else hi = s; }
+  const V = H[0].v + H[1].v, sc = Math.cbrt(4 / 3 * R0 ** 3 / V), cm = (H[0].mx + H[1].mx) / V;
+  // the place of volume share q (0..1 from the light end): [x, radius there]
+  const at = q => { let h, v; if (d < 0.05) { v = q * V; h = v < H[0].v ? H[0] : H[1]; if (h === H[1]) v -= H[0].v; } else if (q < FL) { h = H[0]; v = q / FL * h.v; } else { h = H[1]; v = (q - FL) / (1 - FL) * h.v; }
+    let a = 0, b = NG; while (b - a > 1) { const m = (a + b) >> 1; if (h.V[m] <= v) a = m; else b = m; } const w = h.V[b] > h.V[a] ? (v - h.V[a]) / (h.V[b] - h.V[a]) : 0; return [(h.X[a] + (h.X[b] - h.X[a]) * w - cm) * sc, Math.sqrt(Math.max(0, h.R[a] + (h.R[b] - h.R[a]) * w)) * sc]; };
+  key = id; return (val = { at, sc, cL: (H[0].mx / H[0].v - cm) * sc, cH: (H[1].mx / H[1].v - cm) * sc }); }; })();
+// push overlapping nucleons apart, a few passes (a smooth function of where they start, so nothing jumps)
+const unstick = (Q, n) => { const M = Q.length, m2 = 1.8 * 1.8; for (let k = 0; k < n; k++) for (let i = 0; i < M; i++) { const a = Q[i]; for (let j = i + 1; j < M; j++) { const b = Q[j], x = a[0] - b[0]; if (x > 1.8 || x < -1.8) continue; const y = a[1] - b[1], z = a[2] - b[2], l2 = x * x + y * y + z * z; if (l2 >= m2 || l2 < 1e-6) continue; const l = Math.sqrt(l2), q = (1.8 - l) / l * 0.35; a[0] += x * q; a[1] += y * q; a[2] += z * q; b[0] -= x * q; b[1] -= y * q; b[2] -= z * q; } } return Q; };
+
 // one splitting nucleus. ev: {go: neutron appears, hit, split}; dt after the split it all flies apart at speed v
 function nucleus(X, t, ev, o = {}) {
-  const L = [], { hit, split, go } = ev, v = clamp((t - hit) / (split - hit)), u = t - split, sep = o.sep || 0, vs = o.v || 24;
-  const calm = 0.035 + 0.05 * (o.push || 0);
-  // the wobble grows, then the drop stretches, necks and snaps
-  const grow = sm(v / 0.6), str = sm((v - 0.42) / 0.5), e = (t > hit ? 0.2 * grow * (1 - str) * Math.sin((t - hit) * 13) + 0.95 * str : calm * Math.sin(t * 3.1) + 0.035 * (o.push || 0) * Math.sin(t * 11));
-  const neck = sm((v - 0.62) / 0.38), d = 12.6 + (u > 0 ? vs * u : 0);
-  const jit = 0.05 + 0.1 * grow + (o.push || 0) * 0.07;
-  const cL = [-d * 141 / 233, 0, 0], cH = [d * 92 / 233, 0, 0], hot = u > 0 ? Math.exp(-u * 0.9) : 0;
-  const pos = i => { const p = NUC.P[i], g = NUC.grp[i], j = scl([Math.sin(t * 17 + i * 1.9), Math.sin(t * 19 + i * 2.7), Math.sin(t * 15 + i * 3.3)], jit);
-    let q = [p[0] * (1 + e), p[1] / Math.sqrt(1 + e), p[2] / Math.sqrt(1 + e)];
-    if (neck > 0) { const wob = 1 + 0.16 * hot * Math.sin(Math.max(0, u) * 16), F = g < 0 ? NUC.L[i] : g > 0 ? NUC.H[i] : null;
-      const tgt = g === 0 ? (u > 0 ? add(p, scl(FREE[(i % 3)], 0)) : [p[0] - 1.2, p[1] * 0.35, p[2] * 0.35]) : add(g < 0 ? cL : cH, [F[0] * wob, F[1] / Math.sqrt(wob), F[2] / Math.sqrt(wob)]);
-      q = add(scl(q, 1 - neck), scl(tgt, neck)); }
+  const L = [], { hit, split, go } = ev, T0 = split - hit, v = clamp((t - hit) / T0), u = t - split, sep = o.sep || 0, vs = o.v || 24;
+  // the ball breathes, the hit sets it wobbling, then the wobble turns into a stretch that never turns back
+  const calm = 0.02 + 0.03 * (o.push || 0), SC = 5.9, wv = Math.min(9, 7 / T0 + 3);
+  const Ts = Math.min(T0 * 0.8, 1.5), w = clamp((t - (split - Ts)) / Ts), PW = 1.6, v0 = PW * DS / Ts, v1 = vs / SC, tau = 0.3;
+  const d = u <= 0 ? DS * Math.pow(w, PW) : DS + (v0 - v1) * tau * (1 - Math.exp(-u / tau)) + v1 * u, k = u <= 0 ? KS : 0.04 + (KS - 0.04) * Math.exp(-u / 0.16);
+  const SH = dropShape(d, k), e = t > hit ? 0.17 * sm((t - hit) / 0.25) * Math.sin((t - hit) * wv) * (1 - sm(w * 1.5)) + calm * Math.sin(t * 3.1) * (1 - sm((t - hit) / 0.3)) : calm * Math.sin(t * 3.1);
+  const ring2 = u > 0 ? -0.2 * Math.sin(u * 8.5) * Math.exp(-u * 1.5) : 0, hot = u > 0 ? Math.exp(-u * 0.9) : 0;
+  const cL = [SH.cL, 0, 0], cH = [SH.cH, 0, 0], jit = 0.045 + 0.05 * (o.push || 0) + 0.03 * hot;
+  const place = i => { const m = RANK[i], g = NUC.grp[i]; let [x, r] = SH.at(m.q), ex = e, cx = 0; if (u > 0) { ex = ring2; cx = m.q < FL ? SH.cL : SH.cH; }
+    return [cx + (x - cx) * (1 + ex), r * m.rho * Math.cos(m.a) / Math.sqrt(1 + ex), r * m.rho * Math.sin(m.a) / Math.sqrt(1 + ex)]; };
+  const BASE = NUC.P.map((_, i) => place(i)); if (d > 0.3) { const n = Math.min(1, (d - 0.3) / 0.7), Q = unstick(BASE.map(p => p.slice()), 5); BASE.forEach((p, i) => { for (let a = 0; a < 3; a++) p[a] += (Q[i][a] - p[a]) * n; }); }
+  const pos = i => { const j = scl([Math.sin(t * 8 + i * 1.9), Math.sin(t * 9 + i * 2.7), Math.sin(t * 7 + i * 3.3)], jit); let q = BASE[i];
     if (sep > 0) { const pr = NUC.T[i] === 'p', F = pr ? NUC.PR[i] : NUC.NE[i]; q = add(scl(q, 1 - sep), scl(add(F, [pr ? -9.5 : 9.5, 0, 0]), sep)); q[2] += Math.sin(sep * Math.PI) * 4 * h1(i); }
     return add(q, j); };
   const loose = []; let free = 0;
@@ -97,8 +115,8 @@ function nucleus(X, t, ev, o = {}) {
   // the neutron coming in
   if (t < hit && t > go) { const w = (t - go) / (hit - go), D = o.from || 34, p = scl(NUC.IN, 7.6 + D * (1 - w)); s += X.neutron(p, scl(NUC.IN, -1), 9 * (o.slowIn ? 0.45 : 1), 1.05, sm(w * 6)); }
   s += X.ring(scl(NUC.IN, 7.6), NUC.IN, 9 * sm((t - hit) / 0.45), PAL.line, 4, t > hit ? 1 - sm((t - hit) / 0.45) : 0);
-  if (u > 0) { s += X.flash([0, 0, 0], u, 1.25, [1, 0, 0], 1.1);
-    loose.forEach(k => { const D = FREE[k], p = add([-1, 0, 0], scl(D, 1 + vs * 1.35 * u)); s += X.neutron(p, D, Math.min(9, vs * u), 1.05); }); }
+  if (u > 0) { const NK = dropShape(DS, KS), neckP = [0, 1, 2].map(k => [NK.at((92.5 + k) / 236)[0], 0, 0]); s += X.flash(neckP[1], u, 1.25, [1, 0, 0], 1.1);
+    loose.forEach(k => { const D = FREE[k], p = add(neckP[k], scl(D, 0.2 + vs * 1.35 * u)); s += X.neutron(p, D, Math.min(9, vs * u), 1.05); }); }
   return s;
 }
 const CN = camera(-30, 16), XN = tools(CN);

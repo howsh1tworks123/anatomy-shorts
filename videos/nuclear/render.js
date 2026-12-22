@@ -200,10 +200,11 @@ const client = () => {
     for (const t of stills.split(',').map(Number)) { await pg.evaluate(t => window.frame(t), t); const f = path.join(sd, `t${t.toFixed(2)}.png`); await pg.screenshot({ path: f }); console.log(f); }
     await b.close(); return; }
   const out = arg('--out') || path.join(here, 'atom.mp4');
-  const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', path.join(A, 'narration.wav'),
+  const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-ss', String(+arg('--from') || 0), '-i', path.join(A, 'narration.wav'),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const n = Math.round(DUR * FPS), t0 = Date.now();
-  for (let i = 0; i < n; i++) { await pg.evaluate(t => window.frame(t), i / FPS);
+  // --from / --to (seconds): one stretch of the video, picture only in time with the sound
+  const n = Math.min(Math.round(DUR * FPS), arg('--to') ? Math.round(+arg('--to') * FPS) : 1e9), i0 = Math.round((+arg('--from') || 0) * FPS), t0 = Date.now();
+  for (let i = i0; i < n; i++) { await pg.evaluate(t => window.frame(t), i / FPS);
     const buf = await pg.screenshot({ type: 'jpeg', quality: 92 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 900 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)}s`); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close(); console.log('wrote', out, 'duration', DUR.toFixed(1));

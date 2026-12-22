@@ -9,7 +9,7 @@
   root.EVENTS = (at, end) => {
     const a = (p, w, d = 0) => at(LN(p), w, d), g0 = a('Do that', null, -0.1), c0 = a('Each one'), w2 = a('One split becomes', 'two'), w4 = a('One split becomes', 'four'), w8 = a('One split becomes', 'eight'), cr = a("That's a chain");
     const h = a('The nucleus swallows', 'swallows'), n2 = a('And two or three');
-    root.SPLITS = [ { go: -0.5, hit: 0.4, split: 1.25, v: 11 },
+    root.SPLITS = [ { go: -0.5, hit: 0.35, split: 1.5, v: 11 },
       { go: a('So all it', null, 0.2), from: 62, hit: h, split: a('The nucleus swallows', 'snaps', 0.12), v: 11 },
       { go: n2 - 0.6, hit: n2 - 0.1, split: a('And two or three', 'new', -0.15), v: 13 } ];
     root.EV = { gens: [{ from: 0, gen: [0, 0.4, 0.75, 1.1, 1.45, 1.8].map(x => g0 + 0.45 + x) }, { from: a('Now, back') - 1, gen: [a('Each one', 'hit', -0.1), w2, w4, w8, cr + 0.35, cr + 0.95] }],
