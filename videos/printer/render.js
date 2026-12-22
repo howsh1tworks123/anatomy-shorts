@@ -59,7 +59,8 @@ const client = () => {
       th += v.spd / FPS; TH[n] = th; fd += v.feed * 6 / FPS; FD[n] = fd; } }
   // the print clock (story.js PRINT): one steady height for every shot
   const PR = window.PRINT, PR0 = beatStart(PR.from), PR1 = beatStart(PR.to);
-  for (let n = 0; n < N; n++) { const t = n / FPS; if (t >= PR0) ST8.hp[n] = lerp(PR.hp[0], PR.hp[1], Math.min(1, (t - PR0) / (PR1 - PR0))); }
+  const HK1 = wordAt(PR.hook.to.line, PR.hook.to.word);
+  for (let n = 0; n < N; n++) { const t = n / FPS; if (t < PR0) ST8.hp[n] = lerp(PR.hook.hp[0], PR.hook.hp[1], Math.min(1, t / HK1)); else ST8.hp[n] = lerp(PR.hp[0], PR.hp[1], Math.min(1, (t - PR0) / (PR1 - PR0))); }
   const at = (arr, t) => arr[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
   const K = { P: BR.KP, Q: BR.KQ, S: BR.KS, H: BR.KH, L: BR.KL };
   const VIEW = { P: BR.viewP, Q: BR.viewQ, S: BR.viewS, H: BR.viewH, L: BR.viewL };

@@ -14,11 +14,13 @@
   const LTOP = at('L', [3.2, 2.2, 0.4], 10), LWIDE = at('L', [3.8, 3.8, 0.2], 13);
   const CH = ['3D PRINTER', 'THE PLAN', 'THE HOT END', 'THE MOVES', 'LAYER BY LAYER'];
   const META = { tag: 'MAKING  /  3D PRINTER', title: '3D PRINTER', q: 'HOW DOES A', big1: '3D PRINTER', big2: 'WORK?', sub: '', titleBeats: 1 };
-  // the hook and the last shot: the finished boat on the bed, the head parked up out of the way
-  const HOOK = { view: 'P', cam: FULLP, hp: 48, park: 1, spd: 0, feed: 0, air: 0 };
+  // the hook: a time-lapse, printing from the very first frame, the whole boat done by the word 'boat' (PRINT.hook)
+  const HOOK = { view: 'P', cam: sh(at('P', [0, -75, 105], 290), 22, 58), park: 0, spd: 110, feed: 1, air: 0, readout: 'SPED UP: ABOUT AN HOUR OF PRINTING', o: { lit: { print: 1 } } };
+  // the last shot: the finished boat on the bed, the head parked; it fades into frame 0, where the next print is under way
+  const DONE = { view: 'P', cam: FULLP, hp: 48, park: 1, spd: 0, feed: 0, air: 0 };
   // the print runs through the whole video on one clock: layer 8 at 'It draws', layer 240 on the word 'boat'. Printer shots show
   // it at its real height; the close-ups (pip) keep it going in a small live view in the corner
-  root.PRINT = { from: { line: LN('It draws') }, to: { line: LN('240'), word: 'boat' }, hp: [1.6, 48], cam: { p: P('P', [0, -75, 107]), w: 135 } };
+  root.PRINT = { hook: { hp: [5, 48], to: { line: 0, word: 'boat' } }, from: { line: LN('It draws') }, to: { line: LN('240'), word: 'boat' }, hp: [1.6, 48], cam: { p: P('P', [0, -75, 107]), w: 135 } };
   const BEATS = [
     // CH0 hook
     Object.assign({ line: 0, ch: 0 }, HOOK),
@@ -60,8 +62,8 @@
     { line: LN('Solid walls'), word: 'inside', view: 'L', pip: 1, cam: LWIDE, lp: [6.4, 6.55], readout: 'INFILL: MOSTLY AIR, A CRISS-CROSS GRID', o: { lit: { infill: 1 } } },
     { line: LN('240'), view: 'P', pip: 0, cam: PBOAT, air: 0, readout: 'LAYER AFTER LAYER, FOR ABOUT AN HOUR' },
     { line: LN('240'), word: 'boat', view: 'P', pip: 0, cam: PBOAT, park: [0, 1], rampD: 1.2, spd: 0, readout: '240 LAYERS: ONE BOAT', o: { lit: { print: 1 } } },
-    // like / subscribe over the opening shot, so the loop back to frame 0 is seamless
-    Object.assign({ line: LN('Like and subscribe'), cta: 1 }, HOOK),
+    // like / subscribe over the finished print
+    Object.assign({ line: LN('Like and subscribe'), cta: 1 }, DONE),
   ];
   root.BEATS = BEATS; root.CH = CH; root.META = META;
 })(window);
