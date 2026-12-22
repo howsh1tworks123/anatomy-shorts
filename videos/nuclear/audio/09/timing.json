@@ -1,0 +1,163 @@
+[
+ {
+  "i": 0,
+  "text": "We keep saying radioactive. So what does that actually mean?",
+  "start": 0.0,
+  "end": 3.14,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "Some atoms are a bit unstable. Sooner or later, they spit something out, and turn into something else.",
+  "start": 3.29,
+  "end": 8.78,
+  "n": 2
+ },
+ {
+  "i": 2,
+  "text": "What they spit out is radiation, and there are three main kinds.",
+  "start": 8.93,
+  "end": 11.88,
+  "n": 1
+ },
+ {
+  "i": 3,
+  "text": "Alpha is a heavy clump of two protons and two neutrons. A sheet of paper stops it.",
+  "start": 12.03,
+  "end": 16.97,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "Beta is a fast electron. A few millimetres of metal stops that.",
+  "start": 17.12,
+  "end": 21.11,
+  "n": 2
+ },
+ {
+  "i": 5,
+  "text": "And gamma is like light, only much stronger. It goes straight through you, and it takes thick concrete, or metres of water, to stop it.",
+  "start": 21.26,
+  "end": 28.58,
+  "n": 2
+ },
+ {
+  "i": 6,
+  "text": "On its way through your body, it can knock electrons loose and break your DNA.",
+  "start": 28.73,
+  "end": 32.73,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "text": "Your cells fix a little of that all day long. They can't fix a lot of it at once.",
+  "start": 32.88,
+  "end": 37.43,
+  "n": 2
+ },
+ {
+  "i": 8,
+  "text": "And you can't see it, smell it or feel it. But it's really easy to measure.",
+  "start": 37.58,
+  "end": 41.49,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "So how much is a lot? It's counted in millisieverts.",
+  "start": 41.64,
+  "end": 44.97,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "You get between 2 and 3 every year, just from the ground, the air, your food, and space.",
+  "start": 45.12,
+  "end": 50.18,
+  "n": 1
+ },
+ {
+  "i": 11,
+  "text": "A 10-hour flight gives you about 0.03. A CT scan, about 10.",
+  "start": 50.33,
+  "end": 55.19,
+  "n": 2
+ },
+ {
+  "i": 12,
+  "text": "Living next door to a normal nuclear plant for a whole year? Less than 0.01.",
+  "start": 55.34,
+  "end": 60.71,
+  "n": 2
+ },
+ {
+  "i": 13,
+  "text": "Someone who works in one is allowed about 20 a year.",
+  "start": 60.86,
+  "end": 63.56,
+  "n": 1
+ },
+ {
+  "i": 14,
+  "text": "And about 5,000, all at once, kills half the people who get it.",
+  "start": 63.71,
+  "end": 67.29,
+  "n": 1
+ },
+ {
+  "i": 15,
+  "text": "The other thing that matters is time.",
+  "start": 67.44,
+  "end": 69.28,
+  "n": 1
+ },
+ {
+  "i": 16,
+  "text": "Every radioactive atom has a half-life. That's how long it takes until half of them are gone.",
+  "start": 69.43,
+  "end": 74.5,
+  "n": 2
+ },
+ {
+  "i": 17,
+  "text": "Iodine 131 has a half-life of 8 days, so after a few months there's basically nothing left.",
+  "start": 74.65,
+  "end": 80.29,
+  "n": 1
+ },
+ {
+  "i": 18,
+  "text": "For caesium 137, it's 30 years. And for plutonium 239, it's 24,000.",
+  "start": 80.44,
+  "end": 86.25,
+  "n": 2
+ },
+ {
+  "i": 19,
+  "text": "It works a bit backwards from what you'd think.",
+  "start": 86.4,
+  "end": 88.59,
+  "n": 1
+ },
+ {
+  "i": 20,
+  "text": "The stuff that lasts for ages lets go of its energy slowly. The really fierce stuff burns itself out.",
+  "start": 88.74,
+  "end": 94.3,
+  "n": 2
+ },
+ {
+  "i": 21,
+  "text": "So the most dangerous time is right at the start.",
+  "start": 94.45,
+  "end": 97.1,
+  "n": 1
+ },
+ {
+  "i": 22,
+  "text": "And that's exactly why the first hours of an accident matter so much.",
+  "start": 97.25,
+  "end": 100.85,
+  "n": 1
+ }
+]

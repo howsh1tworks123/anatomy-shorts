@@ -1,0 +1,303 @@
+[
+ {
+  "i": 0,
+  "text": "Now for the thing everyone wonders about. What if something breaks?",
+  "start": 0.0,
+  "end": 3.69,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "Let's start with the good news. You can stop the chain reaction in seconds.",
+  "start": 3.84,
+  "end": 7.79,
+  "n": 2
+ },
+ {
+  "i": 2,
+  "text": "The rods drop, and it's over.",
+  "start": 7.94,
+  "end": 9.59,
+  "n": 1
+ },
+ {
+  "i": 3,
+  "text": "And now the bad news. The heat doesn't stop.",
+  "start": 9.74,
+  "end": 12.58,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "All those broken pieces of atoms are still falling apart, and you can't switch that off.",
+  "start": 12.73,
+  "end": 17.47,
+  "n": 1
+ },
+ {
+  "i": 5,
+  "text": "Right after the rods drop, the fuel still makes about 6 percent of full power.",
+  "start": 17.62,
+  "end": 21.91,
+  "n": 1
+ },
+ {
+  "i": 6,
+  "text": "In this reactor, that's more than 250 megawatts, with everything turned off.",
+  "start": 22.06,
+  "end": 26.35,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "text": "After an hour, it's down to about one and a half percent. After a day, less than half a percent.",
+  "start": 26.5,
+  "end": 31.77,
+  "n": 2
+ },
+ {
+  "i": 8,
+  "text": "That's still about 20 megawatts. Enough to boil away a bathtub of water every 20 seconds.",
+  "start": 31.92,
+  "end": 37.21,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "So you have to keep cooling it, for days, and weeks, and months.",
+  "start": 37.36,
+  "end": 40.5,
+  "n": 1
+ },
+ {
+  "i": 10,
+  "text": "If you don't, the water boils away. The rods dry out, and they get hotter and hotter.",
+  "start": 40.65,
+  "end": 45.6,
+  "n": 2
+ },
+ {
+  "i": 11,
+  "text": "At around 1,200 degrees, the metal tubes start to burn in the steam.",
+  "start": 45.75,
+  "end": 49.65,
+  "n": 1
+ },
+ {
+  "i": 12,
+  "text": "That makes even more heat, and it makes hydrogen, a gas that can explode.",
+  "start": 49.8,
+  "end": 53.44,
+  "n": 1
+ },
+ {
+  "i": 13,
+  "text": "And above about 2,800 degrees, the fuel itself melts. That's a meltdown.",
+  "start": 53.59,
+  "end": 58.43,
+  "n": 2
+ },
+ {
+  "i": 14,
+  "text": "So almost everything in a nuclear plant is there for one reason: keep water on the fuel.",
+  "start": 58.58,
+  "end": 63.41,
+  "n": 1
+ },
+ {
+  "i": 15,
+  "text": "And here's how this one does it.",
+  "start": 63.56,
+  "end": 65.03,
+  "n": 1
+ },
+ {
+  "i": 16,
+  "text": "Say a big pipe breaks. The water flashes into steam, and the pressure drops.",
+  "start": 65.18,
+  "end": 69.57,
+  "n": 2
+ },
+ {
+  "i": 17,
+  "text": "Straight away, tanks full of water push themselves empty into the reactor. No pumps, just gas pressure.",
+  "start": 69.72,
+  "end": 75.68,
+  "n": 2
+ },
+ {
+  "i": 18,
+  "text": "Then the pumps kick in. And there aren't one or two sets of them. There are four.",
+  "start": 75.83,
+  "end": 80.51,
+  "n": 3
+ },
+ {
+  "i": 19,
+  "text": "Each set has its own pumps, its own cooling, its own power.",
+  "start": 80.66,
+  "end": 83.86,
+  "n": 1
+ },
+ {
+  "i": 20,
+  "text": "And each sits in its own building, one on every side of the reactor, so a fire or a flood in one can't take out the others.",
+  "start": 84.01,
+  "end": 90.61,
+  "n": 1
+ },
+ {
+  "i": 21,
+  "text": "One set is enough to do the job.",
+  "start": 90.76,
+  "end": 92.72,
+  "n": 1
+ },
+ {
+  "i": 22,
+  "text": "No power from the grid? Four big diesel engines start up by themselves, in seconds.",
+  "start": 92.87,
+  "end": 97.84,
+  "n": 2
+ },
+ {
+  "i": 23,
+  "text": "And if all four fail, there are two more, of a different kind.",
+  "start": 97.99,
+  "end": 101.0,
+  "n": 1
+ },
+ {
+  "i": 24,
+  "text": "All the water that leaks out runs down to a big pool in the floor, and gets used again.",
+  "start": 101.15,
+  "end": 105.83,
+  "n": 1
+ },
+ {
+  "i": 25,
+  "text": "So that's a lot of ways to keep it cool. But suppose they all fail.",
+  "start": 105.98,
+  "end": 109.76,
+  "n": 2
+ },
+ {
+  "i": 26,
+  "text": "Then you've got the third wall. The building itself.",
+  "start": 109.91,
+  "end": 112.72,
+  "n": 2
+ },
+ {
+  "i": 27,
+  "text": "The inner shell is concrete, more than a metre thick, with that steel skin on the inside.",
+  "start": 112.87,
+  "end": 117.46,
+  "n": 1
+ },
+ {
+  "i": 28,
+  "text": "It's built to hold in the steam, even if everything in the reactor comes out.",
+  "start": 117.61,
+  "end": 121.39,
+  "n": 1
+ },
+ {
+  "i": 29,
+  "text": "The gap between the two walls is kept at low pressure, so if anything leaks through, it's sucked away and filtered.",
+  "start": 121.54,
+  "end": 127.42,
+  "n": 1
+ },
+ {
+  "i": 30,
+  "text": "And up under the roof hang dozens of metal boxes.",
+  "start": 127.57,
+  "end": 130.35,
+  "n": 1
+ },
+ {
+  "i": 31,
+  "text": "Inside are plates that turn hydrogen back into water, before there's enough of it to explode.",
+  "start": 130.5,
+  "end": 135.48,
+  "n": 1
+ },
+ {
+  "i": 32,
+  "text": "They need no power, and no one has to turn them on.",
+  "start": 135.63,
+  "end": 138.3,
+  "n": 1
+ },
+ {
+  "i": 33,
+  "text": "And if the fuel does melt, and burns right through the bottom of a steel pot 25 centimetres thick?",
+  "start": 138.45,
+  "end": 143.28,
+  "n": 1
+ },
+ {
+  "i": 34,
+  "text": "Well, there's a plan for that too.",
+  "start": 143.43,
+  "end": 145.24,
+  "n": 1
+ },
+ {
+  "i": 35,
+  "text": "Under the reactor, there's a pit, and a sloping channel that leads to a big, flat floor.",
+  "start": 145.39,
+  "end": 150.05,
+  "n": 1
+ },
+ {
+  "i": 36,
+  "text": "The melted fuel burns through a plug, runs down, and spreads out over 170 square metres.",
+  "start": 150.2,
+  "end": 155.46,
+  "n": 1
+ },
+ {
+  "i": 37,
+  "text": "Spread that thin, it's much easier to cool.",
+  "start": 155.61,
+  "end": 157.89,
+  "n": 1
+ },
+ {
+  "i": 38,
+  "text": "Then valves open, and water flows in from below, and then over the top. No pumps needed.",
+  "start": 158.04,
+  "end": 162.72,
+  "n": 2
+ },
+ {
+  "i": 39,
+  "text": "It's called a core catcher.",
+  "start": 162.87,
+  "end": 164.41,
+  "n": 1
+ },
+ {
+  "i": 40,
+  "text": "It's a room that costs a fortune, and everyone hopes it will never be used.",
+  "start": 164.56,
+  "end": 168.28,
+  "n": 1
+ },
+ {
+  "i": 41,
+  "text": "So why go that far?",
+  "start": 168.43,
+  "end": 169.73,
+  "n": 1
+ },
+ {
+  "i": 42,
+  "text": "Because three times, it has really gone wrong.",
+  "start": 169.88,
+  "end": 172.13,
+  "n": 1
+ }
+]

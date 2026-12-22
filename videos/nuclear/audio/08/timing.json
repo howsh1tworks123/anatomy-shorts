@@ -1,0 +1,324 @@
+[
+ {
+  "i": 0,
+  "text": "So now it's built. How do you turn it on?",
+  "start": 0.0,
+  "end": 2.3,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "Not with a match.",
+  "start": 2.45,
+  "end": 3.42,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "First, they switch on the four big pumps.",
+  "start": 3.57,
+  "end": 5.89,
+  "n": 1
+ },
+ {
+  "i": 3,
+  "text": "They push the water so hard that the friction alone warms it up. Over many hours, it climbs to about 300 degrees.",
+  "start": 6.04,
+  "end": 12.56,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "The reactor isn't even running yet.",
+  "start": 12.71,
+  "end": 14.4,
+  "n": 1
+ },
+ {
+  "i": 5,
+  "text": "Then the operators start pulling the control rods out, one step at a time, and stop, and look.",
+  "start": 14.55,
+  "end": 19.56,
+  "n": 1
+ },
+ {
+  "i": 6,
+  "text": "They're counting neutrons.",
+  "start": 19.71,
+  "end": 21.09,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "text": "Every step, the count goes up, and then it levels off.",
+  "start": 21.24,
+  "end": 24.01,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "text": "Until, at one point, it doesn't level off. It keeps climbing slowly, all by itself.",
+  "start": 24.16,
+  "end": 29.2,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "Now each split is setting off exactly one more. The reactor is critical.",
+  "start": 29.35,
+  "end": 33.34,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "In the movies, that word means disaster. In here, it means it's working.",
+  "start": 33.49,
+  "end": 37.52,
+  "n": 2
+ },
+ {
+  "i": 11,
+  "text": "But hang on. A neutron lives for less than a thousandth of a second in there.",
+  "start": 37.67,
+  "end": 41.73,
+  "n": 2
+ },
+ {
+  "i": 12,
+  "text": "So why doesn't the power just explode upwards before anyone can blink?",
+  "start": 41.88,
+  "end": 45.47,
+  "n": 1
+ },
+ {
+  "i": 13,
+  "text": "Because not all the neutrons come out right away.",
+  "start": 45.62,
+  "end": 47.8,
+  "n": 1
+ },
+ {
+  "i": 14,
+  "text": "About 1 in 150 shows up late. Seconds late, sometimes almost a minute.",
+  "start": 47.95,
+  "end": 52.94,
+  "n": 2
+ },
+ {
+  "i": 15,
+  "text": "They come from the broken pieces, as they settle down.",
+  "start": 53.09,
+  "end": 55.71,
+  "n": 1
+ },
+ {
+  "i": 16,
+  "text": "And the reactor is set up so that it needs those late ones to keep going.",
+  "start": 55.86,
+  "end": 59.67,
+  "n": 1
+ },
+ {
+  "i": 17,
+  "text": "So the whole thing moves at their speed. Slow enough for people and machines to steer.",
+  "start": 59.82,
+  "end": 64.6,
+  "n": 2
+ },
+ {
+  "i": 18,
+  "text": "And it steers itself, too.",
+  "start": 64.75,
+  "end": 66.29,
+  "n": 1
+ },
+ {
+  "i": 19,
+  "text": "Say the grid suddenly wants more power. The turbine takes more steam, and the water comes back a little colder.",
+  "start": 66.44,
+  "end": 72.03,
+  "n": 2
+ },
+ {
+  "i": 20,
+  "text": "Colder water is denser, so it slows neutrons better, and the power goes up to match.",
+  "start": 72.18,
+  "end": 76.33,
+  "n": 1
+ },
+ {
+  "i": 21,
+  "text": "Nobody touched a thing.",
+  "start": 76.48,
+  "end": 77.79,
+  "n": 1
+ },
+ {
+  "i": 22,
+  "text": "And if somebody has to add power by hand, they do it slowly, because hot fuel doesn't like surprises.",
+  "start": 77.94,
+  "end": 83.44,
+  "n": 1
+ },
+ {
+  "i": 23,
+  "text": "In the control room, a small crew keeps watch, day and night, in shifts.",
+  "start": 83.59,
+  "end": 87.59,
+  "n": 1
+ },
+ {
+  "i": 24,
+  "text": "Most of the time, nothing happens. That's the idea.",
+  "start": 87.74,
+  "end": 90.73,
+  "n": 2
+ },
+ {
+  "i": 25,
+  "text": "And they spend weeks every year in an exact copy of this room, where the trainers throw disasters at them.",
+  "start": 90.88,
+  "end": 96.38,
+  "n": 1
+ },
+ {
+  "i": 26,
+  "text": "There are two of everything that matters, and the computers vote. If two out of four sensors say something's wrong, the reactor shuts down without asking anyone.",
+  "start": 96.53,
+  "end": 104.83,
+  "n": 2
+ },
+ {
+  "i": 27,
+  "text": "A reactor likes to run flat out, for months at a time.",
+  "start": 104.98,
+  "end": 107.87,
+  "n": 1
+ },
+ {
+  "i": 28,
+  "text": "The fuel costs so little that there's no point in saving it.",
+  "start": 108.02,
+  "end": 110.93,
+  "n": 1
+ },
+ {
+  "i": 29,
+  "text": "But slowly, the fuel gets tired.",
+  "start": 111.08,
+  "end": 112.94,
+  "n": 1
+ },
+ {
+  "i": 30,
+  "text": "There's less uranium 235 left, and the leftovers from all those splits start to steal neutrons.",
+  "start": 113.09,
+  "end": 118.58,
+  "n": 1
+ },
+ {
+  "i": 31,
+  "text": "So about once a year, or every other year, they shut it down and swap some of the fuel.",
+  "start": 118.73,
+  "end": 123.37,
+  "n": 1
+ },
+ {
+  "i": 32,
+  "text": "And this is one of the strangest jobs in the whole plant.",
+  "start": 123.52,
+  "end": 126.28,
+  "n": 1
+ },
+ {
+  "i": 33,
+  "text": "Fuel that's been in there is so radioactive that standing next to it would kill you within minutes.",
+  "start": 126.43,
+  "end": 130.83,
+  "n": 1
+ },
+ {
+  "i": 34,
+  "text": "So they do it all under water.",
+  "start": 130.98,
+  "end": 132.77,
+  "n": 1
+ },
+ {
+  "i": 35,
+  "text": "They unbolt the lid, lift it off, and flood the space above the reactor, until there's a pool more than 10 metres deep.",
+  "start": 132.92,
+  "end": 138.95,
+  "n": 1
+ },
+ {
+  "i": 36,
+  "text": "Water is a really good shield. A couple of metres of it stops almost everything.",
+  "start": 139.1,
+  "end": 143.59,
+  "n": 2
+ },
+ {
+  "i": 37,
+  "text": "Then a crane on rails lowers a long arm into the core, grabs one bundle, and pulls it up.",
+  "start": 143.74,
+  "end": 148.57,
+  "n": 1
+ },
+ {
+  "i": 38,
+  "text": "It never leaves the water. The people on the bridge above can look straight down at it, and they're perfectly safe.",
+  "start": 148.72,
+  "end": 154.0,
+  "n": 2
+ },
+ {
+  "i": 39,
+  "text": "It gets tipped on its side, slides through a tunnel in the wall, and stands up again in a second pool next door.",
+  "start": 154.15,
+  "end": 159.31,
+  "n": 1
+ },
+ {
+  "i": 40,
+  "text": "And if you turn down the lights, it glows blue.",
+  "start": 159.46,
+  "end": 162.04,
+  "n": 1
+ },
+ {
+  "i": 41,
+  "text": "That's because tiny particles from the fuel are moving faster than light does in water.",
+  "start": 162.19,
+  "end": 166.2,
+  "n": 1
+ },
+ {
+  "i": 42,
+  "text": "It's like a sonic boom, but with light.",
+  "start": 166.35,
+  "end": 168.48,
+  "n": 1
+ },
+ {
+  "i": 43,
+  "text": "They take out about a quarter of the fuel, shuffle the rest around, and fill the gaps with fresh bundles.",
+  "start": 168.63,
+  "end": 173.6,
+  "n": 1
+ },
+ {
+  "i": 44,
+  "text": "Meanwhile, about a thousand extra people swarm over the plant and check everything they can't reach when it's running.",
+  "start": 173.75,
+  "end": 178.99,
+  "n": 1
+ },
+ {
+  "i": 45,
+  "text": "A few weeks later, the lid goes back on, and it all starts over again.",
+  "start": 179.14,
+  "end": 182.91,
+  "n": 1
+ }
+]

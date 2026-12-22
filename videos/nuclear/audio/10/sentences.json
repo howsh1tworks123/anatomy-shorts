@@ -1,0 +1,366 @@
+[
+ {
+  "i": 0,
+  "text": "Now for the thing everyone wonders about.",
+  "start": 0.0,
+  "end": 2.23
+ },
+ {
+  "i": 1,
+  "text": "What if something breaks?",
+  "start": 2.38,
+  "end": 3.69
+ },
+ {
+  "i": 2,
+  "text": "Let's start with the good news.",
+  "start": 3.84,
+  "end": 5.29
+ },
+ {
+  "i": 3,
+  "text": "You can stop the chain reaction in seconds.",
+  "start": 5.44,
+  "end": 7.79
+ },
+ {
+  "i": 4,
+  "text": "The rods drop, and it's over.",
+  "start": 7.94,
+  "end": 9.59
+ },
+ {
+  "i": 5,
+  "text": "And now the bad news.",
+  "start": 9.74,
+  "end": 11.34
+ },
+ {
+  "i": 6,
+  "text": "The heat doesn't stop.",
+  "start": 11.49,
+  "end": 12.58
+ },
+ {
+  "i": 7,
+  "text": "All those broken pieces of atoms are still falling apart, and you can't switch that off.",
+  "start": 12.73,
+  "end": 17.47
+ },
+ {
+  "i": 8,
+  "text": "Right after the rods drop, the fuel still makes about 6 percent of full power.",
+  "raw": "Right after the rods drop, the fuel still makes about {6|six} percent of full power.",
+  "say": "Right after the rods drop, the fuel still makes about six percent of full power.",
+  "start": 17.62,
+  "end": 21.91
+ },
+ {
+  "i": 9,
+  "text": "In this reactor, that's more than 250 megawatts, with everything turned off.",
+  "raw": "In this reactor, that's more than {250|two hundred and fifty} megawatts, with everything turned off.",
+  "say": "In this reactor, that's more than two hundred and fifty megawatts, with everything turned off.",
+  "start": 22.06,
+  "end": 26.35
+ },
+ {
+  "i": 10,
+  "text": "After an hour, it's down to about one and a half percent.",
+  "start": 26.5,
+  "end": 29.38
+ },
+ {
+  "i": 11,
+  "text": "After a day, less than half a percent.",
+  "start": 29.53,
+  "end": 31.77
+ },
+ {
+  "i": 12,
+  "text": "That's still about 20 megawatts.",
+  "raw": "That's still about {20|twenty} megawatts.",
+  "say": "That's still about twenty megawatts.",
+  "start": 31.92,
+  "end": 33.82
+ },
+ {
+  "i": 13,
+  "text": "Enough to boil away a bathtub of water every 20 seconds.",
+  "raw": "Enough to boil away a bathtub of water every {20|twenty} seconds.",
+  "say": "Enough to boil away a bathtub of water every twenty seconds.",
+  "start": 33.97,
+  "end": 37.21
+ },
+ {
+  "i": 14,
+  "text": "So you have to keep cooling it, for days, and weeks, and months.",
+  "start": 37.36,
+  "end": 40.5
+ },
+ {
+  "i": 15,
+  "text": "If you don't, the water boils away.",
+  "start": 40.65,
+  "end": 42.66
+ },
+ {
+  "i": 16,
+  "text": "The rods dry out, and they get hotter and hotter.",
+  "start": 42.81,
+  "end": 45.6
+ },
+ {
+  "i": 17,
+  "text": "At around 1,200 degrees, the metal tubes start to burn in the steam.",
+  "raw": "At around {1,200|one thousand two hundred} degrees, the metal tubes start to burn in the steam.",
+  "say": "At around one thousand two hundred degrees, the metal tubes start to burn in the steam.",
+  "start": 45.75,
+  "end": 49.65
+ },
+ {
+  "i": 18,
+  "text": "That makes even more heat, and it makes hydrogen, a gas that can explode.",
+  "start": 49.8,
+  "end": 53.44
+ },
+ {
+  "i": 19,
+  "text": "And above about 2,800 degrees, the fuel itself melts.",
+  "raw": "And above about {2,800|two thousand eight hundred} degrees, the fuel itself melts.",
+  "say": "And above about two thousand eight hundred degrees, the fuel itself melts.",
+  "start": 53.59,
+  "end": 57.11
+ },
+ {
+  "i": 20,
+  "text": "That's a meltdown.",
+  "start": 57.26,
+  "end": 58.43
+ },
+ {
+  "i": 21,
+  "text": "So almost everything in a nuclear plant is there for one reason: keep water on the fuel.",
+  "start": 58.58,
+  "end": 63.41
+ },
+ {
+  "i": 22,
+  "text": "And here's how this one does it.",
+  "start": 63.56,
+  "end": 65.03
+ },
+ {
+  "i": 23,
+  "text": "Say a big pipe breaks.",
+  "start": 65.18,
+  "end": 66.73
+ },
+ {
+  "i": 24,
+  "text": "The water flashes into steam, and the pressure drops.",
+  "start": 66.88,
+  "end": 69.57
+ },
+ {
+  "i": 25,
+  "text": "Straight away, tanks full of water push themselves empty into the reactor.",
+  "start": 69.72,
+  "end": 73.37
+ },
+ {
+  "i": 26,
+  "text": "No pumps, just gas pressure.",
+  "start": 73.52,
+  "end": 75.68
+ },
+ {
+  "i": 27,
+  "text": "Then the pumps kick in.",
+  "start": 75.83,
+  "end": 77.31
+ },
+ {
+  "i": 28,
+  "text": "And there aren't one or two sets of them.",
+  "start": 77.46,
+  "end": 79.46
+ },
+ {
+  "i": 29,
+  "text": "There are four.",
+  "start": 79.61,
+  "end": 80.51
+ },
+ {
+  "i": 30,
+  "text": "Each set has its own pumps, its own cooling, its own power.",
+  "start": 80.66,
+  "end": 83.86
+ },
+ {
+  "i": 31,
+  "text": "And each sits in its own building, one on every side of the reactor, so a fire or a flood in one can't take out the others.",
+  "start": 84.01,
+  "end": 90.61
+ },
+ {
+  "i": 32,
+  "text": "One set is enough to do the job.",
+  "start": 90.76,
+  "end": 92.72
+ },
+ {
+  "i": 33,
+  "text": "No power from the grid?",
+  "start": 92.87,
+  "end": 94.3
+ },
+ {
+  "i": 34,
+  "text": "Four big diesel engines start up by themselves, in seconds.",
+  "start": 94.45,
+  "end": 97.84
+ },
+ {
+  "i": 35,
+  "text": "And if all four fail, there are two more, of a different kind.",
+  "start": 97.99,
+  "end": 101.0
+ },
+ {
+  "i": 36,
+  "text": "All the water that leaks out runs down to a big pool in the floor, and gets used again.",
+  "start": 101.15,
+  "end": 105.83
+ },
+ {
+  "i": 37,
+  "text": "So that's a lot of ways to keep it cool.",
+  "start": 105.98,
+  "end": 108.14
+ },
+ {
+  "i": 38,
+  "text": "But suppose they all fail.",
+  "start": 108.29,
+  "end": 109.76
+ },
+ {
+  "i": 39,
+  "text": "Then you've got the third wall.",
+  "start": 109.91,
+  "end": 111.4
+ },
+ {
+  "i": 40,
+  "text": "The building itself.",
+  "start": 111.55,
+  "end": 112.72
+ },
+ {
+  "i": 41,
+  "text": "The inner shell is concrete, more than a metre thick, with that steel skin on the inside.",
+  "start": 112.87,
+  "end": 117.46
+ },
+ {
+  "i": 42,
+  "text": "It's built to hold in the steam, even if everything in the reactor comes out.",
+  "start": 117.61,
+  "end": 121.39
+ },
+ {
+  "i": 43,
+  "text": "The gap between the two walls is kept at low pressure, so if anything leaks through, it's sucked away and filtered.",
+  "start": 121.54,
+  "end": 127.42
+ },
+ {
+  "i": 44,
+  "text": "And up under the roof hang dozens of metal boxes.",
+  "start": 127.57,
+  "end": 130.35
+ },
+ {
+  "i": 45,
+  "text": "Inside are plates that turn hydrogen back into water, before there's enough of it to explode.",
+  "start": 130.5,
+  "end": 135.48
+ },
+ {
+  "i": 46,
+  "text": "They need no power, and no one has to turn them on.",
+  "start": 135.63,
+  "end": 138.3
+ },
+ {
+  "i": 47,
+  "text": "And if the fuel does melt, and burns right through the bottom of a steel pot 25 centimetres thick?",
+  "raw": "And if the fuel does melt, and burns right through the bottom of a steel pot {25|twenty-five} centimetres thick?",
+  "say": "And if the fuel does melt, and burns right through the bottom of a steel pot twenty-five centimetres thick?",
+  "start": 138.45,
+  "end": 143.28
+ },
+ {
+  "i": 48,
+  "text": "Well, there's a plan for that too.",
+  "start": 143.43,
+  "end": 145.24
+ },
+ {
+  "i": 49,
+  "text": "Under the reactor, there's a pit, and a sloping channel that leads to a big, flat floor.",
+  "start": 145.39,
+  "end": 150.05
+ },
+ {
+  "i": 50,
+  "text": "The melted fuel burns through a plug, runs down, and spreads out over 170 square metres.",
+  "raw": "The melted fuel burns through a plug, runs down, and spreads out over {170|one hundred and seventy} square metres.",
+  "say": "The melted fuel burns through a plug, runs down, and spreads out over one hundred and seventy square metres.",
+  "start": 150.2,
+  "end": 155.46
+ },
+ {
+  "i": 51,
+  "text": "Spread that thin, it's much easier to cool.",
+  "start": 155.61,
+  "end": 157.89
+ },
+ {
+  "i": 52,
+  "text": "Then valves open, and water flows in from below, and then over the top.",
+  "start": 158.04,
+  "end": 161.54
+ },
+ {
+  "i": 53,
+  "text": "No pumps needed.",
+  "start": 161.69,
+  "end": 162.72
+ },
+ {
+  "i": 54,
+  "text": "It's called a core catcher.",
+  "start": 162.87,
+  "end": 164.41
+ },
+ {
+  "i": 55,
+  "text": "It's a room that costs a fortune, and everyone hopes it will never be used.",
+  "start": 164.56,
+  "end": 168.28
+ },
+ {
+  "i": 56,
+  "text": "So why go that far?",
+  "start": 168.43,
+  "end": 169.73
+ },
+ {
+  "i": 57,
+  "text": "Because three times, it has really gone wrong.",
+  "start": 169.88,
+  "end": 172.13
+ }
+]

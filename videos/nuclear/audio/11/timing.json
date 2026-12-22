@@ -1,0 +1,394 @@
+[
+ {
+  "i": 0,
+  "text": "Pennsylvania, 1979. It's four in the morning.",
+  "start": 0.0,
+  "end": 3.69,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "At Three Mile Island, the pumps that feed the steam generators stop.",
+  "start": 3.84,
+  "end": 7.34,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "The reactor heats up, and the pressure climbs. So a valve on top of the pressuriser opens and lets out steam. That's what it's for.",
+  "start": 7.49,
+  "end": 14.77,
+  "n": 3
+ },
+ {
+  "i": 3,
+  "text": "The rods drop. The chain reaction stops. So far, so good.",
+  "start": 14.92,
+  "end": 19.17,
+  "n": 3
+ },
+ {
+  "i": 4,
+  "text": "And then the valve should have closed. It didn't. It got stuck open.",
+  "start": 19.32,
+  "end": 24.05,
+  "n": 3
+ },
+ {
+  "i": 5,
+  "text": "But in the control room, a light says it's shut.",
+  "start": 24.2,
+  "end": 26.98,
+  "n": 1
+ },
+ {
+  "i": 6,
+  "text": "The light only showed that the valve had been told to close, not that it had.",
+  "start": 27.13,
+  "end": 30.83,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "text": "So water keeps pouring out, and nobody knows.",
+  "start": 30.98,
+  "end": 33.62,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "text": "The emergency pumps come on by themselves, just like they should.",
+  "start": 33.77,
+  "end": 37.2,
+  "n": 1
+ },
+ {
+  "i": 9,
+  "text": "But the gauges make it look like there's too much water. So the operators turn the pumps down.",
+  "start": 37.35,
+  "end": 42.09,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "For more than two hours, the reactor slowly boils dry.",
+  "start": 42.24,
+  "end": 45.37,
+  "n": 1
+ },
+ {
+  "i": 11,
+  "text": "Then somebody finally shuts a second valve. But by now, the top of the core is out of the water.",
+  "start": 45.52,
+  "end": 50.83,
+  "n": 2
+ },
+ {
+  "i": 12,
+  "text": "About half of it melted.",
+  "start": 50.98,
+  "end": 52.33,
+  "n": 1
+ },
+ {
+  "i": 13,
+  "text": "And the steel pot held. The building held.",
+  "start": 52.48,
+  "end": 54.83,
+  "n": 2
+ },
+ {
+  "i": 14,
+  "text": "Studies since then haven't found any health effects in the people who live nearby.",
+  "start": 54.98,
+  "end": 58.56,
+  "n": 1
+ },
+ {
+  "i": 15,
+  "text": "It took more than ten years to clean it up, with cameras on long poles and tools like fishing rods.",
+  "start": 58.71,
+  "end": 63.69,
+  "n": 1
+ },
+ {
+  "i": 16,
+  "text": "But it scared the world, and it changed how control rooms are built and how operators are trained.",
+  "start": 63.84,
+  "end": 68.78,
+  "n": 1
+ },
+ {
+  "i": 17,
+  "text": "Chernobyl was something else.",
+  "start": 68.93,
+  "end": 70.41,
+  "n": 1
+ },
+ {
+  "i": 18,
+  "text": "It was a different kind of reactor, and it had a nasty habit.",
+  "start": 70.56,
+  "end": 73.53,
+  "n": 1
+ },
+ {
+  "i": 19,
+  "text": "Here, it wasn't the water that slowed the neutrons. It was a giant block of graphite.",
+  "start": 73.68,
+  "end": 78.13,
+  "n": 2
+ },
+ {
+  "i": 20,
+  "text": "The water mostly got in the way. It swallowed some of them.",
+  "start": 78.28,
+  "end": 81.37,
+  "n": 2
+ },
+ {
+  "i": 21,
+  "text": "So if the water boiled away, the power didn't drop. It went up.",
+  "start": 81.52,
+  "end": 85.14,
+  "n": 2
+ },
+ {
+  "i": 22,
+  "text": "More power, more boiling. More boiling, more power.",
+  "start": 85.29,
+  "end": 88.68,
+  "n": 2
+ },
+ {
+  "i": 23,
+  "text": "On the night of April 26, 1986, they were running a safety test.",
+  "start": 88.83,
+  "end": 92.51,
+  "n": 1
+ },
+ {
+  "i": 24,
+  "text": "The power fell almost to nothing, and the reactor filled up with a gas that eats neutrons.",
+  "start": 92.66,
+  "end": 97.53,
+  "n": 1
+ },
+ {
+  "i": 25,
+  "text": "To get it going again, they pulled out almost all the control rods. Far more than the rules allowed.",
+  "start": 97.68,
+  "end": 103.01,
+  "n": 2
+ },
+ {
+  "i": 26,
+  "text": "At 1:23 in the morning, they started the test. The pumps slowed down, and the water began to boil.",
+  "start": 103.16,
+  "end": 108.61,
+  "n": 2
+ },
+ {
+  "i": 27,
+  "text": "36 seconds later, someone pressed the emergency button, and the rods started moving in.",
+  "start": 108.76,
+  "end": 113.77,
+  "n": 1
+ },
+ {
+  "i": 28,
+  "text": "But the tips of those rods were made of graphite.",
+  "start": 113.92,
+  "end": 116.6,
+  "n": 1
+ },
+ {
+  "i": 29,
+  "text": "So for the first few seconds, they didn't slow the reaction down. They sped it up.",
+  "start": 116.75,
+  "end": 121.09,
+  "n": 2
+ },
+ {
+  "i": 30,
+  "text": "The power shot up to many times more than the reactor was built for.",
+  "start": 121.24,
+  "end": 124.68,
+  "n": 1
+ },
+ {
+  "i": 31,
+  "text": "The fuel burst, the water turned to steam all at once, and it blew off a lid that weighed about 1,000 tonnes.",
+  "start": 124.83,
+  "end": 130.55,
+  "n": 1
+ },
+ {
+  "i": 32,
+  "text": "And there was no containment building. There was just an ordinary roof.",
+  "start": 130.7,
+  "end": 134.03,
+  "n": 2
+ },
+ {
+  "i": 33,
+  "text": "The core lay open to the sky, and it burned for about 10 days.",
+  "start": 134.18,
+  "end": 137.69,
+  "n": 1
+ },
+ {
+  "i": 34,
+  "text": "2 workers died that night, and 28 more from radiation in the months after.",
+  "start": 137.84,
+  "end": 141.71,
+  "n": 1
+ },
+ {
+  "i": 35,
+  "text": "Thousands of children got thyroid cancer from drinking milk with radioactive iodine in it. Most of them survived.",
+  "start": 141.86,
+  "end": 147.75,
+  "n": 2
+ },
+ {
+  "i": 36,
+  "text": "In the long run, the UN has estimated up to 4,000 deaths among the people who got the most radiation. Others think it's far more.",
+  "start": 147.9,
+  "end": 155.13,
+  "n": 2
+ },
+ {
+  "i": 37,
+  "text": "Today, the whole ruin sits inside a giant steel arch, tall enough to cover the Statue of Liberty. They built it off to the side, and slid it over on rails.",
+  "start": 155.28,
+  "end": 163.89,
+  "n": 2
+ },
+ {
+  "i": 38,
+  "text": "A reactor like the one in Finland can't run away like that. Take its water away, and the chain reaction dies.",
+  "start": 164.04,
+  "end": 169.82,
+  "n": 2
+ },
+ {
+  "i": 39,
+  "text": "But it can still melt. And that's what happened in Japan.",
+  "start": 169.97,
+  "end": 172.85,
+  "n": 2
+ },
+ {
+  "i": 40,
+  "text": "March 11, 2011. One of the strongest earthquakes ever measured hits the coast.",
+  "start": 173.0,
+  "end": 177.55,
+  "n": 2
+ },
+ {
+  "i": 41,
+  "text": "At Fukushima, the three reactors that are running shut themselves down. The rods go in, exactly as planned.",
+  "start": 177.7,
+  "end": 183.81,
+  "n": 2
+ },
+ {
+  "i": 42,
+  "text": "The power lines are down, so the diesels start. Everything's working.",
+  "start": 183.96,
+  "end": 187.8,
+  "n": 2
+ },
+ {
+  "i": 43,
+  "text": "And then, about 50 minutes later, comes the wave.",
+  "start": 188.35,
+  "end": 191.25,
+  "n": 1
+ },
+ {
+  "i": 44,
+  "text": "It's about 14 metres high, and the plant was built to handle less than 6.",
+  "start": 191.4,
+  "end": 195.5,
+  "n": 1
+ },
+ {
+  "i": 45,
+  "text": "The water pours over the wall, and into the basements. And that's where most of the diesels are.",
+  "start": 195.65,
+  "end": 200.94,
+  "n": 2
+ },
+ {
+  "i": 46,
+  "text": "One by one, they drown. Almost everything goes dark.",
+  "start": 201.09,
+  "end": 204.5,
+  "n": 2
+ },
+ {
+  "i": 47,
+  "text": "No power, no pumps. And fuel that's still hot.",
+  "start": 204.65,
+  "end": 208.09,
+  "n": 2
+ },
+ {
+  "i": 48,
+  "text": "Over the next three days, the water in three reactors boils away, and all three cores melt.",
+  "start": 208.24,
+  "end": 213.64,
+  "n": 1
+ },
+ {
+  "i": 49,
+  "text": "The hot metal and the steam make hydrogen. It leaks up under the roof, and blows the tops off the buildings.",
+  "start": 213.79,
+  "end": 219.19,
+  "n": 2
+ },
+ {
+  "i": 50,
+  "text": "Well over 100,000 people had to leave their homes.",
+  "start": 219.34,
+  "end": 222.37,
+  "n": 1
+ },
+ {
+  "i": 51,
+  "text": "So far, Japan has officially linked one death to the radiation.",
+  "start": 222.52,
+  "end": 225.77,
+  "n": 1
+ },
+ {
+  "i": 52,
+  "text": "But more than 2,000 people died because of the evacuation itself: old and sick people, moved in a hurry, and years of stress.",
+  "start": 225.92,
+  "end": 232.97,
+  "n": 1
+ },
+ {
+  "i": 53,
+  "text": "Cleaning up will take decades. In 2024, a robot like a fishing rod brought out the very first piece of melted fuel. It weighed less than a gram.",
+  "start": 233.12,
+  "end": 241.56,
+  "n": 3
+ },
+ {
+  "i": 54,
+  "text": "And here's what's so frustrating. Along the same coast, even closer to the earthquake, stood another nuclear plant.",
+  "start": 241.71,
+  "end": 247.44,
+  "n": 2
+ },
+ {
+  "i": 55,
+  "text": "One of its engineers had insisted on building it higher up, even though the others said it was too much. And it shut down safely.",
+  "start": 247.59,
+  "end": 254.2,
+  "n": 2
+ }
+]
