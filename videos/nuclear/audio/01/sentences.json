@@ -1,0 +1,260 @@
+[
+ {
+  "i": 0,
+  "text": "Start with the atom itself.",
+  "start": 0.0,
+  "end": 1.57
+ },
+ {
+  "i": 1,
+  "text": "Almost all of its weight sits right in the middle, in the nucleus: a tight ball of protons and neutrons.",
+  "start": 1.72,
+  "end": 7.25
+ },
+ {
+  "i": 2,
+  "text": "And that ball is tiny.",
+  "start": 7.4,
+  "end": 8.68
+ },
+ {
+  "i": 3,
+  "text": "If the atom were as big as a football stadium, the nucleus would be about the size of a pea.",
+  "start": 8.83,
+  "end": 13.39
+ },
+ {
+  "i": 4,
+  "text": "Uranium 235 has 92 protons and 143 neutrons.",
+  "raw": "Uranium {235|two thirty-five} has {92|ninety-two} protons and {143|a hundred and forty-three} neutrons.",
+  "say": "Uranium two thirty-five has ninety-two protons and a hundred and forty-three neutrons.",
+  "start": 13.54,
+  "end": 18.79
+ },
+ {
+  "i": 5,
+  "text": "The protons all push each other away, because they carry the same charge.",
+  "start": 18.94,
+  "end": 22.51
+ },
+ {
+  "i": 6,
+  "text": "Only the nuclear force, a kind of very short-range glue, holds them together.",
+  "start": 22.66,
+  "end": 26.48
+ },
+ {
+  "i": 7,
+  "text": "And in a nucleus this big, the glue is only just winning.",
+  "start": 26.63,
+  "end": 29.74
+ },
+ {
+  "i": 8,
+  "text": "So all it takes is one more neutron.",
+  "start": 30.29,
+  "end": 32.28
+ },
+ {
+  "i": 9,
+  "text": "A neutron has no charge, so nothing pushes it away.",
+  "start": 32.43,
+  "end": 35.15
+ },
+ {
+  "i": 10,
+  "text": "It drifts straight in.",
+  "start": 35.3,
+  "end": 36.57
+ },
+ {
+  "i": 11,
+  "text": "The nucleus swallows it, starts to wobble, stretches like a drop of water, and snaps in two.",
+  "start": 36.72,
+  "end": 41.67
+ },
+ {
+  "i": 12,
+  "text": "The two halves shoot apart at more than 10,000 kilometres a second.",
+  "raw": "The two halves shoot apart at more than {10,000|ten thousand} kilometres a second.",
+  "say": "The two halves shoot apart at more than ten thousand kilometres a second.",
+  "start": 41.82,
+  "end": 45.23
+ },
+ {
+  "i": 13,
+  "text": "And two or three new neutrons fly out with them.",
+  "start": 45.38,
+  "end": 47.92
+ },
+ {
+  "i": 14,
+  "text": "Now put the pieces on a scale, and something is missing.",
+  "start": 48.47,
+  "end": 51.18
+ },
+ {
+  "i": 15,
+  "text": "Together they weigh about a tenth of a percent less than before.",
+  "start": 51.33,
+  "end": 54.32
+ },
+ {
+  "i": 16,
+  "text": "That missing mass has turned into energy.",
+  "start": 54.47,
+  "end": 56.6
+ },
+ {
+  "i": 17,
+  "text": "The halves slam into the atoms around them and shake them, and shaking atoms are what heat is.",
+  "start": 56.75,
+  "end": 61.49
+ },
+ {
+  "i": 18,
+  "text": "One split gives about fifty million times more energy than burning one atom of carbon.",
+  "start": 61.64,
+  "end": 65.99
+ },
+ {
+  "i": 19,
+  "text": "So a single fuel pellet, the size of a fingertip, holds about as much energy as a tonne of coal.",
+  "start": 66.14,
+  "end": 71.23
+ },
+ {
+  "i": 20,
+  "text": "Now, back to those new neutrons.",
+  "start": 71.78,
+  "end": 73.63
+ },
+ {
+  "i": 21,
+  "text": "Each one can hit another nucleus, and split that one too.",
+  "start": 73.78,
+  "end": 77.0
+ },
+ {
+  "i": 22,
+  "text": "One split becomes two, two become four, and four become eight.",
+  "start": 77.15,
+  "end": 80.4
+ },
+ {
+  "i": 23,
+  "text": "That's a chain reaction.",
+  "start": 80.55,
+  "end": 81.77
+ },
+ {
+  "i": 24,
+  "text": "But there's a catch: new neutrons are much too fast.",
+  "start": 81.92,
+  "end": 84.81
+ },
+ {
+  "i": 25,
+  "text": "They fly at about 20,000 kilometres a second, and most of them race straight past.",
+  "raw": "They fly at about {20,000|twenty thousand} kilometres a second, and most of them race straight past.",
+  "say": "They fly at about twenty thousand kilometres a second, and most of them race straight past.",
+  "start": 84.96,
+  "end": 89.54
+ },
+ {
+  "i": 26,
+  "text": "So the reactor is filled with water.",
+  "start": 89.69,
+  "end": 91.54
+ },
+ {
+  "i": 27,
+  "text": "The neutrons bounce off the hydrogen in it, and slow down to just a few kilometres a second.",
+  "start": 91.69,
+  "end": 96.29
+ },
+ {
+  "i": 28,
+  "text": "And a slow neutron is hundreds of times more likely to split uranium 235.",
+  "raw": "And a slow neutron is hundreds of times more likely to split uranium {235|two thirty-five}.",
+  "say": "And a slow neutron is hundreds of times more likely to split uranium two thirty-five.",
+  "start": 96.44,
+  "end": 101.26
+ },
+ {
+  "i": 29,
+  "text": "To run a power plant, you want exactly one neutron from each split to cause the next one.",
+  "start": 101.81,
+  "end": 106.4
+ },
+ {
+  "i": 30,
+  "text": "More than that, and the power climbs.",
+  "start": 106.55,
+  "end": 108.55
+ },
+ {
+  "i": 31,
+  "text": "Fewer, and it dies out.",
+  "start": 108.7,
+  "end": 110.14
+ },
+ {
+  "i": 32,
+  "text": "That's what control rods are for: they soak up neutrons.",
+  "start": 110.29,
+  "end": 113.24
+ },
+ {
+  "i": 33,
+  "text": "Push them in, and the reaction slows down.",
+  "start": 113.39,
+  "end": 115.68
+ },
+ {
+  "i": 34,
+  "text": "Pull them out, and it picks up again.",
+  "start": 115.83,
+  "end": 117.47
+ },
+ {
+  "i": 35,
+  "text": "So can it blow up like an atomic bomb?",
+  "start": 117.62,
+  "end": 120.04
+ },
+ {
+  "i": 36,
+  "text": "No.",
+  "start": 120.59,
+  "end": 121.2
+ },
+ {
+  "i": 37,
+  "text": "A bomb needs uranium that's about 90% 235, and reactor fuel is only 3 to 5%.",
+  "raw": "A bomb needs uranium that's about {90%|ninety percent} {235|two thirty-five}, and reactor fuel is only {3 to 5%|three to five percent}.",
+  "say": "A bomb needs uranium that's about ninety percent two thirty-five, and reactor fuel is only three to five percent.",
+  "start": 121.75,
+  "end": 127.77
+ },
+ {
+  "i": 38,
+  "text": "The rest is uranium 238, which mostly just swallows neutrons.",
+  "raw": "The rest is uranium {238|two thirty-eight}, which mostly just swallows neutrons.",
+  "say": "The rest is uranium two thirty-eight, which mostly just swallows neutrons.",
+  "start": 127.92,
+  "end": 132.01
+ },
+ {
+  "i": 39,
+  "text": "What you get instead is steady heat, day and night.",
+  "start": 132.16,
+  "end": 134.88
+ },
+ {
+  "i": 40,
+  "text": "And all that heat has one job: to boil water.",
+  "start": 135.03,
+  "end": 138.05
+ }
+]
