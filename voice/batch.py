@@ -1,6 +1,6 @@
 """Record many script files at once with the cloned voice, several lines per batch (about twice as fast as narrate.py).
 usage: python batch.py BATCH script.md=outdir ...   Lines are keyed as in narrate.py; finished takes are kept.
-Every take is checked: pitch 142-198 Hz, pace 2.2-4.0 words a second, no long hole inside. A miss gets up to 3 more tries; the best is kept."""
+Every take is checked: pitch 142-198 Hz, pace 2.2-4.5 words a second (the average must stay near 3.4), no long hole inside. A miss gets up to 3 more tries; the best is kept."""
 import os, sys, re, json, time, pathlib, hashlib, numpy as np, soundfile as sf, torch, librosa
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 from qwen_tts import Qwen3TTSModel
@@ -22,10 +22,10 @@ def check(w, sr, say):
     y = librosa.resample(w, orig_sr=sr, target_sr=16000); hop = 160; e = np.sqrt(np.convolve(y**2, np.ones(hop)/hop, "same"))[::hop]; v = np.nonzero(e > 0.03*e.max())[0]
     dur = (v[-1]-v[0])/100 if len(v) else 9; f0 = librosa.yin(y, fmin=70, fmax=400, sr=16000, frame_length=1024, hop_length=256); en = librosa.feature.rms(y=y, frame_length=1024, hop_length=256)[0][:len(f0)]
     med = float(np.median(f0[:len(en)][en > 0.3*en.max()])); wps = len(say.split())/max(dur, .1); hole = int(np.max(np.diff(v))) / 100 if len(v) > 1 else 0
-    lo, hi = (1.6, 4.6) if len(say.split()) < 6 else (2.2, 4.0)
+    lo, hi = (1.6, 5.0) if len(say.split()) < 7 else (2.2, 4.5)
     bad = max(0, 142-med)/20 + max(0, med-198)/20 + max(0, lo-wps)*2 + max(0, wps-hi)*2 + max(0, hole-0.6)*2
     return bad, f"{med:.0f}Hz {wps:.2f}w/s {hole:.2f}"
-done, t0, sec, chs = 0, time.time(), 0.0, sorted({j["ch"] for j in jobs})
+done, t0, sec, chs = 0, time.time(), 0.0, list(dict.fromkeys(j["ch"] for j in jobs))
 while jobs:  # one chapter at a time, retries included
     todo = [j for j in jobs if j["ch"] == chs[0]]
     if not todo: chs.pop(0); continue

@@ -1,0 +1,78 @@
+[
+ {
+  "i": 0,
+  "text": "This is an atom being ripped in half.",
+  "start": 0.0,
+  "end": 2.17
+ },
+ {
+  "i": 1,
+  "text": "A nuclear power plant does that more than 100 billion billion times a second.",
+  "raw": "A nuclear power plant does that more than {100|one hundred} billion billion times a second.",
+  "say": "A nuclear power plant does that more than one hundred billion billion times a second.",
+  "start": 2.32,
+  "end": 6.47
+ },
+ {
+  "i": 2,
+  "text": "And all of it happens in here, in a steel pot with walls 25 centimetres thick.",
+  "raw": "And all of it happens in here, in a steel pot with walls {25|twenty-five} centimetres thick.",
+  "say": "And all of it happens in here, in a steel pot with walls twenty-five centimetres thick.",
+  "start": 6.62,
+  "end": 11.27
+ },
+ {
+  "i": 3,
+  "text": "The heat boils water in machines as tall as an eight-storey building.",
+  "start": 11.42,
+  "end": 14.78
+ },
+ {
+  "i": 4,
+  "text": "The steam slams into blades that are longer than most people, and spins a shaft 68 metres long.",
+  "raw": "The steam slams into blades that are longer than most people, and spins a shaft {68|sixty-eight} metres long.",
+  "say": "The steam slams into blades that are longer than most people, and spins a shaft sixty-eight metres long.",
+  "start": 14.93,
+  "end": 20.77
+ },
+ {
+  "i": 5,
+  "text": "And that one shaft makes enough power for about a seventh of Finland.",
+  "start": 20.92,
+  "end": 24.23
+ },
+ {
+  "i": 6,
+  "text": "Today we'll build the whole thing from the inside out, starting with a single atom.",
+  "start": 24.38,
+  "end": 28.35
+ },
+ {
+  "i": 7,
+  "text": "We'll make the fuel, start the reactor, and swap out its fuel under 10 metres of water.",
+  "raw": "We'll make the fuel, start the reactor, and swap out its fuel under {10|ten} metres of water.",
+  "say": "We'll make the fuel, start the reactor, and swap out its fuel under ten metres of water.",
+  "start": 28.5,
+  "end": 32.94
+ },
+ {
+  "i": 8,
+  "text": "We'll look at what happens when it all goes wrong.",
+  "start": 33.09,
+  "end": 35.32
+ },
+ {
+  "i": 9,
+  "text": "And we'll follow the waste, 430 metres down, into a hole that's meant to stay shut forever.",
+  "raw": "And we'll follow the waste, {430|four hundred and thirty} metres down, into a hole that's meant to stay shut forever.",
+  "say": "And we'll follow the waste, four hundred and thirty metres down, into a hole that's meant to stay shut forever.",
+  "start": 35.47,
+  "end": 40.85
+ },
+ {
+  "i": 10,
+  "text": "This is how a nuclear power plant works.",
+  "start": 41.0,
+  "end": 43.27
+ }
+]

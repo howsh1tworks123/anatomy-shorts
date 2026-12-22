@@ -1,0 +1,416 @@
+[
+ {
+  "i": 0,
+  "text": "The reactor we're going to build is a real one.",
+  "start": 0.0,
+  "end": 2.55
+ },
+ {
+  "i": 1,
+  "text": "It's called Olkiluoto 3, and it stands on an island in Finland.",
+  "raw": "It's called {Olkiluoto|Oll-kee-loo-oh-toh} {3|three}, and it stands on an island in Finland.",
+  "say": "It's called Oll-kee-loo-oh-toh three, and it stands on an island in Finland.",
+  "start": 2.7,
+  "end": 7.1
+ },
+ {
+  "i": 2,
+  "text": "It's one of the most powerful reactors on Earth.",
+  "start": 7.25,
+  "end": 9.51
+ },
+ {
+  "i": 3,
+  "text": "And at the heart of it is this: the pressure vessel.",
+  "start": 9.66,
+  "end": 12.62
+ },
+ {
+  "i": 4,
+  "text": "It's a steel pot almost 13 metres tall and about 5 metres wide on the inside.",
+  "raw": "It's a steel pot almost {13|thirteen} metres tall and about {5|five} metres wide on the inside.",
+  "say": "It's a steel pot almost thirteen metres tall and about five metres wide on the inside.",
+  "start": 12.77,
+  "end": 17.54
+ },
+ {
+  "i": 5,
+  "text": "The walls are 25 centimetres of solid steel, and with the lid on, it weighs 526 tonnes.",
+  "raw": "The walls are {25|twenty-five} centimetres of solid steel, and with the lid on, it weighs {526|five hundred and twenty-six} tonnes.",
+  "say": "The walls are twenty-five centimetres of solid steel, and with the lid on, it weighs five hundred and twenty-six tonnes.",
+  "start": 17.69,
+  "end": 23.73
+ },
+ {
+  "i": 6,
+  "text": "That's more than a fully loaded jumbo jet.",
+  "start": 23.88,
+  "end": 26.04
+ },
+ {
+  "i": 7,
+  "text": "Inside goes the fuel.",
+  "start": 26.19,
+  "end": 27.66
+ },
+ {
+  "i": 8,
+  "text": "All 241 bundles, standing side by side.",
+  "raw": "All {241|two hundred and forty-one} bundles, standing side by side.",
+  "say": "All two hundred and forty-one bundles, standing side by side.",
+  "start": 27.81,
+  "end": 30.82
+ },
+ {
+  "i": 9,
+  "text": "That's almost 64,000 rods, and about 20 million pellets.",
+  "raw": "That's almost {64,000|sixty-four thousand} rods, and about {20|twenty} million pellets.",
+  "say": "That's almost sixty-four thousand rods, and about twenty million pellets.",
+  "start": 30.97,
+  "end": 34.76
+ },
+ {
+  "i": 10,
+  "text": "Together they hold around 130 tonnes of uranium, enough to run for a year or more without stopping.",
+  "raw": "Together they hold around {130|one hundred and thirty} tonnes of uranium, enough to run for a year or more without stopping.",
+  "say": "Together they hold around one hundred and thirty tonnes of uranium, enough to run for a year or more without stopping.",
+  "start": 34.91,
+  "end": 40.48
+ },
+ {
+  "i": 11,
+  "text": "And packed together like this, with water in between, they can keep a chain reaction going.",
+  "start": 40.63,
+  "end": 45.23
+ },
+ {
+  "i": 12,
+  "text": "Everything that happens in this power plant starts here, in a space about 4 metres high and 4 metres across.",
+  "raw": "Everything that happens in this power plant starts here, in a space about {4|four} metres high and {4|four} metres across.",
+  "say": "Everything that happens in this power plant starts here, in a space about four metres high and four metres across.",
+  "start": 45.38,
+  "end": 50.8
+ },
+ {
+  "i": 13,
+  "text": "Now look at the water, because it's doing three jobs at once.",
+  "start": 50.95,
+  "end": 54.12
+ },
+ {
+  "i": 14,
+  "text": "Job one: it slows the neutrons down, so they can split more atoms.",
+  "start": 54.27,
+  "end": 58.24
+ },
+ {
+  "i": 15,
+  "text": "Job two: it carries the heat away.",
+  "start": 58.39,
+  "end": 60.43
+ },
+ {
+  "i": 16,
+  "text": "And job three: it's a safety brake.",
+  "start": 60.58,
+  "end": 62.62
+ },
+ {
+  "i": 17,
+  "text": "If the water gets too hot, it spreads out, and it gets worse at slowing neutrons.",
+  "start": 62.77,
+  "end": 66.93
+ },
+ {
+  "i": 18,
+  "text": "So fewer atoms split, and the power drops by itself.",
+  "start": 67.08,
+  "end": 70.05
+ },
+ {
+  "i": 19,
+  "text": "Lose the water completely, and the chain reaction stops.",
+  "start": 70.2,
+  "end": 73.29
+ },
+ {
+  "i": 20,
+  "text": "Follow it through.",
+  "start": 73.44,
+  "end": 74.41
+ },
+ {
+  "i": 21,
+  "text": "The water comes in here, near the top, at almost 300 degrees.",
+  "raw": "The water comes in here, near the top, at almost {300|three hundred} degrees.",
+  "say": "The water comes in here, near the top, at almost three hundred degrees.",
+  "start": 74.56,
+  "end": 78.17
+ },
+ {
+  "i": 22,
+  "text": "It runs down the gap between the wall and the core, turns around at the bottom, and shoots up between the rods.",
+  "start": 78.32,
+  "end": 83.69
+ },
+ {
+  "i": 23,
+  "text": "It rushes past them at about 5 metres a second.",
+  "raw": "It rushes past them at about {5|five} metres a second.",
+  "say": "It rushes past them at about five metres a second.",
+  "start": 83.84,
+  "end": 86.53
+ },
+ {
+  "i": 24,
+  "text": "And just a few seconds after it came in, it leaves again, more than 30 degrees hotter.",
+  "raw": "And just a few seconds after it came in, it leaves again, more than {30|thirty} degrees hotter.",
+  "say": "And just a few seconds after it came in, it leaves again, more than thirty degrees hotter.",
+  "start": 86.68,
+  "end": 91.23
+ },
+ {
+  "i": 25,
+  "text": "That doesn't sound like much.",
+  "start": 91.38,
+  "end": 93.12
+ },
+ {
+  "i": 26,
+  "text": "But 23 tonnes of water go through here every second.",
+  "raw": "But {23|twenty-three} tonnes of water go through here every second.",
+  "say": "But twenty-three tonnes of water go through here every second.",
+  "start": 93.27,
+  "end": 96.65
+ },
+ {
+  "i": 27,
+  "text": "That's a whole Olympic swimming pool in less than two minutes.",
+  "start": 96.8,
+  "end": 99.6
+ },
+ {
+  "i": 28,
+  "text": "At full power, this pot makes 4,300 megawatts of heat.",
+  "raw": "At full power, this pot makes {4,300|four thousand three hundred} megawatts of heat.",
+  "say": "At full power, this pot makes four thousand three hundred megawatts of heat.",
+  "start": 99.75,
+  "end": 103.74
+ },
+ {
+  "i": 29,
+  "text": "That's like 2 million kettles, all boiling at once.",
+  "raw": "That's like {2|two} million kettles, all boiling at once.",
+  "say": "That's like two million kettles, all boiling at once.",
+  "start": 103.89,
+  "end": 106.73
+ },
+ {
+  "i": 30,
+  "text": "Now look inside one of those rods.",
+  "start": 106.88,
+  "end": 109.0
+ },
+ {
+  "i": 31,
+  "text": "In the middle of the pellet, it's more than 1,000 degrees.",
+  "raw": "In the middle of the pellet, it's more than {1,000|one thousand} degrees.",
+  "say": "In the middle of the pellet, it's more than one thousand degrees.",
+  "start": 109.15,
+  "end": 112.19
+ },
+ {
+  "i": 32,
+  "text": "At the edge, it's a few hundred.",
+  "start": 112.34,
+  "end": 114.16
+ },
+ {
+  "i": 33,
+  "text": "And the water, just half a centimetre from the middle, is about 320.",
+  "raw": "And the water, just half a centimetre from the middle, is about {320|three hundred and twenty}.",
+  "say": "And the water, just half a centimetre from the middle, is about three hundred and twenty.",
+  "start": 114.31,
+  "end": 118.35
+ },
+ {
+  "i": 34,
+  "text": "So the pellet cracks, and swells a little.",
+  "start": 118.5,
+  "end": 120.71
+ },
+ {
+  "i": 35,
+  "text": "That's normal, and the tube around it holds everything in.",
+  "start": 120.86,
+  "end": 123.37
+ },
+ {
+  "i": 36,
+  "text": "The tube is the first wall between the radioactive stuff and you.",
+  "start": 123.52,
+  "end": 126.65
+ },
+ {
+  "i": 37,
+  "text": "The steel vessel is the second.",
+  "start": 126.8,
+  "end": 128.44
+ },
+ {
+  "i": 38,
+  "text": "There's a third one, and we'll get to it.",
+  "start": 128.59,
+  "end": 130.47
+ },
+ {
+  "i": 39,
+  "text": "Around the core sits a thick ring of steel, almost like a mirror.",
+  "start": 130.62,
+  "end": 134.05
+ },
+ {
+  "i": 40,
+  "text": "Neutrons that try to escape bounce off it, and some of them go back in.",
+  "start": 134.2,
+  "end": 137.96
+ },
+ {
+  "i": 41,
+  "text": "It also protects the vessel, because years of neutrons hitting steel slowly make it brittle.",
+  "start": 138.11,
+  "end": 142.78
+ },
+ {
+  "i": 42,
+  "text": "That's why there are small pieces of the same steel hanging inside.",
+  "start": 142.93,
+  "end": 146.31
+ },
+ {
+  "i": 43,
+  "text": "Every few years, they take one out and break it, to see how the pot is ageing.",
+  "start": 146.46,
+  "end": 150.57
+ },
+ {
+  "i": 44,
+  "text": "Now for the controls.",
+  "start": 150.72,
+  "end": 151.88
+ },
+ {
+  "i": 45,
+  "text": "On the lid stand 89 motors, and each one holds a cluster of 24 rods.",
+  "raw": "On the lid stand {89|eighty-nine} motors, and each one holds a cluster of {24|twenty-four} rods.",
+  "say": "On the lid stand eighty-nine motors, and each one holds a cluster of twenty-four rods.",
+  "start": 152.03,
+  "end": 156.67
+ },
+ {
+  "i": 46,
+  "text": "Those rods slide down into the empty holes in the fuel.",
+  "start": 156.82,
+  "end": 159.76
+ },
+ {
+  "i": 47,
+  "text": "They're filled with silver, indium, cadmium and boron, which swallow neutrons.",
+  "start": 159.91,
+  "end": 164.15
+ },
+ {
+  "i": 48,
+  "text": "The motors click them up and down in tiny steps, about a centimetre at a time.",
+  "start": 164.3,
+  "end": 168.49
+ },
+ {
+  "i": 49,
+  "text": "But they're held up by electromagnets.",
+  "start": 168.64,
+  "end": 170.45
+ },
+ {
+  "i": 50,
+  "text": "So if the power goes out, or anyone hits the red button, the magnets let go.",
+  "start": 170.6,
+  "end": 174.62
+ },
+ {
+  "i": 51,
+  "text": "The rods fall in under their own weight, and in a few seconds the chain reaction is over.",
+  "start": 174.77,
+  "end": 179.41
+ },
+ {
+  "i": 52,
+  "text": "Nobody has to push anything.",
+  "start": 179.56,
+  "end": 181.17
+ },
+ {
+  "i": 53,
+  "text": "Gravity does it.",
+  "start": 181.32,
+  "end": 182.28
+ },
+ {
+  "i": 54,
+  "text": "There's a second control too, and it's dissolved in the water.",
+  "start": 182.43,
+  "end": 185.35
+ },
+ {
+  "i": 55,
+  "text": "It's boron, the same stuff you'll find in borax cleaning powder.",
+  "start": 185.5,
+  "end": 189.18
+ },
+ {
+  "i": 56,
+  "text": "Boron also eats neutrons.",
+  "start": 189.33,
+  "end": 191.26
+ },
+ {
+  "i": 57,
+  "text": "So a fresh core starts out with a lot of it, and they thin it out, week by week, as the fuel gets used up.",
+  "start": 191.41,
+  "end": 196.94
+ },
+ {
+  "i": 58,
+  "text": "And how much fuel does it use?",
+  "start": 197.09,
+  "end": 198.85
+ },
+ {
+  "i": 59,
+  "text": "In a whole day at full power, it splits about four and a half kilos of atoms.",
+  "start": 199.0,
+  "end": 203.18
+ },
+ {
+  "i": 60,
+  "text": "A coal plant making the same power would burn around 14,000 tonnes.",
+  "raw": "A coal plant making the same power would burn around {14,000|fourteen thousand} tonnes.",
+  "say": "A coal plant making the same power would burn around fourteen thousand tonnes.",
+  "start": 203.33,
+  "end": 207.57
+ },
+ {
+  "i": 61,
+  "text": "And of those four and a half kilos, only about 4 grams actually vanish and turn into energy.",
+  "raw": "And of those four and a half kilos, only about {4|four} grams actually vanish and turn into energy.",
+  "say": "And of those four and a half kilos, only about four grams actually vanish and turn into energy.",
+  "start": 207.72,
+  "end": 212.84
+ },
+ {
+  "i": 62,
+  "text": "Less than a sheet of paper.",
+  "start": 212.99,
+  "end": 214.43
+ }
+]
