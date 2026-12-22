@@ -1,0 +1,156 @@
+[
+ {
+  "i": 0,
+  "text": "The one we've built is called a pressurised water reactor, and about 7 out of 10 reactors in the world work that way.",
+  "start": 0.0,
+  "end": 5.39,
+  "n": 1
+ },
+ {
+  "i": 1,
+  "text": "But there are other ways to do it.",
+  "start": 5.54,
+  "end": 7.19,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "We've already mentioned the boiling water reactor. It skips the steam generators, and boils the water right in the pot.",
+  "start": 7.34,
+  "end": 13.12,
+  "n": 2
+ },
+ {
+  "i": 3,
+  "text": "In Canada, they use heavy water. It hardly swallows any neutrons, so they can run on natural uranium, straight from the mine.",
+  "start": 13.27,
+  "end": 20.08,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "And instead of one big pot, they have hundreds of tubes. So they can swap the fuel while it's running.",
+  "start": 20.23,
+  "end": 25.71,
+  "n": 2
+ },
+ {
+  "i": 5,
+  "text": "Then there are fast reactors, where nobody slows the neutrons down at all.",
+  "start": 25.86,
+  "end": 29.22,
+  "n": 1
+ },
+ {
+  "i": 6,
+  "text": "They're cooled with liquid metal, usually sodium. It carries heat really well, but it catches fire if it touches air or water.",
+  "start": 29.37,
+  "end": 36.23,
+  "n": 2
+ },
+ {
+  "i": 7,
+  "text": "So why bother? Because fast neutrons can turn uranium 238, the useless kind, into new fuel.",
+  "start": 36.38,
+  "end": 42.22,
+  "n": 2
+ },
+ {
+  "i": 8,
+  "text": "Russia has two big ones making power right now.",
+  "start": 42.37,
+  "end": 44.84,
+  "n": 1
+ },
+ {
+  "i": 9,
+  "text": "Then there are the small ones.",
+  "start": 44.99,
+  "end": 46.46,
+  "n": 1
+ },
+ {
+  "i": 10,
+  "text": "Submarines have had reactors since the 1950s. Some of them can run for more than 30 years without ever filling up.",
+  "start": 46.61,
+  "end": 52.84,
+  "n": 2
+ },
+ {
+  "i": 11,
+  "text": "And now, companies want to build small ones for the rest of us, in a factory, and bring them in on a truck.",
+  "start": 52.99,
+  "end": 58.16,
+  "n": 1
+ },
+ {
+  "i": 12,
+  "text": "The idea is that the tenth one should be a lot cheaper than the first. Nobody has really proven that yet.",
+  "start": 58.31,
+  "end": 63.5,
+  "n": 2
+ },
+ {
+  "i": 13,
+  "text": "Canada has started building one, and it's already running late. And Russia has had two small reactors floating on a barge since 2019.",
+  "start": 63.65,
+  "end": 71.32,
+  "n": 2
+ },
+ {
+  "i": 14,
+  "text": "And then there's fusion, which is the opposite of everything we've seen.",
+  "start": 71.47,
+  "end": 74.78,
+  "n": 1
+ },
+ {
+  "i": 15,
+  "text": "Instead of splitting heavy atoms, you squeeze light ones together, like the sun does.",
+  "start": 74.93,
+  "end": 78.72,
+  "n": 1
+ },
+ {
+  "i": 16,
+  "text": "It can't melt down, and there's fuel for it in seawater. But so far, no one has made a plant that gives back more power than it takes to run.",
+  "start": 78.87,
+  "end": 86.54,
+  "n": 2
+ },
+ {
+  "i": 17,
+  "text": "And the strangest reactor of all? Nobody built it.",
+  "start": 86.69,
+  "end": 89.58,
+  "n": 2
+ },
+ {
+  "i": 18,
+  "text": "In Gabon, in Africa, there's a uranium mine where some of the uranium 235 was missing.",
+  "start": 89.73,
+  "end": 95.15,
+  "n": 1
+ },
+ {
+  "i": 19,
+  "text": "It turned out that almost 2 billion years ago, water had seeped into the ore and started a chain reaction, all by itself.",
+  "start": 95.3,
+  "end": 101.61,
+  "n": 1
+ },
+ {
+  "i": 20,
+  "text": "The water boiled off, the reaction stopped, the water came back, and it started again.",
+  "start": 101.76,
+  "end": 106.26,
+  "n": 1
+ },
+ {
+  "i": 21,
+  "text": "It went on like that for hundreds of thousands of years. In the ground, with nobody watching.",
+  "start": 106.41,
+  "end": 111.28,
+  "n": 2
+ }
+]

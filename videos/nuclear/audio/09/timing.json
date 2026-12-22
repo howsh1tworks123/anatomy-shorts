@@ -52,112 +52,112 @@
   "i": 7,
   "text": "Your cells fix a little of that all day long. They can't fix a lot of it at once.",
   "start": 32.88,
-  "end": 37.43,
+  "end": 37.47,
   "n": 2
  },
  {
   "i": 8,
   "text": "And you can't see it, smell it or feel it. But it's really easy to measure.",
-  "start": 37.58,
-  "end": 41.49,
+  "start": 37.62,
+  "end": 41.53,
   "n": 2
  },
  {
   "i": 9,
   "text": "So how much is a lot? It's counted in millisieverts.",
-  "start": 41.64,
-  "end": 44.97,
+  "start": 41.68,
+  "end": 45.01,
   "n": 2
  },
  {
   "i": 10,
   "text": "You get between 2 and 3 every year, just from the ground, the air, your food, and space.",
-  "start": 45.12,
-  "end": 50.18,
+  "start": 45.16,
+  "end": 50.22,
   "n": 1
  },
  {
   "i": 11,
   "text": "A 10-hour flight gives you about 0.03. A CT scan, about 10.",
-  "start": 50.33,
-  "end": 55.19,
+  "start": 50.37,
+  "end": 55.23,
   "n": 2
  },
  {
   "i": 12,
   "text": "Living next door to a normal nuclear plant for a whole year? Less than 0.01.",
-  "start": 55.34,
-  "end": 60.71,
+  "start": 55.38,
+  "end": 60.75,
   "n": 2
  },
  {
   "i": 13,
   "text": "Someone who works in one is allowed about 20 a year.",
-  "start": 60.86,
-  "end": 63.56,
+  "start": 60.9,
+  "end": 63.6,
   "n": 1
  },
  {
   "i": 14,
   "text": "And about 5,000, all at once, kills half the people who get it.",
-  "start": 63.71,
-  "end": 67.29,
+  "start": 63.75,
+  "end": 67.33,
   "n": 1
  },
  {
   "i": 15,
   "text": "The other thing that matters is time.",
-  "start": 67.44,
-  "end": 69.28,
+  "start": 67.48,
+  "end": 69.32,
   "n": 1
  },
  {
   "i": 16,
   "text": "Every radioactive atom has a half-life. That's how long it takes until half of them are gone.",
-  "start": 69.43,
-  "end": 74.5,
+  "start": 69.47,
+  "end": 74.54,
   "n": 2
  },
  {
   "i": 17,
   "text": "Iodine 131 has a half-life of 8 days, so after a few months there's basically nothing left.",
-  "start": 74.65,
-  "end": 80.29,
+  "start": 74.69,
+  "end": 80.33,
   "n": 1
  },
  {
   "i": 18,
   "text": "For caesium 137, it's 30 years. And for plutonium 239, it's 24,000.",
-  "start": 80.44,
-  "end": 86.25,
+  "start": 80.48,
+  "end": 86.29,
   "n": 2
  },
  {
   "i": 19,
   "text": "It works a bit backwards from what you'd think.",
-  "start": 86.4,
-  "end": 88.59,
+  "start": 86.44,
+  "end": 88.63,
   "n": 1
  },
  {
   "i": 20,
   "text": "The stuff that lasts for ages lets go of its energy slowly. The really fierce stuff burns itself out.",
-  "start": 88.74,
-  "end": 94.3,
+  "start": 88.78,
+  "end": 94.34,
   "n": 2
  },
  {
   "i": 21,
   "text": "So the most dangerous time is right at the start.",
-  "start": 94.45,
-  "end": 97.1,
+  "start": 94.49,
+  "end": 97.14,
   "n": 1
  },
  {
   "i": 22,
   "text": "And that's exactly why the first hours of an accident matter so much.",
-  "start": 97.25,
-  "end": 100.85,
+  "start": 97.29,
+  "end": 100.89,
   "n": 1
  }
 ]

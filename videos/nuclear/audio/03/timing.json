@@ -122,245 +122,245 @@
   "i": 17,
   "text": "Lose the water completely, and the chain reaction stops.",
   "start": 69.92,
-  "end": 73.01,
+  "end": 72.88,
   "n": 1
  },
  {
   "i": 18,
   "text": "Follow it through. The water comes in here, near the top, at almost 300 degrees.",
-  "start": 73.16,
-  "end": 77.89,
+  "start": 73.03,
+  "end": 77.76,
   "n": 2
  },
  {
   "i": 19,
   "text": "It runs down the gap between the wall and the core, turns around at the bottom, and shoots up between the rods.",
-  "start": 78.04,
-  "end": 83.41,
+  "start": 77.91,
+  "end": 83.28,
   "n": 1
  },
  {
   "i": 20,
   "text": "It rushes past them at about 5 metres a second.",
-  "start": 83.56,
-  "end": 86.25,
+  "start": 83.43,
+  "end": 86.12,
   "n": 1
  },
  {
   "i": 21,
   "text": "And just a few seconds after it came in, it leaves again, more than 30 degrees hotter.",
-  "start": 86.4,
-  "end": 90.95,
+  "start": 86.27,
+  "end": 90.82,
   "n": 1
  },
  {
   "i": 22,
   "text": "That doesn't sound like much.",
-  "start": 91.1,
-  "end": 92.84,
+  "start": 90.97,
+  "end": 92.71,
   "n": 1
  },
  {
   "i": 23,
   "text": "But 23 tonnes of water go through here every second.",
-  "start": 92.99,
-  "end": 96.37,
+  "start": 92.86,
+  "end": 96.24,
   "n": 1
  },
  {
   "i": 24,
   "text": "That's a whole Olympic swimming pool in less than two minutes.",
-  "start": 96.52,
-  "end": 99.32,
+  "start": 96.39,
+  "end": 99.19,
   "n": 1
  },
  {
   "i": 25,
   "text": "At full power, this pot makes 4,300 megawatts of heat.",
-  "start": 99.47,
-  "end": 103.46,
+  "start": 99.34,
+  "end": 103.33,
   "n": 1
  },
  {
   "i": 26,
   "text": "That's like 2 million kettles, all boiling at once.",
-  "start": 103.61,
-  "end": 106.45,
+  "start": 103.48,
+  "end": 106.32,
   "n": 1
  },
  {
   "i": 27,
   "text": "Now look inside one of those rods.",
-  "start": 106.6,
-  "end": 108.72,
+  "start": 106.47,
+  "end": 108.59,
   "n": 1
  },
  {
   "i": 28,
   "text": "In the middle of the pellet, it's more than 1,000 degrees. At the edge, it's a few hundred. And the water, just half a centimetre from the middle, is about 320.",
-  "start": 108.87,
-  "end": 118.07,
+  "start": 108.74,
+  "end": 117.94,
   "n": 3
  },
  {
   "i": 29,
   "text": "So the pellet cracks, and swells a little. That's normal, and the tube around it holds everything in.",
-  "start": 118.22,
-  "end": 123.09,
+  "start": 118.09,
+  "end": 122.96,
   "n": 2
  },
  {
   "i": 30,
   "text": "The tube is the first wall between the radioactive stuff and you.",
-  "start": 123.24,
-  "end": 126.37,
+  "start": 123.11,
+  "end": 126.24,
   "n": 1
  },
  {
   "i": 31,
   "text": "The steel vessel is the second. There's a third one, and we'll get to it.",
-  "start": 126.52,
-  "end": 129.97,
+  "start": 126.39,
+  "end": 129.84,
   "n": 2
  },
  {
   "i": 32,
   "text": "Around the core sits a thick ring of steel, almost like a mirror. Neutrons that try to escape bounce off it, and some of them go back in.",
-  "start": 130.12,
-  "end": 137.46,
+  "start": 129.99,
+  "end": 137.33,
   "n": 2
  },
  {
   "i": 33,
   "text": "It also protects the vessel, because years of neutrons hitting steel slowly make it brittle.",
-  "start": 137.61,
-  "end": 142.28,
+  "start": 137.48,
+  "end": 142.15,
   "n": 1
  },
  {
   "i": 34,
   "text": "That's why there are small pieces of the same steel hanging inside. Every few years, they take one out and break it, to see how the pot is ageing.",
-  "start": 142.43,
-  "end": 150.07,
+  "start": 142.3,
+  "end": 149.94,
   "n": 2
  },
  {
   "i": 35,
   "text": "Now for the controls.",
-  "start": 150.22,
-  "end": 151.38,
+  "start": 150.09,
+  "end": 151.25,
   "n": 1
  },
  {
   "i": 36,
   "text": "On the lid stand 89 motors, and each one holds a cluster of 24 rods.",
-  "start": 151.53,
-  "end": 156.17,
+  "start": 151.4,
+  "end": 156.04,
   "n": 1
  },
  {
   "i": 37,
   "text": "Those rods slide down into the empty holes in the fuel.",
-  "start": 156.32,
-  "end": 159.26,
+  "start": 156.19,
+  "end": 159.13,
   "n": 1
  },
  {
   "i": 38,
   "text": "They're filled with silver, indium, cadmium and boron, which swallow neutrons.",
-  "start": 159.41,
-  "end": 163.65,
+  "start": 159.28,
+  "end": 163.52,
   "n": 1
  },
  {
   "i": 39,
   "text": "The motors click them up and down in tiny steps, about a centimetre at a time.",
-  "start": 163.8,
-  "end": 167.99,
+  "start": 163.67,
+  "end": 167.86,
   "n": 1
  },
  {
   "i": 40,
   "text": "But they're held up by electromagnets.",
-  "start": 168.14,
-  "end": 169.95,
+  "start": 168.01,
+  "end": 169.82,
   "n": 1
  },
  {
   "i": 41,
   "text": "So if the power goes out, or anyone hits the red button, the magnets let go.",
-  "start": 170.1,
-  "end": 174.12,
+  "start": 169.97,
+  "end": 173.99,
   "n": 1
  },
  {
   "i": 42,
   "text": "The rods fall in under their own weight, and in a few seconds the chain reaction is over.",
-  "start": 174.27,
-  "end": 178.91,
+  "start": 174.14,
+  "end": 178.78,
   "n": 1
  },
  {
   "i": 43,
   "text": "Nobody has to push anything. Gravity does it.",
-  "start": 179.06,
-  "end": 181.78,
+  "start": 178.93,
+  "end": 181.65,
   "n": 2
  },
  {
   "i": 44,
   "text": "There's a second control too, and it's dissolved in the water.",
-  "start": 181.93,
-  "end": 184.85,
+  "start": 181.8,
+  "end": 184.72,
   "n": 1
  },
  {
   "i": 45,
   "text": "It's boron, the same stuff you'll find in borax cleaning powder.",
-  "start": 185.0,
-  "end": 188.68,
+  "start": 184.87,
+  "end": 188.55,
   "n": 1
  },
  {
   "i": 46,
   "text": "Boron also eats neutrons. So a fresh core starts out with a lot of it, and they thin it out, week by week, as the fuel gets used up.",
-  "start": 188.83,
-  "end": 196.44,
+  "start": 188.7,
+  "end": 196.31,
   "n": 2
  },
  {
   "i": 47,
   "text": "And how much fuel does it use?",
-  "start": 196.59,
-  "end": 198.35,
+  "start": 196.46,
+  "end": 198.22,
   "n": 1
  },
  {
   "i": 48,
   "text": "In a whole day at full power, it splits about four and a half kilos of atoms.",
-  "start": 198.5,
-  "end": 202.68,
+  "start": 198.37,
+  "end": 202.55,
   "n": 1
  },
  {
   "i": 49,
   "text": "A coal plant making the same power would burn around 14,000 tonnes.",
-  "start": 202.83,
-  "end": 207.07,
+  "start": 202.7,
+  "end": 206.94,
   "n": 1
  },
  {
   "i": 50,
   "text": "And of those four and a half kilos, only about 4 grams actually vanish and turn into energy.",
-  "start": 207.22,
-  "end": 212.34,
+  "start": 207.09,
+  "end": 212.21,
   "n": 1
  },
  {
   "i": 51,
   "text": "Less than a sheet of paper.",
-  "start": 212.49,
-  "end": 213.93,
+  "start": 212.36,
+  "end": 213.8,
   "n": 1
  }
 ]

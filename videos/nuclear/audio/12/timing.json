@@ -1,0 +1,240 @@
+[
+ {
+  "i": 0,
+  "text": "So that leaves one question. What do you do with the leftovers?",
+  "start": 0.0,
+  "end": 3.63,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "First, let's see how much there is.",
+  "start": 3.78,
+  "end": 5.63,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "In one year, a reactor like this uses up about 60 bundles of fuel.",
+  "start": 5.78,
+  "end": 9.66,
+  "n": 1
+ },
+ {
+  "i": 3,
+  "text": "Stack them together, and they'd fit in less than half a shipping container.",
+  "start": 9.81,
+  "end": 13.1,
+  "n": 1
+ },
+ {
+  "i": 4,
+  "text": "And most of it isn't even waste. About 96 percent is still uranium, and about 1 percent is plutonium, which you can also use as fuel.",
+  "start": 13.25,
+  "end": 20.94,
+  "n": 2
+ },
+ {
+  "i": 5,
+  "text": "The last 3 percent is the broken pieces of atoms, and that's where most of the danger is.",
+  "start": 21.09,
+  "end": 25.7,
+  "n": 1
+ },
+ {
+  "i": 6,
+  "text": "All the used fuel from all the reactors in history is about 400,000 tonnes. That sounds like a lot, but it's so heavy that it takes up very little space.",
+  "start": 25.85,
+  "end": 34.17,
+  "n": 2
+ },
+ {
+  "i": 7,
+  "text": "Some countries, like France, take the fuel apart and use some of it again.",
+  "start": 34.32,
+  "end": 37.94,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "text": "Finland doesn't. It's going to bury it.",
+  "start": 38.49,
+  "end": 41.05,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "First, it sits in a pool, for years, while the worst of the heat fades away.",
+  "start": 41.2,
+  "end": 45.05,
+  "n": 1
+ },
+ {
+  "i": 10,
+  "text": "After 40 years or so, only about a thousandth of the radioactivity is left.",
+  "start": 45.2,
+  "end": 49.1,
+  "n": 1
+ },
+ {
+  "i": 11,
+  "text": "In many countries, it then goes into thick casks of steel and concrete, that just stand outside and cool in the open air.",
+  "start": 49.25,
+  "end": 55.78,
+  "n": 1
+ },
+ {
+  "i": 12,
+  "text": "You could walk right up to one and put your hand on it. It'd just feel a bit warm.",
+  "start": 55.93,
+  "end": 60.0,
+  "n": 2
+ },
+ {
+  "i": 13,
+  "text": "But it takes hundreds of thousands of years before it's no worse than the ore it came from.",
+  "start": 60.15,
+  "end": 64.47,
+  "n": 1
+ },
+ {
+  "i": 14,
+  "text": "That's longer than there have been humans like us.",
+  "start": 64.62,
+  "end": 67.05,
+  "n": 1
+ },
+ {
+  "i": 15,
+  "text": "So you can't just guard it. You need a place that works even if everybody forgets it's there.",
+  "start": 67.2,
+  "end": 72.14,
+  "n": 2
+ },
+ {
+  "i": 16,
+  "text": "And the first one in the world is right here, on the same island as the reactor.",
+  "start": 72.29,
+  "end": 76.49,
+  "n": 1
+ },
+ {
+  "i": 17,
+  "text": "It's called Onkalo. In Finnish, that means a small cave, or a hollow.",
+  "start": 76.64,
+  "end": 80.86,
+  "n": 2
+ },
+ {
+  "i": 18,
+  "text": "They've spent more than 20 years drilling, measuring and testing down there, before putting in a single gram.",
+  "start": 81.01,
+  "end": 86.21,
+  "n": 1
+ },
+ {
+  "i": 19,
+  "text": "A tunnel winds down into rock that's almost 2 billion years old.",
+  "start": 86.36,
+  "end": 89.73,
+  "n": 1
+ },
+ {
+  "i": 20,
+  "text": "430 metres down, it opens up into long, quiet tunnels.",
+  "start": 89.88,
+  "end": 93.89,
+  "n": 1
+ },
+ {
+  "i": 21,
+  "text": "Up on the surface, robots lift the fuel into a canister.",
+  "start": 94.04,
+  "end": 97.34,
+  "n": 1
+ },
+ {
+  "i": 22,
+  "text": "The inside is cast iron, so it's strong. The outside is 5 centimetres of copper, which hardly rusts at all down there.",
+  "start": 97.49,
+  "end": 104.29,
+  "n": 2
+ },
+ {
+  "i": 23,
+  "text": "The lid is welded on, and a lift takes it down.",
+  "start": 104.44,
+  "end": 107.4,
+  "n": 1
+ },
+ {
+  "i": 24,
+  "text": "In the floor of the tunnel, there's a row of holes, each about 8 metres deep.",
+  "start": 107.55,
+  "end": 111.08,
+  "n": 1
+ },
+ {
+  "i": 25,
+  "text": "A machine lowers the canister in, and packs it in blocks of clay, called bentonite.",
+  "start": 111.23,
+  "end": 115.49,
+  "n": 1
+ },
+ {
+  "i": 26,
+  "text": "When that clay gets wet, it swells up, and seals every gap by itself.",
+  "start": 115.64,
+  "end": 119.56,
+  "n": 1
+ },
+ {
+  "i": 27,
+  "text": "And the rock helps too. It's hardly moved in hundreds of millions of years, and there's almost no oxygen in the water down there.",
+  "start": 119.71,
+  "end": 126.36,
+  "n": 2
+ },
+ {
+  "i": 28,
+  "text": "So even if a crack opens in the rock, water can hardly get in, and almost nothing gets out.",
+  "start": 126.51,
+  "end": 131.4,
+  "n": 1
+ },
+ {
+  "i": 29,
+  "text": "Then the whole tunnel is filled up with clay, and closed with a plug of concrete.",
+  "start": 131.55,
+  "end": 135.78,
+  "n": 1
+ },
+ {
+  "i": 30,
+  "text": "And when it's full, about 100 years from now, they'll seal the top and leave.",
+  "start": 135.93,
+  "end": 139.99,
+  "n": 1
+ },
+ {
+  "i": 31,
+  "text": "No guards, no fences, no machines to look after.",
+  "start": 140.14,
+  "end": 143.13,
+  "n": 1
+ },
+ {
+  "i": 32,
+  "text": "Somebody asked if they should put up a sign, to warn people in the future. But in what language?",
+  "start": 143.28,
+  "end": 148.13,
+  "n": 2
+ },
+ {
+  "i": 33,
+  "text": "In October 2026, it got its operating licence. The first of its kind anywhere on Earth.",
+  "start": 148.28,
+  "end": 153.88,
+  "n": 2
+ }
+]

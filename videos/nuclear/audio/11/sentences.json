@@ -11,560 +11,560 @@
   "i": 1,
   "text": "It's four in the morning.",
   "start": 2.6,
-  "end": 3.69
+  "end": 3.88
  },
  {
   "i": 2,
   "text": "At Three Mile Island, the pumps that feed the steam generators stop.",
-  "start": 3.84,
-  "end": 7.34
+  "start": 4.03,
+  "end": 7.53
  },
  {
   "i": 3,
   "text": "The reactor heats up, and the pressure climbs.",
-  "start": 7.49,
-  "end": 9.69
+  "start": 7.68,
+  "end": 9.88
  },
  {
   "i": 4,
   "text": "So a valve on top of the pressuriser opens and lets out steam.",
-  "start": 9.84,
-  "end": 13.59
+  "start": 10.03,
+  "end": 13.78
  },
  {
   "i": 5,
   "text": "That's what it's for.",
-  "start": 13.74,
-  "end": 14.77
+  "start": 13.93,
+  "end": 14.96
  },
  {
   "i": 6,
   "text": "The rods drop.",
-  "start": 14.92,
-  "end": 15.86
+  "start": 15.11,
+  "end": 16.05
  },
  {
   "i": 7,
   "text": "The chain reaction stops.",
-  "start": 16.01,
-  "end": 17.61
+  "start": 16.2,
+  "end": 17.8
  },
  {
   "i": 8,
   "text": "So far, so good.",
-  "start": 17.76,
-  "end": 19.17
+  "start": 17.95,
+  "end": 19.36
  },
  {
   "i": 9,
   "text": "And then the valve should have closed.",
-  "start": 19.32,
-  "end": 21.19
+  "start": 19.51,
+  "end": 21.53
  },
  {
   "i": 10,
   "text": "It didn't.",
-  "start": 21.74,
-  "end": 22.35
+  "start": 22.08,
+  "end": 22.69
  },
  {
   "i": 11,
   "text": "It got stuck open.",
-  "start": 22.9,
-  "end": 24.05
+  "start": 23.24,
+  "end": 24.39
  },
  {
   "i": 12,
   "text": "But in the control room, a light says it's shut.",
-  "start": 24.2,
-  "end": 26.98
+  "start": 24.54,
+  "end": 27.32
  },
  {
   "i": 13,
   "text": "The light only showed that the valve had been told to close, not that it had.",
-  "start": 27.13,
-  "end": 30.83
+  "start": 27.47,
+  "end": 31.17
  },
  {
   "i": 14,
   "text": "So water keeps pouring out, and nobody knows.",
-  "start": 30.98,
-  "end": 33.62
+  "start": 31.32,
+  "end": 33.96
  },
  {
   "i": 15,
   "text": "The emergency pumps come on by themselves, just like they should.",
-  "start": 33.77,
-  "end": 37.2
+  "start": 34.11,
+  "end": 37.54
  },
  {
   "i": 16,
   "text": "But the gauges make it look like there's too much water.",
-  "start": 37.35,
-  "end": 40.01
+  "start": 37.69,
+  "end": 40.35
  },
  {
   "i": 17,
   "text": "So the operators turn the pumps down.",
-  "start": 40.16,
-  "end": 42.09
+  "start": 40.5,
+  "end": 42.43
  },
  {
   "i": 18,
   "text": "For more than two hours, the reactor slowly boils dry.",
-  "start": 42.24,
-  "end": 45.37
+  "start": 42.58,
+  "end": 45.71
  },
  {
   "i": 19,
   "text": "Then somebody finally shuts a second valve.",
-  "start": 45.52,
-  "end": 47.93
+  "start": 45.86,
+  "end": 48.27
  },
  {
   "i": 20,
   "text": "But by now, the top of the core is out of the water.",
-  "start": 48.08,
-  "end": 50.83
+  "start": 48.42,
+  "end": 51.3
  },
  {
   "i": 21,
   "text": "About half of it melted.",
-  "start": 50.98,
-  "end": 52.33
+  "start": 51.45,
+  "end": 52.8
  },
  {
   "i": 22,
   "text": "And the steel pot held.",
-  "start": 52.48,
-  "end": 53.72
+  "start": 52.95,
+  "end": 54.19
  },
  {
   "i": 23,
   "text": "The building held.",
-  "start": 53.87,
-  "end": 54.83
+  "start": 54.34,
+  "end": 55.3
  },
  {
   "i": 24,
   "text": "Studies since then haven't found any health effects in the people who live nearby.",
-  "start": 54.98,
-  "end": 58.56
+  "start": 55.45,
+  "end": 59.03
  },
  {
   "i": 25,
   "text": "It took more than ten years to clean it up, with cameras on long poles and tools like fishing rods.",
-  "start": 58.71,
-  "end": 63.69
+  "start": 59.18,
+  "end": 64.16
  },
  {
   "i": 26,
   "text": "But it scared the world, and it changed how control rooms are built and how operators are trained.",
-  "start": 63.84,
-  "end": 68.78
+  "start": 64.31,
+  "end": 69.25
  },
  {
   "i": 27,
   "text": "Chernobyl was something else.",
-  "start": 68.93,
-  "end": 70.41
+  "start": 69.4,
+  "end": 70.88
  },
  {
   "i": 28,
   "text": "It was a different kind of reactor, and it had a nasty habit.",
-  "start": 70.56,
-  "end": 73.53
+  "start": 71.03,
+  "end": 74.0
  },
  {
   "i": 29,
   "text": "Here, it wasn't the water that slowed the neutrons.",
-  "start": 73.68,
-  "end": 76.2
+  "start": 74.15,
+  "end": 76.67
  },
  {
   "i": 30,
   "text": "It was a giant block of graphite.",
-  "start": 76.35,
-  "end": 78.13
+  "start": 76.82,
+  "end": 78.6
  },
  {
   "i": 31,
   "text": "The water mostly got in the way.",
-  "start": 78.28,
-  "end": 80.05
+  "start": 78.75,
+  "end": 80.59
  },
  {
   "i": 32,
   "text": "It swallowed some of them.",
-  "start": 80.2,
-  "end": 81.37
+  "start": 80.74,
+  "end": 81.91
  },
  {
   "i": 33,
   "text": "So if the water boiled away, the power didn't drop.",
-  "start": 81.52,
-  "end": 84.29
+  "start": 82.06,
+  "end": 84.83
  },
  {
   "i": 34,
   "text": "It went up.",
-  "start": 84.44,
-  "end": 85.14
+  "start": 84.98,
+  "end": 85.73
  },
  {
   "i": 35,
   "text": "More power, more boiling.",
-  "start": 85.29,
-  "end": 86.91
+  "start": 85.88,
+  "end": 87.5
  },
  {
   "i": 36,
   "text": "More boiling, more power.",
-  "start": 87.06,
-  "end": 88.68
+  "start": 87.65,
+  "end": 89.27
  },
  {
   "i": 37,
   "text": "On the night of April 26, 1986, they were running a safety test.",
   "raw": "On the night of April {26|twenty-sixth}, {1986|nineteen eighty-six}, they were running a safety test.",
   "say": "On the night of April twenty-sixth, nineteen eighty-six, they were running a safety test.",
-  "start": 88.83,
-  "end": 92.51
+  "start": 89.42,
+  "end": 93.1
  },
  {
   "i": 38,
   "text": "The power fell almost to nothing, and the reactor filled up with a gas that eats neutrons.",
-  "start": 92.66,
-  "end": 97.53
+  "start": 93.25,
+  "end": 98.12
  },
  {
   "i": 39,
   "text": "To get it going again, they pulled out almost all the control rods.",
-  "start": 97.68,
-  "end": 101.17
+  "start": 98.27,
+  "end": 101.76
  },
  {
   "i": 40,
   "text": "Far more than the rules allowed.",
-  "start": 101.32,
-  "end": 103.01
+  "start": 101.91,
+  "end": 103.6
  },
  {
   "i": 41,
   "text": "At 1:23 in the morning, they started the test.",
   "raw": "At {1:23|one twenty-three} in the morning, they started the test.",
   "say": "At one twenty-three in the morning, they started the test.",
-  "start": 103.16,
-  "end": 105.62
+  "start": 103.75,
+  "end": 106.21
  },
  {
   "i": 42,
   "text": "The pumps slowed down, and the water began to boil.",
-  "start": 105.77,
-  "end": 108.61
+  "start": 106.36,
+  "end": 109.2
  },
  {
   "i": 43,
   "text": "36 seconds later, someone pressed the emergency button, and the rods started moving in.",
   "raw": "{36|thirty-six} seconds later, someone pressed the emergency button, and the rods started moving in.",
   "say": "thirty-six seconds later, someone pressed the emergency button, and the rods started moving in.",
-  "start": 108.76,
-  "end": 113.77
+  "start": 109.35,
+  "end": 114.36
  },
  {
   "i": 44,
   "text": "But the tips of those rods were made of graphite.",
-  "start": 113.92,
-  "end": 116.6
+  "start": 114.51,
+  "end": 117.19
  },
  {
   "i": 45,
   "text": "So for the first few seconds, they didn't slow the reaction down.",
-  "start": 116.75,
-  "end": 120.12
+  "start": 117.34,
+  "end": 120.71
  },
  {
   "i": 46,
   "text": "They sped it up.",
-  "start": 120.27,
-  "end": 121.09
+  "start": 120.86,
+  "end": 121.76
  },
  {
   "i": 47,
   "text": "The power shot up to many times more than the reactor was built for.",
-  "start": 121.24,
-  "end": 124.68
+  "start": 121.91,
+  "end": 125.35
  },
  {
   "i": 48,
   "text": "The fuel burst, the water turned to steam all at once, and it blew off a lid that weighed about 1,000 tonnes.",
   "raw": "The fuel burst, the water turned to steam all at once, and it blew off a lid that weighed about {1,000|one thousand} tonnes.",
   "say": "The fuel burst, the water turned to steam all at once, and it blew off a lid that weighed about one thousand tonnes.",
-  "start": 124.83,
-  "end": 130.55
+  "start": 125.5,
+  "end": 131.22
  },
  {
   "i": 49,
   "text": "And there was no containment building.",
-  "start": 130.7,
-  "end": 132.25
+  "start": 131.37,
+  "end": 132.92
  },
  {
   "i": 50,
   "text": "There was just an ordinary roof.",
-  "start": 132.4,
-  "end": 134.03
+  "start": 133.07,
+  "end": 134.7
  },
  {
   "i": 51,
   "text": "The core lay open to the sky, and it burned for about 10 days.",
   "raw": "The core lay open to the sky, and it burned for about {10|ten} days.",
   "say": "The core lay open to the sky, and it burned for about ten days.",
-  "start": 134.18,
-  "end": 137.69
+  "start": 134.85,
+  "end": 138.36
  },
  {
   "i": 52,
   "text": "2 workers died that night, and 28 more from radiation in the months after.",
   "raw": "{2|two} workers died that night, and {28|twenty-eight} more from radiation in the months after.",
   "say": "two workers died that night, and twenty-eight more from radiation in the months after.",
-  "start": 137.84,
-  "end": 141.71
+  "start": 138.51,
+  "end": 142.38
  },
  {
   "i": 53,
   "text": "Thousands of children got thyroid cancer from drinking milk with radioactive iodine in it.",
-  "start": 141.86,
-  "end": 146.39
+  "start": 142.53,
+  "end": 147.06
  },
  {
   "i": 54,
   "text": "Most of them survived.",
-  "start": 146.54,
-  "end": 147.75
+  "start": 147.21,
+  "end": 148.42
  },
  {
   "i": 55,
   "text": "In the long run, the UN has estimated up to 4,000 deaths among the people who got the most radiation.",
   "raw": "In the long run, the UN has estimated up to {4,000|four thousand} deaths among the people who got the most radiation.",
   "say": "In the long run, the UN has estimated up to four thousand deaths among the people who got the most radiation.",
-  "start": 147.9,
-  "end": 153.52
+  "start": 148.57,
+  "end": 154.19
  },
  {
   "i": 56,
   "text": "Others think it's far more.",
-  "start": 153.67,
-  "end": 155.13
+  "start": 154.34,
+  "end": 155.8
  },
  {
   "i": 57,
   "text": "Today, the whole ruin sits inside a giant steel arch, tall enough to cover the Statue of Liberty.",
-  "start": 155.28,
-  "end": 160.65
+  "start": 155.95,
+  "end": 161.32
  },
  {
   "i": 58,
   "text": "They built it off to the side, and slid it over on rails.",
-  "start": 160.8,
-  "end": 163.89
+  "start": 161.47,
+  "end": 164.56
  },
  {
   "i": 59,
   "text": "A reactor like the one in Finland can't run away like that.",
-  "start": 164.04,
-  "end": 167.0
+  "start": 164.71,
+  "end": 167.67
  },
  {
   "i": 60,
   "text": "Take its water away, and the chain reaction dies.",
-  "start": 167.15,
-  "end": 169.82
+  "start": 167.82,
+  "end": 170.49
  },
  {
   "i": 61,
   "text": "But it can still melt.",
-  "start": 169.97,
-  "end": 171.14
+  "start": 170.64,
+  "end": 171.81
  },
  {
   "i": 62,
   "text": "And that's what happened in Japan.",
-  "start": 171.29,
-  "end": 172.85
+  "start": 171.96,
+  "end": 173.52
  },
  {
   "i": 63,
   "text": "March 11, 2011.",
   "raw": "March {11|eleventh}, {2011|twenty eleven}.",
   "say": "March eleventh, twenty eleven.",
-  "start": 173.0,
-  "end": 174.44
+  "start": 173.67,
+  "end": 175.11
  },
  {
   "i": 64,
   "text": "One of the strongest earthquakes ever measured hits the coast.",
-  "start": 174.59,
-  "end": 177.55
+  "start": 175.26,
+  "end": 178.22
  },
  {
   "i": 65,
   "text": "At Fukushima, the three reactors that are running shut themselves down.",
-  "start": 177.7,
-  "end": 181.32
+  "start": 178.37,
+  "end": 181.99
  },
  {
   "i": 66,
   "text": "The rods go in, exactly as planned.",
-  "start": 181.47,
-  "end": 183.81
+  "start": 182.14,
+  "end": 184.48
  },
  {
   "i": 67,
   "text": "The power lines are down, so the diesels start.",
-  "start": 183.96,
-  "end": 186.24
+  "start": 184.63,
+  "end": 186.91
  },
  {
   "i": 68,
   "text": "Everything's working.",
-  "start": 186.79,
-  "end": 187.8
+  "start": 187.46,
+  "end": 188.47
  },
  {
   "i": 69,
   "text": "And then, about 50 minutes later, comes the wave.",
   "raw": "And then, about {50|fifty} minutes later, comes the wave.",
   "say": "And then, about fifty minutes later, comes the wave.",
-  "start": 188.35,
-  "end": 191.25
+  "start": 189.02,
+  "end": 191.92
  },
  {
   "i": 70,
   "text": "It's about 14 metres high, and the plant was built to handle less than 6.",
   "raw": "It's about {14|fourteen} metres high, and the plant was built to handle less than {6|six}.",
   "say": "It's about fourteen metres high, and the plant was built to handle less than six.",
-  "start": 191.4,
-  "end": 195.5
+  "start": 192.07,
+  "end": 196.17
  },
  {
   "i": 71,
   "text": "The water pours over the wall, and into the basements.",
-  "start": 195.65,
-  "end": 198.73
+  "start": 196.32,
+  "end": 199.4
  },
  {
   "i": 72,
   "text": "And that's where most of the diesels are.",
-  "start": 198.88,
-  "end": 200.94
+  "start": 199.55,
+  "end": 201.61
  },
  {
   "i": 73,
   "text": "One by one, they drown.",
-  "start": 201.09,
-  "end": 202.87
+  "start": 201.76,
+  "end": 203.54
  },
  {
   "i": 74,
   "text": "Almost everything goes dark.",
-  "start": 203.02,
-  "end": 204.5
+  "start": 203.69,
+  "end": 205.17
  },
  {
   "i": 75,
   "text": "No power, no pumps.",
-  "start": 204.65,
-  "end": 206.26
+  "start": 205.32,
+  "end": 206.93
  },
  {
   "i": 76,
   "text": "And fuel that's still hot.",
-  "start": 206.41,
-  "end": 208.09
+  "start": 207.08,
+  "end": 208.76
  },
  {
   "i": 77,
   "text": "Over the next three days, the water in three reactors boils away, and all three cores melt.",
-  "start": 208.24,
-  "end": 213.64
+  "start": 208.91,
+  "end": 214.31
  },
  {
   "i": 78,
   "text": "The hot metal and the steam make hydrogen.",
-  "start": 213.79,
-  "end": 215.93
+  "start": 214.46,
+  "end": 216.6
  },
  {
   "i": 79,
   "text": "It leaks up under the roof, and blows the tops off the buildings.",
-  "start": 216.08,
-  "end": 219.19
+  "start": 216.75,
+  "end": 219.86
  },
  {
   "i": 80,
   "text": "Well over 100,000 people had to leave their homes.",
   "raw": "Well over {100,000|one hundred thousand} people had to leave their homes.",
   "say": "Well over one hundred thousand people had to leave their homes.",
-  "start": 219.34,
-  "end": 222.37
+  "start": 220.01,
+  "end": 223.04
  },
  {
   "i": 81,
   "text": "So far, Japan has officially linked one death to the radiation.",
-  "start": 222.52,
-  "end": 225.77
+  "start": 223.19,
+  "end": 226.44
  },
  {
   "i": 82,
   "text": "But more than 2,000 people died because of the evacuation itself: old and sick people, moved in a hurry, and years of stress.",
   "raw": "But more than {2,000|two thousand} people died because of the evacuation itself: old and sick people, moved in a hurry, and years of stress.",
   "say": "But more than two thousand people died because of the evacuation itself: old and sick people, moved in a hurry, and years of stress.",
-  "start": 225.92,
-  "end": 232.97
+  "start": 226.59,
+  "end": 233.64
  },
  {
   "i": 83,
   "text": "Cleaning up will take decades.",
-  "start": 233.12,
-  "end": 234.73
+  "start": 233.79,
+  "end": 235.4
  },
  {
   "i": 84,
   "text": "In 2024, a robot like a fishing rod brought out the very first piece of melted fuel.",
   "raw": "In {2024|twenty twenty-four}, a robot like a fishing rod brought out the very first piece of melted fuel.",
   "say": "In twenty twenty-four, a robot like a fishing rod brought out the very first piece of melted fuel.",
-  "start": 234.88,
-  "end": 239.92
+  "start": 235.55,
+  "end": 240.59
  },
  {
   "i": 85,
   "text": "It weighed less than a gram.",
-  "start": 240.07,
-  "end": 241.56
+  "start": 240.74,
+  "end": 242.23
  },
  {
   "i": 86,
   "text": "And here's what's so frustrating.",
-  "start": 241.71,
-  "end": 243.2
+  "start": 242.38,
+  "end": 243.87
  },
  {
   "i": 87,
   "text": "Along the same coast, even closer to the earthquake, stood another nuclear plant.",
-  "start": 243.35,
-  "end": 247.44
+  "start": 244.02,
+  "end": 248.11
  },
  {
   "i": 88,
   "text": "One of its engineers had insisted on building it higher up, even though the others said it was too much.",
-  "start": 247.59,
-  "end": 252.38
+  "start": 248.26,
+  "end": 253.05
  },
  {
   "i": 89,
   "text": "And it shut down safely.",
-  "start": 252.53,
-  "end": 254.2
+  "start": 253.2,
+  "end": 254.87
  }
 ]

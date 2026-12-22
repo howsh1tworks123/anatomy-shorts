@@ -10,7 +10,7 @@ story(14, 'ONE LAST LOOK', [
   [5, 'KT', [6, 0, 30], 170, 'AND YOU BOIL WATER WITH IT', { s: { boil: 1 } }],
   [6, 'RX', [0, 0, 0], 300, 'ABOUT 440 REACTORS', { s: { k: [0, 1] } }],
   [7, 'GD', [90, -20, 6], 190, 'OF THE WORLD\u2019S ELECTRICITY', { st: 'ABOUT 9%' }],
-  [8, 'BR', [0, 0, 38], 270, 'GRAMS OF CO\u2082 FOR EVERY KILOWATT HOUR', { s: { k: [0, 1] }, o: { v: [[12, 'NUCLEAR', '12'], [820, 'COAL', '820']], gap: 60, hot: 0 }, rampD: 2.6 }],
+  [8, 'BR', [0, 0, 43], 297, 'GRAMS OF CO\u2082 FOR EVERY KILOWATT HOUR', { s: { k: [0, 1] }, o: { v: [[12, 'NUCLEAR', '12'], [820, 'COAL', '820']], gap: 60, hot: 0 }, rampD: 2.6 }],
   [9, 'CT', [0, 0, 90], 400, 'ONE OF THE SAFEST WAYS TO MAKE POWER', { s: { cut: 0 } }],
   [10, 'BD', [0, 0, 26], 250, 'SLOW, EXPENSIVE, AND THE WASTE NEEDS A HOME', { s: { pit: 1, slab: 1, lin: 1, in: [0.2, 1], weld: 1 } }],
   [11, 'A', [0, 0, 0], 60, 'TOO SMALL TO EVER SEE'],

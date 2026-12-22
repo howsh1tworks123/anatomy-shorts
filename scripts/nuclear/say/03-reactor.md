@@ -17,7 +17,7 @@ Job two: it carries the heat away.
 And job three: it's a safety brake.
 If the water gets too hot, it spreads out, and it gets worse at slowing neutrons.
 So fewer atoms split, and the power drops by itself.
-Lose the water completely, and the chain reaction stops.
+{Lose|Looze} the water completely, and the chain reaction stops.
 Follow it through. The water comes in here, near the top, at almost {300|three hundred} degrees.
 It runs down the gap between the wall and the core, turns around at the bottom, and shoots up between the rods.
 It rushes past them at about {5|five} metres a second.

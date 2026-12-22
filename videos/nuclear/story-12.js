@@ -10,7 +10,7 @@ story(12, 'THE WASTE', [
   [7, 'PF', [0, 0, 36], 170, 'USED AGAIN IN FRANCE'],
   [8, 'ON', [0, 20, -30], 330, 'FINLAND BURIES IT', { s: { k: 0, depth: 0, npp: 1 } }],
   [9, 'RF', [66, 0, 0], 110, 'FIRST, YEARS IN A POOL', { s: { blue: 1, job: 1 } }],
-  [10, 'BR', [0, 0, 36], 250, 'RADIOACTIVITY', { s: { k: [0, 1] }, o: { v: [[1000, 'DAY ONE', '1,000'], [1, 'AFTER 40 YEARS', 'ABOUT 1']], gap: 60 }, rampD: 2.2 }],
+  [10, 'BR', [0, 0, 39], 265, 'RADIOACTIVITY', { s: { k: [0, 1] }, o: { v: [[1000, 'DAY ONE', '1,000'], [1, 'AFTER 40 YEARS', 'ABOUT 1']], gap: 60 }, rampD: 2.2 }],
   [11, 'CS', [0, 4, 3], 60, 'CASKS OF STEEL AND CONCRETE'],
   [12, 'CS', [2, -6, 2], 26, 'JUST A BIT WARM', { s: { hand: [0, 1] }, rampD: 2.6 }],
   [13, 'GR', [0, 0, 30], 180, 'BACK TO THE LEVEL OF THE ORE', { s: { k: [0, 1] }, o: { c: 'decay', yt: 'RADIOACTIVITY', xt: '100,000S OF YEARS' } }],

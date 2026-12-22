@@ -1,0 +1,214 @@
+[
+ {
+  "i": 0,
+  "text": "The one we've built is called a pressurised water reactor, and about 7 out of 10 reactors in the world work that way.",
+  "raw": "The one we've built is called a pressurised water reactor, and about {7|seven} out of {10|ten} reactors in the world work that way.",
+  "say": "The one we've built is called a pressurised water reactor, and about seven out of ten reactors in the world work that way.",
+  "start": 0.0,
+  "end": 5.39
+ },
+ {
+  "i": 1,
+  "text": "But there are other ways to do it.",
+  "start": 5.54,
+  "end": 7.19
+ },
+ {
+  "i": 2,
+  "text": "We've already mentioned the boiling water reactor.",
+  "start": 7.34,
+  "end": 9.66
+ },
+ {
+  "i": 3,
+  "text": "It skips the steam generators, and boils the water right in the pot.",
+  "start": 9.81,
+  "end": 13.12
+ },
+ {
+  "i": 4,
+  "text": "In Canada, they use heavy water.",
+  "start": 13.27,
+  "end": 15.24
+ },
+ {
+  "i": 5,
+  "text": "It hardly swallows any neutrons, so they can run on natural uranium, straight from the mine.",
+  "start": 15.39,
+  "end": 20.08
+ },
+ {
+  "i": 6,
+  "text": "And instead of one big pot, they have hundreds of tubes.",
+  "start": 20.23,
+  "end": 23.37
+ },
+ {
+  "i": 7,
+  "text": "So they can swap the fuel while it's running.",
+  "start": 23.52,
+  "end": 25.71
+ },
+ {
+  "i": 8,
+  "text": "Then there are fast reactors, where nobody slows the neutrons down at all.",
+  "start": 25.86,
+  "end": 29.22
+ },
+ {
+  "i": 9,
+  "text": "They're cooled with liquid metal, usually sodium.",
+  "start": 29.37,
+  "end": 32.02
+ },
+ {
+  "i": 10,
+  "text": "It carries heat really well, but it catches fire if it touches air or water.",
+  "start": 32.17,
+  "end": 36.23
+ },
+ {
+  "i": 11,
+  "text": "So why bother?",
+  "start": 36.38,
+  "end": 37.36
+ },
+ {
+  "i": 12,
+  "text": "Because fast neutrons can turn uranium 238, the useless kind, into new fuel.",
+  "raw": "Because fast neutrons can turn uranium {238|two thirty-eight}, the useless kind, into new fuel.",
+  "say": "Because fast neutrons can turn uranium two thirty-eight, the useless kind, into new fuel.",
+  "start": 37.51,
+  "end": 42.22
+ },
+ {
+  "i": 13,
+  "text": "Russia has two big ones making power right now.",
+  "start": 42.37,
+  "end": 44.84
+ },
+ {
+  "i": 14,
+  "text": "Then there are the small ones.",
+  "start": 44.99,
+  "end": 46.46
+ },
+ {
+  "i": 15,
+  "text": "Submarines have had reactors since the 1950s.",
+  "raw": "Submarines have had reactors since the {1950s|nineteen fifties}.",
+  "say": "Submarines have had reactors since the nineteen fifties.",
+  "start": 46.61,
+  "end": 49.6
+ },
+ {
+  "i": 16,
+  "text": "Some of them can run for more than 30 years without ever filling up.",
+  "raw": "Some of them can run for more than {30|thirty} years without ever filling up.",
+  "say": "Some of them can run for more than thirty years without ever filling up.",
+  "start": 49.75,
+  "end": 52.84
+ },
+ {
+  "i": 17,
+  "text": "And now, companies want to build small ones for the rest of us, in a factory, and bring them in on a truck.",
+  "start": 52.99,
+  "end": 58.16
+ },
+ {
+  "i": 18,
+  "text": "The idea is that the tenth one should be a lot cheaper than the first.",
+  "start": 58.31,
+  "end": 61.76
+ },
+ {
+  "i": 19,
+  "text": "Nobody has really proven that yet.",
+  "start": 61.91,
+  "end": 63.5
+ },
+ {
+  "i": 20,
+  "text": "Canada has started building one, and it's already running late.",
+  "start": 63.65,
+  "end": 66.93
+ },
+ {
+  "i": 21,
+  "text": "And Russia has had two small reactors floating on a barge since 2019.",
+  "raw": "And Russia has had two small reactors floating on a barge since {2019|twenty nineteen}.",
+  "say": "And Russia has had two small reactors floating on a barge since twenty nineteen.",
+  "start": 67.08,
+  "end": 71.32
+ },
+ {
+  "i": 22,
+  "text": "And then there's fusion, which is the opposite of everything we've seen.",
+  "start": 71.47,
+  "end": 74.78
+ },
+ {
+  "i": 23,
+  "text": "Instead of splitting heavy atoms, you squeeze light ones together, like the sun does.",
+  "start": 74.93,
+  "end": 78.72
+ },
+ {
+  "i": 24,
+  "text": "It can't melt down, and there's fuel for it in seawater.",
+  "start": 78.87,
+  "end": 81.92
+ },
+ {
+  "i": 25,
+  "text": "But so far, no one has made a plant that gives back more power than it takes to run.",
+  "start": 82.07,
+  "end": 86.54
+ },
+ {
+  "i": 26,
+  "text": "And the strangest reactor of all?",
+  "start": 86.69,
+  "end": 88.44
+ },
+ {
+  "i": 27,
+  "text": "Nobody built it.",
+  "start": 88.59,
+  "end": 89.58
+ },
+ {
+  "i": 28,
+  "text": "In Gabon, in Africa, there's a uranium mine where some of the uranium 235 was missing.",
+  "raw": "In Gabon, in Africa, there's a uranium mine where some of the uranium {235|two thirty-five} was missing.",
+  "say": "In Gabon, in Africa, there's a uranium mine where some of the uranium two thirty-five was missing.",
+  "start": 89.73,
+  "end": 95.15
+ },
+ {
+  "i": 29,
+  "text": "It turned out that almost 2 billion years ago, water had seeped into the ore and started a chain reaction, all by itself.",
+  "raw": "It turned out that almost {2|two} billion years ago, water had seeped into the ore and started a chain reaction, all by itself.",
+  "say": "It turned out that almost two billion years ago, water had seeped into the ore and started a chain reaction, all by itself.",
+  "start": 95.3,
+  "end": 101.61
+ },
+ {
+  "i": 30,
+  "text": "The water boiled off, the reaction stopped, the water came back, and it started again.",
+  "start": 101.76,
+  "end": 106.26
+ },
+ {
+  "i": 31,
+  "text": "It went on like that for hundreds of thousands of years.",
+  "start": 106.41,
+  "end": 109.33
+ },
+ {
+  "i": 32,
+  "text": "In the ground, with nobody watching.",
+  "start": 109.48,
+  "end": 111.28
+ }
+]

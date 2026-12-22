@@ -81,156 +81,156 @@
   "i": 13,
   "text": "They can't fix a lot of it at once.",
   "start": 35.62,
-  "end": 37.43
+  "end": 37.47
  },
  {
   "i": 14,
   "text": "And you can't see it, smell it or feel it.",
-  "start": 37.58,
-  "end": 39.75
+  "start": 37.62,
+  "end": 39.79
  },
  {
   "i": 15,
   "text": "But it's really easy to measure.",
-  "start": 39.9,
-  "end": 41.49
+  "start": 39.94,
+  "end": 41.53
  },
  {
   "i": 16,
   "text": "So how much is a lot?",
-  "start": 41.64,
-  "end": 43.1
+  "start": 41.68,
+  "end": 43.14
  },
  {
   "i": 17,
   "text": "It's counted in millisieverts.",
-  "start": 43.25,
-  "end": 44.97
+  "start": 43.29,
+  "end": 45.01
  },
  {
   "i": 18,
   "text": "You get between 2 and 3 every year, just from the ground, the air, your food, and space.",
   "raw": "You get between {2|two} and {3|three} every year, just from the ground, the air, your food, and space.",
   "say": "You get between two and three every year, just from the ground, the air, your food, and space.",
-  "start": 45.12,
-  "end": 50.18
+  "start": 45.16,
+  "end": 50.22
  },
  {
   "i": 19,
   "text": "A 10-hour flight gives you about 0.03.",
   "raw": "A {10|ten}-hour flight gives you about {0.03|zero point zero three}.",
   "say": "A ten-hour flight gives you about zero point zero three.",
-  "start": 50.33,
-  "end": 53.36
+  "start": 50.37,
+  "end": 53.4
  },
  {
   "i": 20,
   "text": "A CT scan, about 10.",
   "raw": "A CT scan, about {10|ten}.",
   "say": "A CT scan, about ten.",
-  "start": 53.51,
-  "end": 55.19
+  "start": 53.55,
+  "end": 55.23
  },
  {
   "i": 21,
   "text": "Living next door to a normal nuclear plant for a whole year?",
-  "start": 55.34,
-  "end": 58.6
+  "start": 55.38,
+  "end": 58.64
  },
  {
   "i": 22,
   "text": "Less than 0.01.",
   "raw": "Less than {0.01|zero point zero one}.",
   "say": "Less than zero point zero one.",
-  "start": 58.75,
-  "end": 60.71
+  "start": 58.79,
+  "end": 60.75
  },
  {
   "i": 23,
   "text": "Someone who works in one is allowed about 20 a year.",
   "raw": "Someone who works in one is allowed about {20|twenty} a year.",
   "say": "Someone who works in one is allowed about twenty a year.",
-  "start": 60.86,
-  "end": 63.56
+  "start": 60.9,
+  "end": 63.6
  },
  {
   "i": 24,
   "text": "And about 5,000, all at once, kills half the people who get it.",
   "raw": "And about {5,000|five thousand}, all at once, kills half the people who get it.",
   "say": "And about five thousand, all at once, kills half the people who get it.",
-  "start": 63.71,
-  "end": 67.29
+  "start": 63.75,
+  "end": 67.33
  },
  {
   "i": 25,
   "text": "The other thing that matters is time.",
-  "start": 67.44,
-  "end": 69.28
+  "start": 67.48,
+  "end": 69.32
  },
  {
   "i": 26,
   "text": "Every radioactive atom has a half-life.",
-  "start": 69.43,
-  "end": 71.93
+  "start": 69.47,
+  "end": 71.97
  },
  {
   "i": 27,
   "text": "That's how long it takes until half of them are gone.",
-  "start": 72.08,
-  "end": 74.5
+  "start": 72.12,
+  "end": 74.54
  },
  {
   "i": 28,
   "text": "Iodine 131 has a half-life of 8 days, so after a few months there's basically nothing left.",
   "raw": "Iodine {131|one thirty-one} has a half-life of {8|eight} days, so after a few months there's basically nothing left.",
   "say": "Iodine one thirty-one has a half-life of eight days, so after a few months there's basically nothing left.",
-  "start": 74.65,
-  "end": 80.29
+  "start": 74.69,
+  "end": 80.33
  },
  {
   "i": 29,
   "text": "For caesium 137, it's 30 years.",
   "raw": "For caesium {137|one thirty-seven}, it's {30|thirty} years.",
   "say": "For caesium one thirty-seven, it's thirty years.",
-  "start": 80.44,
-  "end": 83.17
+  "start": 80.48,
+  "end": 83.21
  },
  {
   "i": 30,
   "text": "And for plutonium 239, it's 24,000.",
   "raw": "And for plutonium {239|two thirty-nine}, it's {24,000|twenty-four thousand}.",
   "say": "And for plutonium two thirty-nine, it's twenty-four thousand.",
-  "start": 83.32,
-  "end": 86.25
+  "start": 83.36,
+  "end": 86.29
  },
  {
   "i": 31,
   "text": "It works a bit backwards from what you'd think.",
-  "start": 86.4,
-  "end": 88.59
+  "start": 86.44,
+  "end": 88.63
  },
  {
   "i": 32,
   "text": "The stuff that lasts for ages lets go of its energy slowly.",
-  "start": 88.74,
-  "end": 91.67
+  "start": 88.78,
+  "end": 91.71
  },
  {
   "i": 33,
   "text": "The really fierce stuff burns itself out.",
-  "start": 91.82,
-  "end": 94.3
+  "start": 91.86,
+  "end": 94.34
  },
  {
   "i": 34,
   "text": "So the most dangerous time is right at the start.",
-  "start": 94.45,
-  "end": 97.1
+  "start": 94.49,
+  "end": 97.14
  },
  {
   "i": 35,
   "text": "And that's exactly why the first hours of an accident matter so much.",
-  "start": 97.25,
-  "end": 100.85
+  "start": 97.29,
+  "end": 100.89
  }
 ]

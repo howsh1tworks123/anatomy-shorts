@@ -87,252 +87,252 @@
   "i": 13,
   "text": "That's why the blades keep getting longer.",
   "start": 45.84,
-  "end": 47.67
+  "end": 47.72
  },
  {
   "i": 14,
   "text": "After the first turbine, the steam is tired and wet.",
-  "start": 47.82,
-  "end": 50.79
+  "start": 47.87,
+  "end": 50.84
  },
  {
   "i": 15,
   "text": "And drops of water are bad news in here.",
-  "start": 50.94,
-  "end": 53.23
+  "start": 50.99,
+  "end": 53.28
  },
  {
   "i": 16,
   "text": "At these speeds, they'd hit the blades like tiny bullets.",
-  "start": 53.38,
-  "end": 56.17
+  "start": 53.43,
+  "end": 56.22
  },
  {
   "i": 17,
   "text": "So the steam takes a detour, through two big tanks that dry it out and warm it up again.",
-  "start": 56.32,
-  "end": 61.02
+  "start": 56.37,
+  "end": 61.07
  },
  {
   "i": 18,
   "text": "Then it goes on to the three low-pressure turbines.",
-  "start": 61.17,
-  "end": 63.69
+  "start": 61.22,
+  "end": 63.74
  },
  {
   "i": 19,
   "text": "It comes in at the middle, and flows out both ways, so the push to the left cancels the push to the right.",
-  "start": 63.84,
-  "end": 69.45
+  "start": 63.89,
+  "end": 69.5
  },
  {
   "i": 20,
   "text": "By now the steam has spread out more than a thousand times.",
-  "start": 69.6,
-  "end": 72.69
+  "start": 69.65,
+  "end": 72.74
  },
  {
   "i": 21,
   "text": "So the last blades have to be huge: 1 metre 83 long, each one taller than most people.",
   "raw": "So the last blades have to be huge: {1|one} metre {83|eighty-three} long, each one taller than most people.",
   "say": "So the last blades have to be huge: one metre eighty-three long, each one taller than most people.",
-  "start": 72.84,
-  "end": 78.18
+  "start": 72.89,
+  "end": 78.23
  },
  {
   "i": 22,
   "text": "And their tips move at about 2,000 kilometres an hour.",
   "raw": "And their tips move at about {2,000|two thousand} kilometres an hour.",
   "say": "And their tips move at about two thousand kilometres an hour.",
-  "start": 78.33,
-  "end": 81.23
+  "start": 78.38,
+  "end": 81.28
  },
  {
   "i": 23,
   "text": "That's well past the speed of sound.",
-  "start": 81.38,
-  "end": 83.17
+  "start": 81.43,
+  "end": 83.22
  },
  {
   "i": 24,
   "text": "At that speed, every blade is trying to rip itself off the shaft, with a pull of hundreds of tonnes.",
-  "start": 83.32,
-  "end": 88.79
+  "start": 83.37,
+  "end": 88.84
  },
  {
   "i": 25,
   "text": "So the roots are shaped like fir trees, and slide into slots that match, so the load is spread over many small teeth.",
-  "start": 88.94,
-  "end": 95.6
+  "start": 88.99,
+  "end": 95.65
  },
  {
   "i": 26,
   "text": "The whole shaft floats, too.",
-  "start": 95.75,
-  "end": 97.41
+  "start": 95.8,
+  "end": 97.46
  },
  {
   "i": 27,
   "text": "It never touches its bearings.",
-  "start": 97.56,
-  "end": 99.18
+  "start": 97.61,
+  "end": 99.23
  },
  {
   "i": 28,
   "text": "It rides on a film of oil about as thin as a sheet of paper.",
-  "start": 99.33,
-  "end": 102.85
+  "start": 99.38,
+  "end": 102.9
  },
  {
   "i": 29,
   "text": "And it has to be balanced almost perfectly.",
-  "start": 103.0,
-  "end": 105.14
+  "start": 103.05,
+  "end": 105.19
  },
  {
   "i": 30,
   "text": "A few grams in the wrong place, and the whole building would feel it.",
-  "start": 105.29,
-  "end": 108.71
+  "start": 105.34,
+  "end": 108.76
  },
  {
   "i": 31,
   "text": "Even when the plant is stopped, they keep it turning slowly.",
-  "start": 108.86,
-  "end": 111.55
+  "start": 108.91,
+  "end": 111.6
  },
  {
   "i": 32,
   "text": "Leave a hot shaft that heavy standing still, and it sags in the middle.",
-  "start": 111.7,
-  "end": 115.25
+  "start": 111.75,
+  "end": 115.3
  },
  {
   "i": 33,
   "text": "Go too fast, and it would tear itself apart.",
-  "start": 115.4,
-  "end": 117.79
+  "start": 115.45,
+  "end": 117.84
  },
  {
   "i": 34,
   "text": "So if the generator suddenly lets go of the grid, the steam valves slam shut in a fraction of a second.",
-  "start": 117.94,
-  "end": 123.32
+  "start": 117.99,
+  "end": 123.37
  },
  {
   "i": 35,
   "text": "And at the far end of the shaft, there's the generator.",
-  "start": 123.47,
-  "end": 126.13
+  "start": 123.52,
+  "end": 126.18
  },
  {
   "i": 36,
   "text": "The part that spins is a giant electromagnet, with four poles: north, south, north, south.",
-  "start": 126.28,
-  "end": 131.46
+  "start": 126.33,
+  "end": 131.51
  },
  {
   "i": 37,
   "text": "It takes hundreds of tonnes of steel just to hold all that magnetism.",
-  "start": 131.61,
-  "end": 135.08
+  "start": 131.66,
+  "end": 135.13
  },
  {
   "i": 38,
   "text": "Around it sit thick copper bars, set into a ring of steel.",
-  "start": 135.23,
-  "end": 138.61
+  "start": 135.28,
+  "end": 138.66
  },
  {
   "i": 39,
   "text": "Every time a pole sweeps past a bar, it pushes the electrons inside it, first one way, then the other.",
-  "start": 138.76,
-  "end": 144.27
+  "start": 138.81,
+  "end": 144.32
  },
  {
   "i": 40,
   "text": "Four poles, 25 turns a second.",
   "raw": "Four poles, {25|twenty-five} turns a second.",
   "say": "Four poles, twenty-five turns a second.",
-  "start": 144.42,
-  "end": 146.37
+  "start": 144.47,
+  "end": 146.42
  },
  {
   "i": 41,
   "text": "So the current goes back and forth 50 times a second.",
   "raw": "So the current goes back and forth {50|fifty} times a second.",
   "say": "So the current goes back and forth fifty times a second.",
-  "start": 146.52,
-  "end": 149.2
+  "start": 146.57,
+  "end": 149.25
  },
  {
   "i": 42,
   "text": "That's the 50 hertz in your wall socket, if you live in Europe.",
   "raw": "That's the {50|fifty} hertz in your wall socket, if you live in Europe.",
   "say": "That's the fifty hertz in your wall socket, if you live in Europe.",
-  "start": 149.35,
-  "end": 152.23
+  "start": 149.4,
+  "end": 152.28
  },
  {
   "i": 43,
   "text": "And every big generator on the grid turns in step with this one, all the way from Finland to Sweden and Norway.",
-  "start": 152.38,
-  "end": 157.98
+  "start": 152.43,
+  "end": 158.03
  },
  {
   "i": 44,
   "text": "All that copper gets hot.",
-  "start": 158.13,
-  "end": 159.42
+  "start": 158.18,
+  "end": 159.47
  },
  {
   "i": 45,
   "text": "So the rotor spins in hydrogen gas.",
-  "start": 159.57,
-  "end": 161.86
+  "start": 159.62,
+  "end": 161.91
  },
  {
   "i": 46,
   "text": "It's lighter than air, so there's less drag, and it carries heat away about 7 times better.",
   "raw": "It's lighter than air, so there's less drag, and it carries heat away about {7|seven} times better.",
   "say": "It's lighter than air, so there's less drag, and it carries heat away about seven times better.",
-  "start": 162.01,
-  "end": 166.8
+  "start": 162.06,
+  "end": 166.85
  },
  {
   "i": 47,
   "text": "What comes out is about 27,000 volts.",
   "raw": "What comes out is about {27,000|twenty-seven thousand} volts.",
   "say": "What comes out is about twenty-seven thousand volts.",
-  "start": 166.95,
-  "end": 169.73
+  "start": 167.0,
+  "end": 169.78
  },
  {
   "i": 48,
   "text": "Then a transformer lifts it to 400,000, for the trip across the country.",
   "raw": "Then a transformer lifts it to {400,000|four hundred thousand}, for the trip across the country.",
   "say": "Then a transformer lifts it to four hundred thousand, for the trip across the country.",
-  "start": 169.88,
-  "end": 174.15
+  "start": 169.93,
+  "end": 174.2
  },
  {
   "i": 49,
   "text": "More volts means less current, and less current means less heat lost in the wires.",
-  "start": 174.3,
-  "end": 178.72
+  "start": 174.35,
+  "end": 178.77
  },
  {
   "i": 50,
   "text": "And out it goes: 1,600 megawatts, from one shaft.",
   "raw": "And out it goes: {1,600|one thousand six hundred} megawatts, from one shaft.",
   "say": "And out it goes: one thousand six hundred megawatts, from one shaft.",
-  "start": 178.87,
-  "end": 182.91
+  "start": 178.92,
+  "end": 182.96
  },
  {
   "i": 51,
   "text": "Enough for about a seventh of all the electricity in Finland.",
-  "start": 183.06,
-  "end": 185.84
+  "start": 183.11,
+  "end": 185.89
  }
 ]

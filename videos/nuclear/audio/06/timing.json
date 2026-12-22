@@ -115,105 +115,105 @@
   "i": 16,
   "text": "Then round it goes again.",
   "start": 67.09,
-  "end": 68.77,
+  "end": 68.61,
   "n": 1
  },
  {
   "i": 17,
   "text": "Now for the bad news. Out of 4,300 megawatts of heat, only about 1,600 become electricity.",
-  "start": 68.92,
-  "end": 75.48,
+  "start": 68.76,
+  "end": 75.39,
   "n": 2
  },
  {
   "i": 18,
   "text": "Almost two thirds of it just warms up the sea.",
-  "start": 75.63,
-  "end": 78.25,
+  "start": 75.54,
+  "end": 78.16,
   "n": 1
  },
  {
   "i": 19,
   "text": "That's not bad design. Every engine that runs on heat has to throw some of it away, and a petrol car wastes even more.",
-  "start": 78.4,
-  "end": 84.41,
+  "start": 78.31,
+  "end": 84.32,
   "n": 2
  },
  {
   "i": 20,
   "text": "In some cold places, they use that heat to warm up whole towns.",
-  "start": 84.56,
-  "end": 87.72,
+  "start": 84.47,
+  "end": 87.63,
   "n": 1
  },
  {
   "i": 21,
   "text": "But what if you don't have a sea?",
-  "start": 87.87,
-  "end": 89.48,
+  "start": 87.78,
+  "end": 89.39,
   "n": 1
  },
  {
   "i": 22,
   "text": "Then you build one of these.",
-  "start": 89.63,
-  "end": 91.1,
+  "start": 89.54,
+  "end": 91.25,
   "n": 1
  },
  {
   "i": 23,
   "text": "A cooling tower. Everyone thinks this is the reactor. It isn't. There's nothing nuclear in there at all.",
-  "start": 91.25,
-  "end": 97.74,
+  "start": 91.4,
+  "end": 97.89,
   "n": 4
  },
  {
   "i": 24,
   "text": "It's just a chimney for air, often more than 150 metres tall. Coal plants have them too.",
-  "start": 97.89,
-  "end": 103.27,
+  "start": 98.04,
+  "end": 103.42,
   "n": 2
  },
  {
   "i": 25,
   "text": "Warm water from the condenser is sprayed out near the bottom, over a kind of honeycomb.",
-  "start": 103.42,
-  "end": 107.94,
+  "start": 103.57,
+  "end": 108.09,
   "n": 1
  },
  {
   "i": 26,
   "text": "And that curved shape isn't there for looks. It makes a thin shell of concrete very stiff, with as little of it as possible.",
-  "start": 108.09,
-  "end": 114.46,
+  "start": 108.24,
+  "end": 114.61,
   "n": 2
  },
  {
   "i": 27,
   "text": "Air comes in under the edge, takes up the heat, and rises, because warm air is lighter.",
-  "start": 114.61,
-  "end": 119.44,
+  "start": 114.76,
+  "end": 119.59,
   "n": 1
  },
  {
   "i": 28,
   "text": "That pulls in more cold air, so the tower breathes by itself, with no fans.",
-  "start": 119.59,
-  "end": 123.75,
+  "start": 119.74,
+  "end": 123.9,
   "n": 1
  },
  {
   "i": 29,
   "text": "A few percent of the water evaporates, and that's what cools the rest.",
-  "start": 123.9,
-  "end": 127.1,
+  "start": 124.05,
+  "end": 127.25,
   "n": 1
  },
  {
   "i": 30,
   "text": "And the white cloud on top isn't smoke. It's just that water, turning back into tiny drops.",
-  "start": 127.25,
-  "end": 132.29,
+  "start": 127.4,
+  "end": 132.44,
   "n": 2
  }
 ]

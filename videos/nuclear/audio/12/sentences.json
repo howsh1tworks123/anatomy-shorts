@@ -1,0 +1,296 @@
+[
+ {
+  "i": 0,
+  "text": "So that leaves one question.",
+  "start": 0.0,
+  "end": 1.69
+ },
+ {
+  "i": 1,
+  "text": "What do you do with the leftovers?",
+  "start": 1.84,
+  "end": 3.63
+ },
+ {
+  "i": 2,
+  "text": "First, let's see how much there is.",
+  "start": 3.78,
+  "end": 5.63
+ },
+ {
+  "i": 3,
+  "text": "In one year, a reactor like this uses up about 60 bundles of fuel.",
+  "raw": "In one year, a reactor like this uses up about {60|sixty} bundles of fuel.",
+  "say": "In one year, a reactor like this uses up about sixty bundles of fuel.",
+  "start": 5.78,
+  "end": 9.66
+ },
+ {
+  "i": 4,
+  "text": "Stack them together, and they'd fit in less than half a shipping container.",
+  "start": 9.81,
+  "end": 13.1
+ },
+ {
+  "i": 5,
+  "text": "And most of it isn't even waste.",
+  "start": 13.25,
+  "end": 15.18
+ },
+ {
+  "i": 6,
+  "text": "About 96 percent is still uranium, and about 1 percent is plutonium, which you can also use as fuel.",
+  "raw": "About {96|ninety-six} percent is still uranium, and about {1|one} percent is plutonium, which you can also use as fuel.",
+  "say": "About ninety-six percent is still uranium, and about one percent is plutonium, which you can also use as fuel.",
+  "start": 15.33,
+  "end": 20.94
+ },
+ {
+  "i": 7,
+  "text": "The last 3 percent is the broken pieces of atoms, and that's where most of the danger is.",
+  "raw": "The last {3|three} percent is the broken pieces of atoms, and that's where most of the danger is.",
+  "say": "The last three percent is the broken pieces of atoms, and that's where most of the danger is.",
+  "start": 21.09,
+  "end": 25.7
+ },
+ {
+  "i": 8,
+  "text": "All the used fuel from all the reactors in history is about 400,000 tonnes.",
+  "raw": "All the used fuel from all the reactors in history is about {400,000|four hundred thousand} tonnes.",
+  "say": "All the used fuel from all the reactors in history is about four hundred thousand tonnes.",
+  "start": 25.85,
+  "end": 30.09
+ },
+ {
+  "i": 9,
+  "text": "That sounds like a lot, but it's so heavy that it takes up very little space.",
+  "start": 30.24,
+  "end": 34.17
+ },
+ {
+  "i": 10,
+  "text": "Some countries, like France, take the fuel apart and use some of it again.",
+  "start": 34.32,
+  "end": 37.94
+ },
+ {
+  "i": 11,
+  "text": "Finland doesn't.",
+  "start": 38.49,
+  "end": 39.39
+ },
+ {
+  "i": 12,
+  "text": "It's going to bury it.",
+  "start": 39.94,
+  "end": 41.05
+ },
+ {
+  "i": 13,
+  "text": "First, it sits in a pool, for years, while the worst of the heat fades away.",
+  "start": 41.2,
+  "end": 45.05
+ },
+ {
+  "i": 14,
+  "text": "After 40 years or so, only about a thousandth of the radioactivity is left.",
+  "raw": "After {40|forty} years or so, only about a thousandth of the radioactivity is left.",
+  "say": "After forty years or so, only about a thousandth of the radioactivity is left.",
+  "start": 45.2,
+  "end": 49.1
+ },
+ {
+  "i": 15,
+  "text": "In many countries, it then goes into thick casks of steel and concrete, that just stand outside and cool in the open air.",
+  "start": 49.25,
+  "end": 55.78
+ },
+ {
+  "i": 16,
+  "text": "You could walk right up to one and put your hand on it.",
+  "start": 55.93,
+  "end": 58.43
+ },
+ {
+  "i": 17,
+  "text": "It'd just feel a bit warm.",
+  "start": 58.58,
+  "end": 60.0
+ },
+ {
+  "i": 18,
+  "text": "But it takes hundreds of thousands of years before it's no worse than the ore it came from.",
+  "start": 60.15,
+  "end": 64.47
+ },
+ {
+  "i": 19,
+  "text": "That's longer than there have been humans like us.",
+  "start": 64.62,
+  "end": 67.05
+ },
+ {
+  "i": 20,
+  "text": "So you can't just guard it.",
+  "start": 67.2,
+  "end": 68.61
+ },
+ {
+  "i": 21,
+  "text": "You need a place that works even if everybody forgets it's there.",
+  "start": 68.76,
+  "end": 72.14
+ },
+ {
+  "i": 22,
+  "text": "And the first one in the world is right here, on the same island as the reactor.",
+  "start": 72.29,
+  "end": 76.49
+ },
+ {
+  "i": 23,
+  "text": "It's called Onkalo.",
+  "start": 76.64,
+  "end": 78.03
+ },
+ {
+  "i": 24,
+  "text": "In Finnish, that means a small cave, or a hollow.",
+  "start": 78.18,
+  "end": 80.86
+ },
+ {
+  "i": 25,
+  "text": "They've spent more than 20 years drilling, measuring and testing down there, before putting in a single gram.",
+  "raw": "They've spent more than {20|twenty} years drilling, measuring and testing down there, before putting in a single gram.",
+  "say": "They've spent more than twenty years drilling, measuring and testing down there, before putting in a single gram.",
+  "start": 81.01,
+  "end": 86.21
+ },
+ {
+  "i": 26,
+  "text": "A tunnel winds down into rock that's almost 2 billion years old.",
+  "raw": "A tunnel winds down into rock that's almost {2|two} billion years old.",
+  "say": "A tunnel winds down into rock that's almost two billion years old.",
+  "start": 86.36,
+  "end": 89.73
+ },
+ {
+  "i": 27,
+  "text": "430 metres down, it opens up into long, quiet tunnels.",
+  "raw": "{430|four hundred and thirty} metres down, it opens up into long, quiet tunnels.",
+  "say": "four hundred and thirty metres down, it opens up into long, quiet tunnels.",
+  "start": 89.88,
+  "end": 93.89
+ },
+ {
+  "i": 28,
+  "text": "Up on the surface, robots lift the fuel into a canister.",
+  "start": 94.04,
+  "end": 97.34
+ },
+ {
+  "i": 29,
+  "text": "The inside is cast iron, so it's strong.",
+  "start": 97.49,
+  "end": 100.26
+ },
+ {
+  "i": 30,
+  "text": "The outside is 5 centimetres of copper, which hardly rusts at all down there.",
+  "raw": "The outside is {5|five} centimetres of copper, which hardly rusts at all down there.",
+  "say": "The outside is five centimetres of copper, which hardly rusts at all down there.",
+  "start": 100.41,
+  "end": 104.29
+ },
+ {
+  "i": 31,
+  "text": "The lid is welded on, and a lift takes it down.",
+  "start": 104.44,
+  "end": 107.4
+ },
+ {
+  "i": 32,
+  "text": "In the floor of the tunnel, there's a row of holes, each about 8 metres deep.",
+  "raw": "In the floor of the tunnel, there's a row of holes, each about {8|eight} metres deep.",
+  "say": "In the floor of the tunnel, there's a row of holes, each about eight metres deep.",
+  "start": 107.55,
+  "end": 111.08
+ },
+ {
+  "i": 33,
+  "text": "A machine lowers the canister in, and packs it in blocks of clay, called bentonite.",
+  "start": 111.23,
+  "end": 115.49
+ },
+ {
+  "i": 34,
+  "text": "When that clay gets wet, it swells up, and seals every gap by itself.",
+  "start": 115.64,
+  "end": 119.56
+ },
+ {
+  "i": 35,
+  "text": "And the rock helps too.",
+  "start": 119.71,
+  "end": 120.99
+ },
+ {
+  "i": 36,
+  "text": "It's hardly moved in hundreds of millions of years, and there's almost no oxygen in the water down there.",
+  "start": 121.14,
+  "end": 126.36
+ },
+ {
+  "i": 37,
+  "text": "So even if a crack opens in the rock, water can hardly get in, and almost nothing gets out.",
+  "start": 126.51,
+  "end": 131.4
+ },
+ {
+  "i": 38,
+  "text": "Then the whole tunnel is filled up with clay, and closed with a plug of concrete.",
+  "start": 131.55,
+  "end": 135.78
+ },
+ {
+  "i": 39,
+  "text": "And when it's full, about 100 years from now, they'll seal the top and leave.",
+  "raw": "And when it's full, about {100|one hundred} years from now, they'll seal the top and leave.",
+  "say": "And when it's full, about one hundred years from now, they'll seal the top and leave.",
+  "start": 135.93,
+  "end": 139.99
+ },
+ {
+  "i": 40,
+  "text": "No guards, no fences, no machines to look after.",
+  "start": 140.14,
+  "end": 143.13
+ },
+ {
+  "i": 41,
+  "text": "Somebody asked if they should put up a sign, to warn people in the future.",
+  "start": 143.28,
+  "end": 146.79
+ },
+ {
+  "i": 42,
+  "text": "But in what language?",
+  "start": 146.94,
+  "end": 148.13
+ },
+ {
+  "i": 43,
+  "text": "In October 2026, it got its operating licence.",
+  "raw": "In October {2026|twenty twenty-six}, it got its operating licence.",
+  "say": "In October twenty twenty-six, it got its operating licence.",
+  "start": 148.28,
+  "end": 151.62
+ },
+ {
+  "i": 44,
+  "text": "The first of its kind anywhere on Earth.",
+  "start": 151.77,
+  "end": 153.88
+ }
+]
