@@ -1,0 +1,303 @@
+[
+ {
+  "i": 0,
+  "text": "Now we've got water at 330 degrees. So why isn't it boiling?",
+  "start": 0.0,
+  "end": 4.39,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "Because it's being squeezed.",
+  "start": 4.54,
+  "end": 5.96,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "At home, water boils at 100 degrees. But squeeze it hard enough, and it stays liquid.",
+  "start": 6.11,
+  "end": 11.37,
+  "n": 2
+ },
+ {
+  "i": 3,
+  "text": "In here, the pressure is 155 times what you feel right now.",
+  "start": 11.52,
+  "end": 15.38,
+  "n": 1
+ },
+ {
+  "i": 4,
+  "text": "That's like balancing a small car on your thumb.",
+  "start": 15.53,
+  "end": 18.05,
+  "n": 1
+ },
+ {
+  "i": 5,
+  "text": "And one tank holds that pressure. It's called the pressuriser.",
+  "start": 18.2,
+  "end": 21.53,
+  "n": 2
+ },
+ {
+  "i": 6,
+  "text": "It's over 14 metres tall, and it's the only place in the whole loop where water is allowed to boil.",
+  "start": 21.68,
+  "end": 26.53,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "text": "So the bottom half is water, and the top half is a cushion of steam.",
+  "start": 26.68,
+  "end": 30.08,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "text": "If the pressure drops, electric heaters switch on at the bottom. More steam, more pressure.",
+  "start": 30.23,
+  "end": 34.72,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "If it climbs too high, a shower at the top sprays in cooler water. The steam turns back into drops, and the pressure falls.",
+  "start": 34.87,
+  "end": 41.3,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "And if that isn't enough, valves on the top open and let steam out.",
+  "start": 41.45,
+  "end": 45.14,
+  "n": 1
+ },
+ {
+  "i": 11,
+  "text": "Remember those valves. One of them got stuck once, in America, and we'll come back to it.",
+  "start": 45.29,
+  "end": 49.71,
+  "n": 2
+ },
+ {
+  "i": 12,
+  "text": "So the hot water leaves the reactor through four fat pipes, each about 80 centimetres wide inside.",
+  "start": 49.86,
+  "end": 55.0,
+  "n": 1
+ },
+ {
+  "i": 13,
+  "text": "And each one leads to a steam generator.",
+  "start": 55.15,
+  "end": 57.26,
+  "n": 1
+ },
+ {
+  "i": 14,
+  "text": "This is the biggest thing in the building. It's as tall as an eight-storey house, and it weighs about 500 tonnes.",
+  "start": 57.41,
+  "end": 63.46,
+  "n": 2
+ },
+ {
+  "i": 15,
+  "text": "Inside, the pipe splits up into almost 6,000 thin tubes, shaped like upside-down U's.",
+  "start": 63.61,
+  "end": 69.23,
+  "n": 1
+ },
+ {
+  "i": 16,
+  "text": "The hot water from the reactor goes up one side, over the bend, and down the other.",
+  "start": 69.38,
+  "end": 73.39,
+  "n": 1
+ },
+ {
+  "i": 17,
+  "text": "And around the outside of those tubes is a completely different lot of water.",
+  "start": 73.54,
+  "end": 76.98,
+  "n": 1
+ },
+ {
+  "i": 18,
+  "text": "The two never mix. There's only about a millimetre of metal in between.",
+  "start": 77.13,
+  "end": 81.02,
+  "n": 2
+ },
+ {
+  "i": 19,
+  "text": "The heat goes through. The radioactive water stays in.",
+  "start": 81.17,
+  "end": 84.16,
+  "n": 2
+ },
+ {
+  "i": 20,
+  "text": "The outside water is at lower pressure, only about 78 times normal air. So it boils like mad.",
+  "start": 84.31,
+  "end": 90.18,
+  "n": 2
+ },
+ {
+  "i": 21,
+  "text": "All that surface is what makes it work. Unroll the tubes from one steam generator, and they'd cover more than a football pitch.",
+  "start": 90.33,
+  "end": 97.06,
+  "n": 2
+ },
+ {
+  "i": 22,
+  "text": "The steam rises, still full of drops.",
+  "start": 97.21,
+  "end": 99.55,
+  "n": 1
+ },
+ {
+  "i": 23,
+  "text": "So it goes through a stack of little whirlpools that throw the water out, and then through a set of zigzag plates that catch the rest.",
+  "start": 99.7,
+  "end": 105.93,
+  "n": 1
+ },
+ {
+  "i": 24,
+  "text": "What comes out of the top is almost perfectly dry steam.",
+  "start": 106.08,
+  "end": 109.0,
+  "n": 1
+ },
+ {
+  "i": 25,
+  "text": "And about 2.4 tonnes of it leave the four steam generators every second.",
+  "start": 109.15,
+  "end": 113.49,
+  "n": 1
+ },
+ {
+  "i": 26,
+  "text": "Meanwhile, the reactor water has given up its heat, and it needs to go round again.",
+  "start": 113.64,
+  "end": 117.59,
+  "n": 1
+ },
+ {
+  "i": 27,
+  "text": "That's the job of the pumps.",
+  "start": 117.74,
+  "end": 119.23,
+  "n": 1
+ },
+ {
+  "i": 28,
+  "text": "There are four of them, one on each loop, and each has a 9 megawatt motor.",
+  "start": 119.38,
+  "end": 123.25,
+  "n": 1
+ },
+ {
+  "i": 29,
+  "text": "That's as much power as about 90 family cars.",
+  "start": 123.4,
+  "end": 126.09,
+  "n": 1
+ },
+ {
+  "i": 30,
+  "text": "On top sits a heavy flywheel.",
+  "start": 126.24,
+  "end": 128.08,
+  "n": 1
+ },
+ {
+  "i": 31,
+  "text": "If the electricity goes out, it keeps the pump turning for a while, so the water doesn't just stop.",
+  "start": 128.23,
+  "end": 132.98,
+  "n": 1
+ },
+ {
+  "i": 32,
+  "text": "Each pump moves about 7 or 8 cubic metres every second. That would fill a bathtub in about 2 hundredths of a second.",
+  "start": 133.13,
+  "end": 139.37,
+  "n": 2
+ },
+ {
+  "i": 33,
+  "text": "And between the spinning shaft and the outside world, there's a seal that holds back all that pressure, with clean water pushed in so nothing leaks out.",
+  "start": 139.52,
+  "end": 147.01,
+  "n": 1
+ },
+ {
+  "i": 34,
+  "text": "So that's loop number one. Reactor, steam generator, pump, and back to the reactor.",
+  "start": 147.16,
+  "end": 151.7,
+  "n": 2
+ },
+ {
+  "i": 35,
+  "text": "It never leaves this building.",
+  "start": 151.85,
+  "end": 153.33,
+  "n": 1
+ },
+ {
+  "i": 36,
+  "text": "Loop number two is the steam. It goes out to the turbine, turns back into water, and comes home again.",
+  "start": 153.48,
+  "end": 159.23,
+  "n": 2
+ },
+ {
+  "i": 37,
+  "text": "And loop number three is the sea.",
+  "start": 159.38,
+  "end": 161.43,
+  "n": 1
+ },
+ {
+  "i": 38,
+  "text": "Cold water comes in, cools the steam, and goes back out.",
+  "start": 161.58,
+  "end": 164.75,
+  "n": 1
+ },
+ {
+  "i": 39,
+  "text": "Three loops, and three separate lots of water.",
+  "start": 164.9,
+  "end": 167.34,
+  "n": 1
+ },
+ {
+  "i": 40,
+  "text": "That's why the steam that turns the turbine isn't radioactive, and neither is the water that goes back in the sea.",
+  "start": 167.49,
+  "end": 173.05,
+  "n": 1
+ },
+ {
+  "i": 41,
+  "text": "Not every reactor works like this. About one in seven boils the water right inside the core, and sends that steam straight to the turbine.",
+  "start": 173.2,
+  "end": 181.02,
+  "n": 2
+ },
+ {
+  "i": 42,
+  "text": "It's simpler, but then the turbine gets a little radioactive too.",
+  "start": 181.17,
+  "end": 184.53,
+  "n": 1
+ }
+]

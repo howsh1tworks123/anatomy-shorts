@@ -1,0 +1,296 @@
+[
+ {
+  "i": 0,
+  "text": "From here on, it's really just a giant steam engine.",
+  "start": 0.0,
+  "end": 2.78,
+  "n": 1
+ },
+ {
+  "i": 1,
+  "text": "The steam leaves the reactor building through four big pipes, on its way to the turbine hall.",
+  "start": 2.93,
+  "end": 7.59,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "On each pipe there's a valve that can slam shut in seconds, in case anything goes wrong.",
+  "start": 7.74,
+  "end": 12.31,
+  "n": 1
+ },
+ {
+  "i": 3,
+  "text": "And then it hits this.",
+  "start": 12.46,
+  "end": 13.65,
+  "n": 1
+ },
+ {
+  "i": 4,
+  "text": "One shaft, 68 metres long, with four turbines and a generator on it.",
+  "start": 13.8,
+  "end": 18.2,
+  "n": 1
+ },
+ {
+  "i": 5,
+  "text": "That's about as long as a jumbo jet, and all of it turns as one piece, 25 times every second.",
+  "start": 18.35,
+  "end": 23.97,
+  "n": 1
+ },
+ {
+  "i": 6,
+  "text": "The steam goes into the first turbine at 78 times normal pressure.",
+  "start": 24.12,
+  "end": 27.88,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "text": "It meets a ring of blades that don't move. They just bend the steam, so it hits the next ring at an angle.",
+  "start": 28.03,
+  "end": 33.78,
+  "n": 2
+ },
+ {
+  "i": 8,
+  "text": "That ring does move. The steam pushes on it, and it turns.",
+  "start": 33.93,
+  "end": 37.54,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "Then another fixed ring, and another moving one, and so on, all the way down.",
+  "start": 37.69,
+  "end": 41.68,
+  "n": 1
+ },
+ {
+  "i": 10,
+  "text": "At every step, the steam gives up some of its push, and spreads out a bit more.",
+  "start": 41.83,
+  "end": 45.69,
+  "n": 1
+ },
+ {
+  "i": 11,
+  "text": "That's why the blades keep getting longer.",
+  "start": 45.84,
+  "end": 47.67,
+  "n": 1
+ },
+ {
+  "i": 12,
+  "text": "After the first turbine, the steam is tired and wet. And drops of water are bad news in here.",
+  "start": 47.82,
+  "end": 53.23,
+  "n": 2
+ },
+ {
+  "i": 13,
+  "text": "At these speeds, they'd hit the blades like tiny bullets.",
+  "start": 53.38,
+  "end": 56.17,
+  "n": 1
+ },
+ {
+  "i": 14,
+  "text": "So the steam takes a detour, through two big tanks that dry it out and warm it up again.",
+  "start": 56.32,
+  "end": 61.02,
+  "n": 1
+ },
+ {
+  "i": 15,
+  "text": "Then it goes on to the three low-pressure turbines.",
+  "start": 61.17,
+  "end": 63.69,
+  "n": 1
+ },
+ {
+  "i": 16,
+  "text": "It comes in at the middle, and flows out both ways, so the push to the left cancels the push to the right.",
+  "start": 63.84,
+  "end": 69.45,
+  "n": 1
+ },
+ {
+  "i": 17,
+  "text": "By now the steam has spread out more than a thousand times.",
+  "start": 69.6,
+  "end": 72.69,
+  "n": 1
+ },
+ {
+  "i": 18,
+  "text": "So the last blades have to be huge: 1 metre 83 long, each one taller than most people.",
+  "start": 72.84,
+  "end": 78.18,
+  "n": 1
+ },
+ {
+  "i": 19,
+  "text": "And their tips move at about 2,000 kilometres an hour. That's well past the speed of sound.",
+  "start": 78.33,
+  "end": 83.17,
+  "n": 2
+ },
+ {
+  "i": 20,
+  "text": "At that speed, every blade is trying to rip itself off the shaft, with a pull of hundreds of tonnes.",
+  "start": 83.32,
+  "end": 88.79,
+  "n": 1
+ },
+ {
+  "i": 21,
+  "text": "So the roots are shaped like fir trees, and slide into slots that match, so the load is spread over many small teeth.",
+  "start": 88.94,
+  "end": 95.6,
+  "n": 1
+ },
+ {
+  "i": 22,
+  "text": "The whole shaft floats, too. It never touches its bearings.",
+  "start": 95.75,
+  "end": 99.18,
+  "n": 2
+ },
+ {
+  "i": 23,
+  "text": "It rides on a film of oil about as thin as a sheet of paper.",
+  "start": 99.33,
+  "end": 102.85,
+  "n": 1
+ },
+ {
+  "i": 24,
+  "text": "And it has to be balanced almost perfectly. A few grams in the wrong place, and the whole building would feel it.",
+  "start": 103.0,
+  "end": 108.71,
+  "n": 2
+ },
+ {
+  "i": 25,
+  "text": "Even when the plant is stopped, they keep it turning slowly.",
+  "start": 108.86,
+  "end": 111.55,
+  "n": 1
+ },
+ {
+  "i": 26,
+  "text": "Leave a hot shaft that heavy standing still, and it sags in the middle.",
+  "start": 111.7,
+  "end": 115.25,
+  "n": 1
+ },
+ {
+  "i": 27,
+  "text": "Go too fast, and it would tear itself apart. So if the generator suddenly lets go of the grid, the steam valves slam shut in a fraction of a second.",
+  "start": 115.4,
+  "end": 123.32,
+  "n": 2
+ },
+ {
+  "i": 28,
+  "text": "And at the far end of the shaft, there's the generator.",
+  "start": 123.47,
+  "end": 126.13,
+  "n": 1
+ },
+ {
+  "i": 29,
+  "text": "The part that spins is a giant electromagnet, with four poles: north, south, north, south.",
+  "start": 126.28,
+  "end": 131.46,
+  "n": 1
+ },
+ {
+  "i": 30,
+  "text": "It takes hundreds of tonnes of steel just to hold all that magnetism.",
+  "start": 131.61,
+  "end": 135.08,
+  "n": 1
+ },
+ {
+  "i": 31,
+  "text": "Around it sit thick copper bars, set into a ring of steel.",
+  "start": 135.23,
+  "end": 138.61,
+  "n": 1
+ },
+ {
+  "i": 32,
+  "text": "Every time a pole sweeps past a bar, it pushes the electrons inside it, first one way, then the other.",
+  "start": 138.76,
+  "end": 144.27,
+  "n": 1
+ },
+ {
+  "i": 33,
+  "text": "Four poles, 25 turns a second. So the current goes back and forth 50 times a second.",
+  "start": 144.42,
+  "end": 149.2,
+  "n": 2
+ },
+ {
+  "i": 34,
+  "text": "That's the 50 hertz in your wall socket, if you live in Europe.",
+  "start": 149.35,
+  "end": 152.23,
+  "n": 1
+ },
+ {
+  "i": 35,
+  "text": "And every big generator on the grid turns in step with this one, all the way from Finland to Sweden and Norway.",
+  "start": 152.38,
+  "end": 157.98,
+  "n": 1
+ },
+ {
+  "i": 36,
+  "text": "All that copper gets hot. So the rotor spins in hydrogen gas.",
+  "start": 158.13,
+  "end": 161.86,
+  "n": 2
+ },
+ {
+  "i": 37,
+  "text": "It's lighter than air, so there's less drag, and it carries heat away about 7 times better.",
+  "start": 162.01,
+  "end": 166.8,
+  "n": 1
+ },
+ {
+  "i": 38,
+  "text": "What comes out is about 27,000 volts. Then a transformer lifts it to 400,000, for the trip across the country.",
+  "start": 166.95,
+  "end": 174.15,
+  "n": 2
+ },
+ {
+  "i": 39,
+  "text": "More volts means less current, and less current means less heat lost in the wires.",
+  "start": 174.3,
+  "end": 178.72,
+  "n": 1
+ },
+ {
+  "i": 40,
+  "text": "And out it goes: 1,600 megawatts, from one shaft.",
+  "start": 178.87,
+  "end": 182.91,
+  "n": 1
+ },
+ {
+  "i": 41,
+  "text": "Enough for about a seventh of all the electricity in Finland.",
+  "start": 183.06,
+  "end": 185.84,
+  "n": 1
+ }
+]

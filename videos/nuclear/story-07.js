@@ -29,8 +29,8 @@ story(7, 'BUILDING ONE', [
   [25, 'PL', [60, 0, 50], 130, 'SHAKING PIPES, LEAKING VALVES', { s: { l2: 1 } }],
   [26, 'RV', [0, 0, 46], 230, 'THE FIRST CHAIN REACTION', { s: { core: 1, lid: 0, fl: 1, pow: [0, 1], rod: [0, 0.8] }, st: 'DECEMBER 2021' }],
   [27, 'PL', [105, 0, 40], 390, 'NORMAL OPERATION', { s: { pow: 1, l1: 1, l2: 1, l3: 1 }, st: 'APRIL 2023' }],
-  [28, 'BR', [0, 0, 38], 290, 'WHAT IT COST', { s: { k: [0, 1] }, o: { v: [[3, 'THE PLAN', '3 BILLION EUROS'], [8, 'THE RESULT', 'OVER 8 BILLION']], gap: 60 }, rampD: 3 }],
+  [28, 'BR', [0, 0, 42], 319, 'WHAT IT COST', { s: { k: [0, 1] }, o: { v: [[3, 'THE PLAN', '3 BILLION EUROS'], [8, 'THE RESULT', 'OVER 8 BILLION']], gap: 60 }, rampD: 3 }],
   [29, 'CR', [0, 0, 22], 250, 'BUILDER AGAINST BUYER', { s: { dark: 0.8 } }],
   [30, 'BR', [0, 0, 36], 280, 'YEARS TO BUILD THE SAME KIND', { s: { k: [0, 1] }, o: { v: [[18, 'FINLAND', '18 YEARS'], [9, 'CHINA', 'ABOUT 9']], gap: 60 }, rampD: 2 }],
-  [31, 'BD', [0, 0, 30], 270, 'THE FIRST ONE IS ALWAYS THE HARDEST', { o: { roof: 1, dome: 1 }, s: { ves: 1, out: 1 } }],
+  [31, 'BD', [0, 0, 38], 290, 'THE FIRST ONE IS ALWAYS THE HARDEST', { o: { roof: 1, dome: 1 }, s: { ves: 1, out: 1 } }],
 ]);

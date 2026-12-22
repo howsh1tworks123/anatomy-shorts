@@ -3,7 +3,7 @@ story(4, 'THREE LOOPS OF WATER', [
   [1, 'PZ', [0, 0, 40], 330, 'UNDER PRESSURE', { s: { lvl: 0.5 } }],
   [2, 'KT', [6, 0, 30], 180, 'AT HOME: BOILS AT 100 \u00B0C', { s: { boil: 1 } }],
   [3, 'RV', [0, 0, 60], 260, 'IN THE REACTOR', { s: { pow: 1 }, st: '155 BAR' }],
-  [4, 'TB', [0, 0, 14], 96, 'A SMALL CAR ON YOUR THUMB', { st: '155 BAR' }],
+  [4, 'TB', [0, 0, 20], 108, 'A SMALL CAR ON YOUR THUMB', { st: '155 BAR' }],
   [5, 'PL', [0, 0, 40], 130, 'THE PRESSURISER', { s: { pow: 1, l1: 1 } }],
   [6, 'PZ', [0, 0, 62], 430, 'THE ONLY PLACE IT MAY BOIL', { s: { heat: 0.35 }, st: '14.4 M TALL' }],
   [7, 'PZ', [0, 0, 70], 230, 'WATER BELOW, STEAM ABOVE', { l: [[[12, 0, 50], 'WATER', 260, 60], [[12, 0, 100], 'STEAM', 260, -60]] }],
