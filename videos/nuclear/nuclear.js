@@ -222,7 +222,7 @@ function viewC(t, o = {}) {
   return s; }
 
 // ==== pellet and coal (cm) =============================================================================================
-const CE = camera(-30, 20), XE = tools(CE); let LUMPS = null;
+const CE = camera(-30, 20), XE = tools(CE), CE50 = Object.assign({}, CE, { P: p => CE.P(p).map(v => v * 50) }), XE50 = tools(CE50); let LUMPS = null;
 function viewE(t, o = {}) {
   const X = XE, { S, K } = X, t0 = EV('coal'), px = 150, py = -70; let s = '';
   if (!LUMPS) { LUMPS = []; const R = 108, H = 92; for (let lay = 0; lay < 9; lay++) { const z = 7 + lay * 10.4, r = R * (1 - z / H * 0.96), n = Math.max(1, Math.round(r * r / 95)); for (let i = 0; i < n; i++) { const a = i * 2.39996 + lay, q = r * Math.sqrt((i + 0.5) / n); if (q < r - 34 && lay < 7) continue; const c = [q * Math.cos(a), q * Math.sin(a), z + 3 * h1(i + lay * 50)]; LUMPS.push({ c, id: i + lay * 71, r: 8.5 + 4 * h1(i * 3 + lay) }); } } LUMPS.forEach((l, i) => { l.t = i / 380; }); const M = LUMPS.length; LUMPS.forEach((l, i) => { l.t = i / M * 2.7 + 0.12 * h1(i); }); }
@@ -235,12 +235,13 @@ function viewE(t, o = {}) {
   // chute the coal comes from
   s += S.box(-26, 26, -26, 26, 246, 262, 'hi') + S.ext([[-26, 246], [26, 246], [14, 226], [-14, 226]], ([a, b], w) => [a, w, b], -18, 18, 'mid');
   // the pellet on its stand, with a centimetre ruler
-  let z = 60; s += S.tube([px, py, 0], [px, py, 2], 9, 'mid') + S.tube([px, py, 2], [px, py, z - 1], 1.4, 'mid') + S.box(px - 2.2, px + 2.2, py - 1.5, py + 1.5, z - 0.9, z, 'hi');
+  let z = 60; s += '<g transform="scale(0.02)">'; { const { S, K } = XE50, X = XE50;
+  s += S.tube([px, py, 0], [px, py, 2], 9, 'mid') + S.tube([px, py, 2], [px, py, z - 1], 1.4, 'mid') + S.box(px - 2.2, px + 2.2, py - 1.5, py + 1.5, z - 0.9, z, 'hi');
   for (let i = 0; i <= 40; i++) s += K.line([[px - 2 + i * 0.1, py - 1.51, z], [px - 2 + i * 0.1, py - 1.51, z - (i % 10 ? i % 5 ? 0.14 : 0.22 : 0.34)]], sc(PAL.line, i % 10 ? 1.4 : 2.6)); for (let i = 0; i < 4; i++) s += faceText(K, (a, b) => [px - 2 + a, py - 1.52, z + b], i + 0.16, -0.62, 0.34, i, { fill: PAL.line });
   const zb = z; { const u = t - EV('pellet'); let h = u < 0 ? 5 : 0; if (u >= 0 && u < 0.3) h = 4.2 * (1 - (u / 0.3) ** 2); else if (u >= 0.3 && u < 1.6) { let v = u - 0.3, T = 0.42, H = 0.75; while (v > T && H > 0.02) { v -= T; T *= 0.6; H *= 0.36; } h = v < T ? 4 * H * (v / T) * (1 - v / T) : 0; } z += h;
     for (let i = 0; i < 7; i++) { const w = mod(t * 0.8 + i / 7, 1), x = px - 1.4 + 2.8 * h1(i * 3); s += K.line(range(0, 0.9, 12).map(q => [x + 0.09 * Math.sin(q * 9 + t * 6 + i), py + 0.5, zb + 0.3 + w * 2 + q]), sc(PAL.lit, 3, 0.7 * Math.sin(w * Math.PI) * (1 - (o.far || 0)))); } }
-  s += X.glow([px, py, z + 0.6], 1.9 + 0.2 * Math.sin(t * 5), 0.65) + cone(K, CE, [px, py, z], [px, py, z + 0.06], 0.41, 0.46, 'lit', { solid: PAL.lit }) + S.tube([px, py, z + 0.06], [px, py, z + 0.94], 0.46, 'lit', true, { n: 40 }) + cone(K, CE, [px, py, z + 0.94], [px, py, z + 1], 0.46, 0.41, 'lit', { solid: PAL.lit }) + K.poly(ringAt([px, py, z + 1.001], [0, 0, 1], 0.26, 30), mix(PAL.lit, PAL.ground, 0.3), `stroke="${PAL.ground}" stroke-width="1" ${VE}`);
-  if (o.far > 0.01) s += `<g opacity="${f(o.far)}">` + X.glow([px, py, z], 20 + 4 * Math.sin(t * 6), 0.8) + X.ring([px, py, z], CE.d, 13 * mod(t, 1), PAL.lit, 4, 1 - mod(t, 1)) + '</g>';
+  s += X.glow([px, py, z + 0.6], 95 + 10 * Math.sin(t * 5), 0.65) + cone(K, CE50, [px, py, z], [px, py, z + 0.06], 0.41, 0.46, 'lit', { solid: PAL.lit }) + S.tube([px, py, z + 0.06], [px, py, z + 0.94], 0.46, 'lit', true, { n: 64 }) + cone(K, CE50, [px, py, z + 0.94], [px, py, z + 1], 0.46, 0.41, 'lit', { solid: PAL.lit }) + K.poly(ringAt([px, py, z + 1.001], [0, 0, 1], 0.26, 30), mix(PAL.lit, PAL.ground, 0.3), `stroke="${PAL.ground}" stroke-width="1" ${VE}`); } s += '</g>';
+  if (o.far > 0.2) s += `<g opacity="${f(Math.pow(o.far, 5))}">` + X.glow([px, py, z], 20 + 4 * Math.sin(t * 6), 0.8) + X.ring([px, py, z], CE.d, 13 * mod(t, 1), PAL.lit, 4, 1 - mod(t, 1)) + '</g>';
   return s; }
 
 // ==== chain reaction ===================================================================================================

@@ -47,8 +47,8 @@
     { line: LN('The halves slam'), view: 'H', cam: c('H', [0, 0, 1], 92), readout: 'THE HALVES TEAR THROUGH THE FUEL' },
     { line: LN('The halves slam'), word: 'shaking', view: 'H', cam: c('H', [0, 0, 3], 74), readout: 'SHAKING ATOMS = HEAT' },
     { line: LN('One split gives'), view: 'C', cam: c('C', [0, 0, 20], 178), readout: 'ENERGY FROM ONE ATOM, COMPARED' },
-    { line: LN('So a single'), view: 'E', cam: c('E', [150, -70, 60.3], 7), far: 0, readout: 'ONE URANIUM FUEL PELLET, ABOUT 1 CM' },
-    { line: LN('So a single'), word: 'fingertip', view: 'E', cam: c('E', [150, -70, 60.3], 6.4), far: 0, readout: 'ONE URANIUM FUEL PELLET, ABOUT 1 CM', labels: [{ at: [150.4, -70.3, 60.7], text: 'FUEL PELLET', dx: 260, dy: -120 }] },
+    { line: LN('So a single'), view: 'E', cam: c('E', [150, -70, 60.1], 8.2), far: 0, readout: 'ONE URANIUM FUEL PELLET, ABOUT 1 CM' },
+    { line: LN('So a single'), word: 'fingertip', view: 'E', cam: c('E', [150, -70, 60.1], 7.6), far: 0, readout: 'ONE URANIUM FUEL PELLET, ABOUT 1 CM', labels: [{ at: [150.4, -70.3, 60.7], text: 'FUEL PELLET', dx: 260, dy: -120 }] },
     { line: LN('So a single'), word: 'holds', view: 'E', cam: c('E', [30, -10, 88], 590), camT: 2.2, far: 1, readout: 'ONE PELLET = ABOUT ONE TONNE OF COAL', labels: [{ at: [150, -70, 60], text: 'PELLET', dx: 120, dy: -90 }] },
     // 4 the chain reaction
     { line: LN('Now, back'), ch: 4, view: 'R', cam: c('R', [0, 0, 0], 105), readout: 'ONE NEUTRON, ONE NUCLEUS' },

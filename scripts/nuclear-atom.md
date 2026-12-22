@@ -14,7 +14,7 @@
 #   Inside a running reactor the water is ~300 C, so slow neutrons do ~3 km/s: "a few kilometres a second".
 # - Reactor fuel 3 to 5% U-235; weapons-grade about 90% and up.
 # CH0 SPLITTING THE ATOM
-This is the heart of a uranium atom, and it's about to be ripped in half.
+This is the heart of a uranium atom, being ripped in half.
 Do that enough times, and you can power a city.
 So how do you split something that small?
 # CH1 INSIDE THE ATOM

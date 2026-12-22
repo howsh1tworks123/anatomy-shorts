@@ -52,7 +52,7 @@ const client = () => {
   let chNow = 0; B.forEach(b => { if (b.ch !== undefined) chNow = b.ch; b.chapter = chNow; });
   // the press state, integrated once so every render is identical: each key follows its beat's target smoothly
   // continuous drawing state: each key eases toward its beat's target, integrated once so every render is identical
-  const SM = { sep: 3.2, push: 5, glue: 5, near: 1.6, far: 3, one: 5, tg: 3, fill: 40, rod: 2.6, pow: 1.9, boil: 1.5, spinV: 2 };
+  const SM = { sep: 3.2, push: 5, glue: 5, near: 1.6, far: 1.6, one: 5, tg: 3, fill: 40, rod: 2.6, pow: 1.9, boil: 1.5, spinV: 2 };
   const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N); let th = 0; const DEF = {}; for (const k in SM) ST8[k] = new Float64Array(N);
   { const v = {}; const tgt = (b, k, t) => { const since = t - beatStart(b);
       let j = B.indexOf(b); for (; j >= 0; j--) if (B[j][k] !== undefined) break; if (j < 0) return DEF[k] !== undefined ? DEF[k] : 0;
@@ -191,7 +191,7 @@ const client = () => {
   for (const p of LIBS) await pg.addScriptTag({ path: p }); pg.on('pageerror', e => { console.log('PAGE ERROR', e.message); });
   await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; window.TAILS = Y.TAIL; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W, TAIL }]);
   await pg.addScriptTag({ path: path.join(here, STORY) });
-  await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(() => document.fonts.ready);
+  await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(async () => { for (const w of [500, 600, 800]) await document.fonts.load(w + ' 28px "Barlow Condensed"'); await document.fonts.ready; });
   // the Short: a lossless copy of frame 0 on top of the page, for the loop at the end
   if (VERT) { await pg.evaluate(() => window.frame(0)); const first = await pg.screenshot({ type: 'png' });
     await pg.evaluate(async src => { const im = document.createElement('img'); im.id = 'loop'; im.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;opacity:0'; im.src = src; document.body.appendChild(im); await im.decode(); }, 'data:image/png;base64,' + first.toString('base64')); }
