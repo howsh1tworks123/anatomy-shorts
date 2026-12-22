@@ -88,6 +88,7 @@ function nucleus(X, t, ev, o = {}) {
   L.sort((a, b) => a.d - b.d);
   let s = X.glow([0, 0, 0], 17 + Math.sin(t * 2), 0.16 * (u > 0 ? 0 : 1), 'arcG');
   if (u > 0) for (const c of [cL, cH]) for (let k = 1; k < 7; k++) s += X.glow(add(c, [-Math.sign(c[0]) * k * 2.6, 0, 0]), 5.5 - k * 0.5, hot * 0.28 * (1 - k / 7));
+  if (u > 0) for (const [c, r] of [[cL, 5], [cH, 6]]) for (let k = 0; k < 9; k++) { const sg = -Math.sign(c[0]), a = k * 2.4, y = r * 0.9 * Math.sqrt((k + 0.5) / 9), len = Math.min(Math.abs(c[0]) * 1.1, 9 + 9 * h1(k + r)), x = c[0] + sg * (3 + 7 * mod(t * 2.2 + h1(k * 3 + r), 1)); s += X.seg([x, y * Math.cos(a), y * Math.sin(a)], [x + sg * len, y * Math.cos(a), y * Math.sin(a)], k % 2 ? PAL.lit : PAL.line, 2.5, 0.6 * sm(u * 4)); }
   s += L.map(q => q.s).join('');
   // glue: short glowing bonds between neighbours on the near side
   if (o.glue > 0.01) { const F = L.filter(q => q.d > 1.5); let n = 0; for (let a = 0; a < F.length && n < 150; a++) for (let b = a + 1; b < F.length; b++) { const l = Math.hypot(...sub(F[a].q, F[b].q)); if (l < 2.25) { n++; s += X.seg(F[a].q, F[b].q, '#ffffff', 4.5, o.glue * (0.35 + 0.5 * Math.pow(0.5 + 0.5 * Math.sin(t * 7 + F[a].i), 2))); } } }
@@ -159,7 +160,7 @@ let SPB = null;
 function viewB(t, o = {}) {
   const X = XB, { S, K } = X, drop = EV('drop'), en = EV('energy'); let s = '';
   if (!SPB) SPB = { U: sprite(X, 9, Umix), H: sprite(X, 7.6, Umix), L: sprite(X, 6.6, Umix) };
-  const land = drop + 0.45, u = t - land, set = u < 0 ? 11 : 4.2 + 9 * Math.exp(-u * 1.3) * Math.cos(u * 5.2), th = -(set + 0.25 * Math.sin(t * 1.7)) * deg;   // left (whole nucleus) down
+  const land = drop + 0.45, u = t - land, set = u < 0 ? 11 : 4.2 + 9 * Math.exp(-u * 1.3) * Math.cos(u * 5.2), th = -(set + 0.7 * Math.sin(t * 2.1)) * deg;   // left (whole nucleus) down
   // table, base, column
   s += S.box(-46, 46, -14, 14, -4, 0, 'lo') + S.box(-20, 20, -9, 9, 0, 5, 'mid') + S.box(-14, 14, -6.5, 6.5, 5, 8, 'hi');
   for (const x of [-42, 42]) s += K.line(range(0, TAU, 14).map(a => [x + 1.4 * Math.cos(a), 1.4 * Math.sin(a), 0]), ST('lo'));
@@ -180,7 +181,7 @@ function viewB(t, o = {}) {
   s += beam + S.tube([0, -3, 60], [0, 3, 60], 3.4, 'hi') + K.line([[0, -4, 60], [19.5 * Math.sin(-th * 2.2) * -1, -4, 60 - 19.5 * Math.cos(th * 2.2)]], sc(PAL.lit, 5)) + X.ball([0, -4, 60], 1.2, 'bP');
   // the missing mass: a ghost of it over the right pan, that turns into light
   const e = end(36), g0 = [e[0] + 1, 0, e[2] - 14], ap = sm((t - EV('less')) / 0.4), bu = t - en; if (ap > 0 && bu < 1.3) { const op = bu < 0 ? ap : 1 - sm(bu / 0.25);
-      s += `<g opacity="${f(op)}">` + X.ring(g0, CB.d, 4 + 0.4 * Math.sin(t * 9), PAL.lit, 4, 1) + X.glow(g0, 7, 0.5) + '</g>'; }
+      s += `<g opacity="${f(op)}">` + X.ring(g0, CB.d, 4 + 0.8 * Math.sin(t * 7), PAL.lit, 4, 1) + X.glow(g0, 7, 0.5) + '</g>'; }
   if (bu > 0) { s += X.flash(g0, bu, 2, CB.d, 1.4); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + 0.2, w = mod(bu * 0.8 + h1(i), 1), d = add(scl(CB.r, Math.cos(a)), scl(CB.u, Math.sin(a))), P = range(0, 6, 24).map(q => add(g0, add(scl(d, 6 + w * 40 + q), scl(cross(d, CB.d), 0.9 * Math.sin(q * 3))))); s += K.line(P, sc(i % 2 ? PAL.lit : PAL.line, 3, sm(bu * 3) * Math.sin(w * Math.PI))); } }
   return s; }
 
@@ -234,8 +235,10 @@ function viewE(t, o = {}) {
   // chute the coal comes from
   s += S.box(-26, 26, -26, 26, 246, 262, 'hi') + S.ext([[-26, 246], [26, 246], [14, 226], [-14, 226]], ([a, b], w) => [a, w, b], -18, 18, 'mid');
   // the pellet on its stand, with a centimetre ruler
-  const z = 60; s += S.tube([px, py, 0], [px, py, 2], 9, 'mid') + S.tube([px, py, 2], [px, py, z - 1], 1.4, 'mid') + S.box(px - 2.2, px + 2.2, py - 1.5, py + 1.5, z - 0.9, z, 'hi');
+  let z = 60; s += S.tube([px, py, 0], [px, py, 2], 9, 'mid') + S.tube([px, py, 2], [px, py, z - 1], 1.4, 'mid') + S.box(px - 2.2, px + 2.2, py - 1.5, py + 1.5, z - 0.9, z, 'hi');
   for (let i = 0; i <= 40; i++) s += K.line([[px - 2 + i * 0.1, py - 1.51, z], [px - 2 + i * 0.1, py - 1.51, z - (i % 10 ? i % 5 ? 0.14 : 0.22 : 0.34)]], sc(PAL.line, i % 10 ? 1.4 : 2.6)); for (let i = 0; i < 4; i++) s += faceText(K, (a, b) => [px - 2 + a, py - 1.52, z + b], i + 0.16, -0.62, 0.34, i, { fill: PAL.line });
+  const zb = z; { const u = t - EV('pellet'); let h = u < 0 ? 5 : 0; if (u >= 0 && u < 0.3) h = 4.2 * (1 - (u / 0.3) ** 2); else if (u >= 0.3 && u < 1.6) { let v = u - 0.3, T = 0.42, H = 0.75; while (v > T && H > 0.02) { v -= T; T *= 0.6; H *= 0.36; } h = v < T ? 4 * H * (v / T) * (1 - v / T) : 0; } z += h;
+    for (let i = 0; i < 7; i++) { const w = mod(t * 0.8 + i / 7, 1), x = px - 1.4 + 2.8 * h1(i * 3); s += K.line(range(0, 0.9, 12).map(q => [x + 0.09 * Math.sin(q * 9 + t * 6 + i), py + 0.5, zb + 0.3 + w * 2 + q]), sc(PAL.lit, 3, 0.7 * Math.sin(w * Math.PI) * (1 - (o.far || 0)))); } }
   s += X.glow([px, py, z + 0.6], 1.9 + 0.2 * Math.sin(t * 5), 0.65) + cone(K, CE, [px, py, z], [px, py, z + 0.06], 0.41, 0.46, 'lit', { solid: PAL.lit }) + S.tube([px, py, z + 0.06], [px, py, z + 0.94], 0.46, 'lit', true, { n: 40 }) + cone(K, CE, [px, py, z + 0.94], [px, py, z + 1], 0.46, 0.41, 'lit', { solid: PAL.lit }) + K.poly(ringAt([px, py, z + 1.001], [0, 0, 1], 0.26, 30), mix(PAL.lit, PAL.ground, 0.3), `stroke="${PAL.ground}" stroke-width="1" ${VE}`);
   if (o.far > 0.01) s += `<g opacity="${f(o.far)}">` + X.glow([px, py, z], 20 + 4 * Math.sin(t * 6), 0.8) + X.ring([px, py, z], CE.d, 13 * mod(t, 1), PAL.lit, 4, 1 - mod(t, 1)) + '</g>';
   return s; }
@@ -353,6 +356,8 @@ function viewX(t, o = {}) {
   for (const [k, cx, t0] of T) { s += S.box(cx - 29, cx + 29, -29, 29, -6, -2.6, 'lo') + K.poly([[cx - 27, -27, -2.55], [cx + 27, -27, -2.55], [cx + 27, 27, -2.55], [cx - 27, 27, -2.55]], DARK, ST('lo'));
     for (let i = 0; i < 100; i++) { const a = i % 10, b = Math.floor(i / 10), p = [cx + (a - 4.5) * 5.3, (b - 4.5) * 5.3, 0], hot = k === 'bomb' ? !b90.includes(i) : four.includes(i), ti = t0 - 0.35 + (a + b) * 0.035 + 0.08 * h1(i), u = clamp((t - ti) / 0.35); if (u <= 0) continue; const bz = t - ti - 0.35; p[2] = 46 * (1 - u * u) + (bz > 0 ? 3 * Math.exp(-bz * 5) * Math.abs(Math.sin(bz * 12)) : 0);
       const pulse = hot ? 0.5 + 0.5 * Math.sin(t * 5 + i) : 0; L.push({ d: CX.D(p), s: (hot ? X.glow(p, 4.6, 0.35 + 0.35 * pulse) : '') + X.ball(p, 2.35, hot ? 'bP' : 'bB') }); } }
+  // in the 90% tray nearly every neutron finds another U-235: quick hops, a flash at each
+  { const t1 = T[0][2] + 1.1, at = n => { let j = Math.floor(h1(n) * 100); while (b90.includes(j)) j = (j + 1) % 100; return [-34 + (j % 10 - 4.5) * 5.3, (Math.floor(j / 10) - 4.5) * 5.3, 2.5]; }; if (t > t1) for (let k = 0; k < 5; k++) { const a = (t - t1) / 0.42 + k * 0.21, n = Math.floor(a), w = a - n, A = at(n * 7.3 + k * 31), B = at((n + 1) * 7.3 + k * 31), p = lerp3(A, B, w); p[2] += 7 * Math.sin(w * Math.PI); top += X.flash(A, w * 0.42, 0.42, [0, 0, 1], 0.42) + X.neutron(p, norm(sub(B, A)), 5, 1, 1); } }
   // neutrons in the fuel tray, swallowed by U-238
   const sw = EV('swallow'); for (let k = 0; k < 6; k++) { const P = 1.1, a = (t - sw) / P + k * 0.37; if (t < sw) break; const n = Math.floor(a), w = a - n, id = Math.floor(h1(n * 3.7 + k * 9) * 100), j = four.includes(id) ? id + 1 : id, q = [34 + (j % 10 - 4.5) * 5.3, (Math.floor(j / 10) - 4.5) * 5.3, 2], A = add(q, [-30 * (h1(n + k) - 0.2), -34, 22]); if (w < 0.55) top += X.neutron(lerp3(A, q, w / 0.55), norm(sub(q, A)), 7, 1.1, sm(w * 8)); else { const v = (w - 0.55) / 0.45; top += X.ball([q[0], q[1], 0], 2.35 + 0.7 * Math.sin(v * Math.PI), 'bE') + X.ring(q, [0, 0, 1], 2 + 6 * v, PAL.dim, 4, 1 - v); } }
   return s + paint(L) + top; }

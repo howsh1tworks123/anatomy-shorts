@@ -9,11 +9,11 @@
   root.EVENTS = (at, end) => {
     const a = (p, w, d = 0) => at(LN(p), w, d), g0 = a('Do that', null, -0.1), c0 = a('Each one'), w2 = a('One split becomes', 'two'), w4 = a('One split becomes', 'four'), w8 = a('One split becomes', 'eight'), cr = a("That's a chain");
     const h = a('The nucleus swallows', 'swallows'), n2 = a('And two or three');
-    root.SPLITS = [ { go: -0.75, hit: 0.75, split: a('This is the heart', 'ripped', 0.1), v: 20 },
-      { go: a('A neutron has'), hit: h, split: a('The nucleus swallows', 'snaps', 0.12), v: 11 },
+    root.SPLITS = [ { go: -0.5, hit: 0.4, split: 1.25, v: 11 },
+      { go: a('So all it', null, 0.2), from: 62, hit: h, split: a('The nucleus swallows', 'snaps', 0.12), v: 11 },
       { go: n2 - 0.6, hit: n2 - 0.1, split: a('And two or three', 'new', -0.15), v: 13 } ];
     root.EV = { gens: [{ from: 0, gen: [0, 0.4, 0.75, 1.1, 1.45, 1.8].map(x => g0 + 0.45 + x) }, { from: a('Now, back') - 1, gen: [a('Each one', 'hit', -0.1), w2, w4, w8, cr + 0.35, cr + 0.95] }],
-      drop: a('Now put', 'pieces', -0.2), less: a('Now put', 'missing', -0.1), energy: a('That missing', 'turned'), slam: a('The halves slam', 'slam', -0.35), compare: a('One split gives', null, 0.2), coal: a('So a single', 'holds', -0.5),
+      drop: a('Now put', 'pieces', -0.2), less: a('Now put', 'missing', -0.1), energy: a('That missing', 'turned'), slam: a('The halves slam', 'slam', -0.35), pellet: a('So a single', null, 0.15), compare: a('One split gives', null, 0.2), coal: a('So a single', 'holds', -0.5),
       slowhit: a('And a slow', 'split'), water: a('The neutrons bounce', null, 0.1), slowed: a('The neutrons bounce', 'few', 0.5), steady: a('To run a power') - 2,
       bombU: a('No.', null, 0.35), fuelU: a('A bomb needs', 'reactor', -0.3), swallow: a('The rest is', 'swallows', -1.2) }; };
   const Nw = c('N', [0, 0, 6.6], 80), Nm = c('N', [0, 0, 0], 46), Nx = c('N', [0, 0, 0], 72);
@@ -47,7 +47,8 @@
     { line: LN('The halves slam'), view: 'H', cam: c('H', [0, 0, 1], 92), readout: 'THE HALVES TEAR THROUGH THE FUEL' },
     { line: LN('The halves slam'), word: 'shaking', view: 'H', cam: c('H', [0, 0, 3], 74), readout: 'SHAKING ATOMS = HEAT' },
     { line: LN('One split gives'), view: 'C', cam: c('C', [0, 0, 20], 178), readout: 'ENERGY FROM ONE ATOM, COMPARED' },
-    { line: LN('So a single'), view: 'E', cam: c('E', [150, -70, 60.3], 7), far: 0, readout: 'ONE URANIUM FUEL PELLET, ABOUT 1 CM', labels: [{ at: [150.4, -70.3, 60.7], text: 'FUEL PELLET', dx: 260, dy: -120 }] },
+    { line: LN('So a single'), view: 'E', cam: c('E', [150, -70, 60.3], 7), far: 0, readout: 'ONE URANIUM FUEL PELLET, ABOUT 1 CM' },
+    { line: LN('So a single'), word: 'fingertip', view: 'E', cam: c('E', [150, -70, 60.3], 6.4), far: 0, readout: 'ONE URANIUM FUEL PELLET, ABOUT 1 CM', labels: [{ at: [150.4, -70.3, 60.7], text: 'FUEL PELLET', dx: 260, dy: -120 }] },
     { line: LN('So a single'), word: 'holds', view: 'E', cam: c('E', [30, -10, 88], 590), camT: 2.2, far: 1, readout: 'ONE PELLET = ABOUT ONE TONNE OF COAL', labels: [{ at: [150, -70, 60], text: 'PELLET', dx: 120, dy: -90 }] },
     // 4 the chain reaction
     { line: LN('Now, back'), ch: 4, view: 'R', cam: c('R', [0, 0, 0], 105), readout: 'ONE NEUTRON, ONE NUCLEUS' },
