@@ -4,7 +4,7 @@
 // spoken words (EVENTS), camera zooms that run at an even rate over any range, readouts that count.
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), { chromium } = require('playwright');
 const here = __dirname, A = process.env.AUDIO_DIR || path.join(here, 'audio');
-const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js']].map(p => path.join(here, '..', ...p)).concat([path.join(here, 'nuclear.js'), path.join(here, 'plant.js'), path.join(here, 'fuel.js')]);
+const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js']].map(p => path.join(here, '..', ...p)).concat([path.join(here, 'nuclear.js'), path.join(here, 'plant.js'), path.join(here, 'fuel.js'), path.join(here, 'build.js'), path.join(here, 'events.js'), path.join(here, 'waste.js')]);
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 // long videos end on the end card (no loop)
@@ -12,10 +12,11 @@ const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); retu
 const VERT = !!process.env.VERT;
 const FPS = 30, LOOP0 = VERT ? 0.35 : 0, LOOPD = VERT ? 0.65 : 0, TAIL = VERT ? LOOP0 + LOOPD : +(process.env.TAIL || 1.2), DUR = timing[timing.length - 1].end + TAIL;
 const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FX = 40, FY = VERT ? 330 : 128, FW = VERT ? 1000 : 1840, FH = VERT ? 1110 : 808;
-const VIEWS = ['N', 'O', 'A', 'D', 'B', 'H', 'C', 'E', 'R', 'M', 'W', 'T', 'K', 'X', 'V'];
 const BALLS = { bP: ['#ffd9ae', '#f3a257', '#b8682a'], bN: ['#ffffff', '#f5ecc2', '#b3ab86'], bB: ['#7fa8d8', '#3f6cb0', '#23488a'], bG: ['#4d74b3', '#2f569a', '#1f3f7c'], bE: ['#e2f4fa', '#a7d4e4', '#5f94b3'], bC: ['#5b6f96', '#22365f', '#0d1b39'], bW: ['#ffffff', '#cfe8f1', '#8fbdd0'] };
 // STORY=story-build.js renders another story (its own TITLE lines, NOEND to skip the end card) over AUDIO_DIR
 const STORY = process.env.STORY || 'story-atom.js';
+// the views this story uses: every view registered in the drawing files whose name stands in quotes in the story
+const VIEWS = ['N', 'O', 'A', 'D', 'B', 'H', 'C', 'E', 'R', 'M', 'W', 'T', 'K', 'X', 'V'].concat(LIBS.slice(7).flatMap(p => [...fs.readFileSync(p, 'utf8').matchAll(/\breg\('(\w+)'/g)].map(m => m[1]))).filter(v => fs.readFileSync(path.join(here, STORY), 'utf8').includes(`'${v}'`));
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=block" rel="stylesheet">
@@ -53,7 +54,14 @@ const client = () => {
   // the press state, integrated once so every render is identical: each key follows its beat's target smoothly
   // continuous drawing state: each key eases toward its beat's target, integrated once so every render is identical
   const SM = { sep: 3.2, push: 5, glue: 5, near: 1.6, far: 1.6, one: 5, tg: 3, fill: 40, rod: 2.6, pow: 1.9, boil: 1.5, spinV: 2 };
-  const N = Math.ceil(DUR * FPS) + 2, ST8 = {}, TH = new Float64Array(N); let th = 0; const DEF = {}; for (const k in SM) ST8[k] = new Float64Array(N);
+  // b.s: { key: value } eases per view: it holds until the next beat of the same view that sets it, starts at its target when
+  // the picture cuts to the view, and [from, to] runs over the spoken line (or b.rampD seconds). b.rate: how fast it eases.
+  const NS = Math.ceil(DUR * FPS) + 2, VS = {};
+  { const keys = {}; B.forEach(b => { for (const k in b.s || {}) (keys[b.view] = keys[b.view] || new Set()).add(k); });
+    for (const v in keys) for (const k of keys[v]) { const A = VS[v + ':' + k] = new Float64Array(NS), I = B.map((b, i) => b.view === v && b.s && k in b.s ? i : -1).filter(i => i >= 0); let x = null, was = -1;
+      const goal = (i, t) => { let j = -1; for (const q of I) if (q <= i) j = q; if (j < 0) { const y = B[I[0]].s[k]; return Array.isArray(y) ? y[0] : y; } const b = B[j], y = b.s[k]; if (!Array.isArray(y)) return y; const d = b.rampD || Math.max(0.6, L[b.line].end - L[b.line].start); const u = Math.min(1, Math.max(0, (t - beatStart(b)) / d)); return lerp(y[0], y[1], b.lin ? u : u * u * (3 - 2 * u)); };
+      for (let n = 0; n < NS; n++) { const t = n / FPS, i = beatAt(t), g = goal(i, t); if (x === null || (i !== was && B[i].view === v && (i === 0 || B[i - 1].view !== v))) x = g; else x = lerp(x, g, 1 - Math.exp(-(B[i].rate || 3.2) / FPS)); was = i; A[n] = x; } } }
+  const N = NS, ST8 = {}, TH = new Float64Array(N); let th = 0; const DEF = {}; for (const k in SM) ST8[k] = new Float64Array(N);
   { const v = {}; const tgt = (b, k, t) => { const since = t - beatStart(b);
       let j = B.indexOf(b); for (; j >= 0; j--) if (B[j][k] !== undefined) break; if (j < 0) return DEF[k] !== undefined ? DEF[k] : 0;
       const x = B[j][k]; if (!Array.isArray(x)) return x; if (j !== B.indexOf(b)) return x[1];
@@ -65,8 +73,8 @@ const client = () => {
       th += v.spinV / FPS; TH[n] = th; } }
   const at = (arr, t) => arr[Math.min(N - 1, Math.max(0, Math.round(t * FPS)))];
   // the moments the drawings act on: at(line, word, shift)
-  window.EVENTS((line, w, d = 0) => (w ? wordAt(line, w) : L[line].start) + d);
-  const runOf = t => { const G = window.EV.gens; let g = G[0]; for (const q of G) if (t >= q.from) g = q; window.EV.gen = g.gen; };
+  if (window.EVENTS) window.EVENTS((line, w, d = 0) => (w ? wordAt(line, w) : L[line].start) + d);
+  window.EV = window.EV || {}; const runOf = t => { const G = window.EV.gens; window.T_ = t; if (!G) { window.EV.gen = window.EV.gen || [0]; return; } let g = G[0]; for (const q of G) if (t >= q.from) g = q; window.EV.gen = g.gen; };
   const K = {}; for (const v of VIEWS) K[v] = FKL['K' + v];
   const sg = x => Math.abs(x) < 0.5 ? 0 : Math.sign(x);
   const X = (fn, f2) => (t, o) => fn(t, Object.assign({}, o, f2(o)));
@@ -83,6 +91,7 @@ const client = () => {
     const b = B[k], o = Object.assign({}, b.o || {}); o.lit = Object.assign({}, (b.o || {}).lit || {});
     const n = Math.min(N - 2, Math.max(1, Math.round(t * FPS)));
     for (const key in SM) o[key] = ST8[key][n];
+    for (const q in VS) { const [v, key] = q.split(':'); if (v === b.view) o[key] = VS[q][n]; }
     o.spin = TH[n]; o.th = TH[n];
     if (b.lit) o.lit = Object.assign({}, b.lit);
     
@@ -150,10 +159,10 @@ const client = () => {
     else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) { ui += T(SX, SY, SS, val(pb.stamp, t), { w: 800, fill: '#f3a257', ls: 0.05, op: 1 - since / 0.25 }); }
     // big title over the opening shot
     // the question from frame 0 (no fade-in), held through the hook, then it fades
-    if (k <= 1) { const a = k === 0 ? 1 : 1 - sm(since / 0.6);
+    if (k <= 1 && window.TITLE) { const a = k === 0 ? 1 : 1 - sm(since / 0.6);
       // centred, inside the middle 608 px, so YouTube's vertical crop of the intro keeps it whole
       if (a > 0.01 && window.TITLE) ui += `<g opacity="${a.toFixed(3)}">` + window.TITLE.map(([tx, y, sz, col]) => T(CX, FY + y, sz, tx, { w: 800, fill: col, ls: 0.03, anchor: 'middle', stroke: true })).join('') + `</g>`;
-      else if (a > 0.01) ui += `<g opacity="${a.toFixed(3)}">` + T(960, FY + 100, 60, 'HOW DOES AN', { w: 800, fill: '#f5ecc2', ls: 0.04, anchor: 'middle', stroke: true }) + T(960, FY + 230, 140, 'OIL RIG', { w: 800, fill: '#f5ecc2', ls: 0.02, anchor: 'middle', stroke: true }) + T(960, FY + 360, 140, 'WORK?', { w: 800, fill: '#f3a257', ls: 0.02, anchor: 'middle', stroke: true }) + `</g>`; }
+      else if (a > 0.01 && window.OLDTITLE) ui += `<g opacity="${a.toFixed(3)}">` + T(960, FY + 100, 60, 'HOW DOES AN', { w: 800, fill: '#f5ecc2', ls: 0.04, anchor: 'middle', stroke: true }) + T(960, FY + 230, 140, 'OIL RIG', { w: 800, fill: '#f5ecc2', ls: 0.02, anchor: 'middle', stroke: true }) + T(960, FY + 360, 140, 'WORK?', { w: 800, fill: '#f3a257', ls: 0.02, anchor: 'middle', stroke: true }) + `</g>`; }
     // readouts at the bottom of the frame
     { const rv = b.readout ? b : out > 0 && pb.readout ? pb : null, rop = rv === b ? 0.9 : 0.9 * out;
       if (rv) { const rs = val(rv.readout, t); ui += `<rect x="${FX + 10}" y="${FY + FH - 54}" width="${28 + tw(rs)}" height="44" fill="#1c4286" fill-opacity="${0.82 * rop / 0.9}"/>` + T(FX + 24, FY + FH - 22, 28, rs, { ls: 0.1, op: rop, stroke: true }); } }
@@ -180,6 +189,8 @@ const client = () => {
         ui += `<text x="${CX}" y="${VERT ? FY + FH + 120 : 1018}" text-anchor="middle" font-weight="800" font-size="${VERT ? 64 : 58}" stroke="#1c4286" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${spans}</text>`; } }
     if (t > LEND + 0.3 && !window.NOEND && !VERT) { const a = Math.min(1, (t - LEND - 0.3) / 0.8);
       ui += `<g opacity="${a.toFixed(3)}"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#1c4286" fill-opacity="0.82"/>` + T(960, 520, 130, 'HOW SH*T WORKS', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.04 }) + T(960, 590, 40, 'MACHINES, EXPLAINED', { anchor: 'middle', ls: 0.14 }) + cta(960 - 280, 650, 1, 1) + `</g>`; }
+    // chapters open and close through the ground colour, so the joins are soft (FADE: [seconds in, seconds out])
+    if (window.FADE) { const a = Math.max(1 - sm(t / window.FADE[0]), window.FADE[1] ? sm((t - (DUR - window.FADE[1])) / (window.FADE[1] - 1 / FPS)) : 0); if (a > 0.004) ui += `<rect width="${W}" height="1080" fill="#1c4286" fill-opacity="${a.toFixed(3)}"/>`; }
     document.getElementById('ui').innerHTML = ui;
     { const lp = document.getElementById('loop'), e = LEND + LOOP0;
       if (lp) lp.style.opacity = t <= e ? '0' : Math.min(1, (t - e) / (LOOPD - 2 / FPS)).toFixed(3); }

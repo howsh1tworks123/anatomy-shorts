@@ -311,6 +311,6 @@ reg('CT', CCT, (t, o = {}) => { const X = XCT, { K, S } = X, O = [0, 0, 0], ct =
   return s; });
 const AIRL = bend([[-105, 0, 5], [-62, 0, 5], [-44, 0, 8], [-34, 0, 24], [-26, 0, 60], [-20, 0, 118], [-22, 0, 165]]), AIRR = AIRL.map(p => [-p[0], 0, p[2]]);
 
-root.NucShop = { shop, rnd, reg, bundle, bend, on, since, EV, DARK, STEEL, COLD, HOT, nof, lam, views, cams };
+root.NucShop = { shop, rnd, reg, bundle, bend, on, since, pellet: null, EV, DARK, STEEL, COLD, HOT, nof, lam, views, cams };
 for (const k in views) { N['view' + k] = views[k]; N['K' + k] = { P: cams[k].P }; }
 })(window);
