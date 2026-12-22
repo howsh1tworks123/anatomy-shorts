@@ -14,6 +14,7 @@ for a in sys.argv[2:]:
             f = out/f"l-{hashlib.sha1(s.encode()).hexdigest()[:12]}.wav"
             if not f.exists() and all(j["f"] != f for j in jobs): jobs.append({"f": f, "say": SAY.sub(r"\2", s), "n": 0, "best": None, "ch": out.name})
 print(len(jobs), "lines", sum(len(j["say"].split()) for j in jobs), "words", flush=True)
+total = len(jobs)
 if not jobs: sys.exit()
 m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.bfloat16)
 p = m.create_voice_clone_prompt(ref_audio=str(here/"voices/anatomy-male-a.wav"), ref_text=(here/"voices/anatomy-male-a.txt").read_text().strip(), x_vector_only_mode=False)
@@ -24,15 +25,17 @@ def check(w, sr, say):
     lo, hi = (1.6, 4.6) if len(say.split()) < 6 else (2.2, 4.0)
     bad = max(0, 142-med)/20 + max(0, med-198)/20 + max(0, lo-wps)*2 + max(0, wps-hi)*2 + max(0, hole-0.6)*2
     return bad, f"{med:.0f}Hz {wps:.2f}w/s {hole:.2f}"
-todo, t0, done, sec = jobs, time.time(), 0, 0.0
-while todo:
-    todo.sort(key=lambda j: (j["ch"], len(j["say"]))); nxt = []
+done, t0, sec, chs = 0, time.time(), 0.0, sorted({j["ch"] for j in jobs})
+while jobs:  # one chapter at a time, retries included
+    todo = [j for j in jobs if j["ch"] == chs[0]]
+    if not todo: chs.pop(0); continue
+    todo.sort(key=lambda j: len(j["say"])); nxt = []
     for k in range(0, len(todo), BS):
-        B = todo[k:k+BS]; ws, sr = m.generate_voice_clone(text=[j["say"] for j in B], language=["English"]*len(B), voice_clone_prompt=p)
+        B = todo[k:k+BS]; ws, sr = m.generate_voice_clone(text=[j["say"] for j in B], language=["English"]*len(B), voice_clone_prompt=p, max_new_tokens=int(12.5*(3+0.75*max(len(j["say"].split()) for j in B))))  # 12.5 tokens a second; a take that never ends is cut and retried
         for j, w in zip(B, ws):
             w = np.asarray(w, dtype=np.float32); bad, note = check(w, sr, j["say"]); j["n"] += 1; sec += len(w)/sr
             if j["best"] is None or bad < j["best"][0]: j["best"] = (bad, w, note)
             if j["best"][0] == 0 or j["n"] >= 4: sf.write(j["f"], j["best"][1], sr); done += 1; print(f"{'ok ' if j['best'][0] == 0 else 'BAD'} {j['ch']} {j['n']} {j['best'][2]} | {j['say']}", flush=True)
             else: nxt.append(j)
-        print(f"-- {done}/{len(jobs)}  {time.time()-t0:.0f}s for {sec:.0f}s of sound", flush=True)
-    todo = nxt
+        print(f"-- {done}/{total}  {time.time()-t0:.0f}s for {sec:.0f}s of sound", flush=True)
+    jobs = nxt + [j for j in jobs if j["ch"] != chs[0]]
