@@ -32,7 +32,7 @@ story(2, 'FROM ROCK TO ROD', [
   [26, 'CF', [90, 0, 90], 420, 'TUBE AFTER TUBE', { s: { hall: 1 } }],
   [27, 'CF', [250, 100, 76], 760, 'THOUSANDS IN A ROW', { s: { hall: 1 }, camT: 3 }],
   [28, 'CF', [250, 60, 110], 460, 'THEY RUN FOR YEARS WITHOUT STOPPING', { camT: 3 }],
-  [29, 'BR', [0, 0, 34], 230, 'HOW MUCH IT TAKES', { s: { k: [0, 1] }, o: { v: [[10, 'NATURAL URANIUM', '10 KG'], [1, 'REACTOR FUEL', '1 KG']], gap: 46 }, rampD: 2.4 }],
+  [29, 'BR', [0, 0, 39], 256, 'HOW MUCH IT TAKES', { s: { k: [0, 1] }, o: { v: [[10, 'NATURAL URANIUM', '10 KG'], [1, 'REACTOR FUEL', '1 KG']], gap: 46 }, rampD: 2.4 }],
   [30, 'PF', [-10, 0, 46], 200, 'URANIUM OXIDE POWDER'],
   [31, 'PF', [0, 0, 36], 150, 'PRESSED INTO CYLINDERS'],
   [32, 'PF', [162, 0, 26], 260, 'THE FURNACE', { st: '1,700 \u00B0C' }],

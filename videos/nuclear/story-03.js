@@ -52,7 +52,7 @@ story(3, 'INSIDE THE REACTOR', [
   [46, 'GR', [0, 0, 30], 180, 'THINNED OUT, WEEK BY WEEK', { s: { k: [0, 1] }, o: { c: 'boron', yt: 'BORON IN THE WATER', xt: 'MONTHS' } }],
   [47, 'CM', [0, 0, 0], 40, 'THE CORE'],
   [48, 'N', [0, 0, 0], 74, 'SPLIT IN ONE DAY AT FULL POWER', { o: { e: 0 }, st: '4.5 KG' }],
-  [49, 'BR', [0, 0, 36], 240, 'FUEL FOR ONE DAY', { s: { k: [0, 1] }, o: { v: [[0.0045, 'URANIUM SPLIT', '4.5 KG'], [14000, 'COAL', '14,000 TONNES']], gap: 60, hot: 0 }, rampD: 2.2 }],
+  [49, 'BR', [0, 0, 40], 270, 'FUEL FOR ONE DAY', { s: { k: [0, 1] }, o: { v: [[0.0045, 'URANIUM SPLIT', '4.5 KG'], [14000, 'COAL', '14,000 TONNES']], gap: 60, hot: 0 }, rampD: 2.2 }],
   [50, 'B', [30, 0, 42], 120, 'MASS THAT BECOMES ENERGY', { st: '4 GRAMS' }],
   [51, 'B', [22, 0, 44], 150, 'LESS THAN A SHEET OF PAPER', { st: '4 GRAMS' }],
 ], { ev: a => { window.SPLITS = [{ go: a(48, -0.4), hit: a(48, 0.6), split: a(48, 1.8), v: 11 }]; return { swallow: a(45), water: a(12), slowed: a(12, 2.5), drop: a(50, -6), less: a(50, -5), energy: a(50, 1.5) }; } });
