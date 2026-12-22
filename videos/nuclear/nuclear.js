@@ -274,7 +274,7 @@ function viewM(t, o = {}) {
   const N = []; for (let i = -3; i <= 3; i++) for (let j = -1; j <= 1; j++) N.push([i * 25 + (j & 1) * 12, j * 24, 0]);
   const hit = EV('slowhit'), u = t - hit; let top = '';
   for (const p of N) { const mid = p[0] === 0 && p[1] === 0; const q = add(p, [0, 0, Math.sin(t * 1.5 + p[0])]); const op = mid ? 1 : 1 - 0.8 * one;
-    if (mid && u > 0) { const d = 4 + 24 * u, a = 1 - sm((u - 0.7) / 0.8); for (const k of [-1, 1]) L.push({ d: CM.D(p), s: X.glow(add(p, [0, k * d, k * d * 0.4]), 8, 0.6 * a) + at2(X, add(p, [0, k * d, k * d * 0.4]), SPM.h, 1, a) }); top += X.flash(p, u, 1.5, [1, 0, 0], 1.1); for (let k = 0; k < 3; k++) { const D = norm([1, k - 1, 0.5 - k * 0.5]); top += X.neutron(scl(D, 40 * u), D, 8, 1.2, a); } }
+    if (mid && u > 0) { const d = 4 + 19 * (1 - Math.exp(-u * 1.3)) + 1.2 * u, a = 1 - 0.35 * sm((u - 1) / 2); for (const k of [-1, 1]) L.push({ d: CM.D(p), s: X.glow(add(p, [0, k * d, k * d * 0.4]), 8, 0.6 * a) + at2(X, add(p, [0, k * d, k * d * 0.4]), SPM.h, 1, a) }); top += X.flash(p, u, 1.5, [1, 0, 0], 1.1); for (let k = 0; k < 3; k++) { const D = norm([1, k - 1, 0.5 - k * 0.5]); top += X.neutron(scl(D, 34 * u), D, 8, 1.2); } }
     else L.push({ d: CM.D(q), s: at2(X, q, SPM.U, 1 + (mid && u > -1.2 && u < 0 ? 0.05 * Math.sin(t * 40) : 0), op) }); }
   // fast ones: straight streaks between the nuclei
   const fast = 1 - one; for (let k = 0; k < 9; k++) { const P = 0.75 + 0.3 * h1(k), n = Math.floor(t / P + h1(k * 3)), w = mod(t / P + h1(k * 3), 1), y = [-12, 12, -36, 36][Math.floor(h1(k + n * 1.3) * 4)] + 5 * (h1(n) - 0.5), z = 5 * (h1(n * 2.1 + k) - 0.5), p = [-110 + 220 * w, y, z]; if (fast > 0.01) L.push({ d: CM.D(p), s: X.neutron(p, [1, 0, 0], 34, 1.6, fast) }); }

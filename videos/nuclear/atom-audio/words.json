@@ -1,0 +1,2870 @@
+[
+{
+"w": "This",
+"line": 0,
+"start": 0.0,
+"end": 0.3
+},
+{
+"w": "is",
+"line": 0,
+"start": 0.3,
+"end": 0.48
+},
+{
+"w": "the",
+"line": 0,
+"start": 0.48,
+"end": 0.62
+},
+{
+"w": "heart",
+"line": 0,
+"start": 0.62,
+"end": 0.84
+},
+{
+"w": "of",
+"line": 0,
+"start": 0.84,
+"end": 0.98
+},
+{
+"w": "a",
+"line": 0,
+"start": 0.98,
+"end": 1.1
+},
+{
+"w": "uranium",
+"line": 0,
+"start": 1.1,
+"end": 1.46
+},
+{
+"w": "atom,",
+"line": 0,
+"start": 1.46,
+"end": 1.94
+},
+{
+"w": "being",
+"line": 0,
+"start": 1.94,
+"end": 2.24
+},
+{
+"w": "ripped",
+"line": 0,
+"start": 2.24,
+"end": 2.52
+},
+{
+"w": "in",
+"line": 0,
+"start": 2.52,
+"end": 2.74
+},
+{
+"w": "half.",
+"line": 0,
+"start": 2.74,
+"end": 3.04
+},
+{
+"w": "Do",
+"line": 1,
+"start": 3.48,
+"end": 3.58
+},
+{
+"w": "that",
+"line": 1,
+"start": 3.58,
+"end": 3.78
+},
+{
+"w": "enough",
+"line": 1,
+"start": 3.78,
+"end": 4.0
+},
+{
+"w": "times,",
+"line": 1,
+"start": 4.0,
+"end": 4.46
+},
+{
+"w": "and",
+"line": 1,
+"start": 4.46,
+"end": 4.74
+},
+{
+"w": "you",
+"line": 1,
+"start": 4.74,
+"end": 4.82
+},
+{
+"w": "can",
+"line": 1,
+"start": 4.82,
+"end": 4.96
+},
+{
+"w": "power",
+"line": 1,
+"start": 4.96,
+"end": 5.24
+},
+{
+"w": "a",
+"line": 1,
+"start": 5.24,
+"end": 5.42
+},
+{
+"w": "city.",
+"line": 1,
+"start": 5.42,
+"end": 5.66
+},
+{
+"w": "So",
+"line": 2,
+"start": 6.16,
+"end": 6.24
+},
+{
+"w": "how",
+"line": 2,
+"start": 6.24,
+"end": 6.44
+},
+{
+"w": "do",
+"line": 2,
+"start": 6.44,
+"end": 6.56
+},
+{
+"w": "you",
+"line": 2,
+"start": 6.56,
+"end": 6.68
+},
+{
+"w": "split",
+"line": 2,
+"start": 6.68,
+"end": 6.9
+},
+{
+"w": "something",
+"line": 2,
+"start": 6.9,
+"end": 7.3
+},
+{
+"w": "that",
+"line": 2,
+"start": 7.3,
+"end": 7.52
+},
+{
+"w": "small?",
+"line": 2,
+"start": 7.52,
+"end": 7.9
+},
+{
+"w": "Start",
+"line": 3,
+"start": 8.66,
+"end": 8.9
+},
+{
+"w": "with",
+"line": 3,
+"start": 8.9,
+"end": 9.08
+},
+{
+"w": "the",
+"line": 3,
+"start": 9.08,
+"end": 9.24
+},
+{
+"w": "atom",
+"line": 3,
+"start": 9.24,
+"end": 9.52
+},
+{
+"w": "itself.",
+"line": 3,
+"start": 9.52,
+"end": 9.96
+},
+{
+"w": "Almost",
+"line": 4,
+"start": 10.46,
+"end": 10.68
+},
+{
+"w": "all",
+"line": 4,
+"start": 10.68,
+"end": 10.98
+},
+{
+"w": "of",
+"line": 4,
+"start": 10.98,
+"end": 11.08
+},
+{
+"w": "its",
+"line": 4,
+"start": 11.08,
+"end": 11.22
+},
+{
+"w": "weight",
+"line": 4,
+"start": 11.22,
+"end": 11.46
+},
+{
+"w": "sits",
+"line": 4,
+"start": 11.46,
+"end": 11.74
+},
+{
+"w": "right",
+"line": 4,
+"start": 11.74,
+"end": 12.08
+},
+{
+"w": "in",
+"line": 4,
+"start": 12.08,
+"end": 12.22
+},
+{
+"w": "the",
+"line": 4,
+"start": 12.22,
+"end": 12.32
+},
+{
+"w": "middle,",
+"line": 4,
+"start": 12.32,
+"end": 12.52
+},
+{
+"w": "in",
+"line": 4,
+"start": 12.74,
+"end": 12.8
+},
+{
+"w": "the",
+"line": 4,
+"start": 12.8,
+"end": 12.9
+},
+{
+"w": "nucleus:",
+"line": 4,
+"start": 12.9,
+"end": 13.32
+},
+{
+"w": "a",
+"line": 4,
+"start": 13.68,
+"end": 13.88
+},
+{
+"w": "tight",
+"line": 4,
+"start": 13.88,
+"end": 14.1
+},
+{
+"w": "ball",
+"line": 4,
+"start": 14.1,
+"end": 14.32
+},
+{
+"w": "of",
+"line": 4,
+"start": 14.32,
+"end": 14.52
+},
+{
+"w": "protons",
+"line": 4,
+"start": 14.52,
+"end": 15.02
+},
+{
+"w": "and",
+"line": 4,
+"start": 15.02,
+"end": 15.2
+},
+{
+"w": "neutrons.",
+"line": 4,
+"start": 15.2,
+"end": 15.7
+},
+{
+"w": "And",
+"line": 5,
+"start": 16.08,
+"end": 16.2
+},
+{
+"w": "that",
+"line": 5,
+"start": 16.2,
+"end": 16.36
+},
+{
+"w": "ball",
+"line": 5,
+"start": 16.36,
+"end": 16.6
+},
+{
+"w": "is",
+"line": 5,
+"start": 16.6,
+"end": 16.82
+},
+{
+"w": "tiny.",
+"line": 5,
+"start": 16.82,
+"end": 17.12
+},
+{
+"w": "If",
+"line": 6,
+"start": 17.5,
+"end": 17.6
+},
+{
+"w": "the",
+"line": 6,
+"start": 17.6,
+"end": 17.74
+},
+{
+"w": "atom",
+"line": 6,
+"start": 17.74,
+"end": 17.96
+},
+{
+"w": "were",
+"line": 6,
+"start": 17.96,
+"end": 18.16
+},
+{
+"w": "as",
+"line": 6,
+"start": 18.16,
+"end": 18.3
+},
+{
+"w": "big",
+"line": 6,
+"start": 18.3,
+"end": 18.46
+},
+{
+"w": "as",
+"line": 6,
+"start": 18.46,
+"end": 18.62
+},
+{
+"w": "a",
+"line": 6,
+"start": 18.62,
+"end": 18.74
+},
+{
+"w": "football",
+"line": 6,
+"start": 18.74,
+"end": 19.02
+},
+{
+"w": "stadium,",
+"line": 6,
+"start": 19.02,
+"end": 19.42
+},
+{
+"w": "the",
+"line": 6,
+"start": 19.74,
+"end": 19.78
+},
+{
+"w": "nucleus",
+"line": 6,
+"start": 19.78,
+"end": 20.14
+},
+{
+"w": "would",
+"line": 6,
+"start": 20.14,
+"end": 20.38
+},
+{
+"w": "be",
+"line": 6,
+"start": 20.38,
+"end": 20.52
+},
+{
+"w": "about",
+"line": 6,
+"start": 20.52,
+"end": 20.8
+},
+{
+"w": "the",
+"line": 6,
+"start": 20.8,
+"end": 21.0
+},
+{
+"w": "size",
+"line": 6,
+"start": 21.0,
+"end": 21.26
+},
+{
+"w": "of",
+"line": 6,
+"start": 21.26,
+"end": 21.44
+},
+{
+"w": "a",
+"line": 6,
+"start": 21.44,
+"end": 21.56
+},
+{
+"w": "pea.",
+"line": 6,
+"start": 21.56,
+"end": 21.86
+},
+{
+"w": "Uranium",
+"line": 7,
+"start": 22.26,
+"end": 22.7
+},
+{
+"w": "235",
+"line": 7,
+"start": 22.7,
+"end": 23.12
+},
+{
+"w": "has",
+"line": 7,
+"start": 23.12,
+"end": 23.78
+},
+{
+"w": "92",
+"line": 7,
+"start": 23.78,
+"end": 24.38
+},
+{
+"w": "protons",
+"line": 7,
+"start": 24.38,
+"end": 25.08
+},
+{
+"w": "and",
+"line": 7,
+"start": 25.08,
+"end": 25.42
+},
+{
+"w": "143",
+"line": 7,
+"start": 25.42,
+"end": 26.2
+},
+{
+"w": "neutrons.",
+"line": 7,
+"start": 26.2,
+"end": 27.2
+},
+{
+"w": "The",
+"line": 8,
+"start": 27.56,
+"end": 27.72
+},
+{
+"w": "protons",
+"line": 8,
+"start": 27.72,
+"end": 28.22
+},
+{
+"w": "all",
+"line": 8,
+"start": 28.22,
+"end": 28.52
+},
+{
+"w": "push",
+"line": 8,
+"start": 28.52,
+"end": 28.76
+},
+{
+"w": "each",
+"line": 8,
+"start": 28.76,
+"end": 28.94
+},
+{
+"w": "other",
+"line": 8,
+"start": 28.94,
+"end": 29.12
+},
+{
+"w": "away,",
+"line": 8,
+"start": 29.12,
+"end": 29.44
+},
+{
+"w": "because",
+"line": 8,
+"start": 29.44,
+"end": 29.72
+},
+{
+"w": "they",
+"line": 8,
+"start": 29.72,
+"end": 29.92
+},
+{
+"w": "carry",
+"line": 8,
+"start": 29.92,
+"end": 30.14
+},
+{
+"w": "the",
+"line": 8,
+"start": 30.14,
+"end": 30.34
+},
+{
+"w": "same",
+"line": 8,
+"start": 30.34,
+"end": 30.58
+},
+{
+"w": "charge.",
+"line": 8,
+"start": 30.58,
+"end": 31.0
+},
+{
+"w": "Only",
+"line": 9,
+"start": 31.4,
+"end": 31.54
+},
+{
+"w": "the",
+"line": 9,
+"start": 31.54,
+"end": 31.72
+},
+{
+"w": "nuclear",
+"line": 9,
+"start": 31.72,
+"end": 32.0
+},
+{
+"w": "force,",
+"line": 9,
+"start": 32.0,
+"end": 32.36
+},
+{
+"w": "a",
+"line": 9,
+"start": 32.48,
+"end": 32.52
+},
+{
+"w": "kind",
+"line": 9,
+"start": 32.52,
+"end": 32.66
+},
+{
+"w": "of",
+"line": 9,
+"start": 32.66,
+"end": 32.82
+},
+{
+"w": "very",
+"line": 9,
+"start": 32.82,
+"end": 33.04
+},
+{
+"w": "short-range",
+"line": 9,
+"start": 33.04,
+"end": 33.62
+},
+{
+"w": "glue,",
+"line": 9,
+"start": 33.62,
+"end": 33.96
+},
+{
+"w": "holds",
+"line": 9,
+"start": 34.12,
+"end": 34.34
+},
+{
+"w": "them",
+"line": 9,
+"start": 34.34,
+"end": 34.56
+},
+{
+"w": "together.",
+"line": 9,
+"start": 34.56,
+"end": 34.92
+},
+{
+"w": "And",
+"line": 10,
+"start": 35.3,
+"end": 35.42
+},
+{
+"w": "in",
+"line": 10,
+"start": 35.42,
+"end": 35.54
+},
+{
+"w": "a",
+"line": 10,
+"start": 35.54,
+"end": 35.74
+},
+{
+"w": "nucleus",
+"line": 10,
+"start": 35.74,
+"end": 36.1
+},
+{
+"w": "this",
+"line": 10,
+"start": 36.1,
+"end": 36.36
+},
+{
+"w": "big,",
+"line": 10,
+"start": 36.36,
+"end": 36.7
+},
+{
+"w": "the",
+"line": 10,
+"start": 36.94,
+"end": 37.02
+},
+{
+"w": "glue",
+"line": 10,
+"start": 37.02,
+"end": 37.24
+},
+{
+"w": "is",
+"line": 10,
+"start": 37.24,
+"end": 37.42
+},
+{
+"w": "only",
+"line": 10,
+"start": 37.42,
+"end": 37.62
+},
+{
+"w": "just",
+"line": 10,
+"start": 37.62,
+"end": 37.86
+},
+{
+"w": "winning.",
+"line": 10,
+"start": 37.86,
+"end": 38.16
+},
+{
+"w": "So",
+"line": 11,
+"start": 38.92,
+"end": 39.1
+},
+{
+"w": "all",
+"line": 11,
+"start": 39.1,
+"end": 39.26
+},
+{
+"w": "it",
+"line": 11,
+"start": 39.26,
+"end": 39.42
+},
+{
+"w": "takes",
+"line": 11,
+"start": 39.42,
+"end": 39.62
+},
+{
+"w": "is",
+"line": 11,
+"start": 39.62,
+"end": 39.8
+},
+{
+"w": "one",
+"line": 11,
+"start": 39.8,
+"end": 40.0
+},
+{
+"w": "more",
+"line": 11,
+"start": 40.0,
+"end": 40.2
+},
+{
+"w": "neutron.",
+"line": 11,
+"start": 40.2,
+"end": 40.58
+},
+{
+"w": "A",
+"line": 12,
+"start": 41.08,
+"end": 41.2
+},
+{
+"w": "neutron",
+"line": 12,
+"start": 41.2,
+"end": 41.52
+},
+{
+"w": "has",
+"line": 12,
+"start": 41.52,
+"end": 41.72
+},
+{
+"w": "no",
+"line": 12,
+"start": 41.72,
+"end": 41.92
+},
+{
+"w": "charge,",
+"line": 12,
+"start": 41.92,
+"end": 42.24
+},
+{
+"w": "so",
+"line": 12,
+"start": 42.4,
+"end": 42.58
+},
+{
+"w": "nothing",
+"line": 12,
+"start": 42.58,
+"end": 42.84
+},
+{
+"w": "pushes",
+"line": 12,
+"start": 42.84,
+"end": 43.08
+},
+{
+"w": "it",
+"line": 12,
+"start": 43.08,
+"end": 43.3
+},
+{
+"w": "away.",
+"line": 12,
+"start": 43.3,
+"end": 43.56
+},
+{
+"w": "It",
+"line": 13,
+"start": 43.94,
+"end": 44.08
+},
+{
+"w": "drifts",
+"line": 13,
+"start": 44.08,
+"end": 44.42
+},
+{
+"w": "straight",
+"line": 13,
+"start": 44.42,
+"end": 44.76
+},
+{
+"w": "in.",
+"line": 13,
+"start": 44.76,
+"end": 45.08
+},
+{
+"w": "The",
+"line": 14,
+"start": 45.32,
+"end": 45.44
+},
+{
+"w": "nucleus",
+"line": 14,
+"start": 45.44,
+"end": 45.84
+},
+{
+"w": "swallows",
+"line": 14,
+"start": 45.84,
+"end": 46.32
+},
+{
+"w": "it,",
+"line": 14,
+"start": 46.32,
+"end": 46.52
+},
+{
+"w": "starts",
+"line": 14,
+"start": 46.62,
+"end": 46.8
+},
+{
+"w": "to",
+"line": 14,
+"start": 46.8,
+"end": 47.04
+},
+{
+"w": "wobble,",
+"line": 14,
+"start": 47.04,
+"end": 47.4
+},
+{
+"w": "stretches",
+"line": 14,
+"start": 47.64,
+"end": 47.82
+},
+{
+"w": "like",
+"line": 14,
+"start": 47.82,
+"end": 48.08
+},
+{
+"w": "a",
+"line": 14,
+"start": 48.08,
+"end": 48.22
+},
+{
+"w": "drop",
+"line": 14,
+"start": 48.22,
+"end": 48.4
+},
+{
+"w": "of",
+"line": 14,
+"start": 48.4,
+"end": 48.62
+},
+{
+"w": "water,",
+"line": 14,
+"start": 48.62,
+"end": 48.86
+},
+{
+"w": "and",
+"line": 14,
+"start": 49.02,
+"end": 49.12
+},
+{
+"w": "snaps",
+"line": 14,
+"start": 49.12,
+"end": 49.54
+},
+{
+"w": "in",
+"line": 14,
+"start": 49.54,
+"end": 49.84
+},
+{
+"w": "two.",
+"line": 14,
+"start": 49.84,
+"end": 50.12
+},
+{
+"w": "The",
+"line": 15,
+"start": 50.42,
+"end": 50.58
+},
+{
+"w": "two",
+"line": 15,
+"start": 50.58,
+"end": 50.76
+},
+{
+"w": "halves",
+"line": 15,
+"start": 50.76,
+"end": 51.0
+},
+{
+"w": "shoot",
+"line": 15,
+"start": 51.0,
+"end": 51.28
+},
+{
+"w": "apart",
+"line": 15,
+"start": 51.28,
+"end": 51.58
+},
+{
+"w": "at",
+"line": 15,
+"start": 51.58,
+"end": 51.74
+},
+{
+"w": "more",
+"line": 15,
+"start": 51.74,
+"end": 51.9
+},
+{
+"w": "than",
+"line": 15,
+"start": 51.9,
+"end": 52.08
+},
+{
+"w": "10,000",
+"line": 15,
+"start": 52.08,
+"end": 52.57
+},
+{
+"w": "kilometres",
+"line": 15,
+"start": 52.57,
+"end": 53.06
+},
+{
+"w": "a",
+"line": 15,
+"start": 53.06,
+"end": 53.38
+},
+{
+"w": "second.",
+"line": 15,
+"start": 53.38,
+"end": 53.64
+},
+{
+"w": "And",
+"line": 16,
+"start": 54.02,
+"end": 54.22
+},
+{
+"w": "two",
+"line": 16,
+"start": 54.22,
+"end": 54.46
+},
+{
+"w": "or",
+"line": 16,
+"start": 54.46,
+"end": 54.56
+},
+{
+"w": "three",
+"line": 16,
+"start": 54.56,
+"end": 54.8
+},
+{
+"w": "new",
+"line": 16,
+"start": 54.8,
+"end": 54.98
+},
+{
+"w": "neutrons",
+"line": 16,
+"start": 54.98,
+"end": 55.44
+},
+{
+"w": "fly",
+"line": 16,
+"start": 55.44,
+"end": 55.72
+},
+{
+"w": "out",
+"line": 16,
+"start": 55.72,
+"end": 55.94
+},
+{
+"w": "with",
+"line": 16,
+"start": 55.94,
+"end": 56.12
+},
+{
+"w": "them.",
+"line": 16,
+"start": 56.12,
+"end": 56.38
+},
+{
+"w": "Now",
+"line": 17,
+"start": 57.08,
+"end": 57.34
+},
+{
+"w": "put",
+"line": 17,
+"start": 57.34,
+"end": 57.54
+},
+{
+"w": "the",
+"line": 17,
+"start": 57.54,
+"end": 57.66
+},
+{
+"w": "pieces",
+"line": 17,
+"start": 57.66,
+"end": 57.88
+},
+{
+"w": "on",
+"line": 17,
+"start": 57.88,
+"end": 58.1
+},
+{
+"w": "a",
+"line": 17,
+"start": 58.1,
+"end": 58.22
+},
+{
+"w": "scale,",
+"line": 17,
+"start": 58.22,
+"end": 58.5
+},
+{
+"w": "and",
+"line": 17,
+"start": 58.5,
+"end": 58.82
+},
+{
+"w": "something",
+"line": 17,
+"start": 58.82,
+"end": 59.08
+},
+{
+"w": "is",
+"line": 17,
+"start": 59.08,
+"end": 59.3
+},
+{
+"w": "missing.",
+"line": 17,
+"start": 59.3,
+"end": 59.66
+},
+{
+"w": "Together",
+"line": 18,
+"start": 60.24,
+"end": 60.3
+},
+{
+"w": "they",
+"line": 18,
+"start": 60.3,
+"end": 60.56
+},
+{
+"w": "weigh",
+"line": 18,
+"start": 60.56,
+"end": 60.76
+},
+{
+"w": "about",
+"line": 18,
+"start": 60.76,
+"end": 61.0
+},
+{
+"w": "a",
+"line": 18,
+"start": 61.0,
+"end": 61.16
+},
+{
+"w": "tenth",
+"line": 18,
+"start": 61.16,
+"end": 61.34
+},
+{
+"w": "of",
+"line": 18,
+"start": 61.34,
+"end": 61.52
+},
+{
+"w": "a",
+"line": 18,
+"start": 61.52,
+"end": 61.62
+},
+{
+"w": "percent",
+"line": 18,
+"start": 61.62,
+"end": 61.88
+},
+{
+"w": "less",
+"line": 18,
+"start": 61.88,
+"end": 62.14
+},
+{
+"w": "than",
+"line": 18,
+"start": 62.14,
+"end": 62.38
+},
+{
+"w": "before.",
+"line": 18,
+"start": 62.38,
+"end": 62.78
+},
+{
+"w": "That",
+"line": 19,
+"start": 63.16,
+"end": 63.28
+},
+{
+"w": "missing",
+"line": 19,
+"start": 63.28,
+"end": 63.6
+},
+{
+"w": "mass",
+"line": 19,
+"start": 63.6,
+"end": 63.94
+},
+{
+"w": "has",
+"line": 19,
+"start": 63.94,
+"end": 64.18
+},
+{
+"w": "turned",
+"line": 19,
+"start": 64.18,
+"end": 64.42
+},
+{
+"w": "into",
+"line": 19,
+"start": 64.42,
+"end": 64.66
+},
+{
+"w": "energy.",
+"line": 19,
+"start": 64.66,
+"end": 65.06
+},
+{
+"w": "The",
+"line": 20,
+"start": 65.46,
+"end": 65.54
+},
+{
+"w": "halves",
+"line": 20,
+"start": 65.54,
+"end": 65.78
+},
+{
+"w": "slam",
+"line": 20,
+"start": 65.78,
+"end": 66.2
+},
+{
+"w": "into",
+"line": 20,
+"start": 66.2,
+"end": 66.44
+},
+{
+"w": "the",
+"line": 20,
+"start": 66.44,
+"end": 66.6
+},
+{
+"w": "atoms",
+"line": 20,
+"start": 66.6,
+"end": 66.84
+},
+{
+"w": "around",
+"line": 20,
+"start": 66.84,
+"end": 67.14
+},
+{
+"w": "them",
+"line": 20,
+"start": 67.14,
+"end": 67.32
+},
+{
+"w": "and",
+"line": 20,
+"start": 67.32,
+"end": 67.5
+},
+{
+"w": "shake",
+"line": 20,
+"start": 67.5,
+"end": 67.7
+},
+{
+"w": "them,",
+"line": 20,
+"start": 67.7,
+"end": 67.98
+},
+{
+"w": "and",
+"line": 20,
+"start": 68.14,
+"end": 68.28
+},
+{
+"w": "shaking",
+"line": 20,
+"start": 68.28,
+"end": 68.56
+},
+{
+"w": "atoms",
+"line": 20,
+"start": 68.56,
+"end": 68.96
+},
+{
+"w": "are",
+"line": 20,
+"start": 68.96,
+"end": 69.34
+},
+{
+"w": "what",
+"line": 20,
+"start": 69.34,
+"end": 69.48
+},
+{
+"w": "heat",
+"line": 20,
+"start": 69.48,
+"end": 69.68
+},
+{
+"w": "is.",
+"line": 20,
+"start": 69.68,
+"end": 70.04
+},
+{
+"w": "One",
+"line": 21,
+"start": 70.36,
+"end": 70.5
+},
+{
+"w": "split",
+"line": 21,
+"start": 70.5,
+"end": 70.78
+},
+{
+"w": "gives",
+"line": 21,
+"start": 70.78,
+"end": 71.02
+},
+{
+"w": "about",
+"line": 21,
+"start": 71.02,
+"end": 71.28
+},
+{
+"w": "fifty",
+"line": 21,
+"start": 71.28,
+"end": 71.64
+},
+{
+"w": "million",
+"line": 21,
+"start": 71.64,
+"end": 71.82
+},
+{
+"w": "times",
+"line": 21,
+"start": 71.82,
+"end": 72.24
+},
+{
+"w": "more",
+"line": 21,
+"start": 72.24,
+"end": 72.54
+},
+{
+"w": "energy",
+"line": 21,
+"start": 72.54,
+"end": 72.9
+},
+{
+"w": "than",
+"line": 21,
+"start": 72.9,
+"end": 73.12
+},
+{
+"w": "burning",
+"line": 21,
+"start": 73.12,
+"end": 73.36
+},
+{
+"w": "one",
+"line": 21,
+"start": 73.36,
+"end": 73.66
+},
+{
+"w": "atom",
+"line": 21,
+"start": 73.66,
+"end": 73.9
+},
+{
+"w": "of",
+"line": 21,
+"start": 73.9,
+"end": 74.12
+},
+{
+"w": "carbon.",
+"line": 21,
+"start": 74.12,
+"end": 74.38
+},
+{
+"w": "So",
+"line": 22,
+"start": 74.78,
+"end": 74.94
+},
+{
+"w": "a",
+"line": 22,
+"start": 74.94,
+"end": 75.12
+},
+{
+"w": "single",
+"line": 22,
+"start": 75.12,
+"end": 75.42
+},
+{
+"w": "fuel",
+"line": 22,
+"start": 75.42,
+"end": 75.7
+},
+{
+"w": "pellet,",
+"line": 22,
+"start": 75.7,
+"end": 76.08
+},
+{
+"w": "the",
+"line": 22,
+"start": 76.24,
+"end": 76.32
+},
+{
+"w": "size",
+"line": 22,
+"start": 76.32,
+"end": 76.6
+},
+{
+"w": "of",
+"line": 22,
+"start": 76.6,
+"end": 76.76
+},
+{
+"w": "a",
+"line": 22,
+"start": 76.76,
+"end": 76.88
+},
+{
+"w": "fingertip,",
+"line": 22,
+"start": 76.88,
+"end": 77.4
+},
+{
+"w": "holds",
+"line": 22,
+"start": 77.42,
+"end": 77.68
+},
+{
+"w": "about",
+"line": 22,
+"start": 77.68,
+"end": 77.94
+},
+{
+"w": "as",
+"line": 22,
+"start": 77.94,
+"end": 78.1
+},
+{
+"w": "much",
+"line": 22,
+"start": 78.1,
+"end": 78.32
+},
+{
+"w": "energy",
+"line": 22,
+"start": 78.32,
+"end": 78.66
+},
+{
+"w": "as",
+"line": 22,
+"start": 78.66,
+"end": 78.94
+},
+{
+"w": "a",
+"line": 22,
+"start": 78.94,
+"end": 79.08
+},
+{
+"w": "tonne",
+"line": 22,
+"start": 79.08,
+"end": 79.22
+},
+{
+"w": "of",
+"line": 22,
+"start": 79.22,
+"end": 79.4
+},
+{
+"w": "coal.",
+"line": 22,
+"start": 79.4,
+"end": 79.68
+},
+{
+"w": "Now,",
+"line": 23,
+"start": 80.52,
+"end": 80.7
+},
+{
+"w": "back",
+"line": 23,
+"start": 80.88,
+"end": 81.04
+},
+{
+"w": "to",
+"line": 23,
+"start": 81.04,
+"end": 81.2
+},
+{
+"w": "those",
+"line": 23,
+"start": 81.2,
+"end": 81.34
+},
+{
+"w": "new",
+"line": 23,
+"start": 81.34,
+"end": 81.54
+},
+{
+"w": "neutrons.",
+"line": 23,
+"start": 81.54,
+"end": 82.06
+},
+{
+"w": "Each",
+"line": 24,
+"start": 82.46,
+"end": 82.62
+},
+{
+"w": "one",
+"line": 24,
+"start": 82.62,
+"end": 82.92
+},
+{
+"w": "can",
+"line": 24,
+"start": 82.92,
+"end": 83.1
+},
+{
+"w": "hit",
+"line": 24,
+"start": 83.1,
+"end": 83.26
+},
+{
+"w": "another",
+"line": 24,
+"start": 83.26,
+"end": 83.52
+},
+{
+"w": "nucleus,",
+"line": 24,
+"start": 83.52,
+"end": 83.98
+},
+{
+"w": "and",
+"line": 24,
+"start": 83.98,
+"end": 84.34
+},
+{
+"w": "split",
+"line": 24,
+"start": 84.34,
+"end": 84.6
+},
+{
+"w": "that",
+"line": 24,
+"start": 84.6,
+"end": 84.8
+},
+{
+"w": "one",
+"line": 24,
+"start": 84.8,
+"end": 85.08
+},
+{
+"w": "too.",
+"line": 24,
+"start": 85.08,
+"end": 85.4
+},
+{
+"w": "One",
+"line": 25,
+"start": 85.8,
+"end": 86.0
+},
+{
+"w": "split",
+"line": 25,
+"start": 86.0,
+"end": 86.28
+},
+{
+"w": "becomes",
+"line": 25,
+"start": 86.28,
+"end": 86.56
+},
+{
+"w": "two,",
+"line": 25,
+"start": 86.56,
+"end": 86.92
+},
+{
+"w": "two",
+"line": 25,
+"start": 87.08,
+"end": 87.18
+},
+{
+"w": "become",
+"line": 25,
+"start": 87.18,
+"end": 87.4
+},
+{
+"w": "four,",
+"line": 25,
+"start": 87.4,
+"end": 87.74
+},
+{
+"w": "and",
+"line": 25,
+"start": 87.74,
+"end": 88.02
+},
+{
+"w": "four",
+"line": 25,
+"start": 88.02,
+"end": 88.24
+},
+{
+"w": "become",
+"line": 25,
+"start": 88.24,
+"end": 88.52
+},
+{
+"w": "eight.",
+"line": 25,
+"start": 88.52,
+"end": 88.82
+},
+{
+"w": "That's",
+"line": 26,
+"start": 89.24,
+"end": 89.46
+},
+{
+"w": "a",
+"line": 26,
+"start": 89.46,
+"end": 89.54
+},
+{
+"w": "chain",
+"line": 26,
+"start": 89.54,
+"end": 89.72
+},
+{
+"w": "reaction.",
+"line": 26,
+"start": 89.72,
+"end": 90.18
+},
+{
+"w": "But",
+"line": 27,
+"start": 90.62,
+"end": 90.68
+},
+{
+"w": "there's",
+"line": 27,
+"start": 90.68,
+"end": 90.92
+},
+{
+"w": "a",
+"line": 27,
+"start": 90.92,
+"end": 91.02
+},
+{
+"w": "catch:",
+"line": 27,
+"start": 91.02,
+"end": 91.26
+},
+{
+"w": "new",
+"line": 27,
+"start": 91.54,
+"end": 91.64
+},
+{
+"w": "neutrons",
+"line": 27,
+"start": 91.64,
+"end": 92.1
+},
+{
+"w": "are",
+"line": 27,
+"start": 92.1,
+"end": 92.3
+},
+{
+"w": "much",
+"line": 27,
+"start": 92.3,
+"end": 92.56
+},
+{
+"w": "too",
+"line": 27,
+"start": 92.56,
+"end": 92.84
+},
+{
+"w": "fast.",
+"line": 27,
+"start": 92.84,
+"end": 93.24
+},
+{
+"w": "They",
+"line": 28,
+"start": 93.64,
+"end": 93.76
+},
+{
+"w": "fly",
+"line": 28,
+"start": 93.76,
+"end": 93.96
+},
+{
+"w": "at",
+"line": 28,
+"start": 93.96,
+"end": 94.12
+},
+{
+"w": "about",
+"line": 28,
+"start": 94.12,
+"end": 94.32
+},
+{
+"w": "20,000",
+"line": 28,
+"start": 94.32,
+"end": 94.88
+},
+{
+"w": "kilometres",
+"line": 28,
+"start": 94.88,
+"end": 95.44
+},
+{
+"w": "a",
+"line": 28,
+"start": 95.44,
+"end": 95.76
+},
+{
+"w": "second,",
+"line": 28,
+"start": 95.76,
+"end": 96.02
+},
+{
+"w": "and",
+"line": 28,
+"start": 96.2,
+"end": 96.34
+},
+{
+"w": "most",
+"line": 28,
+"start": 96.34,
+"end": 96.52
+},
+{
+"w": "of",
+"line": 28,
+"start": 96.52,
+"end": 96.7
+},
+{
+"w": "them",
+"line": 28,
+"start": 96.7,
+"end": 96.84
+},
+{
+"w": "race",
+"line": 28,
+"start": 96.84,
+"end": 97.12
+},
+{
+"w": "straight",
+"line": 28,
+"start": 97.12,
+"end": 97.58
+},
+{
+"w": "past.",
+"line": 28,
+"start": 97.58,
+"end": 97.94
+},
+{
+"w": "So",
+"line": 29,
+"start": 98.3,
+"end": 98.48
+},
+{
+"w": "the",
+"line": 29,
+"start": 98.48,
+"end": 98.6
+},
+{
+"w": "reactor",
+"line": 29,
+"start": 98.6,
+"end": 98.92
+},
+{
+"w": "is",
+"line": 29,
+"start": 98.92,
+"end": 99.16
+},
+{
+"w": "filled",
+"line": 29,
+"start": 99.16,
+"end": 99.42
+},
+{
+"w": "with",
+"line": 29,
+"start": 99.42,
+"end": 99.64
+},
+{
+"w": "water.",
+"line": 29,
+"start": 99.64,
+"end": 99.98
+},
+{
+"w": "The",
+"line": 30,
+"start": 100.36,
+"end": 100.44
+},
+{
+"w": "neutrons",
+"line": 30,
+"start": 100.44,
+"end": 100.86
+},
+{
+"w": "bounce",
+"line": 30,
+"start": 100.86,
+"end": 101.18
+},
+{
+"w": "off",
+"line": 30,
+"start": 101.18,
+"end": 101.4
+},
+{
+"w": "the",
+"line": 30,
+"start": 101.4,
+"end": 101.54
+},
+{
+"w": "hydrogen",
+"line": 30,
+"start": 101.54,
+"end": 101.88
+},
+{
+"w": "in",
+"line": 30,
+"start": 101.88,
+"end": 102.1
+},
+{
+"w": "it,",
+"line": 30,
+"start": 102.1,
+"end": 102.24
+},
+{
+"w": "and",
+"line": 30,
+"start": 102.24,
+"end": 102.4
+},
+{
+"w": "slow",
+"line": 30,
+"start": 102.4,
+"end": 102.7
+},
+{
+"w": "down",
+"line": 30,
+"start": 102.7,
+"end": 102.96
+},
+{
+"w": "to",
+"line": 30,
+"start": 102.96,
+"end": 103.14
+},
+{
+"w": "just",
+"line": 30,
+"start": 103.14,
+"end": 103.3
+},
+{
+"w": "a",
+"line": 30,
+"start": 103.3,
+"end": 103.46
+},
+{
+"w": "few",
+"line": 30,
+"start": 103.46,
+"end": 103.64
+},
+{
+"w": "kilometres",
+"line": 30,
+"start": 103.64,
+"end": 104.06
+},
+{
+"w": "a",
+"line": 30,
+"start": 104.06,
+"end": 104.36
+},
+{
+"w": "second.",
+"line": 30,
+"start": 104.36,
+"end": 104.7
+},
+{
+"w": "And",
+"line": 31,
+"start": 105.06,
+"end": 105.2
+},
+{
+"w": "a",
+"line": 31,
+"start": 105.2,
+"end": 105.34
+},
+{
+"w": "slow",
+"line": 31,
+"start": 105.34,
+"end": 105.58
+},
+{
+"w": "neutron",
+"line": 31,
+"start": 105.58,
+"end": 106.06
+},
+{
+"w": "is",
+"line": 31,
+"start": 106.06,
+"end": 106.28
+},
+{
+"w": "hundreds",
+"line": 31,
+"start": 106.28,
+"end": 106.56
+},
+{
+"w": "of",
+"line": 31,
+"start": 106.56,
+"end": 106.82
+},
+{
+"w": "times",
+"line": 31,
+"start": 106.82,
+"end": 107.1
+},
+{
+"w": "more",
+"line": 31,
+"start": 107.1,
+"end": 107.32
+},
+{
+"w": "likely",
+"line": 31,
+"start": 107.32,
+"end": 107.68
+},
+{
+"w": "to",
+"line": 31,
+"start": 107.68,
+"end": 107.88
+},
+{
+"w": "split",
+"line": 31,
+"start": 107.88,
+"end": 108.14
+},
+{
+"w": "uranium",
+"line": 31,
+"start": 108.14,
+"end": 108.68
+},
+{
+"w": "235.",
+"line": 31,
+"start": 108.68,
+"end": 109.22
+},
+{
+"w": "To",
+"line": 32,
+"start": 110.38,
+"end": 110.6
+},
+{
+"w": "run",
+"line": 32,
+"start": 110.6,
+"end": 110.76
+},
+{
+"w": "a",
+"line": 32,
+"start": 110.76,
+"end": 110.88
+},
+{
+"w": "power",
+"line": 32,
+"start": 110.88,
+"end": 111.12
+},
+{
+"w": "plant,",
+"line": 32,
+"start": 111.12,
+"end": 111.42
+},
+{
+"w": "you",
+"line": 32,
+"start": 111.62,
+"end": 111.68
+},
+{
+"w": "want",
+"line": 32,
+"start": 111.68,
+"end": 111.84
+},
+{
+"w": "exactly",
+"line": 32,
+"start": 111.84,
+"end": 112.22
+},
+{
+"w": "one",
+"line": 32,
+"start": 112.22,
+"end": 112.58
+},
+{
+"w": "neutron",
+"line": 32,
+"start": 112.58,
+"end": 113.02
+},
+{
+"w": "from",
+"line": 32,
+"start": 113.02,
+"end": 113.24
+},
+{
+"w": "each",
+"line": 32,
+"start": 113.24,
+"end": 113.48
+},
+{
+"w": "split",
+"line": 32,
+"start": 113.48,
+"end": 113.84
+},
+{
+"w": "to",
+"line": 32,
+"start": 113.84,
+"end": 114.08
+},
+{
+"w": "cause",
+"line": 32,
+"start": 114.08,
+"end": 114.28
+},
+{
+"w": "the",
+"line": 32,
+"start": 114.28,
+"end": 114.46
+},
+{
+"w": "next",
+"line": 32,
+"start": 114.46,
+"end": 114.64
+},
+{
+"w": "one.",
+"line": 32,
+"start": 114.64,
+"end": 114.92
+},
+{
+"w": "More",
+"line": 33,
+"start": 115.22,
+"end": 115.44
+},
+{
+"w": "than",
+"line": 33,
+"start": 115.44,
+"end": 115.62
+},
+{
+"w": "that,",
+"line": 33,
+"start": 115.62,
+"end": 115.9
+},
+{
+"w": "and",
+"line": 33,
+"start": 116.06,
+"end": 116.16
+},
+{
+"w": "the",
+"line": 33,
+"start": 116.16,
+"end": 116.26
+},
+{
+"w": "power",
+"line": 33,
+"start": 116.26,
+"end": 116.52
+},
+{
+"w": "climbs.",
+"line": 33,
+"start": 116.52,
+"end": 116.96
+},
+{
+"w": "Fewer,",
+"line": 34,
+"start": 116.96,
+"end": 117.58
+},
+{
+"w": "and",
+"line": 34,
+"start": 117.74,
+"end": 117.92
+},
+{
+"w": "it",
+"line": 34,
+"start": 117.92,
+"end": 118.06
+},
+{
+"w": "dies",
+"line": 34,
+"start": 118.06,
+"end": 118.3
+},
+{
+"w": "out.",
+"line": 34,
+"start": 118.3,
+"end": 118.66
+},
+{
+"w": "That's",
+"line": 35,
+"start": 118.88,
+"end": 119.2
+},
+{
+"w": "what",
+"line": 35,
+"start": 119.2,
+"end": 119.32
+},
+{
+"w": "control",
+"line": 35,
+"start": 119.32,
+"end": 119.66
+},
+{
+"w": "rods",
+"line": 35,
+"start": 119.66,
+"end": 119.94
+},
+{
+"w": "are",
+"line": 35,
+"start": 119.94,
+"end": 120.12
+},
+{
+"w": "for:",
+"line": 35,
+"start": 120.12,
+"end": 120.36
+},
+{
+"w": "they",
+"line": 35,
+"start": 120.52,
+"end": 120.64
+},
+{
+"w": "soak",
+"line": 35,
+"start": 120.64,
+"end": 120.88
+},
+{
+"w": "up",
+"line": 35,
+"start": 120.88,
+"end": 121.06
+},
+{
+"w": "neutrons.",
+"line": 35,
+"start": 121.06,
+"end": 121.64
+},
+{
+"w": "Push",
+"line": 36,
+"start": 122.04,
+"end": 122.2
+},
+{
+"w": "them",
+"line": 36,
+"start": 122.2,
+"end": 122.44
+},
+{
+"w": "in,",
+"line": 36,
+"start": 122.44,
+"end": 122.68
+},
+{
+"w": "and",
+"line": 36,
+"start": 122.84,
+"end": 122.96
+},
+{
+"w": "the",
+"line": 36,
+"start": 122.96,
+"end": 123.04
+},
+{
+"w": "reaction",
+"line": 36,
+"start": 123.04,
+"end": 123.36
+},
+{
+"w": "slows",
+"line": 36,
+"start": 123.36,
+"end": 123.7
+},
+{
+"w": "down.",
+"line": 36,
+"start": 123.7,
+"end": 124.14
+},
+{
+"w": "Pull",
+"line": 37,
+"start": 124.42,
+"end": 124.6
+},
+{
+"w": "them",
+"line": 37,
+"start": 124.6,
+"end": 124.72
+},
+{
+"w": "out,",
+"line": 37,
+"start": 124.72,
+"end": 124.94
+},
+{
+"w": "and",
+"line": 37,
+"start": 125.06,
+"end": 125.14
+},
+{
+"w": "it",
+"line": 37,
+"start": 125.14,
+"end": 125.26
+},
+{
+"w": "picks",
+"line": 37,
+"start": 125.26,
+"end": 125.42
+},
+{
+"w": "up",
+"line": 37,
+"start": 125.42,
+"end": 125.6
+},
+{
+"w": "again.",
+"line": 37,
+"start": 125.6,
+"end": 125.92
+},
+{
+"w": "So",
+"line": 38,
+"start": 126.36,
+"end": 126.54
+},
+{
+"w": "can",
+"line": 38,
+"start": 126.54,
+"end": 126.78
+},
+{
+"w": "it",
+"line": 38,
+"start": 126.78,
+"end": 126.94
+},
+{
+"w": "blow",
+"line": 38,
+"start": 126.94,
+"end": 127.14
+},
+{
+"w": "up",
+"line": 38,
+"start": 127.14,
+"end": 127.38
+},
+{
+"w": "like",
+"line": 38,
+"start": 127.38,
+"end": 127.56
+},
+{
+"w": "an",
+"line": 38,
+"start": 127.56,
+"end": 127.68
+},
+{
+"w": "atomic",
+"line": 38,
+"start": 127.68,
+"end": 128.08
+},
+{
+"w": "bomb?",
+"line": 38,
+"start": 128.08,
+"end": 128.4
+},
+{
+"w": "No.",
+"line": 39,
+"start": 129.16,
+"end": 129.6
+},
+{
+"w": "A",
+"line": 40,
+"start": 130.32,
+"end": 130.54
+},
+{
+"w": "bomb",
+"line": 40,
+"start": 130.54,
+"end": 130.78
+},
+{
+"w": "needs",
+"line": 40,
+"start": 130.78,
+"end": 131.04
+},
+{
+"w": "uranium",
+"line": 40,
+"start": 131.04,
+"end": 131.5
+},
+{
+"w": "that's",
+"line": 40,
+"start": 131.68,
+"end": 131.76
+},
+{
+"w": "about",
+"line": 40,
+"start": 131.76,
+"end": 131.94
+},
+{
+"w": "90%",
+"line": 40,
+"start": 131.94,
+"end": 132.32
+},
+{
+"w": "235,",
+"line": 40,
+"start": 132.6,
+"end": 133.06
+},
+{
+"w": "and",
+"line": 40,
+"start": 133.7,
+"end": 133.88
+},
+{
+"w": "reactor",
+"line": 40,
+"start": 133.88,
+"end": 134.26
+},
+{
+"w": "fuel",
+"line": 40,
+"start": 134.26,
+"end": 134.5
+},
+{
+"w": "is",
+"line": 40,
+"start": 134.5,
+"end": 134.68
+},
+{
+"w": "only",
+"line": 40,
+"start": 134.68,
+"end": 134.96
+},
+{
+"w": "3",
+"line": 40,
+"start": 134.96,
+"end": 135.3
+},
+{
+"w": "to",
+"line": 40,
+"start": 135.3,
+"end": 135.5
+},
+{
+"w": "5%.",
+"line": 40,
+"start": 135.5,
+"end": 136.14
+},
+{
+"w": "The",
+"line": 41,
+"start": 136.58,
+"end": 136.68
+},
+{
+"w": "rest",
+"line": 41,
+"start": 136.68,
+"end": 136.92
+},
+{
+"w": "is",
+"line": 41,
+"start": 136.92,
+"end": 137.12
+},
+{
+"w": "uranium",
+"line": 41,
+"start": 137.12,
+"end": 137.62
+},
+{
+"w": "238,",
+"line": 41,
+"start": 137.62,
+"end": 138.16
+},
+{
+"w": "which",
+"line": 41,
+"start": 138.62,
+"end": 138.76
+},
+{
+"w": "mostly",
+"line": 41,
+"start": 138.76,
+"end": 139.18
+},
+{
+"w": "just",
+"line": 41,
+"start": 139.18,
+"end": 139.36
+},
+{
+"w": "swallows",
+"line": 41,
+"start": 139.36,
+"end": 139.9
+},
+{
+"w": "neutrons.",
+"line": 41,
+"start": 139.9,
+"end": 140.42
+},
+{
+"w": "What",
+"line": 42,
+"start": 140.86,
+"end": 140.94
+},
+{
+"w": "you",
+"line": 42,
+"start": 140.94,
+"end": 141.08
+},
+{
+"w": "get",
+"line": 42,
+"start": 141.08,
+"end": 141.26
+},
+{
+"w": "instead",
+"line": 42,
+"start": 141.26,
+"end": 141.56
+},
+{
+"w": "is",
+"line": 42,
+"start": 141.56,
+"end": 141.76
+},
+{
+"w": "steady",
+"line": 42,
+"start": 141.76,
+"end": 142.02
+},
+{
+"w": "heat,",
+"line": 42,
+"start": 142.02,
+"end": 142.38
+},
+{
+"w": "day",
+"line": 42,
+"start": 142.38,
+"end": 142.76
+},
+{
+"w": "and",
+"line": 42,
+"start": 142.76,
+"end": 142.98
+},
+{
+"w": "night.",
+"line": 42,
+"start": 142.98,
+"end": 143.26
+},
+{
+"w": "And",
+"line": 43,
+"start": 143.68,
+"end": 143.82
+},
+{
+"w": "all",
+"line": 43,
+"start": 143.82,
+"end": 144.02
+},
+{
+"w": "that",
+"line": 43,
+"start": 144.02,
+"end": 144.2
+},
+{
+"w": "heat",
+"line": 43,
+"start": 144.2,
+"end": 144.44
+},
+{
+"w": "has",
+"line": 43,
+"start": 144.44,
+"end": 144.68
+},
+{
+"w": "one",
+"line": 43,
+"start": 144.68,
+"end": 144.96
+},
+{
+"w": "job:",
+"line": 43,
+"start": 144.96,
+"end": 145.34
+},
+{
+"w": "to",
+"line": 43,
+"start": 145.34,
+"end": 145.72
+},
+{
+"w": "boil",
+"line": 43,
+"start": 145.72,
+"end": 146.02
+},
+{
+"w": "water.",
+"line": 43,
+"start": 146.02,
+"end": 146.46
+}
+]
