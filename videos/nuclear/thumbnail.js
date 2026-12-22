@@ -1,11 +1,11 @@
 // YouTube thumbnail for "How does a nuclear power plant work?" (1280x720): node thumbnail.js [out.png]
-// An atom splitting (left, big) and the reactor cut open and glowing (right), thick lines, no writing.
+// One atom splitting, filling the frame, thick lines, no writing.
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), W = 1280, H = 720;
 const src = fs.readFileSync(path.join(__dirname, 'render.js'), 'utf8'), __here = __dirname, here = __here; const LIBS = eval(src.match(/const LIBS = (.*?);\n/)[1]);
 const BALLS = eval('(' + src.match(/const BALLS = (\{.*?\});\n/)[1] + ')');
 const defs = [src.match(/<radialGradient id="flameG">[\s\S]*?<radialGradient id="puff">.*?<\/radialGradient>/)[0]].concat(Object.entries(BALLS).map(([k, c]) => `<radialGradient id="${k}" cx="0.36" cy="0.3" r="0.75"><stop offset="0" stop-color="${c[0]}"/><stop offset="0.42" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`));
 // view, time, options, world point at the panel centre, width in view units, panel box
-const PANELS = [['RV', 2.3, { core: 1, pow: 1, rod: 0.75, fl: 1, lid: 0 }, [0, 0, 57], 142, [692, 0, 1290, 720]], ['N', 1.68, { e: 0 }, [1.5, 0, 0], 43.8, [-100, 0, 960, 720]]];
+const PANELS = [['N', 1.68, { e: 0 }, [1.5, 0, 0], 62.8, [-391, 0, 1889, 720]]];
 (async () => { const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(fs.readFileSync(path.join(__dirname, 'view.js'), 'utf8') && `<!DOCTYPE html><html><head><style>body{margin:0;background:#1c4286;overflow:hidden}svg{position:absolute;overflow:hidden}</style></head><body><svg width="0" height="0"><defs>${defs.join('')}</defs></svg>
 <svg width="${W}" height="${H}"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a7d4e4" stroke-opacity="0.08"/></pattern><pattern id="grid5" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#a7d4e4" stroke-opacity="0.16"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#grid)"/><rect width="${W}" height="${H}" fill="url(#grid5)"/></svg><div id="p"></div></body></html>`);
