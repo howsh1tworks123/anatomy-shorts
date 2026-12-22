@@ -30,7 +30,7 @@ function shop(C) {
     let s = K.poly(q, col, `fill-opacity="${f(op)}"`); if (top) s += K.poly(range(0, Math.PI, 30).map(a => add(c, [rt * Math.cos(a), rt * Math.sin(a), z1 + wave * Math.sin(a * 9 + t * 7)])), col, `fill-opacity="${f(Math.min(1, op * 1.6))}" ${nof(sc(PAL.line, 1.6, 0.7))}`) + K.line([add(c, [-rt, 0, z1]), add(c, [rt, 0, z1])], sc(PAL.line, 1.6, 0.8)); return s; };
   // a pipe of radius q along a path (world units, so it scales with the zoom), and things running through it
   const pl = P => P.map(p => { const w = C.P(p); return f(w[0]) + ',' + f(w[1]); }).join(' ');
-  const stroke = (P, w, col, op = 1, extra = '') => `<polyline points="${pl(P)}" fill="none" stroke="${col}" stroke-opacity="${f(op)}" stroke-width="${f(w)}" stroke-linejoin="round" stroke-linecap="butt" ${extra}/>`; X.stroke = stroke;
+  const stroke = (P, w, col, op = 1, extra = '') => `<polyline points="${pl(P)}" fill="none" stroke="${col}" stroke-opacity="${f(op)}" stroke-width="${f(w)}" stroke-linejoin="round" ${extra.includes('linecap') ? '' : 'stroke-linecap="butt"'} ${extra}/>`; X.stroke = stroke;
   X.pipe = (P, q, col = STEEL, { edge = PAL.line, open = false, op = 1 } = {}) => stroke(P, 2 * q + 0.22 * Math.sqrt(q), edge, op) + stroke(P, 2 * q, col, op) + stroke(P.map(p => add(p, scl(C.u, q * 0.45))), q * 0.5, '#ffffff', open ? 0.05 : 0.13 * op);
   const lens = P => { const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(...sub(P[i], P[i - 1]))); return L; };
   X.along = P => { const L = lens(P), T = L[L.length - 1]; const g = u => { const d = clamp(u) * T; let i = 1; while (i < P.length - 1 && L[i] < d) i++; const w = (d - L[i - 1]) / (L[i] - L[i - 1] || 1); return { p: lerp3(P[i - 1], P[i], clamp(w)), dir: norm(sub(P[i], P[i - 1])) }; }; g.len = T; return g; };
@@ -216,7 +216,7 @@ const CTU = camera(-34, 18), XTU = shop(CTU);
 // o.ang turning angle, o.lit3 the last blades light up, o.gen generator lit
 const HPx = -122, LPx = [-66, 0, 66], GNx = 124;
 const wheel = (X, x, r0, r1, a, n, col, th = 1.6, op = 1) => { const { K, C } = X; let s = ''; const e = C.d[0] < 0 ? -1 : 1, P = (r, b, dx) => [x + dx, r * Math.cos(b), r * Math.sin(b)]; s += cone(K, C, [x - th * 0.6, 0, 0], [x + th * 0.6, 0, 0], r0, r0, 'hi', { n: 36 }); const B = []; for (let i = 0; i < n; i++) { const b = a + i / n * TAU; B.push({ d: Math.cos(b) * C.d[1] + Math.sin(b) * C.d[2], s: K.poly([P(r0, b - 0.06, -th * 0.5), P(r1, b - 0.07 * r0 / r1, -th * 0.55), P(r1, b + 0.11 * r0 / r1 + 0.02, th * 0.55), P(r0, b + 0.12, th * 0.5)], mix(col, PAL.ground, 0.55 - 0.45 * (0.5 + 0.5 * Math.sin(b + 0.9))), ST('hi', 1)) }); } return s.replace(/^/, '') + paint(B); };
-reg('TU', CTU, (t, o = {}) => { const X = XTU, { K, S } = X, a = o.ang === undefined ? t * 4 : o.ang, last = o.last || 0, gl = o.gen || 0, stm = o.steam === undefined ? 1 : o.steam; let s = '';
+reg('TU', CTU, (t, o = {}) => { const X = XTU, { K, S } = X, a = o.slow ? t * 0.35 : o.ang === undefined ? t * 4 : o.ang, last = o.last || 0, gl = o.gen || 0, stm = o.steam === undefined ? 1 : o.steam; let s = '';
   // deck
   s += S.box(-150, 172, -34, 34, -46, -40, 'lo') + range(-140, 160, 20).map(x => K.line([[x, -34, -40], [x, 34, -40]], ST('lo', 1))).join('');
   // casing back halves
