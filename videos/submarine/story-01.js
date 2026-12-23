@@ -8,7 +8,7 @@ story(1, 'DIVING', [
   [6, 'ZB', [0, 0, 0], 150, 'EMPTY TANKS, FRONT AND BACK', { o: { lit: 'tank' } }],
   [7, 'ZT', [0, 0, 0], 210, 'BALLAST TANKS: FULL OF AIR', { l: [[[-42, 0, 0], 'AIR', -260, -40]] }],
   [8, 'ZT', [0, 0, -34], 130, 'HOLES THAT ARE ALWAYS OPEN'],
-  [9, 'ZG', [0, 0, 12], 130, 'THE AIR IS TRAPPED', { s: { dn: [0, 1], tip: 0 }, rampD: 2.6 }],
+  [9, 'ZG', [0, 0, 17], 142, 'THE AIR IS TRAPPED', { s: { dn: [0, 1], tip: 0 }, rampD: 2.6 }],
   [10, 'ZT', [0, 0, 34], 130, 'OPEN THE VALVE ON TOP', { s: { vent: 1, lvl: 0.1 } }],
   [11, 'ZT', [0, 0, 0], 230, 'AIR OUT, WATER IN', { s: { lvl: [0.1, 1] } }],
   [12, 'ZB', [0, 0, 4], 160, 'WATER TAKEN IN', { s: { dep: [1, 16], vent: 1, inflow: 1 }, st: 'ABOUT 900 TONNES' }],

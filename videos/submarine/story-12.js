@@ -22,6 +22,6 @@ story(12, 'THE MISSILE SUBMARINE', [
   [20, 'ZOM', [0, 0, 20], 230, 'TWO CREWS: BLUE AND GOLD', { s: { vis: 1, d: [16, 3] } }],
   [21, 'ZOM', [0, 0, 6], 200, 'THE BOAT RESTS LESS THAN THE PEOPLE', { s: { d: [6, 30] } }],
   [22, 'ZMS', [0, 0, 28], 150, 'CODES THAT MUST MATCH', { s: { k: [0, 1] }, o: { tx: ['ORDER RECEIVED', 'CHECK THE CODE', 'CHECK IT AGAIN'] } }],
-  ['22|Then', 'ZKE', [0, 0, 0], 150, 'SEVERAL PEOPLE HAVE TO AGREE', { s: { k: [0, 1] }, rampD: 2.4 }],
+  ['22|Then', 'ZKE', [2, 0, -10], 172, 'SEVERAL PEOPLE HAVE TO AGREE', { s: { k: [0, 1] }, rampD: 2.4 }],
   [23, 'ZOM', [-6, 0, 58], 280, 'ONLY EVER FIRED AS TESTS', { s: { d: 40, lift: [0.3, 0.84] } }],
 ]);

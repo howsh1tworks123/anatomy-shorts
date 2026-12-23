@@ -7,7 +7,7 @@ story(13, 'HOW TO FIND ONE', [
   [4, 'ZO', [0, 0, 0], 250, 'BETWEEN GREENLAND, ICELAND AND BRITAIN', { s: { k: [0, 0.9] }, o: { lon: -10, lat: 62, route: [[34, 70], [18, 71.5], [4, 67], [-8, 62], [-20, 55], [-32, 47]] } }],
   [5, 'ZO', [0, 0, 0], 250, 'SO THAT\u2019S WHERE THEY LISTENED', { s: { k: 0.55 }, o: { lon: -10, lat: 62, route: [[34, 70], [18, 71.5], [4, 67], [-8, 62], [-20, 55], [-32, 47]], dots: [[-26, 66.4, 's'], [-14, 62.5, 's'], [-8, 60.6, 's']] } }],
   [6, 'ZHY', [0, 0, 34], 300, 'SEVERAL HEAR THE SAME SOUND', { s: { hear: 1, sub: [0, 1] } }],
-  [7, 'ZAS', [0, 0, 20], 330, 'THEN YOU SEND A PLANE', { s: { drop: 0, ping: 0, sub: 0.25 }, o: { plane: 1 } }],
+  [7, 'ZAS', [14, 0, 34], 360, 'THEN YOU SEND A PLANE', { s: { drop: 0, ping: 0, sub: 0.25 }, o: { plane: 1 } }],
   [8, 'ZAS', [0, 0, 10], 320, 'A PATTERN OF BUOYS', { s: { drop: [0, 1] }, o: { plane: 1 }, st: 'MORE THAN 100 ON BOARD' }],
   [9, 'ZAS', [-10, 0, -14], 180, 'A MICROPHONE ON A WIRE', { s: { drop: 1 } }],
   [10, 'ZAS', [0, 0, -16], 270, 'ONE PINGS, THE OTHERS LISTEN', { s: { ping: 1, sub: 0.8 } }],

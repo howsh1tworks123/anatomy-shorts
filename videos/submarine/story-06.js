@@ -15,7 +15,7 @@ story(6, 'SONAR', [
   ['11|dolphins', 'ZF', [0, 0, 36], 140, 'DOLPHINS', { o: { hot: 'dolph' } }],
   [12, 'ZB', [10, 0, 26], 200, 'THUMP, THUMP, THUMP', { s: { tow: 0, dep: 34, spd: 0.2 }, o: { ship: 1, sx: 20 } }],
   [13, 'ZP', [0, 0, 0], 24, 'COUNT THE BLADES', { s: { spd: 0.35, cav: 0.2 }, o: { old: 1 } }],
-  [14, 'ZF', [0, 0, 34], 170, 'A KIND OF FINGERPRINT', { o: { man: 40 } }],
+  [14, 'ZF', [0, 0, 34], 170, 'A KIND OF FINGERPRINT'],
   [15, 'ZM', [0, 0, 0], 190, 'A DIRECTION, NOT A DISTANCE', { s: { k: 0.1 }, o: { tma: 1, show: 0 } }],
   [16, 'ZM', [0, 0, 0], 170, 'LOUD AND FAR = QUIET AND CLOSE', { s: { k: 0.2 }, o: { tma: 1, show: 0 } }],
   [17, 'ZM', [0, 0, 0], 180, 'TURN, AND LISTEN AGAIN', { s: { k: [0.2, 0.6] }, o: { tma: 1, show: 0 } }],
