@@ -1,0 +1,191 @@
+[
+ {
+  "i": 0,
+  "text": "If you locked 135 people inside a steel tube, it wouldn't take long before they were in trouble. Here's what keeps them alive.",
+  "start": 0.0,
+  "end": 7.11,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "And it's not the oxygen that runs out first. It's what you breathe out that gets you.",
+  "start": 7.26,
+  "end": 11.69,
+  "n": 2
+ },
+ {
+  "i": 2,
+  "text": "Every person needs a bit less than a kilo of oxygen a day. For the whole crew, that's over 100 kilos, every day.",
+  "start": 11.84,
+  "end": 18.19,
+  "n": 2
+ },
+ {
+  "i": 3,
+  "text": "Nobody could bring that much. So they make it, from the sea.",
+  "start": 18.34,
+  "end": 21.58,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "Water is two parts hydrogen and one part oxygen. Run electricity through it, and it comes apart.",
+  "start": 21.73,
+  "end": 27.2,
+  "n": 2
+ },
+ {
+  "i": 5,
+  "text": "Oxygen on this side. Hydrogen on that side.",
+  "start": 27.35,
+  "end": 30.38,
+  "n": 2
+ },
+ {
+  "i": 6,
+  "text": "About 130 litres of water a day is enough for everyone on board. That's less than one full bathtub.",
+  "start": 30.53,
+  "end": 36.37,
+  "n": 2
+ },
+ {
+  "i": 7,
+  "text": "The oxygen goes out into the rooms. The hydrogen can explode, so it's pumped out into the sea.",
+  "start": 36.52,
+  "end": 41.24,
+  "n": 2
+ },
+ {
+  "i": 8,
+  "text": "This only works because there's a reactor. It takes a lot of power, and here that's almost free.",
+  "start": 41.39,
+  "end": 46.3,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "Next, the bad part. You breathe out carbon dioxide, about a kilo a day.",
+  "start": 46.45,
+  "end": 50.62,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "First you get a headache. Then you get slow. A few per cent of it in the air can kill you.",
+  "start": 50.77,
+  "end": 55.8,
+  "n": 3
+ },
+ {
+  "i": 11,
+  "text": "So the air is pulled through this, called a scrubber.",
+  "start": 55.95,
+  "end": 58.65,
+  "n": 1
+ },
+ {
+  "i": 12,
+  "text": "Inside, a liquid runs down over a kind of mesh. The carbon dioxide sticks to it, and the clean air goes on.",
+  "start": 58.8,
+  "end": 65.0,
+  "n": 2
+ },
+ {
+  "i": 13,
+  "text": "Then they heat the liquid up, and it lets go. The carbon dioxide goes overboard, and the liquid goes around again.",
+  "start": 65.15,
+  "end": 71.65,
+  "n": 2
+ },
+ {
+  "i": 14,
+  "text": "The liquid smells a bit like fish and ammonia. It gets into your clothes, and it follows you home.",
+  "start": 71.8,
+  "end": 76.65,
+  "n": 2
+ },
+ {
+  "i": 15,
+  "text": "They don't get all of it. On missile submarines, there's been about eight times more carbon dioxide than outside.",
+  "start": 76.8,
+  "end": 82.77,
+  "n": 2
+ },
+ {
+  "i": 16,
+  "text": "There are burners too. They get rid of the last bits of hydrogen, and of the gases from cooking and machines.",
+  "start": 82.92,
+  "end": 88.41,
+  "n": 2
+ },
+ {
+  "i": 17,
+  "text": "And there are sensors everywhere, sniffing the air, all day and all night.",
+  "start": 88.56,
+  "end": 92.91,
+  "n": 1
+ },
+ {
+  "i": 18,
+  "text": "That's why the rules are so strict. You can't bring just any spray can, paint, or glue. There's nowhere for the smell to go.",
+  "start": 93.06,
+  "end": 99.79,
+  "n": 3
+ },
+ {
+  "i": 19,
+  "text": "What if the power fails? Then they light a candle.",
+  "start": 99.94,
+  "end": 103.01,
+  "n": 2
+ },
+ {
+  "i": 20,
+  "text": "It's a block of chemicals in a steel can, and when it burns, it gives off oxygen instead of using it up. One of them keeps three people going for a day.",
+  "start": 103.16,
+  "end": 110.73,
+  "n": 2
+ },
+ {
+  "i": 21,
+  "text": "And if there's smoke, everyone grabs a mask, and plugs it into air pipes in the ceiling.",
+  "start": 110.88,
+  "end": 115.09,
+  "n": 1
+ },
+ {
+  "i": 22,
+  "text": "You take a breath, pull the plug, walk to the next one, and plug in again.",
+  "start": 115.24,
+  "end": 118.76,
+  "n": 1
+ },
+ {
+  "i": 23,
+  "text": "Then there's fresh water. They make that too, tens of thousands of litres a day.",
+  "start": 118.91,
+  "end": 123.32,
+  "n": 2
+ },
+ {
+  "i": 24,
+  "text": "Sea water is pushed hard against a sheet with holes so small that water gets through, and salt doesn't.",
+  "start": 123.47,
+  "end": 128.6,
+  "n": 1
+ },
+ {
+  "i": 25,
+  "text": "The reactor gets the best of it. Then the kitchen. Then the crew.",
+  "start": 128.75,
+  "end": 132.24,
+  "n": 3
+ },
+ {
+  "i": 26,
+  "text": "So you turn on the shower, get wet, and turn it off. Soap. Then on again to rinse.",
+  "start": 132.39,
+  "end": 138.16,
+  "n": 3
+ }
+]

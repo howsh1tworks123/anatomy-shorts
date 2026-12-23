@@ -1,0 +1,306 @@
+[
+ {
+  "i": 0,
+  "text": "Now try to cross an ocean without looking out.",
+  "start": 0.0,
+  "end": 2.23
+ },
+ {
+  "i": 1,
+  "text": "There's no window.",
+  "start": 2.38,
+  "end": 3.3
+ },
+ {
+  "i": 2,
+  "text": "And there's no GPS, because that signal dies in the first few centimetres of sea water.",
+  "start": 3.45,
+  "end": 8.09
+ },
+ {
+  "i": 3,
+  "text": "So the boat has to feel its way.",
+  "start": 8.24,
+  "end": 9.96
+ },
+ {
+  "i": 4,
+  "text": "Close your eyes in a car, and you still know when it speeds up, and when it turns.",
+  "start": 10.11,
+  "end": 13.98
+ },
+ {
+  "i": 5,
+  "text": "That's what this box does.",
+  "start": 14.13,
+  "end": 15.71
+ },
+ {
+  "i": 6,
+  "text": "It's called an inertial navigator.",
+  "start": 15.86,
+  "end": 17.74
+ },
+ {
+  "i": 7,
+  "text": "Inside, there's something that keeps pointing the same way, no matter how the boat twists around it.",
+  "start": 17.89,
+  "end": 22.28
+ },
+ {
+  "i": 8,
+  "text": "The old ones used a spinning wheel.",
+  "start": 22.43,
+  "end": 24.25
+ },
+ {
+  "i": 9,
+  "text": "The new ones use light, running around in a coil of glass.",
+  "start": 24.4,
+  "end": 27.34
+ },
+ {
+  "i": 10,
+  "text": "And there are weights on tiny springs, that feel every push.",
+  "start": 27.49,
+  "end": 30.36
+ },
+ {
+  "i": 11,
+  "text": "Add up every push and every turn since you left the harbour, and you know where you are.",
+  "start": 30.51,
+  "end": 35.24
+ },
+ {
+  "i": 12,
+  "text": "But the tiny errors add up too.",
+  "start": 35.39,
+  "end": 37.29
+ },
+ {
+  "i": 13,
+  "text": "So the circle on the map grows, hour by hour.",
+  "start": 37.44,
+  "end": 40.19
+ },
+ {
+  "i": 14,
+  "text": "One common system is supposed to get a fresh position about every eight hours.",
+  "start": 40.34,
+  "end": 44.24
+ },
+ {
+  "i": 15,
+  "text": "To do that, the boat goes up to just below the surface, and sticks up a mast.",
+  "start": 44.39,
+  "end": 48.13
+ },
+ {
+  "i": 16,
+  "text": "In the old days, that was a periscope.",
+  "start": 48.28,
+  "end": 50.27
+ },
+ {
+  "i": 17,
+  "text": "A long tube with mirrors and lenses, straight down through the hull.",
+  "start": 50.42,
+  "end": 54.08
+ },
+ {
+  "i": 18,
+  "text": "The captain had to stand right below it, so the control room had to be at the top, where it's narrow.",
+  "start": 54.23,
+  "end": 59.53
+ },
+ {
+  "i": 19,
+  "text": "The Virginia class doesn't have one.",
+  "start": 59.68,
+  "end": 61.42
+ },
+ {
+  "i": 20,
+  "text": "It has a camera on a stick.",
+  "start": 61.57,
+  "end": 63.08
+ },
+ {
+  "i": 21,
+  "text": "The pictures come down through a cable, onto a screen that everyone can see.",
+  "start": 63.23,
+  "end": 66.87
+ },
+ {
+  "i": 22,
+  "text": "It goes up, spins around once, and it's down again in seconds.",
+  "start": 67.02,
+  "end": 70.98
+ },
+ {
+  "i": 23,
+  "text": "Then they look at the recording.",
+  "start": 71.13,
+  "end": 72.57
+ },
+ {
+  "i": 24,
+  "text": "And what do they steer it with?",
+  "start": 72.72,
+  "end": 74.22
+ },
+ {
+  "i": 25,
+  "text": "The first control panel cost around 38,000 dollars.",
+  "raw": "The first control panel cost around {38,000|thirty-eight thousand} dollars.",
+  "say": "The first control panel cost around thirty-eight thousand dollars.",
+  "start": 74.37,
+  "end": 77.6
+ },
+ {
+  "i": 26,
+  "text": "Now it's an Xbox controller.",
+  "start": 77.75,
+  "end": 79.73
+ },
+ {
+  "i": 27,
+  "text": "It costs less than 30, and the new sailors already know how to use it.",
+  "raw": "It costs less than {30|thirty}, and the new sailors already know how to use it.",
+  "say": "It costs less than thirty, and the new sailors already know how to use it.",
+  "start": 79.88,
+  "end": 83.52
+ },
+ {
+  "i": 28,
+  "text": "The mast can pick up GPS and send messages by satellite.",
+  "start": 83.67,
+  "end": 87.01
+ },
+ {
+  "i": 29,
+  "text": "But every time it's up, somebody could spot it.",
+  "start": 87.16,
+  "end": 89.44
+ },
+ {
+  "i": 30,
+  "text": "So how do you reach a submarine that doesn't want to be found?",
+  "start": 89.59,
+  "end": 92.51
+ },
+ {
+  "i": 31,
+  "text": "With very, very long radio waves.",
+  "start": 92.66,
+  "end": 94.74
+ },
+ {
+  "i": 32,
+  "text": "They're the only ones that get into sea water at all, and even they only reach about 20 metres.",
+  "raw": "They're the only ones that get into sea water at all, and even they only reach about {20|twenty} metres.",
+  "say": "They're the only ones that get into sea water at all, and even they only reach about twenty metres.",
+  "start": 94.89,
+  "end": 99.63
+ },
+ {
+  "i": 33,
+  "text": "So the submarine lets out a long wire, that floats up near the surface, and it listens.",
+  "start": 99.78,
+  "end": 104.08
+ },
+ {
+  "i": 34,
+  "text": "The signal is slow.",
+  "start": 104.23,
+  "end": 105.66
+ },
+ {
+  "i": 35,
+  "text": "It's more like sending letters than having a phone call.",
+  "start": 105.81,
+  "end": 108.37
+ },
+ {
+  "i": 36,
+  "text": "And the submarine can't answer.",
+  "start": 108.52,
+  "end": 110.15
+ },
+ {
+  "i": 37,
+  "text": "Then there's the bottom.",
+  "start": 110.3,
+  "end": 111.34
+ },
+ {
+  "i": 38,
+  "text": "The charts are far from complete, because most of the sea floor has never been mapped in detail.",
+  "start": 111.49,
+  "end": 116.47
+ },
+ {
+  "i": 39,
+  "text": "In January 2005, the USS San Francisco was on its way to Australia, 160 metres down, at full speed.",
+  "raw": "In January {2005|two thousand five}, the {USS|U S S} San Francisco was on its way to Australia, {160|one hundred and sixty} metres down, at full speed.",
+  "say": "In January two thousand five, the U S S San Francisco was on its way to Australia, one hundred and sixty metres down, at full speed.",
+  "start": 116.62,
+  "end": 123.85
+ },
+ {
+  "i": 40,
+  "text": "Then it stopped.",
+  "start": 124.0,
+  "end": 124.83
+ },
+ {
+  "i": 41,
+  "text": "It had driven straight into an underwater mountain.",
+  "start": 124.98,
+  "end": 127.21
+ },
+ {
+  "i": 42,
+  "text": "That mountain wasn't on the chart they were using.",
+  "start": 127.36,
+  "end": 129.72
+ },
+ {
+  "i": 43,
+  "text": "Other charts had a warning about it.",
+  "start": 129.87,
+  "end": 131.55
+ },
+ {
+  "i": 44,
+  "text": "The front was torn open.",
+  "start": 131.7,
+  "end": 133.01
+ },
+ {
+  "i": 45,
+  "text": "More than 90 people were hurt, and one sailor died.",
+  "raw": "More than {90|ninety} people were hurt, and one sailor died.",
+  "say": "More than ninety people were hurt, and one sailor died.",
+  "start": 133.16,
+  "end": 135.82
+ },
+ {
+  "i": 46,
+  "text": "But the strong hull inside held.",
+  "start": 135.97,
+  "end": 137.83
+ },
+ {
+  "i": 47,
+  "text": "The reactor kept running.",
+  "start": 137.98,
+  "end": 139.25
+ },
+ {
+  "i": 48,
+  "text": "They blew the tanks, came up, and drove back to Guam by themselves.",
+  "start": 139.4,
+  "end": 143.12
+ }
+]

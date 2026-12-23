@@ -38,6 +38,7 @@ ${VIEWS.concat('Z').map(v => hatch('hatch' + v)).join('')}
 <radialGradient id="shadG"><stop offset="0" stop-color="#081a40" stop-opacity="0.55"/><stop offset="1" stop-color="#081a40" stop-opacity="0"/></radialGradient>
 <linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff2f7" stop-opacity="0"/><stop offset="0.12" stop-color="#dff2f7" stop-opacity="0.42"/><stop offset="0.5" stop-color="#bfe0ea" stop-opacity="0.13"/><stop offset="1" stop-color="#a7d4e4" stop-opacity="0"/></linearGradient>
 <linearGradient id="lampG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.55"/><stop offset="1" stop-color="#f5ecc2" stop-opacity="0.04"/></linearGradient>
+<radialGradient id="silt"><stop offset="0" stop-color="#c9bd97" stop-opacity="0.85"/><stop offset="0.45" stop-color="#a99f80" stop-opacity="0.5"/><stop offset="1" stop-color="#8d8a72" stop-opacity="0"/></radialGradient>
 <radialGradient id="puff"><stop offset="0" stop-opacity="0.9" stop-color="#fff"/><stop offset="1" stop-opacity="0" stop-color="#fff"/></radialGradient>
 ${Object.entries(BALLS).map(([k, c]) => `<radialGradient id="${k}" cx="0.36" cy="0.3" r="0.75"><stop offset="0" stop-color="${c[0]}"/><stop offset="0.42" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')}
 <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a7d4e4" stroke-opacity="0.08" stroke-width="1"/></pattern>

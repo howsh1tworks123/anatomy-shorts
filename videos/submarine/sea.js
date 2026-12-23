@@ -55,7 +55,18 @@ function rooms(X, t, o) { const { K, S } = X; let s = ''; const pw = d0(o.pow, 0
   return s; }
 
 // the whole boat at the origin of kit X. o: cut 0..1, tank 0..1 water, mast, spd, fin (deg), lit: a part to light up, old: open propeller
-function boat(X, t, o = {}) { const { K, S, C } = X, cut = sm(d0(o.cut, 0)), spd = d0(o.spd, 0.4), hot = o.lit, w = cut > 0.005 ? [lerp(50.5, -51, cut), 50.6] : null, tile = o.tile ? 1 : 0; let s = '';
+// a bow torn open: ragged plates round the hole, and the strong hull's round end behind it, still whole. hot: light that end up
+const XT = 44.6, DOME = [[42, 4.35], [44.6, 4.3], [46.6, 3.8], [48.2, 2.9], [49.2, 1.7], [49.6, 0.3]], TORN = PROF.filter(p => p[0] < XT).concat([[XT, rAt(PROF, XT)]]);
+function torn(X, t, hot) { const { K, C } = X, r0 = rAt(PROF, XT), ring = (r, x) => range(0, TAU, 40).map(a => [x, r * Math.cos(a), r * Math.sin(a)]); const ahead = C.d[0] > 0; let s = ahead ? K.poly(ring(r0, XT), '#0a1836', ST('hi', 1.2)) : ''; const PL = []; const n = 17;
+  for (let i = 0; i < n; i++) { const a0 = TAU * i / n, a1 = a0 + TAU / n * 1.04, L = 2.2 + 7.2 * h1(i * 3 + 2), b = (h1(i * 7 + 1) - 0.52) * 4.6, sw = 0.03 * Math.sin(t * 1.3 + i * 2) * (L > 6 ? 1 : 0), tw = (h1(i * 5) - 0.5) * 0.3, q = (x, r, a) => [x, r * Math.cos(a), r * Math.sin(a)], m = (a0 + a1) / 2, k = 0.55 + 0.2 * h1(i);
+    const A = q(XT, r0, a0), B = q(XT, r0, a1), D = q(XT + L * k, r0 - 0.35 * L * 0.12 + b * 0.35, a1 - 0.02), E = q(XT + L * k * 0.9, r0 + b * 0.35, a0 + 0.02), F = q(XT + L, r0 + b + sw * L, m + tw + 0.1), H = q(XT + L * 0.86, r0 + b * 0.9 + sw * L, m + tw - 0.12);
+    const tone = (P, seen) => { let nn = norm(cross(sub(P[1], P[0]), sub(P[2], P[0]))); const out = [0, Math.cos(m), Math.sin(m)]; if (dot(nn, out) < 0) nn = scl(nn, -1); const o2 = dot(nn, C.d) > 0; return !o2 ? mix('#0c1c40', '#31507f', 0.2 + 0.6 * lam(scl(nn, -1))) : Math.sin(m) > 0.24 ? mix('#0a1c44', '#2f5fa6', 0.2 + 0.8 * lam(nn)) : mix('#5d2430', '#e8693a', 0.25 + 0.75 * lam(nn)); };
+    PL.push({ far: Math.cos(m) > 0.1, d: C.D(q(XT + L / 2, r0, m)), s: K.poly([A, B, D, E], tone([A, B, D]), ST('hi', 1.1)) + K.poly([E, D, F, H], tone([E, D, F]), ST('hi', 1.1)) }); }
+  PL.sort((a, b) => a.d - b.d); s += PL.filter(p => p.far).map(p => p.s).join(''); for (const r of [4.75, 4.55]) s += K.line(ring(r, XT - 0.2), sc(PAL.dim, 1.2, 0.6));
+  s += shell(X, DOME, 'front', null, { col: hot ? PAL.lit : G(0.62), tint: PAL.lit, k: hot ? 0.45 + 0.12 * Math.sin(t * 4) : 0, n: 30 }) + rim(X, DOME, PAL.line, 1.6);
+  for (let i = 0; i < 26; i++) { const a = h1(i * 3) * TAU, r = 2 + 2.6 * h1(i * 5), x = 48.5 + 3.4 * h1(i * 7); s += X.ball([x, r * Math.cos(a), r * Math.sin(a) + 0.1 * Math.sin(t * 1.4 + i)], 0.24, i % 4 ? 'bE' : 'bP'); } // what is left of the sonar
+  return s + PL.filter(p => !p.far).map(p => p.s).join(''); }
+function boat(X, t, o = {}) { const { K, S, C } = X, dmg = d0(o.dmg, 0) > 0.05, PROF = dmg ? TORN : root.Sub.PROF, cut = sm(d0(o.cut, 0)), spd = d0(o.spd, 0.4), hot = o.lit, w = cut > 0.005 ? [lerp(50.5, -51, cut), 50.6] : null, tile = o.tile ? 1 : 0; let s = '';
   const base = o.col || G(0.34), fa = (o.fin || 0) * deg;
   // far fin, lower fin
   const fin = (d, e) => { const a = [-49.6, 0], ch = 2.6, r0 = 2.2, r1 = 5.9, q = (r, u) => { const v = u * ch * Math.sin(d === 'y' ? fa : 0); return d === 'y' ? [a[0] + u * ch * Math.cos(fa), e * r, v] : [a[0] + u * ch, v, e * r]; }; return K.poly([q(r0, 0.6), q(r1, 0.45), q(r1, -0.55), q(r0, -0.8)], hot === 'fins' ? PAL.lit : root.VIVID ? (d === 'z' && e < 0 ? '#b9502f' : d === 'y' ? '#3a6fb8' : '#2a5496') : G(d === 'y' ? 0.52 : 0.42), ST('hi', 1.3)); };
@@ -71,12 +82,14 @@ function boat(X, t, o = {}) { const { K, S, C } = X, cut = sm(d0(o.cut, 0)), spd
     if (cut > 0.97) s += rooms(X, t, o); else { s += `<g opacity="${f(sm((cut - 0.35) / 0.6))}">${rooms(X, t, o)}</g>`; } }
   // sonar dome in the bow when cut
   if (w) { const q = range(-Math.PI / 2, Math.PI / 2, 6); for (const a of q) for (let j = 0; j < 7; j++) s += X.ball([51.4 + 3.1 * Math.cos(a) * Math.cos((j - 3) * 0.3), 1 + 0.2 * j, 2.5 * Math.sin(a)], 0.24, hot === 'sonar' ? 'bP' : 'bE'); }
+  if (dmg && C.d[0] <= 0) s += torn(X, t, hot === 'dome'); // seen from behind, the hull hides the hole
   s += shell(X, PROF, 'front', w, { col: base, two: root.VIVID ? 1 : 0, tint: PAL.lit, k: hot === 'skin' || (hot === 'hull' && !w) ? 0.5 + 0.1 * Math.sin(t * 4) : 0 }) + rim(X, w ? PROF.filter(p => p[0] <= w[0]).concat([[w[0], rAt(PROF, w[0])]]) : PROF, PAL.line, 1.6);
   if (root.VIVID) s += K.line(PROF.filter(p => p[1] > 0.4 && (!w || p[0] <= w[0])).map(([x, r]) => [x, -(r + 0.02) * Math.cos(TAU / 26), (r + 0.02) * Math.sin(TAU / 26)]), sc(PAL.line, 2, 0.75));
   if (hot === 'tank' && !w) for (const [x0, x1] of [[38.2, 51], [-50, -41]]) { const L = range(x0, x1, 14); s += K.poly(L.map(x => [x, 0, rAt(PROF, x)]).concat(L.slice().reverse().map(x => [x, 0, -rAt(PROF, x)])), PAL.lit, `fill-opacity="${f(0.5 + 0.12 * Math.sin(t * 4))}"`); }
   if (w) { const E = cutAt(PROF, w).filter(p => p[0] >= w[0] && p[0] <= w[1]); const hc = hot === 'hull' || root.VIVID ? PAL.lit : PAL.line; for (const e of [-1, 1]) s += X.stroke(E.map(([x, r]) => [x, 0, e * r]), hot === 'hull' ? 0.5 : 0.34, hc); }
+  if (dmg && C.d[0] > 0) s += torn(X, t, hot === 'dome');
   // seams of the tiles, hatches and vents on the back
-  const cr = (x, a0, a1) => K.line(range(a0, a1, 10).map(a => { const r = rAt(PROF, x) + 0.02; return [x, r * Math.cos(a), r * Math.sin(a)]; }), sc(PAL.line, 0.9, 0.3)); for (let x = -42; x < 52; x += tile ? 2 : 6) if (!w || x < w[0]) s += cr(x, Math.PI * 0.55, Math.PI * 1.45); if (tile) for (let j = 1; j < 9; j++) { const a = Math.PI * (0.5 + j / 9); s += K.line(PROF.filter(p => p[0] >= -44 && p[0] <= 52).map(([x, r]) => [x, (r + 0.02) * Math.cos(a), (r + 0.02) * Math.sin(a)]), sc(PAL.line, 0.9, 0.3)); }
+  const cr = (x, a0, a1) => K.line(range(a0, a1, 10).map(a => { const r = rAt(PROF, x) + 0.02; return [x, r * Math.cos(a), r * Math.sin(a)]; }), sc(PAL.line, 0.9, 0.3)); for (let x = -42; x < (dmg ? 44 : 52); x += tile ? 2 : 6) if (!w || x < w[0]) s += cr(x, Math.PI * 0.55, Math.PI * 1.45); if (tile) for (let j = 1; j < 9; j++) { const a = Math.PI * (0.5 + j / 9); s += K.line(PROF.filter(p => p[0] >= -44 && p[0] <= 52).map(([x, r]) => [x, (r + 0.02) * Math.cos(a), (r + 0.02) * Math.sin(a)]), sc(PAL.line, 0.9, 0.3)); }
   if (!w || w[0] > 30) for (const x of [-20, 6, 34]) s += K.poly(ringAt([x, -0.6, 5.16], [0, 0, 1], 0.5, 20), DARK, ST('hi', 1)); if (!w) for (let i = 0; i < 6; i++) for (const y of [-0.8, 0.8]) s += K.poly(ringAt([39.2 + i * 1.15, y, 5.12], [0, 0, 1], 0.45, 16), hot === 'vls' ? PAL.lit : DARK, ST('hi', 0.8));
   if (!w) for (const x of [-24, 0, 26]) s += K.poly([[x, -5.1, 0.6], [x + 5, -5.1, 0.6], [x + 5, -4.9, -1.8], [x, -4.9, -1.8]], hot === 'sonar' ? PAL.lit : G(0.2), ST('mid', 1));
   // the sail and masts
@@ -122,12 +135,16 @@ const boatView = (name, CB, XB) => reg(name, CB, (t, o = {}) => { const X = XB, 
   if (o.ship) s += ship(X, [o.sx === undefined ? 24 : o.sx, 44, zs], t, 1);
   if (o.tow) { const L = range(0, 1, 60).map(u => [-57 - 230 * u * o.tow, 0, 4.5 * Math.exp(-u * 40) - 5 * sm(u * 3) + 1.2 * Math.sin(u * 14 - t * 1.6) * u]); s += X.stroke(L, 0.5, PAL.line); for (let i = 26; i < 60; i += 2) s += X.ball(L[i], 1.1, (Math.floor(t * 6) + i) % 6 < 2 ? 'bP' : 'bE'); }
   if (o.wire) { const L = range(0, 1, 50).map(u => [22 - 210 * u * o.wire, 0, lerp(10, zs - 1.2, sm(u * 2.2)) + 0.4 * Math.sin(u * 20 - t * 2)]); s += X.stroke(L, 0.4, PAL.lit); for (let k = 0; k < 7; k++) { const u = mod(t * 0.45 + k / 7, 1); s += K.line(range(-180, 160, 60).map(x => [x, 0, zs + 42 - 58 * u + 0.8 * Math.sin(x * 0.05)]), sc(PAL.lit, 3, 0.8 * (1 - u) * Math.min(1, u * 5))); } }
-  const bob = dep < 0.5 ? 0.5 * Math.sin(t * 0.9) : 0.4 * Math.sin(t * 0.6), p = [0, 0, bob + jump]; let b = Object.assign({}, o, { spd });
+  // running into the rock: the bow gives way over the last metres, mud and stones come loose
+  const cr = o.hill ? clamp((-9 - d0(o.gap, 60)) / 7) : 0; if (cr > 0.05 && o.dmg === undefined) o = Object.assign({}, o, { dmg: 1 }); const shake = 3.2 * cr * (1 - cr) * Math.sin(t * 47);
+  const bob = dep < 0.5 ? 0.5 * Math.sin(t * 0.9) : 0.4 * Math.sin(t * 0.6), p = [0, 0, bob + jump + shake]; let b = Object.assign({}, o, { spd });
   const pc = Math.cos((o.pit || 0) * deg), ps = Math.sin((o.pit || 0) * deg), tl = (x, z) => [x * pc - z * ps, 0, x * ps + z * pc]; // tl: a point of the hull when the boat is tilted
   // wake behind the pump jet
   if (spd > 0.05) for (let i = 0; i < 26; i++) { const u = mod(0.35 * t + 0.7 * RUN(o, 'spd', t, 0.4) + h1(i), 1), a = i * 2.4 - t * 4; s += X.glow(add(p, add(tl(-59 - 44 * u * (0.5 + 0.5 * spd), 2.2 * Math.sin(a + u * 4) * (1 + u)), [0, 2.2 * Math.cos(a + u * 4) * (1 + u), 0])), 0.7 + 1.6 * u, 0.4 * (1 - u) * Math.min(1, spd * 1.5), 'puff'); }
   { const w = CB.P(p), lt = Math.exp(-dep / 60) * (dep < 3 ? 0.6 : 1); if (dep > 1.5) s += FX.snow(X, t, spd * 16, zs, { ph: 16 * RUN(o, 'spd', t, 0.4) }) + `<ellipse cx="${f(w[0])}" cy="${f(w[1])}" rx="78" ry="26" fill="url(#coolG)" opacity="${f((0.2 + 0.16 * lt) * d0(o.op, 1))}" transform="rotate(${f(-8 - (o.pit || 0))} ${f(w[0])} ${f(w[1])})"/>`; b.fx = lt; }
   s += posed(CB, t, b, p);
+  { const si = o.silt === undefined ? cr : o.silt; if (si > 0.02) { const cx = 50, wd = Math.min(1.7, si); for (let i = 0; i < 26; i++) { const u = mod(t * 0.16 + h1(i * 3), 1), z = 16 - 58 * u - 8 * h1(i), q = 0.5 + 1.5 * h1(i * 7), x = cx - 1 + 15 * h1(i * 5) + 0.2 * z; if (cr > 0.05) s += K.poly([[x - q, -4, z], [x - q * 0.2, -4, z + q], [x + q, -4, z + q * 0.3], [x + q * 0.4, -4, z - q * 0.8]], mix(DARK, '#b8ae88', 0.55 + 0.45 * h1(i * 9)), `${ST('hi', 1)} opacity="${f(Math.min(1, u * 8, (1 - u) * 4))}"`); }
+    for (let i = 0; i < 54; i++) { const a = h1(i * 3) * TAU, w0 = h1(i * 5), rr = (4 + 17 * Math.sqrt(w0)) * wd, tw = t * (0.12 + 0.1 * h1(i)) * (i % 2 ? 1 : -1); s += X.glow([cx + 1 + rr * 0.75 * Math.cos(a + tw), -6 + 4 * h1(i * 7), 0.85 * rr * Math.sin(a + tw) - 3 * wd], (3.5 + 6.5 * h1(i * 11)) * (0.5 + 0.5 * wd), Math.min(1, si) * (0.62 - 0.4 * w0) * (o.thin || 1), 'silt'); } } }
   if (o.rush) s += rush(X, t, o.rush, x => add(p, tl(x, 0)), tl, zs);
   for (const x of [-46, 42, 46]) { const up = [0, 0, 1], A = add(p, add(tl(x, rAt(PROF, x) + 0.2), [0, -0.4, 0])), B = add(p, add(tl(x, -rAt(PROF, x) - 0.2), [0, -0.4, 0])); s += jets(X, A, up, t + x, o.vent || 0, { L: dep > 3 ? 14 : 11, sp: 4, r: 0.8 }) + (dep > 2 ? bubbles(X, A, t, o.vent || 0, { n: 26, H: Math.min(40, dep), sp: 3 }) : '') + jets(X, B, [0, 0, -1], t + x, o.blow || 0, { L: 7, sp: 6, r: 0.9 }) + bubbles(X, B, t, o.blow || 0, { n: 40, H: Math.min(34, dep + 10), sp: 9, r: 0.45, v: 0.8 });
     if (o.inflow) for (let i = 0; i < 5; i++) { const u = mod(t * 1.1 + i / 5, 1); s += X.seg(add(B, [(i - 2) * 1.1, 0, -9 + 8 * u]), add(B, [(i - 2) * 1.1, 0, -6.6 + 8 * u]), '#cfe8f1', 5, o.inflow * Math.min(1, u * 5, (1 - u) * 5)); } }
@@ -140,7 +157,8 @@ const boatView = (name, CB, XB) => reg(name, CB, (t, o = {}) => { const X = XB, 
   if (o.echo) s += echo(X, t, o);
   return s; });
 boatView('ZB', CB, XB);
-{ const C = camera(-64, 15); boatView('ZBF', C, shop(C)); } // from ahead of the bow, narrow enough for the tall crop
+{ const C = camera(-64, 15); boatView('ZBF', C, shop(C)); } // from behind, narrow enough for the tall crop
+{ const C = camera(42, 16); boatView('ZBN', C, shop(C)); } // from ahead, looking at the bow
 // one ping out to another boat and its echo back, in real time: 1 s there, 1 s home. The times it is sent come from EV.pingT. o.dist: the distance drawn below
 const echo = (X, t, o) => { const { K } = X, x0 = 57, x1 = 131, D = x1 - x0, P = PROF.map(([x, r]) => [150 + x * 0.36, r * 0.4]), y = 0; let s = shell(X, P, 'front', null, { col: G(0.3) }) + rim(X, P, PAL.line, 1.8, 0.9) + S0(X);
   function S0(X) { return K.poly([[157, 0, 1.8], [160.4, 0, 1.8], [160.4, 0, 4.4], [157, 0, 4.4]], G(0.2), ST('hi', 1.2)); }
@@ -152,9 +170,12 @@ const pings = (X, c, t, k, L = 90, col = PAL.lit) => { let s = ''; for (let i = 
 function ship(X, p, t, k = 1, { col = G(0.5), br = 0 } = {}) { const { K, S } = X, b = 0.5 * Math.sin(t * 0.8), q = (x, y, z) => add(p, [x * k, y * k, z * k + b]); let s = '';
   s += K.poly([q(-30, -5, -1), q(26, -5, -1), q(36, 0, 6), q(28, -5.4, 5), q(-30, -5.4, 5)], col, ST('hi', 1.4)) + K.poly([q(-30, -5.4, 5), q(28, -5.4, 5), q(36, 0, 6), q(28, 5, 5), q(-30, 5, 5)], G(0.62), ST('hi', 1.2)); const bx = (x0, x1, y, z0, z1, c) => X.cbox(p[0] + x0 * k, p[0] + x1 * k, p[1] - y * k, p[1] + y * k, p[2] + z0 * k + b, p[2] + z1 * k + b, c); s += bx(-14, 6, 3.4, 5, 10, G(0.55)) + bx(-4, 5, 2.6, 10, 14, G(0.66)) + bx(-11, -8, 1.4, 10, 14.5, GL(0.6)) + X.stroke([q(1, 0, 14), q(1, 0, 24)], 0.5 * k, PAL.line) + X.stroke([q(-3, 0, 20), q(5, 0, 20)], 0.3 * k, PAL.line); for (let i = 0; i < 6; i++) s += X.ball(q(-3 + i * 1.3, -2.7, 12.4), 0.32 * k, 'bP'); s += bx(16, 20, 1.6, 5.4, 7.4, G(0.7)) + X.stroke([q(20, -0.4, 6.8), q(25, -0.4, 7.8)], 0.5 * k, PAL.line); return s; }
 // the underwater mountain; o.gap: metres between the bow and the rock
-function hill(X, t, o) { const { K } = X, x0 = 58 + d0(o.gap, 60); let s = ''; const H = (x, y) => -78 + 112 / (1 + Math.exp(-(x - x0 - 4 + 0.3 * Math.abs(y - 6)) / 7)) - 0.35 * Math.max(0, x - x0 - 40) + 5 * Math.sin(x * 0.21) * Math.sin(y * 0.3) + 3 * Math.sin(x * 0.5 + y);
-  const L = []; for (let i = -4; i < 17; i++) for (let j = 0; j < 6; j++) { const x = x0 - 45 + i * 9, y = -8 + j * 9, q = [[x, y], [x + 9, y], [x + 9, y + 9], [x, y + 9]].map(([a, b]) => [a, b, H(a, b)]), nn = norm(cross(sub(q[1], q[0]), sub(q[3], q[0]))); L.push({ d: X.C.D([x, y, 0]), s: K.poly(q, mix(DARK, '#8d8a72', 0.25 + 0.5 * lam(nn)), ST('lo', 0.8)) }); }
-  s += paint(L); s += K.poly(range(x0 - 66, x0 + 114, 40).map(x => [x, -8, H(x, -8)]).concat([[x0 + 114, -8, -140], [x0 - 66, -8, -140]]), mix(DARK, '#8d8a72', 0.3), ST('mid', 1.4)); return s; }
+function hill(X, t, o) { const { K } = X, x0 = 58 + d0(o.gap, 60), y0 = -3, nx = 34, dx = 5.4, xa = x0 - 46; let s = ''; const H = (x, y) => -78 + 112 / (1 + Math.exp(-(x - x0 - 4 + 0.3 * Math.abs(y - 6)) / 7)) - 0.35 * Math.max(0, x - x0 - 40) + 5 * Math.sin(x * 0.21) * Math.sin(y * 0.3) + 3 * Math.sin(x * 0.5 + y);
+  const hh = (x, y) => H(x, y) + 2.2 * (h1(Math.round((x - xa) / dx) * 13 + Math.round((y - y0) / 7) * 31) - 0.5), rock = nn => mix(DARK, '#a39c7c', 0.18 + 0.72 * lam(nn));
+  const L = []; for (let i = 0; i < nx; i++) for (let j = 0; j < 8; j++) { const x = xa + i * dx, y = y0 + j * 7, q = [[x, y], [x + dx, y], [x + dx, y + 7], [x, y + 7]].map(([a, b]) => [a, b, hh(a, b)]); for (const T of [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]) { const nn = norm(cross(sub(T[1], T[0]), sub(T[2], T[0]))), c = rock(nn[2] < 0 ? scl(nn, -1) : nn); L.push({ d: X.C.D([x, y, 0]), s: K.poly(T, c, `stroke="${c}" stroke-width="0.8"`) }); } }
+  const E = Array.from({ length: nx + 1 }, (_, i) => { const x = xa + i * dx; return [x, y0, hh(x, y0)]; }), end = E[nx][0]; s += paint(L) + K.poly(E.concat([[end, y0, -140], [xa, y0, -140]]), mix(DARK, '#8d8a72', 0.3), 'stroke="none"');
+  for (let k = 1; k < 7; k++) { const Lr = E.map(p => [p[0], y0 - 0.02, p[2] - k * 13 - 3 * Math.sin(p[0] * 0.07 + k)]).filter(p => p[2] > -136); if (Lr.length > 2) s += K.line(Lr, sc('#c9bd97', 1.1, 0.26 - 0.03 * k)); } // layers in the cut face
+  s += K.line(E, sc(PAL.line, 1.8, 0.85)); return s; }
 
 root.Sub = { shop, reg, R, PROF, rAt, shell, rim, boat, posed, jet, sea, specks, jets, bubbles, pings, ship, hill, DPT, halfDisc, deckY, DARK, DEEP, G, GD, GL, d0, nof, box, CB, XB };
 for (const k in Q.views) if (!N['view' + k]) { N['view' + k] = Q.views[k]; N['K' + k] = { P: Q.cams[k].P }; }
