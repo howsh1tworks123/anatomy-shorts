@@ -1,0 +1,350 @@
+[
+ {
+  "i": 0,
+  "text": "First, let's go down, because the deep is trying to crush you.",
+  "start": 0.0,
+  "end": 3.14
+ },
+ {
+  "i": 1,
+  "text": "Water is heavy.",
+  "start": 3.29,
+  "end": 4.25
+ },
+ {
+  "i": 2,
+  "text": "A cube of it, one metre on each side, weighs a tonne.",
+  "start": 4.4,
+  "end": 7.34
+ },
+ {
+  "i": 3,
+  "text": "So go 10 metres down, and there are 10 tonnes on every square metre.",
+  "raw": "So go {10|ten} metres down, and there are {10|ten} tonnes on every square metre.",
+  "say": "So go ten metres down, and there are ten tonnes on every square metre.",
+  "start": 7.49,
+  "end": 11.05
+ },
+ {
+  "i": 4,
+  "text": "At 100 metres, it's 100 tonnes.",
+  "raw": "At {100|one hundred} metres, it's {100|one hundred} tonnes.",
+  "say": "At one hundred metres, it's one hundred tonnes.",
+  "start": 11.2,
+  "end": 13.76
+ },
+ {
+  "i": 5,
+  "text": "The Navy says this boat can go deeper than 240 metres.",
+  "raw": "The Navy says this boat can go deeper than {240|two hundred and forty} metres.",
+  "say": "The Navy says this boat can go deeper than two hundred and forty metres.",
+  "start": 13.91,
+  "end": 17.53
+ },
+ {
+  "i": 6,
+  "text": "How much deeper is a secret.",
+  "start": 17.68,
+  "end": 19.33
+ },
+ {
+  "i": 7,
+  "text": "But take 240.",
+  "raw": "But take {240|two hundred and forty}.",
+  "say": "But take two hundred and forty.",
+  "start": 19.48,
+  "end": 21.03
+ },
+ {
+  "i": 8,
+  "text": "That's 240 tonnes, on one square metre.",
+  "raw": "That's {240|two hundred and forty} tonnes, on one square metre.",
+  "say": "That's two hundred and forty tonnes, on one square metre.",
+  "start": 21.18,
+  "end": 23.81
+ },
+ {
+  "i": 9,
+  "text": "Six loaded trucks, stacked on a coffee table.",
+  "start": 23.96,
+  "end": 26.55
+ },
+ {
+  "i": 10,
+  "text": "And it's not only from above.",
+  "start": 26.7,
+  "end": 28.16
+ },
+ {
+  "i": 11,
+  "text": "It pushes from the sides, from below, from everywhere.",
+  "start": 28.31,
+  "end": 31.03
+ },
+ {
+  "i": 12,
+  "text": "You could never open a hatch down here.",
+  "start": 31.18,
+  "end": 33.21
+ },
+ {
+  "i": 13,
+  "text": "Even a small one has 100 tonnes sitting on it.",
+  "raw": "Even a small one has {100|one hundred} tonnes sitting on it.",
+  "say": "Even a small one has one hundred tonnes sitting on it.",
+  "start": 33.36,
+  "end": 36.25
+ },
+ {
+  "i": 14,
+  "text": "So how do you hold that back?",
+  "start": 36.4,
+  "end": 38.13
+ },
+ {
+  "i": 15,
+  "text": "With a circle.",
+  "start": 38.28,
+  "end": 39.04
+ },
+ {
+  "i": 16,
+  "text": "Push on a flat wall, and it bends in the middle.",
+  "start": 39.19,
+  "end": 41.67
+ },
+ {
+  "i": 17,
+  "text": "Push on a circle from all sides, and there's nowhere to bend to.",
+  "start": 41.82,
+  "end": 45.1
+ },
+ {
+  "i": 18,
+  "text": "Every bit of steel leans on the piece next to it, and the whole ring gets squeezed, evenly.",
+  "start": 45.25,
+  "end": 49.85
+ },
+ {
+  "i": 19,
+  "text": "That's why the strong hull is a tube, with a round cap at each end.",
+  "start": 50.0,
+  "end": 53.55
+ },
+ {
+  "i": 20,
+  "text": "But the circle has to be nearly perfect.",
+  "start": 53.7,
+  "end": 55.86
+ },
+ {
+  "i": 21,
+  "text": "If one side is a little flat, the pressure finds it, and pushes it in.",
+  "start": 56.01,
+  "end": 59.41
+ },
+ {
+  "i": 22,
+  "text": "So there are steel ribs inside, every metre or so, holding the shape.",
+  "start": 59.56,
+  "end": 63.21
+ },
+ {
+  "i": 23,
+  "text": "They're not there to carry the weight.",
+  "start": 63.36,
+  "end": 65.06
+ },
+ {
+  "i": 24,
+  "text": "They're there to keep it round.",
+  "start": 65.21,
+  "end": 66.63
+ },
+ {
+  "i": 25,
+  "text": "The steel itself is special.",
+  "start": 66.78,
+  "end": 68.54
+ },
+ {
+  "i": 26,
+  "text": "It's stronger than what's used in a bridge, and it bends before it cracks.",
+  "start": 68.69,
+  "end": 72.28
+ },
+ {
+  "i": 27,
+  "text": "And it really does get squeezed.",
+  "start": 72.43,
+  "end": 74.12
+ },
+ {
+  "i": 28,
+  "text": "There's an old trick on submarines.",
+  "start": 74.27,
+  "end": 76.08
+ },
+ {
+  "i": 29,
+  "text": "Tie a string tightly from one wall to the other, up at the surface.",
+  "start": 76.23,
+  "end": 79.61
+ },
+ {
+  "i": 30,
+  "text": "Then dive.",
+  "start": 80.16,
+  "end": 80.98
+ },
+ {
+  "i": 31,
+  "text": "The string starts to hang.",
+  "start": 81.53,
+  "end": 82.86
+ },
+ {
+  "i": 32,
+  "text": "The walls have moved closer together.",
+  "start": 83.01,
+  "end": 84.89
+ },
+ {
+  "i": 33,
+  "text": "On a hull this size, it's something like a centimetre.",
+  "start": 85.04,
+  "end": 87.62
+ },
+ {
+  "i": 34,
+  "text": "That's why the floors aren't fixed to the hull.",
+  "start": 87.77,
+  "end": 89.92
+ },
+ {
+  "i": 35,
+  "text": "They sit on mounts, so the tube can shrink around them.",
+  "start": 90.07,
+  "end": 92.88
+ },
+ {
+  "i": 36,
+  "text": "You can hear it too.",
+  "start": 93.03,
+  "end": 93.97
+ },
+ {
+  "i": 37,
+  "text": "The boat creaks and pops on the way down.",
+  "start": 94.12,
+  "end": 96.49
+ },
+ {
+  "i": 38,
+  "text": "And here's something strange.",
+  "start": 96.64,
+  "end": 98.03
+ },
+ {
+  "i": 39,
+  "text": "A squeezed boat is a smaller boat, so it pushes away less water.",
+  "start": 98.18,
+  "end": 101.75
+ },
+ {
+  "i": 40,
+  "text": "The deeper it goes, the more it wants to keep going.",
+  "start": 101.9,
+  "end": 104.42
+ },
+ {
+  "i": 41,
+  "text": "So the crew pumps out water as they go down.",
+  "start": 104.57,
+  "end": 106.94
+ },
+ {
+  "i": 42,
+  "text": "There are three depths you need to know.",
+  "start": 107.09,
+  "end": 109.09
+ },
+ {
+  "i": 43,
+  "text": "Test depth is the deepest they're allowed to go.",
+  "start": 109.24,
+  "end": 111.59
+ },
+ {
+  "i": 44,
+  "text": "They go there to prove that everything holds.",
+  "start": 111.74,
+  "end": 114.19
+ },
+ {
+  "i": 45,
+  "text": "Below that is a safety margin.",
+  "start": 114.34,
+  "end": 116.15
+ },
+ {
+  "i": 46,
+  "text": "And then there's crush depth.",
+  "start": 116.3,
+  "end": 117.89
+ },
+ {
+  "i": 47,
+  "text": "Down there, the ring can't stay round any more.",
+  "start": 118.04,
+  "end": 120.37
+ },
+ {
+  "i": 48,
+  "text": "One spot gives way, and then everything does, in less than a tenth of a second.",
+  "start": 120.52,
+  "end": 124.58
+ },
+ {
+  "i": 49,
+  "text": "It's faster than a person can notice.",
+  "start": 124.73,
+  "end": 126.68
+ },
+ {
+  "i": 50,
+  "text": "Nobody plans to get anywhere near it.",
+  "start": 126.83,
+  "end": 128.89
+ },
+ {
+  "i": 51,
+  "text": "But it has happened, and we'll come back to that.",
+  "start": 129.04,
+  "end": 131.2
+ },
+ {
+  "i": 52,
+  "text": "So every hole in this hull is a risk.",
+  "start": 131.35,
+  "end": 133.48
+ },
+ {
+  "i": 53,
+  "text": "Every pipe, every cable, every hatch.",
+  "start": 133.63,
+  "end": 135.98
+ },
+ {
+  "i": 54,
+  "text": "And one of the biggest reasons to make a hole is an engine that needs air.",
+  "start": 136.13,
+  "end": 139.8
+ },
+ {
+  "i": 55,
+  "text": "So they got rid of it.",
+  "start": 139.95,
+  "end": 140.97
+ }
+]

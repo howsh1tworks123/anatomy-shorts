@@ -252,12 +252,14 @@ const client = () => {
       last = r; }
     for (const k in bad) console.log(STORY.slice(6, 8), k, `${bad[k][0].toFixed(2)}-${bad[k][1].toFixed(2)} s, ${bad[k][2]} frames`); console.log(STORY.slice(6, 8), 'people measured:', seen); await b.close(); return; }
   const out = arg('--out') || path.join(here, 'atom.mp4');
-  const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-ss', String(+arg('--from') || 0), '-i', path.join(A, 'narration.wav'),
+  // --hash FILE: write a checksum of every drawn frame, to compare whole renders; without --out nothing is encoded
+  const hf = arg('--hash') ? fs.createWriteStream(path.resolve(here, arg('--hash'))) : null, sha = b => require('crypto').createHash('sha1').update(b).digest('hex');
+  const ff = hf && !arg('--out') ? null : spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-ss', String(+arg('--from') || 0), '-i', path.join(A, 'narration.wav'),
     '-filter_complex', `[0:v]${GLOW}[v]`, '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   // --from / --to (seconds): one stretch of the video, picture only in time with the sound
   const n = Math.min(Math.round(DUR * FPS), arg('--to') ? Math.round(+arg('--to') * FPS) : 1e9), i0 = Math.round((+arg('--from') || 0) * FPS), t0 = Date.now();
   for (let i = i0; i < n; i++) { await pg.evaluate(t => window.frame(t), i / FPS);
-    const buf = await pg.screenshot({ type: 'jpeg', quality: 92 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    const buf = await pg.screenshot({ type: 'jpeg', quality: 92 }); if (hf) hf.write(`${i} ${sha(buf)}\n`); if (ff && !ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 900 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)}s`); }
-  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close(); console.log('wrote', out, 'duration', DUR.toFixed(1));
+  if (hf) await new Promise(r => hf.end(r)); if (ff) { ff.stdin.end(); await new Promise(r => ff.on('close', r)); } await b.close(); console.log('wrote', out, 'duration', DUR.toFixed(1));
 })();
