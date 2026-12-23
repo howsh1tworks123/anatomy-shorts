@@ -3,7 +3,7 @@ story(15, 'GETTING OUT', [
   [1, 'ZU', [0, 0, 4], 120, 'WAIT', { s: { co: 0.4 }, o: { n: 8 } }],
   ['1|leave', 'ZES', [0, 0, 8], 150, 'OR LEAVE', { o: { n: 0 } }],
   [2, 'ZES', [0, 0, -2], 160, 'THE ESCAPE TRUNK', { s: { w: 0, lid: 0, go: 0, low: 1 }, o: { n: 0 } }],
-  [3, 'ZES', [0, 0, 15.6], 104, 'SUIT ON, HATCH CLOSED', { s: { low: 0 }, o: { n: 2 } }],
+  [3, 'ZES', [0, 0, 16.8], 103, 'SUIT ON, HATCH CLOSED', { s: { low: 0 }, o: { n: 2 } }],
   [4, 'ZES', [0, 0, 13], 80, 'WATER IN, PRESSURE UP', { s: { w: [0, 0.8] }, o: { n: 2 } }],
   [5, 'ZES', [0, 0, 15], 64, 'YOUR EARS HURT, THE AIR GETS HOT', { s: { w: [0.8, 1], heat: 1 }, o: { n: 2 } }],
   [6, 'ZES', [0, 0, 40], 170, 'UP LIKE A BALLOON', { s: { heat: 0, lid: [0, 1], go: 0 }, o: { n: 2 }, rampD: 1.6 }],
