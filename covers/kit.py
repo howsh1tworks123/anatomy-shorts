@@ -54,6 +54,18 @@ def ball(p, r, m, sub=3):
 def lines(o, r, m, ang=0.5):  # cream lines along the sharp edges of a mesh
     me = o.data; bm = bmesh.new(); bm.from_mesh(me); E = [(e.verts[0].co.copy(), e.verts[1].co.copy()) for e in bm.edges if len(e.link_faces) != 2 or e.calc_face_angle(0) > ang]; bm.free()
     for a, b in E: tube([a, b], r, m, 6)
+def person(x, y, z, face=0, pose='stand', shirt=None, k=1.15, sk=0, hat=None):  # 1 unit = 1 m times k; face: degrees, 0 looks along +x
+    DARK, BLUEM, STEEL, SKIN = mat('#14264f', 0.5), mat('#3f78c4', 0.45), mat('#d8dde0', 0.32, 0.55), [mat(c, 0.6) for c in ('#f0c8a0', '#8a5a3a', '#d8a47c')]; shirt = shirt or mat(ORANGE, 0.45)
+    M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(face), 4, 'Z') @ Matrix.Scale(k, 4); g = lambda *q: M @ Vector(q); tr = DARK; s = SKIN[sk % 3]; sit = pose == 'sit'; h = 0.46 if sit else 0.86
+    for e in (-1, 1):
+        if sit: tube([g(0, e*0.1, h), g(0.42, e*0.12, h), g(0.44, e*0.12, 0.06)], 0.085*k, tr, 10)
+        else: tube([g(0, e*0.1, h), g(0.02, e*0.12, 0.45), g(0, e*0.13, 0.06)], 0.085*k, tr, 10)
+        box(g(0.48 if sit else 0.05, e*0.125, 0.04), (0.2*k, 0.1*k, 0.08*k), DARK)
+        hand = g(0.46, e*0.17, h+0.28) if sit or (pose == 'point' and e > 0) else g(0.06, e*0.29, h+0.02)
+        if pose == 'point' and e > 0: hand = g(0.6, e*0.2, h+0.52)
+        tube([g(0, e*0.21, h+0.52), g(0.1 if sit else -0.02, e*0.29, h+0.26), hand], 0.055*k, shirt, 8); ball(hand, 0.06*k, s, 2)
+    tube([g(0, 0, h-0.06), g(0, 0, h+0.3), g(0, 0, h+0.58)], lambda u: (0.17+0.05*u)*k, shirt, 14); ball(g(0, 0, h+0.57), 0.2*k, shirt, 2); tube([g(0, 0, h+0.6), g(0.02, 0, h+0.76)], 0.06*k, s, 8); ball(g(0.03, 0, h+0.86), 0.145*k, s, 3); ball(g(0.005, 0, h+0.9), 0.148*k, hat or DARK, 3)
+    if sit: box(g(-0.02, 0, h-0.12), (0.5*k, 0.5*k, 0.08*k), BLUEM, 0.02); box(g(-0.27, 0, h+0.2), (0.08*k, 0.48*k, 0.6*k), BLUEM, 0.02); tube([g(0, 0, 0.05), g(0, 0, h-0.12)], 0.05*k, STEEL, 8)
 def light(kind, p, to, power, col, size=2.0):
     d = bpy.data.lights.new('l', kind); d.energy = power; d.color = lin(col)
     if kind == 'AREA': d.size = size
