@@ -1,12 +1,14 @@
 {
- "levels": { "voice": -15.0, "music": -31.0, "tone": 0, "fx": 0, "duck_music": 5, "duck_tone": 3, "duck_fx": 3 },
+ "levels": {"voice": -15.0, "music": -31.0, "tone": 0, "fx": 0, "duck_music": 5, "duck_tone": 3, "duck_fx": 3},
  "tone": {
   "*": [["under2", -44, {"lp": 900}]],
   "ZT": [["under2", -38, {"lp": 1200}]],
   "ZB": [["under2", -38, {"lp": 1400}]],
   "ZC": [["inside", -40, {}]],
   "ZF": [["inside", -44, {"lp": 2500}]],
-  "ZRM": [["corehum", -37, {"lp": 700}]]
+  "ZRM": [["corehum", -37, {"lp": 700}]],
+  "ZBR": [["waves", -40, {"from": 3}]],
+  "ZBRF": [["waves", -40, {"from": 3}]]
  },
  "cues": {
   "s01": [
@@ -17,8 +19,15 @@
    ["2|all~0.2", "hiss2", -30, {"dur": 2.6, "fi": 0.06, "fo": 0.8}],
    ["2|all", "boil", -32, {"dur": 2.4, "fi": 0.2, "fo": 0.7, "lp": 1800}],
    ["3", "submerge", -31, {"from": 8.0, "dur": 3.2, "fi": 0.8, "fo": 0.4, "lp": 1600}],
-   ["3|jumps~0.15", "splash", -24, {"dur": 2.0, "fo": 0.6, "wash": 0.2}],
-   ["3|jumps", "waves", -28, {"from": 2, "dur": 2.0, "fi": 0.15, "fo": 0.8}]
+   ["ev:breachT", "submerge", -29, {"shift": -0.45, "from": 7.2, "dur": 1.5, "fi": 0.3, "fo": 0.5, "lp": 2400}],
+   ["ev:breachT", "splash", -23, {"shift": 0.0, "slow": 1.5, "dur": 2.4, "fo": 0.9, "wash": 0.2}],
+   ["ev:breachT", "splash2", -26, {"shift": 0.05, "from": 1.0, "slow": 1.6, "dur": 1.6, "fo": 0.6, "wash": 0.2}],
+   ["ev:breachT", "rain", -29, {"shift": 0.35, "dur": 3.0, "fi": 0.35, "fo": 0.9, "hp": 350}],
+   ["ev:breachT", "waves", -29, {"shift": 0.3, "from": 2, "dur": 3.2, "fi": 0.3, "fo": 0.6}],
+   ["ev:breachT", "slam", -27, {"shift": 2.95, "from": 0.9, "dur": 1.6, "fi": 0.02, "fo": 1.0, "lp": 320}],
+   ["ev:breachT", "splash2", -20, {"shift": 3.12, "from": 1.0, "slow": 1.9, "dur": 2.0, "fo": 0.9, "wash": 0.25}],
+   ["ev:breachT", "splash", -22, {"shift": 3.18, "slow": 1.9, "dur": 3.0, "fo": 1.4, "wash": 0.25}],
+   ["ev:breachT", "waves", -27, {"shift": 3.2, "from": 4.8, "dur": 2.2, "fi": 0.15, "fo": 0.7}]
   ],
   "s03": [
    ["1|tubes", "boil", -33, {"dur": 5.6, "fi": 0.6, "fo": 0.8}],
@@ -36,6 +45,24 @@
    ["ev:thumpT", "thump", -25, {"pan": -0.25}],
    ["ev:pingT", "ping", -25, {"from": 0.21, "dur": 2.4, "fo": 0.5, "wash": 0.25}],
    ["ev:pingT", "ping", -32, {"from": 0.21, "shift": 2.0, "dur": 2.2, "fo": 0.6, "lp": 2600, "wash": 0.5}]
+  ],
+  "s07": [
+   [0.0, "alarm", -31, {"dur": 2.9, "fo": 0.35, "wash": 0.25, "lp": 5000}],
+   ["1|two", "clunk", -28, {"dur": 1.2, "lp": 3500}],
+   ["1|handles", "slam2", -27, {"from": 1.0, "dur": 0.7}],
+   ["1|all~0.2", "hiss2", -30, {"dur": 2.4, "fi": 0.06, "fo": 0.8}],
+   ["1|all", "boil", -32, {"dur": 2.2, "fi": 0.2, "fo": 0.6, "lp": 1800}],
+   ["2", "submerge", -30, {"from": 8.0, "dur": 2.3, "fi": 0.5, "fo": 0.4, "lp": 1600}],
+   ["2", "boil", -31, {"dur": 2.2, "fi": 0.3, "fo": 0.3, "lp": 2400}],
+   ["ev:breachT", "submerge", -29, {"shift": -0.45, "from": 7.2, "dur": 1.5, "fi": 0.3, "fo": 0.5, "lp": 2400}],
+   ["ev:breachT", "splash", -23, {"shift": 0.0, "slow": 1.5, "dur": 2.4, "fo": 0.9, "wash": 0.2}],
+   ["ev:breachT", "splash2", -26, {"shift": 0.05, "from": 1.0, "slow": 1.6, "dur": 1.6, "fo": 0.6, "wash": 0.2}],
+   ["ev:breachT", "rain", -29, {"shift": 0.35, "dur": 3.0, "fi": 0.35, "fo": 0.9, "hp": 350}],
+   ["ev:breachT", "waves", -29, {"shift": 0.3, "from": 2, "dur": 3.2, "fi": 0.3, "fo": 0.6}],
+   ["ev:breachT", "slam", -27, {"shift": 2.95, "from": 0.9, "dur": 1.6, "fi": 0.02, "fo": 1.0, "lp": 320}],
+   ["ev:breachT", "splash2", -20, {"shift": 3.12, "from": 1.0, "slow": 1.9, "dur": 2.0, "fo": 0.9, "wash": 0.25}],
+   ["ev:breachT", "splash", -22, {"shift": 3.18, "slow": 1.9, "dur": 3.0, "fo": 1.4, "wash": 0.25}],
+   ["ev:breachT", "waves", -27, {"shift": 3.2, "from": 4.8, "dur": 2.2, "fi": 0.15, "fo": 0.7}]
   ]
  }
 }

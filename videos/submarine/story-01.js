@@ -30,9 +30,9 @@ story(1, 'DIVING', [
   [26, 'ZB', [0, 0, 4], 170, 'UP, SLOWLY', { s: { dep: [26, 1], pit: 7, blow: 0.3, spd: 0.8 } }],
   [27, 'ZC', [0, 0, 16], 120, 'EMERGENCY BLOW', { s: { pit: 0, alarm: 1 } }],
   [28, 'ZIB', [10, 0, 0], 190, 'ALL THE AIR AT ONCE', { s: { air: 1 } }],
-  [29, 'ZB', [0, 0, 14], 200, 'LIKE A CORK', { s: { dep: [30, 0], jump: 0, pit: 24, blow: 1, spd: 1 }, rampD: 1.8 }],
-  ['29|front', 'ZB', [0, 0, 18], 190, 'LIKE A CORK', { s: { jump: [0, 17], dep: 0 }, rampD: 1.1 }],
-  [30, 'ZO', [0, 0, 0], 330, 'NEAR HAWAII, 2001', { o: { lon: -157, lat: 20, dots: [[-157.8, 21, 's']] } }],
+  [29, 'ZB', [2, 0, 2], 190, 'LIKE A CORK', { s: { dep: [92, 40], jump: 0, pit: 33, blow: 1, spd: 1, rush: 1 }, rampD: 2.4 }],
+  ['29|like', 'ZBR', [1, 0, 12], 134, 'LIKE A CORK'],
+  ['30|american', 'ZO', [0, 0, 0], 330, 'NEAR HAWAII, 2001', { o: { lon: -157, lat: 20, dots: [[-157.8, 21, 's']] } }],
   [31, 'ZB', [10, 0, 26], 210, 'THE EHIME MARU', { s: { dep: [60, 34], jump: 0, pit: 14, blow: 0.6, spd: 0.6 }, o: { ship: 1, sx: 34 } }],
   [32, 'ZA', [0, 0, 78], 470, 'FIRST: LISTEN, AND LOOK', { s: { up: [0.3, 1] }, o: { cam: 1 } }],
-]);
+], { ev: a => ({ breachT: [a('29|cork')] }) });

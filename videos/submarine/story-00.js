@@ -10,8 +10,8 @@ story(0, 'HOW DOES A NUCLEAR SUBMARINE WORK?', [
   [5, 'ZF', [0, 0, 34], 330, ''],
   ['5|listening', 'ZBF', [-20, 0, 0], 260, '', { s: { dep: 60, tow: 1, vent: 0, inflow: 0, pit: 0, ping: 0 } }],
   [6, 'RV', [0, 0, 50], 270, '', { s: { rod: [0.2, 1], pow: [0.1, 1] }, rampD: 1.4 }],
-  [7, 'ZBF', [0, 0, 18], 220, '', { s: { dep: 0, jump: [0, 16], pit: 24, blow: 1, tow: 0, spd: 1 }, rampD: 1.1 }],
-  [8, 'ZBF', [0, 0, 2], 196, '', { s: { dep: 70, jump: 0, pit: 0, blow: 0, spd: 0.4 }, o: {} }],
+  [7, 'ZBRF', [0, 0, 12], 126, ''],
+  ['8|hide', 'ZBF', [0, 0, 2], 196, '', { s: { dep: 70, tow: 0, pit: 0, blow: 0, spd: 0.4 }, o: {} }],
   ['8|bring', 'ZBU', [2, 0, 13], 120, '', { o: { zz: 1 } }],
   [9, 'ZBF', [0, 0, 1], 186, '', { s: { dep: 90, cut: [0, 1], pow: 1 }, rampD: 1.6 }],
-], { intro: 9, fade: [0.001, 0], title: [['HOW DOES A', 70, 54, '#f5ecc2'], ['NUCLEAR SUBMARINE', 152, 68, '#f3a257'], ['WORK?', 236, 84, '#f5ecc2']] });
+], { intro: 9, fade: [0.001, 0], title: [['HOW DOES A', 70, 54, '#f5ecc2'], ['NUCLEAR SUBMARINE', 152, 68, '#f3a257'], ['WORK?', 236, 84, '#f5ecc2']], ev: a => ({ breachT: [a('7|they', 0.1)] }) });

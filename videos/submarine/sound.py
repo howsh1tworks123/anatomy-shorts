@@ -58,7 +58,7 @@ def part(story, adir, key):
     for c in AMB['cues'].get(key, []):
         o = c[3] if len(c) > 3 else {}; times = [at(c[0])] if not str(c[0]).startswith('ev:') else [x + o.get('shift', 0) for x in B['ev'][c[0][3:]]]
         for j, t0 in enumerate(times):
-            x = thump(seed=zlib.crc32(b'%d' % j)) if c[1] == 'thump' else load(c[1]); x = x[int(o.get('from', 0) * SR):]; d = o.get('dur'); x = loop(x, int(d * SR), 0.3) if d and d * SR > len(x) else x[:int(d * SR)] if d else x; x = level(filt(x, o.get('lp', 0), o.get('hp', 0)), c[2])
+            x = thump(seed=zlib.crc32(b'%d' % j)) if c[1] == 'thump' else load(c[1]); x = x[int(o.get('from', 0) * SR):]; q = o.get('slow'); x = x if not q else np.stack([np.interp(np.arange(int(len(x) * q)) / q, np.arange(len(x)), x[:, z]) for z in (0, 1)], 1); d = o.get('dur'); x = loop(x, int(d * SR), 0.3) if d and d * SR > len(x) else x[:int(d * SR)] if d else x; x = level(filt(x, o.get('lp', 0), o.get('hp', 0)), c[2])
             if 'down' in o: u = np.arange(len(x)) / len(x); pos = np.cumsum(1 - o['down'] * u); pos = pos[pos < len(x) - 1]; x = np.stack([np.interp(pos, np.arange(len(x)), x[:, z]) for z in (0, 1)], 1)
             x = x * env(len(x), o.get('fi', 0.01), o.get('fo', 0.25)); p = o.get('pan', 0); x = pan(x, np.linspace(p[0], p[1], len(x)) if isinstance(p, list) else p); x = verb(np.concatenate([x, np.zeros((int(o.get('wash', 0) and 2 * SR), 2))]), 2.4, o['wash'], 5) if o.get('wash') else x
             i = int(t0 * SR); s = max(0, -i); i = max(0, i); m = min(len(x) - s, n - i); fx[i:i + m] += x[s:s + m] if m > 0 else 0

@@ -4,7 +4,7 @@
 // spoken words (EVENTS), camera zooms that run at an even rate over any range, readouts that count.
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), { chromium } = require('playwright');
 const here = __dirname, A = process.env.AUDIO_DIR || path.join(here, 'audio');
-const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js'], ['nuclear', 'nuclear.js'], ['nuclear', 'plant.js'], ['nuclear', 'fuel.js'], ['nuclear', 'build.js'], ['nuclear', 'events.js'], ['nuclear', 'waste.js'], ['nuclear', 'extra.js']].map(p => path.join(here, '..', ...p)).concat(['land.js', 'fx.js', 'people.js', 'food.js', 'sea.js', 'scenes1.js', 'scenes2.js', 'scenes3.js', 'scenes4.js', 'scenes5.js', 'scenes6.js', 'fx2.js', 'storykit.js'].map(p => path.join(here, p)));
+const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js'], ['nuclear', 'nuclear.js'], ['nuclear', 'plant.js'], ['nuclear', 'fuel.js'], ['nuclear', 'build.js'], ['nuclear', 'events.js'], ['nuclear', 'waste.js'], ['nuclear', 'extra.js']].map(p => path.join(here, '..', ...p)).concat(['land.js', 'fx.js', 'people.js', 'food.js', 'sea.js', 'scenes1.js', 'scenes2.js', 'scenes3.js', 'scenes4.js', 'scenes5.js', 'scenes6.js', 'scenes7.js', 'fx2.js', 'storykit.js'].map(p => path.join(here, p)));
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 // long videos end on the end card (no loop)
@@ -18,7 +18,7 @@ const BALLS = { bP: ['#ffd9ae', '#f3a257', '#b8682a'], bN: ['#ffffff', '#f5ecc2'
 // STORY=story-build.js renders another story (its own TITLE lines, NOEND to skip the end card) over AUDIO_DIR
 const STORY = process.env.STORY || 'story-atom.js';
 // the views this story uses: every view registered in the drawing files whose name stands in quotes in the story
-const VIEWS = ['N', 'O', 'A', 'D', 'B', 'H', 'C', 'E', 'R', 'M', 'W', 'T', 'K', 'X', 'V'].concat(LIBS.slice(7).flatMap(p => [...fs.readFileSync(p, 'utf8').matchAll(/\b(?:reg|boatView)\('(\w+)'/g)].map(m => m[1]))).filter(v => fs.readFileSync(path.join(here, STORY), 'utf8').includes(`'${v}'`));
+const VIEWS = ['N', 'O', 'A', 'D', 'B', 'H', 'C', 'E', 'R', 'M', 'W', 'T', 'K', 'X', 'V'].concat(LIBS.slice(7).flatMap(p => [...fs.readFileSync(p, 'utf8').matchAll(/\b(?:reg|boatView|breach)\('(\w+)'/g)].map(m => m[1]))).filter(v => fs.readFileSync(path.join(here, STORY), 'utf8').includes(`'${v}'`));
 // light bloom: what is bright inside the picture frame spreads a soft light around itself (the captions below stay crisp)
 const GLOW = `format=gbrp,split[a][b];[b]crop=${FW}:${FH}:${FX}:${FY},scale=${FW / 4}:${FH / 4}:flags=area,lutrgb=r='clip((val-95)*1.35,0,255)':g='clip((val-105)*1.25,0,255)':b='clip((val-135)*1.1,0,255)',split[c][d];[c]gblur=sigma=3[c1];[d]gblur=sigma=14[d1];[c1][d1]blend=all_mode=addition:all_opacity=0.75,scale=${FW}:${FH}:flags=bicubic,pad=${W}:${H}:${FX}:${FY}:black[g];[a][g]blend=all_mode=screen:all_opacity=0.42,format=yuv420p`;
 if (process.argv.includes('--glow')) { console.log(GLOW.replace(/,format=yuv420p$/, '')); process.exit(); }
