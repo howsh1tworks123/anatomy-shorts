@@ -11,7 +11,9 @@ const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); retu
 // VERT=1: the vertical Short (1080x1920); after the last word the picture crossfades into frame 0, so it loops
 const VERT = !!process.env.VERT;
 const FPS = 30, LOOP0 = VERT ? 0.35 : 0, LOOPD = VERT ? 0.65 : 0, TAIL = VERT ? LOOP0 + LOOPD : +(process.env.TAIL || 1.2), DUR = timing[timing.length - 1].end + TAIL;
-const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FX = 40, FY = VERT ? 330 : 128, FW = VERT ? 1000 : 1840, FH = VERT ? 1110 : 808;
+// FULL=1: the drawing fills the whole screen; the chapter name shows for a few seconds, and CAPS=0 leaves the captions to YouTube's own
+const FULL = process.env.FULL === '1' && !VERT, CAPS = process.env.CAPS !== '0', FS = +(process.env.FS || 0.88);
+const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FX = FULL ? 0 : 40, FY = VERT ? 330 : FULL ? 0 : 128, FW = VERT ? 1000 : FULL ? 1920 : 1840, FH = VERT ? 1110 : FULL ? 1080 : 808;
 const BALLS = { bP: ['#ffd9ae', '#f3a257', '#b8682a'], bN: ['#ffffff', '#f5ecc2', '#b3ab86'], bB: ['#7fa8d8', '#3f6cb0', '#23488a'], bG: ['#4d74b3', '#2f569a', '#1f3f7c'], bE: ['#e2f4fa', '#a7d4e4', '#5f94b3'], bC: ['#5b6f96', '#22365f', '#0d1b39'], bW: ['#ffffff', '#cfe8f1', '#8fbdd0'] };
 // STORY=story-build.js renders another story (its own TITLE lines, NOEND to skip the end card) over AUDIO_DIR
 const STORY = process.env.STORY || 'story-atom.js';
@@ -46,7 +48,7 @@ ${VIEWS.concat('Z').map(v => `<svg id="w${v}" x="${FX}" y="${FY}" width="${FW}" 
 </g><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#vig)"/></svg>
 <svg id="ui" width="${W}" height="${H}"></svg></body></html>`;
 const client = () => {
-  const FKL = window.Nuc, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W } = window.LAYOUT, CX = W / 2;
+  const FKL = window.Nuc, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W, FULL, CAPS, FS } = window.LAYOUT, CX = W / 2;
   // a vertical frame shows less width: a shot keeps its centre and shows VW of its 16:9 width (cam.vw overrides)
   const VW = VERT ? (window.VW || 0.5) : 1;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -91,7 +93,7 @@ const client = () => {
   const VIEW = {}; for (const v of VIEWS) VIEW[v] = FKL['view' + v];
   // a value over a beat: a number, or [from, to] eased over the beat's spoken line
   const ramp = (v, b, since, k) => { if (v === undefined) return undefined; if (!Array.isArray(v)) return v; const d = Math.max(0.6, (L[b.line].end - L[b.line].start)); return lerp(v[0], v[1], ease(since / d)); };
-  const camBox = (v, c) => { const w = c.w * (VERT ? (c.vw || VW) : 1), h = w * FH / FW; return [c.p[0] - w / 2, c.p[1] - h / 2, w, h]; };
+  const camBox = (v, c) => { const w = c.w * (VERT ? (c.vw || VW) : FULL ? (c.fs || FS) : 1), h = w * FH / FW; return [c.p[0] - w / 2, c.p[1] - h / 2, w, h]; };
   const T = (x, y, size, txt, { w = 600, fill = '#a7d4e4', anchor = 'start', ls = 0.06, op = 1, stroke = false } = {}) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-weight="${w}" font-size="${size}" fill="${fill}" fill-opacity="${op}" letter-spacing="${(size * ls).toFixed(2)}"${stroke ? ` stroke="#1c4286" stroke-width="${size * 0.18}" stroke-linejoin="round" paint-order="stroke"` : ''}>${txt}</text>`;
   const chunks = []; let cur = [];
@@ -165,7 +167,14 @@ const client = () => {
       else { wz.setAttribute('opacity', '0'); gz.innerHTML = ''; } }
     for (const v of VIEWS) if (v !== b.view && v !== prevV) { document.getElementById('w' + v).setAttribute('opacity', '0'); document.getElementById('g' + v).innerHTML = ''; }
     const scr = (v, lb, box) => { const q = lb.proj ? lb.at : K[v].P(lb.at); return [FX + (q[0] - box[0]) / box[2] * FW, FY + (q[1] - box[1]) / box[3] * FH]; };
-    let ui = `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="none" stroke="#a7d4e4" stroke-opacity="0.45" stroke-width="2"/>`;
+    let ui = '';
+    if (FULL) { // the name of the chapter for its first seconds, then only the channel name, small
+      const ch = b.chapter, title = ch === 0 ? window.CH[0] : `${String(ch).padStart(2, '0')}  ${window.CH[ch]}`, a = sm((t - 0.25) / 0.5) * (1 - sm((t - 4.6) / 0.7));
+      ui += T(44, 62, 26, 'HOW SH*T WORKS', { ls: 0.16, op: 0.8, stroke: true }); if (a > 0.01) ui += T(44, 124, 60, title, { w: 800, fill: '#f5ecc2', ls: 0.03, op: a, stroke: true });
+      const st = (q, a) => T(44, 1080 - 92, 64, val(q.stamp, t), { w: 800, fill: '#f3a257', ls: 0.04, op: a, stroke: true });
+      if (b.stamp) ui += st(b, Math.min(1, since / 0.25)); else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) ui += st(pb, 1 - since / 0.25);
+    } else {
+    ui = `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="none" stroke="#a7d4e4" stroke-opacity="0.45" stroke-width="2"/>`;
     for (const [px, py, dx, dy] of [[FX, FY, 1, 1], [FX + FW, FY, -1, 1], [FX, FY + FH, 1, -1], [FX + FW, FY + FH, -1, -1]]) ui += `<path d="M${px} ${py + dy * 34}V${py}H${px + dx * 34}" fill="none" stroke="#f5ecc2" stroke-width="5"/>`;
     const HY = VERT ? 160 : 50, TY = VERT ? 236 : 108; ui += T(FX + 4, HY, VERT ? 28 : 26, 'HOW SH*T WORKS', { ls: 0.16 }) + T(FX + FW, HY, VERT ? 28 : 26, window.TAG, { anchor: 'end', ls: 0.12, fill: '#f3a257', w: 800 });
     const ch = b.chapter, title = ch === 0 ? window.CH[0] : `${String(ch).padStart(2, '0')}  ${window.CH[ch]}`;
@@ -173,6 +182,7 @@ const client = () => {
     const SX = VERT ? FX : FX + title.length * 25.5 + 36, SY = VERT ? TY + 62 : TY, SS = VERT ? 46 : 54;
     if (b.stamp) { const a = Math.min(1, since / 0.25); ui += T(SX, SY, SS, val(b.stamp, t), { w: 800, fill: '#f3a257', ls: 0.05, op: a }); }
     else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) { ui += T(SX, SY, SS, val(pb.stamp, t), { w: 800, fill: '#f3a257', ls: 0.05, op: 1 - since / 0.25 }); }
+    }
     // big title over the opening shot
     // the question from frame 0 (no fade-in), held through the hook, then it fades
     if (k <= 1 && window.TITLE) { const a = k === 0 ? 1 : 1 - sm(since / 0.6);
@@ -181,7 +191,7 @@ const client = () => {
       else if (a > 0.01 && window.OLDTITLE) ui += `<g opacity="${a.toFixed(3)}">` + T(960, FY + 100, 60, 'HOW DOES AN', { w: 800, fill: '#f5ecc2', ls: 0.04, anchor: 'middle', stroke: true }) + T(960, FY + 230, 140, 'OIL RIG', { w: 800, fill: '#f5ecc2', ls: 0.02, anchor: 'middle', stroke: true }) + T(960, FY + 360, 140, 'WORK?', { w: 800, fill: '#f3a257', ls: 0.02, anchor: 'middle', stroke: true }) + `</g>`; }
     // readouts at the bottom of the frame
     { const rv = b.readout ? b : out > 0 && pb.readout ? pb : null, rop = rv === b ? 0.9 : 0.9 * out;
-      if (rv) { const rs = val(rv.readout, t); ui += `<rect x="${FX + 10}" y="${FY + FH - 54}" width="${28 + tw(rs)}" height="44" fill="#1c4286" fill-opacity="${0.82 * rop / 0.9}"/>` + T(FX + 24, FY + FH - 22, 28, rs, { ls: 0.1, op: rop, stroke: true }); } }
+      if (rv) { const rs = val(rv.readout, t); ui += FULL ? T(44, FH - 44, 32, rs, { ls: 0.1, op: rop, stroke: true }) : `<rect x="${FX + 10}" y="${FY + FH - 54}" width="${28 + tw(rs)}" height="44" fill="#1c4286" fill-opacity="${0.82 * rop / 0.9}"/>` + T(FX + 24, FY + FH - 22, 28, rs, { ls: 0.1, op: rop, stroke: true }); } }
     // callouts; the beat before fades its own out instead of cutting
     const callouts = (bb, box, fade) => { let s = ''; (bb.labels || []).forEach((lb, i) => { const a = fade !== undefined ? fade : Math.min(1, Math.max(0, (since - 0.35 - i * 0.35) / 0.25)) * (switching ? x : 1); if (a <= 0) return;
       let ui = '';
@@ -198,7 +208,7 @@ const client = () => {
     if (b.cta && t < LEND + (VERT ? LOOP0 + LOOPD : 0.3)) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(CX - 280, FY + FH - 130, 1, (since - 2.4) / 0.9) + `</g>`; }
     // caption
     let ci = -1; for (let i = 0; i < chunks.length; i++) if (t >= chunks[i][0].start - 0.08) ci = i;
-    if (ci >= 0) { const chk = chunks[ci], last = chk[chk.length - 1]; const nextStart = ci + 1 < chunks.length ? chunks[ci + 1][0].start - 0.08 : 1e9;
+    if (ci >= 0 && CAPS) { const chk = chunks[ci], last = chk[chk.length - 1]; const nextStart = ci + 1 < chunks.length ? chunks[ci + 1][0].start - 0.08 : 1e9;
       if (t < Math.min(nextStart, last.end + 0.7)) {
         let on = -1; chk.forEach((w, j) => { if (t >= w.start - 0.03) on = j; }); if (on >= 0 && t > chk[on].end + 0.25) on = -1;
         const spans = chk.map((w, j) => `<tspan fill="${j === on ? '#f3a257' : '#f5ecc2'}">${w.w.replace(/&/g, '&amp;')}</tspan>`).join(' ');
@@ -216,7 +226,7 @@ const client = () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
   for (const p of LIBS) await pg.addScriptTag({ path: p }); pg.on('pageerror', e => { console.log('PAGE ERROR', e.message); });
-  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; window.TAILS = Y.TAIL; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W, TAIL }]);
+  await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; window.TAILS = Y.TAIL; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W, TAIL, FULL, CAPS, FS }]);
   await pg.addScriptTag({ path: path.join(here, STORY) });
   await pg.evaluate(`(${client.toString()})()`); await pg.evaluate(async () => { for (const w of [500, 600, 800]) await document.fonts.load(w + ' 28px "Barlow Condensed"'); await document.fonts.ready; });
   // the Short: a lossless copy of frame 0 on top of the page, for the loop at the end
