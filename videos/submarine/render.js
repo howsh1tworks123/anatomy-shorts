@@ -4,7 +4,7 @@
 // spoken words (EVENTS), camera zooms that run at an even rate over any range, readouts that count.
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), { chromium } = require('playwright');
 const here = __dirname, A = process.env.AUDIO_DIR || path.join(here, 'audio');
-const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js'], ['nuclear', 'nuclear.js'], ['nuclear', 'plant.js'], ['nuclear', 'fuel.js'], ['nuclear', 'build.js'], ['nuclear', 'events.js'], ['nuclear', 'waste.js'], ['nuclear', 'extra.js']].map(p => path.join(here, '..', ...p)).concat(['land.js', 'fx.js', 'people.js', 'sea.js', 'scenes1.js', 'scenes2.js', 'scenes3.js', 'scenes4.js', 'scenes5.js', 'storykit.js'].map(p => path.join(here, p)));
+const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js'], ['nuclear', 'nuclear.js'], ['nuclear', 'plant.js'], ['nuclear', 'fuel.js'], ['nuclear', 'build.js'], ['nuclear', 'events.js'], ['nuclear', 'waste.js'], ['nuclear', 'extra.js']].map(p => path.join(here, '..', ...p)).concat(['land.js', 'fx.js', 'people.js', 'food.js', 'sea.js', 'scenes1.js', 'scenes2.js', 'scenes3.js', 'scenes4.js', 'scenes5.js', 'storykit.js'].map(p => path.join(here, p)));
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 // long videos end on the end card (no loop)
@@ -132,8 +132,8 @@ const client = () => {
   // mid-video reminder: on a quiet beat with no labels (popup: n spans n beats of the same shot, top-right kept free), it starts once the shot has settled and is gone before the cut
   const POP = (() => { const i = B.findIndex(b => b.popup); if (i < 0) return null; const s = beatStart(B[i]) + 1.2, n = typeof B[i].popup === 'number' ? B[i].popup : 1, e = i + n < B.length ? beatStart(B[i + n]) - 0.4 : s + 5.2;
     return { s, len: Math.min(5.2, e - s) }; })();
-  window.frame = t => {
-    const k = beatAt(t), b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b);
+  window.frame = t => { window.T_ = t;
+    const k = window.BEATK = beatAt(t), b = B[k], pb = B[Math.max(0, k - 1)], since = t - beatStart(b);
     const out = k > 0 && since < 0.35 ? 1 - sm(since / 0.35) : 0;
     const switching = k > 0 && pb.view !== b.view, x = switching ? sm(since / 0.4) : 1;
     const u = ease(since / (b.camT || 1.2));
@@ -219,6 +219,9 @@ const client = () => {
   if (stills) { const sd = path.resolve(here, arg('--stilldir') || 'stills'); fs.mkdirSync(sd, { recursive: true });
     for (const t of stills.split(',').map(Number)) { await pg.evaluate(t => window.frame(t), t); const f = path.join(sd, `t${t.toFixed(2)}.png`); await pg.screenshot({ path: f }); console.log(f); }
     await b.close(); return; }
+  if (arg('--crowd')) { // do two people cover each other? local box of a figure: 44 wide, 178 high
+    const step = +arg('--crowd'), hits = {}; let seen = 0; for (let t = 0.05; t < DUR; t += step) { const r = await pg.evaluate(t => { window.frame(t); const G = [...document.querySelectorAll('g.ppl')].filter(g => { if (g.closest('#gZ')) return false; let e = g, o = 1; while (e && e.getAttribute) { const q = e.getAttribute('opacity') || (e.style && e.style.opacity); if (q) o *= +q; e = e.parentNode; } return o > 0.15; }); const B = G.map(g => { const m = g.getScreenCTM(), q = [[-21, -178], [21, -178], [21, 0], [-21, 0]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]), X = q.map(p => p[0]), Y = q.map(p => p[1]); return [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; }); let w = 0; const cut = B.map(b => [Math.max(b[0], 40), Math.max(b[1], 128), Math.min(b[2], 1880), Math.min(b[3], 936)]).filter(b => b[2] > b[0] && b[3] > b[1]); for (let i = 0; i < cut.length; i++) for (let j = i + 1; j < cut.length; j++) { const a = cut[i], b = cut[j], u = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), v = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (u > 0 && v > 0) w = Math.max(w, u * v / Math.min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))); } const bt = window.BEATS[window.BEATK]; return [w, cut.length, bt ? bt.view + ' ' + JSON.stringify(bt.line) : '?']; }, t); seen += r[1]; if (r[0] > 0.05) { const h = hits[r[2]] || (hits[r[2]] = [r[0], t, 0, r[1]]); h[2]++; if (r[0] > h[0]) { h[0] = r[0]; h[1] = t; } } }
+    for (const [k, h] of Object.entries(hits)) console.log(STORY.slice(6, 8), k, `worst ${(100 * h[0]).toFixed(0)}% at ${h[1].toFixed(2)} s, ${h[2]} samples, ${h[3]} people`); console.log(STORY.slice(6, 8), 'figures looked at:', seen); await b.close(); return; }
   const out = arg('--out') || path.join(here, 'atom.mp4');
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-ss', String(+arg('--from') || 0), '-i', path.join(A, 'narration.wav'),
     '-filter_complex', `[0:v]${GLOW}[v]`, '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
