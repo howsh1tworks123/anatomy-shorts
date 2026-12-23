@@ -1,0 +1,334 @@
+[
+ {
+  "i": 0,
+  "text": "Let's start with the thing a submarine has to do, and a ship must never do.",
+  "start": 0.0,
+  "end": 3.75
+ },
+ {
+  "i": 1,
+  "text": "Sink.",
+  "start": 4.3,
+  "end": 4.87
+ },
+ {
+  "i": 2,
+  "text": "Anything that floats is pushing water out of the way.",
+  "start": 5.42,
+  "end": 7.87
+ },
+ {
+  "i": 3,
+  "text": "If the water it pushes away weighs more than it does, it floats.",
+  "start": 8.02,
+  "end": 11.37
+ },
+ {
+  "i": 4,
+  "text": "If it weighs less, it goes down.",
+  "start": 11.52,
+  "end": 13.29
+ },
+ {
+  "i": 5,
+  "text": "So a submarine needs to change its weight, and it does that with water.",
+  "start": 13.44,
+  "end": 16.85
+ },
+ {
+  "i": 6,
+  "text": "The boat we'll follow is the American Virginia class.",
+  "start": 17.0,
+  "end": 19.76
+ },
+ {
+  "i": 7,
+  "text": "It's 115 metres long, a bit longer than a football pitch, and about 10 metres wide.",
+  "raw": "It's {115|one hundred and fifteen} metres long, a bit longer than a football pitch, and about {10|ten} metres wide.",
+  "say": "It's one hundred and fifteen metres long, a bit longer than a football pitch, and about ten metres wide.",
+  "start": 19.91,
+  "end": 24.89
+ },
+ {
+  "i": 8,
+  "text": "What you see from the outside isn't one hull.",
+  "start": 25.04,
+  "end": 27.57
+ },
+ {
+  "i": 9,
+  "text": "There's a strong tube inside, where the people are.",
+  "start": 27.72,
+  "end": 30.21
+ },
+ {
+  "i": 10,
+  "text": "And at the front and the back, wrapped around that tube, are big empty tanks.",
+  "start": 30.36,
+  "end": 34.47
+ },
+ {
+  "i": 11,
+  "text": "They're called ballast tanks.",
+  "start": 34.62,
+  "end": 36.32
+ },
+ {
+  "i": 12,
+  "text": "On the surface, they're full of air.",
+  "start": 36.47,
+  "end": 38.13
+ },
+ {
+  "i": 13,
+  "text": "Now look at the bottom of the tank.",
+  "start": 38.28,
+  "end": 40.04
+ },
+ {
+  "i": 14,
+  "text": "There are holes in it, and they're always open to the sea.",
+  "start": 40.19,
+  "end": 42.94
+ },
+ {
+  "i": 15,
+  "text": "So why doesn't the water come in?",
+  "start": 43.09,
+  "end": 44.9
+ },
+ {
+  "i": 16,
+  "text": "Because the air is trapped, like in a glass you push upside down into the sink.",
+  "start": 45.05,
+  "end": 48.84
+ },
+ {
+  "i": 17,
+  "text": "But open a valve at the top, and the air can get out.",
+  "start": 48.99,
+  "end": 51.53
+ },
+ {
+  "i": 18,
+  "text": "Up goes the air, and in comes the water.",
+  "start": 51.68,
+  "end": 53.89
+ },
+ {
+  "i": 19,
+  "text": "All in all, the boat takes on around 900 tonnes of it.",
+  "raw": "All in all, the boat takes on around {900|nine hundred} tonnes of it.",
+  "say": "All in all, the boat takes on around nine hundred tonnes of it.",
+  "start": 54.04,
+  "end": 57.43
+ },
+ {
+  "i": 20,
+  "text": "That's more than one tenth of its own weight.",
+  "start": 57.58,
+  "end": 59.69
+ },
+ {
+  "i": 21,
+  "text": "Now it weighs almost exactly the same as the water around it.",
+  "start": 59.84,
+  "end": 63.09
+ },
+ {
+  "i": 22,
+  "text": "And that's what you want.",
+  "start": 63.24,
+  "end": 64.72
+ },
+ {
+  "i": 23,
+  "text": "It doesn't sink like a stone.",
+  "start": 64.87,
+  "end": 66.58
+ },
+ {
+  "i": 24,
+  "text": "It hangs there, like a fish.",
+  "start": 66.73,
+  "end": 68.25
+ },
+ {
+  "i": 25,
+  "text": "From here on, it flies.",
+  "start": 68.4,
+  "end": 70.06
+ },
+ {
+  "i": 26,
+  "text": "Those small wings on the sides are called planes.",
+  "start": 70.21,
+  "end": 72.87
+ },
+ {
+  "i": 27,
+  "text": "Tilt them, and the water pushes the nose down or up.",
+  "start": 73.02,
+  "end": 75.63
+ },
+ {
+  "i": 28,
+  "text": "The faster you go, the harder they push.",
+  "start": 75.78,
+  "end": 78.02
+ },
+ {
+  "i": 29,
+  "text": "Just like on an aircraft.",
+  "start": 78.17,
+  "end": 79.55
+ },
+ {
+  "i": 30,
+  "text": "But the weight never stays the same.",
+  "start": 79.7,
+  "end": 81.45
+ },
+ {
+  "i": 31,
+  "text": "The crew eats the food.",
+  "start": 81.6,
+  "end": 83.07
+ },
+ {
+  "i": 32,
+  "text": "The water gets colder, or saltier.",
+  "start": 83.22,
+  "end": 85.12
+ },
+ {
+  "i": 33,
+  "text": "So there are smaller tanks inside, with pumps, and they move a few tonnes of water in and out, all day long.",
+  "start": 85.27,
+  "end": 90.72
+ },
+ {
+  "i": 34,
+  "text": "Other tanks sit at each end.",
+  "start": 90.87,
+  "end": 92.44
+ },
+ {
+  "i": 35,
+  "text": "Pump water forward, and the nose gets heavy.",
+  "start": 92.59,
+  "end": 95.05
+ },
+ {
+  "i": 36,
+  "text": "Pump it back, and the tail does.",
+  "start": 95.2,
+  "end": 97.0
+ },
+ {
+  "i": 37,
+  "text": "When they get it just right, the boat can stop completely and hover in the dark.",
+  "start": 97.15,
+  "end": 101.21
+ },
+ {
+  "i": 38,
+  "text": "Even people matter.",
+  "start": 101.36,
+  "end": 102.52
+ },
+ {
+  "i": 39,
+  "text": "If enough of the crew runs to the front, you can feel the floor tilt.",
+  "start": 102.67,
+  "end": 106.04
+ },
+ {
+  "i": 40,
+  "text": "Coming back up is the same trick, backwards.",
+  "start": 106.19,
+  "end": 108.57
+ },
+ {
+  "i": 41,
+  "text": "On board there are steel bottles full of air, squeezed to 300 times the normal pressure.",
+  "raw": "On board there are steel bottles full of air, squeezed to {300|three hundred} times the normal pressure.",
+  "say": "On board there are steel bottles full of air, squeezed to three hundred times the normal pressure.",
+  "start": 108.72,
+  "end": 113.46
+ },
+ {
+  "i": 42,
+  "text": "Close the valves on top, let that air into the tanks, and it pushes the water out through the holes.",
+  "start": 113.61,
+  "end": 118.62
+ },
+ {
+  "i": 43,
+  "text": "Normally they do this gently.",
+  "start": 118.77,
+  "end": 120.3
+ },
+ {
+  "i": 44,
+  "text": "They drive up with the planes, and use a little air at the end.",
+  "start": 120.45,
+  "end": 123.47
+ },
+ {
+  "i": 45,
+  "text": "But there's an emergency version.",
+  "start": 123.62,
+  "end": 125.14
+ },
+ {
+  "i": 46,
+  "text": "Pull two handles, and all of that air goes in at once.",
+  "start": 125.29,
+  "end": 128.14
+ },
+ {
+  "i": 47,
+  "text": "Thousands of tonnes of steel come shooting up like a cork, and the front jumps right out of the sea.",
+  "start": 128.29,
+  "end": 133.01
+ },
+ {
+  "i": 48,
+  "text": "It's dangerous, too.",
+  "start": 133.16,
+  "end": 134.4
+ },
+ {
+  "i": 49,
+  "text": "In 2001, an American submarine did this as a demonstration, near Hawaii.",
+  "raw": "In {2001|two thousand one}, an American submarine did this as a demonstration, near Hawaii.",
+  "say": "In two thousand one, an American submarine did this as a demonstration, near Hawaii.",
+  "start": 134.55,
+  "end": 139.11
+ },
+ {
+  "i": 50,
+  "text": "It came up right under a Japanese training ship, with students on board.",
+  "start": 139.26,
+  "end": 142.77
+ },
+ {
+  "i": 51,
+  "text": "Nine people died.",
+  "start": 142.92,
+  "end": 144.22
+ },
+ {
+  "i": 52,
+  "text": "So before anyone goes up, they listen, and they look.",
+  "start": 144.37,
+  "end": 147.1
+ },
+ {
+  "i": 53,
+  "text": "We'll get to how.",
+  "start": 147.25,
+  "end": 148.19
+ }
+]

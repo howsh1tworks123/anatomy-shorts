@@ -18,6 +18,11 @@ def lufs(x):
     p = '/tmp/_l.wav'; sf.write(p, x, SR, subtype='FLOAT'); e = sp.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
 def level(x, target):  # rms level in dB of the loud half of the sound
     e = np.sqrt((x ** 2).mean(1)); n = SR // 20; r = np.sqrt(np.maximum(1e-12, np.add.reduceat(e ** 2, np.arange(0, len(e), n)) / n)); m = np.sort(r)[len(r) // 2:].mean(); return x * db(target) / max(m, 1e-6)
+def tame(x, top):  # sharp cracks and clicks are held down to a peak of top dB; the rest of the sound stays as it is
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    p = np.abs(x).max(1); t = db(top)
+    if len(x) < 800 or p.max() <= t: return x
+    k = uniform_filter1d(minimum_filter1d(np.minimum(1, t / np.maximum(1e-9, p)), 385), 385); return x * k[:, None]
 def env(n, fi, fo): e = np.ones(n); a, b = min(n, int(fi * SR)), min(n, int(fo * SR)); e[:a] *= np.sin(np.linspace(0, np.pi / 2, a)) ** 2 if a else 1; e[n - b:] *= np.cos(np.linspace(0, np.pi / 2, b)) ** 2 if b else 1; return e[:, None]
 def pan(x, p): m = np.asarray(p, float) * np.pi / 4 + np.pi / 4; return np.stack([x[:, 0] * np.cos(m) * 1.414, x[:, 1] * np.sin(m) * 1.414], 1)
 def loop(x, n, xf=1.0):  # a long, seamless stretch: copies laid over each other with a soft crossing
@@ -79,7 +84,7 @@ def part(story, adir, key):
         if 'to' in o: o = {**o, 'dur': max(0.3, at(o['to']) - times[0])}
         if os.environ.get('CHECK'): print(f"  {key} {times[0]:7.2f} {c[1]:9} {c[2]} dB  {o.get('dur', '')}"); continue
         for j, t0 in enumerate(times):
-            x = thump(seed=zlib.crc32(b'%d' % j)) if c[1] == 'thump' else load(c[1]); x = x[int(o.get('from', 0) * SR):]; q = o.get('slow'); x = x.astype(np.float64) if not q else np.stack([np.interp(np.arange(int(len(x) * q)) / q, np.arange(len(x)), x[:, z]) for z in (0, 1)], 1); d = o.get('dur'); x = loop(x, int(d * SR), 0.3) if d and d * SR > len(x) else x[:int(d * SR)] if d else x; x = level(filt(x, o.get('lp', 0), o.get('hp', 0)), c[2])
+            x = thump(seed=zlib.crc32(b'%d' % j)) if c[1] == 'thump' else load(c[1]); x = x[int(o.get('from', 0) * SR):]; q = o.get('slow'); x = x.astype(np.float64) if not q else np.stack([np.interp(np.arange(int(len(x) * q)) / q, np.arange(len(x)), x[:, z]) for z in (0, 1)], 1); d = o.get('dur'); x = loop(x, int(d * SR), 0.3) if d and d * SR > len(x) else x[:int(d * SR)] if d else x; x = tame(level(filt(x, o.get('lp', 0), o.get('hp', 0)), c[2]), c[2] + 13)
             if 'down' in o: u = np.arange(len(x)) / len(x); pos = np.cumsum(1 - o['down'] * u); pos = pos[pos < len(x) - 1]; x = np.stack([np.interp(pos, np.arange(len(x)), x[:, z]) for z in (0, 1)], 1)
             x = x * env(len(x), o.get('fi', 0.01), o.get('fo', 0.25)); p = o.get('pan', 0); x = pan(x, np.linspace(p[0], p[1], len(x)) if isinstance(p, list) else p); x = verb(np.concatenate([x, np.zeros((int(o.get('wash', 0) and 2 * SR), 2))]), 2.4, o['wash'], 5) if o.get('wash') else x
             i = int(t0 * SR); s = max(0, -i); i = max(0, i); m = min(len(x) - s, n - i); fx[i:i + m] += x[s:s + m] if m > 0 else 0
@@ -94,9 +99,12 @@ if __name__ == '__main__':
         # the background steps back while he speaks: 60 ms down, 350 ms up
         a = np.abs(V[:, 0]); w = SR // 100; e = np.sqrt(np.add.reduceat(a ** 2, np.arange(0, n, w)) / w); g = np.zeros(len(e)); x = 0.0
         for i, q in enumerate(e): y = min(1.0, max(0.0, (20 * np.log10(q + 1e-9) + 42) / 14)); x += (y - x) * (0.16 if y > x else 0.028); g[i] = x
-        duck = np.interp(np.arange(n), np.arange(len(g)) * w, g)[:, None]; bg = mus * db(-lv['duck_music'] * duck) + bed * db(-lv['duck_tone'] * duck) + fx * db(-lv['duck_fx'] * duck); mix = V + bg; note = ''
+        duck = np.interp(np.arange(n), np.arange(len(g)) * w, g)[:, None]; bg = mus * db(-lv['duck_music'] * duck) + bed * db(-lv['duck_tone'] * duck) + fx * db(-lv['duck_fx'] * duck); note = ''
+        # and where a loud effect still comes within 7 dB of the words, everything behind the voice goes down until it doesn't
+        from scipy.ndimage import uniform_filter1d, gaussian_filter1d, minimum_filter1d
+        h = SR // 20; ed = np.arange(0, n, h); en = lambda x: uniform_filter1d(np.add.reduceat((filt(x, 4000, 300) ** 2).mean(1), ed) / h, 21) + 1e-12; dq = 10 * np.log10(en(V) / en(bg)); talk = uniform_filter1d(np.add.reduceat(duck[:, 0], ed) / h, 9); cut = np.clip(dq - 7, -9, 0) * np.clip(talk * 1.6 - 0.3, 0, 1); bg = bg * db(1) ** np.interp(np.arange(n), ed + h / 2, gaussian_filter1d(minimum_filter1d(cut, 7), 4))[:, None]; mix = V + bg
         lim = db(-1.3)
-        if np.abs(mix).max() > lim: from scipy.ndimage import minimum_filter1d, uniform_filter1d; k = np.minimum(1, lim / np.maximum(1e-9, np.abs(mix).max(1))); k = uniform_filter1d(minimum_filter1d(k, 480), 480); mix *= k[:, None]; note = f'limiter at most {20 * np.log10(k.min()):.1f} dB'
+        if np.abs(mix).max() > lim: k = np.minimum(1, lim / np.maximum(1e-9, np.abs(mix).max(1))); k = uniform_filter1d(minimum_filter1d(k, 480), 480); mix *= k[:, None]; note = f'limiter at most {20 * np.log10(k.min()):.1f} dB'
         for k, x in (('', mix), ('-voice', V), ('-bg', bg), ('-music', mus), ('-fx', fx), ('-tone', bed)):
             if k not in F: F[k] = sf.SoundFile(out.replace('.wav', k + '.wav'), 'w', SR, 2, 'PCM_24' if not k else 'PCM_16', format='RF64' if not k else 'WAV')
             F[k].write(x)

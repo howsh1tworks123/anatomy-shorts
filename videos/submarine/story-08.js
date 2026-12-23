@@ -12,7 +12,7 @@ story(8, 'UNDER THE ICE', [
   [10, 'ZO', [0, 0, 0], 330, 'EVERY DIRECTION IS SOUTH', { o: { lon: 40, lat: 84 } }],
   [11, 'ZJ', [0, 0, 24], 200, 'HOW DO YOU COME UP?', { s: { son: 0, fly: 0.2 } }],
   [12, 'ZJ', [0, 0, 34], 180, 'A FLAT, THIN SPOT', { s: { son: 1, flat: [0, 1], fly: 0.1 } }],
-  [13, 'ZJ', [-6, 0, 18], 200, 'STOP COMPLETELY', { s: { fly: 0, flat: 1, son: 1 }, st: 'ALMOST 8,000 TONNES' }],
+  [13, 'ZJ', [-22, 0, 12], 206, 'STOP COMPLETELY', { s: { fly: 0, flat: 1, son: 1 }, st: 'ALMOST 8,000 TONNES' }],
   [14, 'ZJ', [0, 0, 28], 170, 'STRAIGHT UP, SLOWLY', { s: { up: [0, 0.62], son: 0 } }],
   [15, 'ZJ', [14, 0, 44], 110, 'IT TOUCHES THE ICE', { s: { up: [0.62, 0.74] } }],
   [16, 'ZJ', [12, 0, 51], 130, 'THE ICE BREAKS', { s: { up: [0.74, 1] }, rampD: 2.6 }],
