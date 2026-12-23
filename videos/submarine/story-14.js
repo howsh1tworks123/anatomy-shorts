@@ -2,7 +2,7 @@ story(14, 'WHEN IT GOES WRONG', [
   [0, 'ZTS', [0, 0, 10], 200, 'USS THRESHER, 10 APRIL 1963', { s: { d: [20, 90], pit: -8, br: 0, blow: 0, cut: 0, pow: 0.8, spd: 0.6, tel: 0 } }],
   [1, 'ZTS', [0, 0, 0], 150, 'THE MOST ADVANCED IN THE WORLD', { s: { pit: 0, d: 120 }, st: '129 PEOPLE' }],
   [2, 'ZTS', [10, 0, 26], 210, 'AN UNDERWATER TELEPHONE', { s: { d: 46, tel: 1 }, o: { ship: 1 } }],
-  [3, 'ZTS', [0, 0, 0], 180, 'CLOSE TO THEIR DEEPEST LIMIT', { s: { d: 260, tel: 0, pit: -6 } }],
+  [3, 'ZTS', [0, 0, 0], 180, 'CLOSE TO THEIR DEEPEST LIMIT', { s: { d: [46, 260], tel: 0, pit: -6 }, rampD: 4 }],
   [4, 'ZTS', [0, 0, 4], 170, '"MINOR DIFFICULTIES"', { s: { pit: 14, blow: 0.8, tel: 0.6 } }],
   [5, 'ZTS', [0, 0, 0], 250, 'FIVE MINUTES LATER', { s: { blow: 0, tel: 0, br: [0, 0.5] }, rampD: 3 }],
   [6, 'ZTS', [0, 0, 0], 160, 'THE NAVY\u2019S MOST LIKELY STORY', { s: { br: 0, pit: 0, cut: 1, spd: 0.4 } }],
