@@ -1,0 +1,191 @@
+[
+ {
+  "i": 0,
+  "text": "So now we have steam. Follow it through the wall, into the engine room.",
+  "start": 0.0,
+  "end": 4.02,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "This is the biggest part of the boat, and almost nobody gets to see it.",
+  "start": 4.17,
+  "end": 7.52,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "The steam hits the blades of a turbine, and spins it thousands of times a minute.",
+  "start": 7.67,
+  "end": 11.6,
+  "n": 1
+ },
+ {
+  "i": 3,
+  "text": "That's far too fast for the water outside. So there's a set of gears that slows it down.",
+  "start": 11.75,
+  "end": 16.95,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "A small gear turns a big one, and the big one turns the shaft.",
+  "start": 17.1,
+  "end": 20.5,
+  "n": 1
+ },
+ {
+  "i": 5,
+  "text": "And the shaft goes straight out through the back of the hull, into the sea.",
+  "start": 20.65,
+  "end": 23.93,
+  "n": 1
+ },
+ {
+  "i": 6,
+  "text": "That's a hole, with a spinning steel shaft in it, and the whole ocean pushing on it from the other side.",
+  "start": 24.08,
+  "end": 28.96,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "text": "So there are seals around it, ring after ring, and clean water is pushed in between, so the sea stays out.",
+  "start": 29.11,
+  "end": 34.82,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "text": "Other turbines make electricity. For the lights, the pumps, the computers, and the air you breathe.",
+  "start": 34.97,
+  "end": 39.81,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "When the steam is done, it runs over cold pipes full of sea water, turns back into water, and goes around again.",
+  "start": 39.96,
+  "end": 45.54,
+  "n": 1
+ },
+ {
+  "i": 10,
+  "text": "At the very end sits the part that pushes.",
+  "start": 45.69,
+  "end": 48.07,
+  "n": 1
+ },
+ {
+  "i": 11,
+  "text": "Older submarines have a big propeller, with long curved blades.",
+  "start": 48.22,
+  "end": 51.88,
+  "n": 1
+ },
+ {
+  "i": 12,
+  "text": "This one has something else. It's called a pump jet.",
+  "start": 52.03,
+  "end": 54.85,
+  "n": 2
+ },
+ {
+  "i": 13,
+  "text": "Think of a fan inside a tube. The first ring of blades spins, and grabs the water.",
+  "start": 55.0,
+  "end": 59.78,
+  "n": 2
+ },
+ {
+  "i": 14,
+  "text": "The next ring stands still, and straightens it out. Then it shoots out the back.",
+  "start": 59.93,
+  "end": 64.1,
+  "n": 2
+ },
+ {
+  "i": 15,
+  "text": "It works better at high speed. But most of all, it's quieter, and that matters more than anything.",
+  "start": 64.25,
+  "end": 68.93,
+  "n": 2
+ },
+ {
+  "i": 16,
+  "text": "Official top speed? More than 25 knots. That's 46 kilometres an hour, for something as heavy as this.",
+  "start": 69.08,
+  "end": 75.62,
+  "n": 3
+ },
+ {
+  "i": 17,
+  "text": "The real number is a secret, too.",
+  "start": 75.77,
+  "end": 77.57,
+  "n": 1
+ },
+ {
+  "i": 18,
+  "text": "Now, steering. At the tail there are four fins. Two of them turn the boat left and right.",
+  "start": 78.12,
+  "end": 83.66,
+  "n": 3
+ },
+ {
+  "i": 19,
+  "text": "The other two point it up and down.",
+  "start": 83.81,
+  "end": 85.89,
+  "n": 1
+ },
+ {
+  "i": 20,
+  "text": "And there's a pair near the front, for the small corrections. They pull in when they're not needed.",
+  "start": 86.04,
+  "end": 90.57,
+  "n": 2
+ },
+ {
+  "i": 21,
+  "text": "It's all done with a joystick. Two people sit side by side, like pilots.",
+  "start": 90.72,
+  "end": 95.07,
+  "n": 2
+ },
+ {
+  "i": 22,
+  "text": "They never look out, because there's nothing to look out of. They fly on numbers.",
+  "start": 95.22,
+  "end": 99.14,
+  "n": 2
+ },
+ {
+  "i": 23,
+  "text": "In a hard turn, the whole boat leans over, and anything that isn't tied down goes for a walk.",
+  "start": 99.29,
+  "end": 104.0,
+  "n": 1
+ },
+ {
+  "i": 24,
+  "text": "And at speed, close to the bottom, there isn't much time to fix a mistake.",
+  "start": 104.15,
+  "end": 107.77,
+  "n": 1
+ },
+ {
+  "i": 25,
+  "text": "If the back planes jam downwards at full speed, you've got less than a minute before you're too deep.",
+  "start": 107.92,
+  "end": 112.75,
+  "n": 1
+ },
+ {
+  "i": 26,
+  "text": "So there's a rule. The faster you go, the more room you keep below you.",
+  "start": 112.9,
+  "end": 116.81,
+  "n": 2
+ }
+]

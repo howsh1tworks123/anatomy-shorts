@@ -1,0 +1,233 @@
+[
+ {
+  "i": 0,
+  "text": "So if you're blind, and nobody makes a sound, how do you find anything? You get very good at listening.",
+  "start": 0.0,
+  "end": 5.01,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "The front of the boat is one big ear.",
+  "start": 5.16,
+  "end": 7.36,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "Behind a smooth cover, hundreds of small microphones sit side by side. They're called hydrophones.",
+  "start": 7.51,
+  "end": 13.27,
+  "n": 2
+ },
+ {
+  "i": 3,
+  "text": "A sound from the left reaches this one first, and that one a tiny moment later.",
+  "start": 13.42,
+  "end": 17.62,
+  "n": 1
+ },
+ {
+  "i": 4,
+  "text": "Measure that difference, and you know which way it came from.",
+  "start": 17.77,
+  "end": 20.43,
+  "n": 1
+ },
+ {
+  "i": 5,
+  "text": "There are more of them along the sides. And then there's the best one.",
+  "start": 20.58,
+  "end": 24.33,
+  "n": 2
+ },
+ {
+  "i": 6,
+  "text": "Out the back, it pulls a long, thin cable, with microphones all the way along it. It's longer than the boat itself.",
+  "start": 24.48,
+  "end": 30.69,
+  "n": 2
+ },
+ {
+  "i": 7,
+  "text": "It hangs far behind, away from the boat's own noise, and it hears the very deep sounds. Those are the ones that travel furthest.",
+  "start": 30.84,
+  "end": 37.66,
+  "n": 2
+ },
+ {
+  "i": 8,
+  "text": "And this is what it looks like.",
+  "start": 37.81,
+  "end": 39.46,
+  "n": 1
+ },
+ {
+  "i": 9,
+  "text": "Every line is a sound, and time runs downwards. Left to right is the direction.",
+  "start": 39.61,
+  "end": 44.0,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "That straight one is a ship, far away. That one, sliding across, is a ship passing by.",
+  "start": 44.15,
+  "end": 49.23,
+  "n": 2
+ },
+ {
+  "i": 11,
+  "text": "That's rain. That's a group of dolphins.",
+  "start": 49.78,
+  "end": 52.38,
+  "n": 2
+ },
+ {
+  "i": 12,
+  "text": "Now pick one ship, and listen closer. Thump, thump, thump. That's the propeller.",
+  "start": 52.53,
+  "end": 56.66,
+  "n": 3
+ },
+ {
+  "i": 13,
+  "text": "Count the thumps, and count the blades, and you know how fast it turns.",
+  "start": 56.81,
+  "end": 60.52,
+  "n": 1
+ },
+ {
+  "i": 14,
+  "text": "Pumps hum on their own notes. Generators too. So every type of ship has a kind of fingerprint.",
+  "start": 60.67,
+  "end": 67.12,
+  "n": 3
+ },
+ {
+  "i": 15,
+  "text": "But there's a catch. You know which direction it's in. You don't know how far away.",
+  "start": 67.27,
+  "end": 71.66,
+  "n": 3
+ },
+ {
+  "i": 16,
+  "text": "A loud ship far off sounds just like a quiet one close by.",
+  "start": 71.81,
+  "end": 75.44,
+  "n": 1
+ },
+ {
+  "i": 17,
+  "text": "So the submarine turns, and listens again from somewhere else.",
+  "start": 75.59,
+  "end": 78.86,
+  "n": 1
+ },
+ {
+  "i": 18,
+  "text": "Now the lines cross. Do it a few times, and you've got its position, its course and its speed. And you haven't made a sound.",
+  "start": 79.01,
+  "end": 85.88,
+  "n": 3
+ },
+ {
+  "i": 19,
+  "text": "There's a faster way. Send out a ping, and time the echo.",
+  "start": 86.03,
+  "end": 89.4,
+  "n": 2
+ },
+ {
+  "i": 20,
+  "text": "Sound does about 1,500 metres a second. So if it comes back after two seconds, it's one and a half kilometres away.",
+  "start": 89.55,
+  "end": 96.34,
+  "n": 2
+ },
+ {
+  "i": 21,
+  "text": "That's the ping you know from the movies. And they almost never use it.",
+  "start": 96.49,
+  "end": 100.21,
+  "n": 2
+ },
+ {
+  "i": 22,
+  "text": "Because everyone else hears it too, long before you hear the echo. It's like lighting a torch in a dark room.",
+  "start": 100.36,
+  "end": 105.6,
+  "n": 2
+ },
+ {
+  "i": 23,
+  "text": "Now it gets clever. Sound doesn't go straight in the sea.",
+  "start": 105.75,
+  "end": 109.19,
+  "n": 2
+ },
+ {
+  "i": 24,
+  "text": "It bends, always towards the water where it's slower. And that depends on heat and pressure.",
+  "start": 109.34,
+  "end": 114.13,
+  "n": 2
+ },
+ {
+  "i": 25,
+  "text": "Near the top, the water is warm. Below that, it gets cold, fast.",
+  "start": 114.28,
+  "end": 118.27,
+  "n": 2
+ },
+ {
+  "i": 26,
+  "text": "Sound that hits that border bends away. So there's a shadow underneath, where it never arrives.",
+  "start": 118.42,
+  "end": 123.46,
+  "n": 2
+ },
+ {
+  "i": 27,
+  "text": "A submarine can slip below the layer, and hide in that shadow. A ship right above may not hear it.",
+  "start": 123.61,
+  "end": 129.37,
+  "n": 2
+ },
+ {
+  "i": 28,
+  "text": "But go deeper, and the pressure bends the sound back up again.",
+  "start": 129.52,
+  "end": 132.55,
+  "n": 1
+ },
+ {
+  "i": 29,
+  "text": "In between, about a kilometre down, it gets trapped. It goes up and down, up and down, and hardly gets weaker.",
+  "start": 132.7,
+  "end": 138.24,
+  "n": 2
+ },
+ {
+  "i": 30,
+  "text": "Whales sing on these deep notes. Scientists have tracked blue whales from 200 kilometres away.",
+  "start": 138.39,
+  "end": 144.15,
+  "n": 2
+ },
+ {
+  "i": 31,
+  "text": "And in deep water, sound comes back up to the surface in rings, every 50 or 60 kilometres.",
+  "start": 144.3,
+  "end": 149.66,
+  "n": 1
+ },
+ {
+  "i": 32,
+  "text": "So you might hear a ship 50 kilometres away, and miss one at 20.",
+  "start": 149.81,
+  "end": 153.08,
+  "n": 1
+ }
+]

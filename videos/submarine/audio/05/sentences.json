@@ -1,0 +1,274 @@
+[
+ {
+  "i": 0,
+  "text": "A submarine has one real superpower, and it isn't the reactor or the weapons.",
+  "start": 0.0,
+  "end": 4.25
+ },
+ {
+  "i": 1,
+  "text": "It's that nobody knows where it is.",
+  "start": 4.4,
+  "end": 6.35
+ },
+ {
+  "i": 2,
+  "text": "Light only goes a little way down into the sea.",
+  "start": 6.5,
+  "end": 9.27
+ },
+ {
+  "i": 3,
+  "text": "Radar doesn't get through at all.",
+  "start": 9.42,
+  "end": 10.9
+ },
+ {
+  "i": 4,
+  "text": "But sound does.",
+  "start": 11.05,
+  "end": 12.2
+ },
+ {
+  "i": 5,
+  "text": "Sound goes more than four times faster in water than in air, and it can travel for hundreds of kilometres.",
+  "start": 12.35,
+  "end": 17.86
+ },
+ {
+  "i": 6,
+  "text": "So the whole boat is built around one idea.",
+  "start": 18.01,
+  "end": 20.7
+ },
+ {
+  "i": 7,
+  "text": "Don't make a sound.",
+  "start": 20.85,
+  "end": 21.92
+ },
+ {
+  "i": 8,
+  "text": "Start in the engine room.",
+  "start": 22.07,
+  "end": 23.3
+ },
+ {
+  "i": 9,
+  "text": "Everything that spins, shakes.",
+  "start": 23.45,
+  "end": 25.43
+ },
+ {
+  "i": 10,
+  "text": "If the machine is bolted to the hull, the hull shakes too, and then it works like a giant loudspeaker.",
+  "start": 25.58,
+  "end": 30.52
+ },
+ {
+  "i": 11,
+  "text": "So they don't bolt it to the hull.",
+  "start": 30.67,
+  "end": 32.19
+ },
+ {
+  "i": 12,
+  "text": "They put it all on one big platform, called a raft.",
+  "start": 32.34,
+  "end": 35.19
+ },
+ {
+  "i": 13,
+  "text": "And the raft stands on rubber.",
+  "start": 35.34,
+  "end": 37.14
+ },
+ {
+  "i": 14,
+  "text": "The machines shake, the rubber swallows it, and the hull stays still.",
+  "start": 37.29,
+  "end": 40.53
+ },
+ {
+  "i": 15,
+  "text": "Even the pipes have soft pieces in them, so the shaking can't sneak out that way.",
+  "start": 40.68,
+  "end": 45.0
+ },
+ {
+  "i": 16,
+  "text": "Then there are the pumps by the reactor.",
+  "start": 45.15,
+  "end": 47.09
+ },
+ {
+  "i": 17,
+  "text": "They're some of the loudest things on board.",
+  "start": 47.24,
+  "end": 49.2
+ },
+ {
+  "i": 18,
+  "text": "But hot water rises, and cold water sinks.",
+  "start": 49.35,
+  "end": 52.0
+ },
+ {
+  "i": 19,
+  "text": "Build it right, and the water goes around by itself.",
+  "start": 52.15,
+  "end": 54.84
+ },
+ {
+  "i": 20,
+  "text": "At slow speed, it's believed they can turn the big pumps off.",
+  "start": 54.99,
+  "end": 58.04
+ },
+ {
+  "i": 21,
+  "text": "Next, the propeller.",
+  "start": 58.19,
+  "end": 59.47
+ },
+ {
+  "i": 22,
+  "text": "Spin a blade too fast, and the pressure behind it drops so low that the water boils.",
+  "start": 59.62,
+  "end": 64.35
+ },
+ {
+  "i": 23,
+  "text": "Cold.",
+  "start": 64.9,
+  "end": 65.5
+ },
+ {
+  "i": 24,
+  "text": "You get thousands of tiny bubbles, and when they collapse, they crack like popcorn.",
+  "start": 66.05,
+  "end": 70.04
+ },
+ {
+  "i": 25,
+  "text": "A submarine doing that can be heard from very far away.",
+  "start": 70.19,
+  "end": 73.01
+ },
+ {
+  "i": 26,
+  "text": "Going deeper helps, because the water squeezes the bubbles before they can grow.",
+  "start": 73.16,
+  "end": 77.23
+ },
+ {
+  "i": 27,
+  "text": "And going slowly helps the most.",
+  "start": 77.38,
+  "end": 79.57
+ },
+ {
+  "i": 28,
+  "text": "Then there's the skin.",
+  "start": 79.72,
+  "end": 80.8
+ },
+ {
+  "i": 29,
+  "text": "The whole outside is covered in thick rubber tiles, with small holes inside.",
+  "start": 80.95,
+  "end": 85.21
+ },
+ {
+  "i": 30,
+  "text": "If somebody sends out a sound to find you, the rubber soaks it up, and only a weak echo goes back.",
+  "start": 85.36,
+  "end": 90.29
+ },
+ {
+  "i": 31,
+  "text": "They also keep noise from inside from getting out.",
+  "start": 90.44,
+  "end": 93.0
+ },
+ {
+  "i": 32,
+  "text": "And then there are the people.",
+  "start": 93.15,
+  "end": 94.33
+ },
+ {
+  "i": 33,
+  "text": "When it really matters, everyone who isn't working goes to bed.",
+  "start": 94.48,
+  "end": 97.47
+ },
+ {
+  "i": 34,
+  "text": "No showers.",
+  "start": 98.02,
+  "end": 99.03
+ },
+ {
+  "i": 35,
+  "text": "No loud music.",
+  "start": 99.58,
+  "end": 100.61
+ },
+ {
+  "i": 36,
+  "text": "Nobody drops a spanner.",
+  "start": 100.76,
+  "end": 102.1
+ },
+ {
+  "i": 37,
+  "text": "Nobody lets a door slam.",
+  "start": 102.25,
+  "end": 103.71
+ },
+ {
+  "i": 38,
+  "text": "A modern submarine moving slowly can be quieter than the sea around it.",
+  "start": 103.86,
+  "end": 107.29
+ },
+ {
+  "i": 39,
+  "text": "It gets so good that it becomes a problem.",
+  "start": 107.44,
+  "end": 109.61
+ },
+ {
+  "i": 40,
+  "text": "In 2009, a British and a French submarine were out in the Atlantic, both of them hiding, both of them carrying nuclear missiles.",
+  "raw": "In {2009|two thousand nine}, a British and a French submarine were out in the Atlantic, both of them hiding, both of them carrying nuclear missiles.",
+  "say": "In two thousand nine, a British and a French submarine were out in the Atlantic, both of them hiding, both of them carrying nuclear missiles.",
+  "start": 109.76,
+  "end": 116.64
+ },
+ {
+  "i": 41,
+  "text": "And they hit each other.",
+  "start": 116.79,
+  "end": 117.86
+ },
+ {
+  "i": 42,
+  "text": "Neither one had heard the other coming.",
+  "start": 118.01,
+  "end": 119.91
+ },
+ {
+  "i": 43,
+  "text": "Nobody was hurt, and both of them got home.",
+  "start": 120.06,
+  "end": 122.2
+ },
+ {
+  "i": 44,
+  "text": "The French first thought they had hit a container.",
+  "start": 122.35,
+  "end": 124.7
+ }
+]
