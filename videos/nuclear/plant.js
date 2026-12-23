@@ -55,12 +55,14 @@ const bundle = (X, x, y, w, z0, z1, { col = mix(PAL.ground, PAL.line, 0.2), glow
 const RVo = rnd([[0, -8], [15, -7], [27, 2], [27, 24], [27, 72], [31, 78], [31, 92], [34, 92], [34, 98]], 0, 3), RVi = rnd([[0, -5.4], [13.5, -4.6], [24.5, 4], [24.5, 24], [24.5, 98]], 0, 3);
 const HDo = rnd([[34, 98], [34, 104], [29, 104.6], [25, 116], [12, 122], [0, 122]], 2, 5), HDi = rnd([[24.5, 98], [24.5, 101], [24, 111], [12, 118.6], [0, 118.6]], 1, 4);
 const CRV = camera(-24, 13), XRV = shop(CRV);
+// a speed setting added up over time by the renderer (o.$), or the plain t * setting
+const RUN$ = (o, k, d) => o.$ && o.$[k] !== undefined ? o.$[k] : d;
 reg('RV', CRV, (t, o = {}) => { const X = XRV, { K, S } = X, O = [0, 0, 0], pw = o.pow === undefined ? 0.8 : o.pow, fl = o.fl === undefined ? 1 : o.fl, rod = o.rod === undefined ? 0.9 : o.rod, lid = o.lid || 0, core = o.core === undefined ? 1 : o.core, lvl = o.lvl === undefined ? 1 : o.lvl, melt = o.melt || 0; let s = '';
   s += X.inside(O, RVi, 'mid') + X.wall(O, RVo, RVi);
   // core barrel, bottom plate, top plate
   const B = 20.5, z0 = 15, z1 = 57, zu = 90; s += X.inside(O, [[B, 9], [B, zu]], 'lo');
   // nozzles: cold in on the left, hot out on the right
-  for (const [e, col] of [[-1, COLD], [1, HOT]]) { s += X.pipe([[e * 24, 0, 85], [e * 62, 0, 85]], 6.4, mix(PAL.ground, col, 0.75)) + X.flow([[e * (e < 0 ? 62 : 22), 0, 85], [e * (e < 0 ? 24 : 62), 0, 85]], 6, t * fl, 26, e < 0 ? '#e2f4fa' : '#ffd9ae', { gap: 13, len: 6, n: 3 }) + X.ring([e * 62, 0, 85], [1, 0, 0], 6.4, PAL.line, 2.6, 1); }
+  for (const [e, col] of [[-1, COLD], [1, HOT]]) { s += X.pipe([[e * 24, 0, 85], [e * 62, 0, 85]], 6.4, mix(PAL.ground, col, 0.75)) + X.flow([[e * (e < 0 ? 62 : 22), 0, 85], [e * (e < 0 ? 24 : 62), 0, 85]], 6, RUN$(o, 'fl', t * fl), 26, e < 0 ? '#e2f4fa' : '#ffd9ae', { gap: 13, len: 6, n: 3 }) + X.ring([e * 62, 0, 85], [1, 0, 0], 6.4, PAL.line, 2.6, 1); }
   for (const x of [-9, 9]) s += X.ring([x, 23, 85], [0, 1, 0], 5.6, PAL.line, 2, 0.8) + K.poly(ringAt([x, 22.9, 85], [0, 1, 0], 5.6, 30), mix(PAL.ground, x < 0 ? COLD : HOT, 0.6), ST('mid', 1));
   // the fuel, back rows first
   const L = [], w = 4.2; for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) { const x = (i - 4) * w, y = j * w + 1.4; if (Math.hypot(x, y) > 19.2) continue; const k = clamp(core * 46 - (i + (4 - j) * 9) * 1) , dz = (1 - sm(k)) * 70; if (k <= 0) continue; const g = pw * (0.5 + 0.12 * Math.sin(t * 5 + i * 2 + j)) * (1 - 0.35 * Math.hypot(x, y) / 19);
@@ -140,9 +142,9 @@ reg('PZ', CPZ, (t, o = {}) => { const X = XPZ, { K, S } = X, O = [0, 0, 0], ht =
 const CPP = camera(-28, 14), XPP = shop(CPP);
 reg('PP', CPP, (t, o = {}) => { const X = XPP, { K, S } = X, O = [0, 0, 0], v = o.spd === undefined ? 1 : o.spd, a0 = (o.ang === undefined ? t * 9 : o.ang); let s = '';
   // casing (a fat bowl), suction from below, out to the right
-  const Co = [[8, -30], [8, -14], [13, -10], [19, -4], [20.5, 4], [17, 12], [12, 15]], Ci = [[6, -30], [6, -13], [11, -8.4], [16.8, -3], [18, 4], [15, 10.4], [12, 12.6]]; s += X.inside(O, Ci, 'mid') + X.pipe([[14, 5, 3], [52, 5, 3]], 6.2, mix(PAL.ground, COLD, 0.8)) + X.flow([[16, 5, 3], [52, 5, 3]], 5.6, t * v, 34, '#e2f4fa', { gap: 11, len: 5, n: 3 }) + X.ring([52, 5, 3], [1, 0, 0], 6.2, PAL.line, 2.4, 1);
-  const IN = bend([[-52, 0, -44], [-18, 0, -44], [-4, 0, -42], [0, 0, -34], [0, 0, -26]]); s += X.pipe(IN, 6, mix(PAL.ground, COLD, 0.8)) + X.flow(IN, 5.6, t * v, 34, '#e2f4fa', { gap: 11, len: 5, n: 3 });
-  for (let i = 0; i < 34; i++) { const u = mod(t * v * 0.9 + h1(i), 1), a = h1(i * 3) * Math.PI, sp = a + u * 3; const r = u < 0.5 ? 5 * h1(i * 5) : lerp(5 * h1(i * 5), 16, (u - 0.5) * 2), z = u < 0.5 ? -28 + 40 * u * 1 : lerp(-8, 5, (u - 0.5) * 2); s += X.glow([r * Math.cos(sp), Math.abs(r * Math.sin(sp)) * 0.6, z], 2.2, 0.55, 'puff'); }
+  const Co = [[8, -30], [8, -14], [13, -10], [19, -4], [20.5, 4], [17, 12], [12, 15]], Ci = [[6, -30], [6, -13], [11, -8.4], [16.8, -3], [18, 4], [15, 10.4], [12, 12.6]]; s += X.inside(O, Ci, 'mid') + X.pipe([[14, 5, 3], [52, 5, 3]], 6.2, mix(PAL.ground, COLD, 0.8)) + X.flow([[16, 5, 3], [52, 5, 3]], 5.6, RUN$(o, 'spd', t * v), 34, '#e2f4fa', { gap: 11, len: 5, n: 3 }) + X.ring([52, 5, 3], [1, 0, 0], 6.2, PAL.line, 2.4, 1);
+  const IN = bend([[-52, 0, -44], [-18, 0, -44], [-4, 0, -42], [0, 0, -34], [0, 0, -26]]); s += X.pipe(IN, 6, mix(PAL.ground, COLD, 0.8)) + X.flow(IN, 5.6, RUN$(o, 'spd', t * v), 34, '#e2f4fa', { gap: 11, len: 5, n: 3 });
+  for (let i = 0; i < 34; i++) { const u = mod(RUN$(o, 'spd', t * v) * 0.9 + h1(i), 1), a = h1(i * 3) * Math.PI, sp = a + u * 3; const r = u < 0.5 ? 5 * h1(i * 5) : lerp(5 * h1(i * 5), 16, (u - 0.5) * 2), z = u < 0.5 ? -28 + 40 * u * 1 : lerp(-8, 5, (u - 0.5) * 2); s += X.glow([r * Math.cos(sp), Math.abs(r * Math.sin(sp)) * 0.6, z], 2.2, 0.55, 'puff'); }
   // impeller: twisted blades on a hub
   const Q = []; for (let i = 0; i < 7; i++) { const a = a0 + i / 7 * TAU, P = (r, d, z) => [r * Math.cos(a + d), r * Math.sin(a + d), z]; Q.push({ d: CPP.D(P(9, 0.2, 0)), s: K.poly([P(4, 0, 6), P(9, 0.12, 5), P(14.5, 0.3, 3), P(14.2, 0.66, -3), P(8, 0.5, -7), P(4, 0.4, -7)], mix(PAL.ground, PAL.line, 0.3 + 0.4 * Math.max(0, Math.sin(a - 2))), ST('hi', 1.4)) }); } Q.push({ d: 0, s: S.tube([0, 0, -7], [0, 0, 8], 4.4, 'hi') }); s += paint(Q);
   s += X.wall(O, Co, Ci) + K.cut([[-12, 0, 12.6], [-3, 0, 12.6], [-3, 0, 26], [-9, 0, 26], [-9, 0, 17], [-20, 0, 17], [-20, 0, 13]]) + K.cut([[12, 0, 12.6], [3, 0, 12.6], [3, 0, 26], [9, 0, 26], [9, 0, 17], [20, 0, 17], [20, 0, 13]]);
