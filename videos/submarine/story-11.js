@@ -30,5 +30,5 @@ story(11, 'TORPEDOES', [
   [24, 'ZV', [0, 0, 0], 330, 'FOLLOWING, LISTENING, COLLECTING', { o: { chase: 1 } }],
   [25, 'ZB', [22, 0, 4], 100, '12 TUBES FOR CRUISE MISSILES', { s: { op: 1, cut: 0, spd: 0.4 }, o: { lit: 'vls' } }],
   [26, 'ZES', [0, 0, 14], 130, 'ROOM FOR NINE DIVERS', { s: { w: [0, 1], lid: 0, go: 0 }, o: { div: 1, hatch: 12 } }],
-  [27, 'ZES', [20, 0, 34], 200, 'OUT, AND BACK AGAIN', { s: { w: 1, lid: 1, go: [0, 1] }, o: { div: 1, hatch: 12 } }],
+  [27, 'ZES', [28, 0, 36], 190, 'OUT, AND BACK AGAIN', { s: { w: 1, lid: 1, go: [0, 1] }, o: { div: 1, hatch: 12 }, rampD: 5.4 }],
 ]);

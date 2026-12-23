@@ -8,7 +8,7 @@ story(14, 'WHEN IT GOES WRONG', [
   [6, 'ZTS', [0, 0, 0], 160, 'THE NAVY\u2019S MOST LIKELY STORY', { s: { br: 0, pit: 0, cut: 1, spd: 0.4 } }],
   [7, 'ZFL', [-4, 0, 4], 118, 'A PIPE GIVES WAY', { s: { leak: [0, 1], spark: 0, dark: 0, w: 0 } }],
   [8, 'ZFL', [0, 0, 2], 140, 'LIKE A CUTTING TORCH', { s: { leak: 1, w: 0.2 } }],
-  [9, 'ZFL', [30, 0, 0], 110, 'THE REACTOR SHUTS ITSELF DOWN', { s: { spark: 1, dark: [0, 1] } }],
+  [9, 'ZFL', [17, 0, 0], 95, 'THE REACTOR SHUTS ITSELF DOWN', { s: { spark: 1, dark: [0, 1] } }],
   [10, 'ZTS', [0, 0, 0], 170, 'NO SPEED, NO LIFT', { s: { pow: 0.05, spd: 0, pit: 6 } }],
   [11, 'ZTS', [0, 0, 6], 170, 'BLOW THE TANKS', { s: { blow: 1, pit: 12 } }],
   [12, 'ZIB', [0, 0, 0], 190, 'THE COLD AIR FREEZES', { s: { air: 1, ice: [0, 0.7] } }],

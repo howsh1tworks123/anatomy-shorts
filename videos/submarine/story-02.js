@@ -25,7 +25,7 @@ story(2, 'THE HULL', [
   [22, 'ZB', [0, 0, 0], 130, 'CREAKS AND POPS', { s: { cut: 1, dep: [90, 130], pit: -6 } }],
   [23, 'ZB', [0, 0, 0], 160, 'SMALLER BOAT, LESS LIFT', { s: { cut: 0, pit: -4 } }],
   [24, 'ZB', [0, 0, 0], 150, 'PUMPING WATER OUT ON THE WAY DOWN', { s: { blow: 0.5, dep: [130, 170], pit: -8 } }],
-  [25, 'ZD', [0, -30, -260], 640, 'THREE DEPTHS', { s: { d: 200, pit: -4 }, o: { marks: [[-240, 'TEST DEPTH'], [-340, 'SAFETY MARGIN'], [-430, 'CRUSH DEPTH', 1]] } }],
+  [25, 'ZD', [0, -30, -292], 660, 'THREE DEPTHS', { s: { d: 200, pit: -4 }, o: { marks: [[-240, 'TEST DEPTH'], [-340, 'SAFETY MARGIN'], [-430, 'CRUSH DEPTH', 1]] } }],
   [26, 'ZD', [10, -30, -250], 500, 'TEST DEPTH', { s: { d: 240 }, o: { marks: [[-240, 'TEST DEPTH', 1], [-340, 'SAFETY MARGIN'], [-430, 'CRUSH DEPTH']] } }],
   [27, 'ZD', [10, -30, -320], 500, 'SAFETY MARGIN', { s: { d: 330 }, o: { marks: [[-240, 'TEST DEPTH'], [-340, 'SAFETY MARGIN', 1], [-430, 'CRUSH DEPTH']] } }],
   [28, 'ZD', [10, -30, -400], 500, 'CRUSH DEPTH (DISTANCES NOT TO SCALE)', { s: { d: 420 }, o: { marks: [[-240, 'TEST DEPTH'], [-340, 'SAFETY MARGIN'], [-430, 'CRUSH DEPTH', 1]] } }],

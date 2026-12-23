@@ -9,7 +9,7 @@ story(0, 'HOW DOES A NUCLEAR SUBMARINE WORK?', [
   ['4|water', 'ZSH', [0, 0, 14], 90, '', { o: { w: 1 } }],
   [5, 'ZF', [0, 0, 34], 330, ''],
   ['5|listening', 'ZBF', [-20, 0, 0], 260, '', { s: { dep: 60, tow: 1, vent: 0, inflow: 0, pit: 0, ping: 0 } }],
-  [6, 'RV', [0, 0, 50], 270, '', { s: { rod: [0.2, 1], pow: [0.1, 1] }, rampD: 1.4 }],
+  [6, 'ZRM', [0, 0, 62], 240, '', { s: { rod: [0.2, 0.95], pow: [0.1, 1], mag: 1, fl: 1, boil: 0.8, st: 0.6 }, rampD: 1.4 }],
   [7, 'ZBRF', [0, 0, 12], 126, ''],
   ['8|hide', 'ZBF', [0, 0, 2], 196, '', { s: { dep: 70, tow: 0, pit: 0, blow: 0, spd: 0.4 }, o: {} }],
   ['8|bring', 'ZBU', [2, 0, 13], 120, '', { o: { zz: 1 } }],

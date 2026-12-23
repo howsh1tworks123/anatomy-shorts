@@ -2,7 +2,7 @@ story(17, 'ONE LAST LOOK', [
   [0, 'ZB', [0, 0, 6], 170, 'ALL OF IT', { s: { dep: 0, cut: 1, spd: 0.4, vent: 0, inflow: 0, pow: 1 } }],
   [1, 'ZB', [0, 0, 4], 160, 'AIR OUT, WATER IN', { s: { cut: 0, vent: 1, inflow: 1, dep: [0, 20] } }],
   [2, 'ZH', [0, 0, 0], 230, 'A ROUND HULL', { s: { p: [0.3, 1], rib: 1 } }],
-  [3, 'RV', [0, 0, 50], 240, 'A SMALL ROOM, 33 YEARS', { s: { pow: 1, rod: 0.9, fl: 1 } }],
+  [3, 'ZRM', [0, 0, 60], 240, 'A SMALL ROOM, 33 YEARS', { s: { pow: 1, rod: 0.9, mag: 1, fl: 1, boil: 0.8, st: 0.6 } }],
   [4, 'ZP', [-1, 0, 0], 24, 'A FAN IN A TUBE', { s: { open: 1, spd: 0.8 } }],
   [5, 'ZB', [-90, 0, 0], 250, 'A CABLE FULL OF EARS', { s: { tow: 1, vent: 0, inflow: 0, dep: 80 } }],
   [6, 'ZN', [0, 0, 14], 130, 'EVERY TURN SINCE THE HARBOUR', { s: { turn: 1, push: 1 } }],

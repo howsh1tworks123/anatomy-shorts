@@ -1,7 +1,7 @@
 story(5, 'STAYING SILENT', [
   [0, 'ZB', [0, 0, 0], 200, 'WHERE IS IT?', { s: { dep: 60, spd: 0.3, op: [1, 0.12] }, rampD: 6 }],
   [1, 'ZB', [0, 0, 8], 220, 'NO LIGHT, NO RADAR', { s: { op: 0.35, dep: 30 }, o: { ray: 1 } }],
-  [2, 'ZY', [0, 0, 4], 190, 'SOUND GOES A LONG WAY', { s: { k: [0, 1] }, o: { m: 'chan', whale: 0 }, st: '4 TIMES FASTER THAN IN AIR' }],
+  [2, 'ZY', [-7, 0, 7], 190, 'SOUND GOES A LONG WAY', { s: { k: [0, 1] }, o: { m: 'chan', whale: 0 }, st: '4 TIMES FASTER THAN IN AIR' }],
   [3, 'ZB', [0, 0, 0], 160, 'DON\u2019T MAKE A SOUND', { s: { op: 1, dep: 80, spd: 0.3 } }],
   [4, 'ZR', [0, 0, 0], 200, 'EVERYTHING THAT SPINS, SHAKES', { s: { raft: 0, shake: 1 } }],
   [5, 'ZR', [0, 0, -6], 250, 'BOLTED DOWN: THE HULL SHAKES TOO'],
@@ -9,7 +9,7 @@ story(5, 'STAYING SILENT', [
   [7, 'ZR', [0, 0, -14], 120, 'THE RUBBER SWALLOWS THE SHAKING'],
   [8, 'ZR', [-20, 0, 6], 120, 'SOFT PIECES IN THE PIPES'],
   [9, 'PP', [0, 0, 44], 330, 'THE PUMPS BY THE REACTOR', { s: { spd: 1 } }],
-  [10, 'RV', [0, 0, 50], 260, 'HOT WATER RISES BY ITSELF', { s: { pow: 0.5, rod: 0.8, fl: 0.4 } }],
+  [10, 'ZRM', [24, 0, 66], 280, 'HOT WATER RISES BY ITSELF', { s: { pow: 0.6, rod: 0.8, mag: 1, fl: 0.4, boil: 0.5, st: 0.4 } }],
   [11, 'PP', [0, 0, 30], 260, 'PUMPS OFF', { s: { spd: [0.6, 0] } }],
   [12, 'ZP', [0, 0, 0], 28, 'THE PROPELLER', { s: { spd: 0.5, cav: 0 }, o: { old: 1 } }],
   [13, 'ZP', [-1, 0, 0], 22, 'THE WATER BOILS, COLD', { s: { spd: [0.5, 1.4], cav: [0, 1] }, o: { old: 1 } }],

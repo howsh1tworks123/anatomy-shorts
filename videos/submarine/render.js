@@ -170,7 +170,7 @@ const client = () => {
     const scr = (v, lb, box) => { const q = lb.proj ? lb.at : K[v].P(lb.at); return [FX + (q[0] - box[0]) / box[2] * FW, FY + (q[1] - box[1]) / box[3] * FH]; };
     let ui = '';
     if (FULL) { // the name of the chapter for its first seconds, then only the channel name, small
-      const ch = b.chapter, title = ch === 0 ? window.CH[0] : `${String(ch).padStart(2, '0')}  ${window.CH[ch]}`, a = sm((t - 0.25) / 0.5) * (1 - sm((t - 4.6) / 0.7));
+      const ch = b.chapter, title = ch === 0 ? window.CH[0] : `${String(ch).padStart(2, '0')}  ${window.CH[ch]}`, a = window.TITLE ? 0 : sm((t - 0.25) / 0.5) * (1 - sm((t - 4.6) / 0.7));
       // soft shade in the corners with text, so it reads on top of any drawing
       ui += `<ellipse cx="120" cy="1060" rx="900" ry="230" fill="url(#shadG)"/><ellipse cx="120" cy="40" rx="800" ry="${(150 + 80 * a).toFixed(1)}" fill="url(#shadG)"/>`;
       ui += T(44, 62, 26, 'HOW SH*T WORKS', { ls: 0.16, op: 0.8, stroke: true }); if (a > 0.01) ui += T(44, 124, 60, title, { w: 800, fill: '#f5ecc2', ls: 0.03, op: a, stroke: true });
