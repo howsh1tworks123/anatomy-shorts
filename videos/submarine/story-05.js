@@ -26,7 +26,8 @@ story(5, 'STAYING SILENT', [
   [24, 'ZV', [0, 0, 0], 540, 'TOO GOOD', { s: { see: [1, 0.25], k: 0 } }],
   [25, 'ZO', [0, 0, 0], 330, 'THE ATLANTIC, 2009', { o: { lon: -18, lat: 42, dots: [[-14, 46, 'm'], [-17, 45, 'm']] } }],
   ['25|hiding', 'ZV', [0, 0, 0], 520, 'BOTH OF THEM HIDING', { s: { k: [0, 0.7], see: 0.3 } }],
-  [26, 'ZV', [0, 0, 0], 240, 'AND THEY HIT EACH OTHER', { s: { k: [0.7, 1], see: 0.8, hit: 0 }, rampD: 0.8 }],
+  [26, 'ZV', [0, 0, 0], 240, 'OUT THERE IN THE DARK', { s: { k: [0.7, 0.95], see: 0.8, hit: 0 }, rampD: 1.5 }],
+  ['26|into', 'ZV', [0, 0, 0], 225, 'THEY RAN INTO EACH OTHER', { s: { k: [0.95, 1], see: 0.9, hit: 1 }, rampD: 0.3 }],
   [27, 'ZV', [0, 0, 0], 210, 'NEITHER HEARD THE OTHER', { s: { k: 1, hit: 1, see: 1 } }],
   [28, 'ZV', [0, 0, 0], 470, 'BOTH GOT HOME', { s: { k: [1, 0.4], hit: 0 } }],
 ]);
