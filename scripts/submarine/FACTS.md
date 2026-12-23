@@ -1,0 +1,25 @@
+# Facts checked Dec 2026 for the submarine long video. Example boat: Virginia class (USA). "calc" = worked out here, "est" = outside estimate, the real number is secret.
+- Virginia class: 115 m, 10.4 m wide, 7,800 long tons (7,900 t) submerged, crew ~132-135, 25+ knots, "more than 800 feet" (244 m), 4 torpedo tubes, 12 vertical tubes for Tomahawk, 9-man lock-out chamber (Navy fact file, HII, Seaforces). Surfaced ~6,930 t, so ~900 t of water to dive (calc).
+- Reactor: 33 years without refuelling (Navy, FAS). ~210 MW heat, 40,000 shaft hp (GlobalSecurity, est). Fuel at least 93% U-235 (DOE/MIT), land plants up to 5%. 1 kg U-235 split = ~1,800 t diesel (calc). "Believed" to run without main pumps at part power (GlobalSecurity, est).
+- Pressure: 240 m = 240 t per m2 (calc), 6 trucks of 40 t. Hatch 75 cm wide: ~105 t (calc). Hull shrink ~1 cm across (calc, 5 cm wall assumed: say "something like"). String trick: anecdotal, many sailors.
+- Emergency blow air 4,500 psi = ~300 bar (Star-Advertiser on Greeneville). Greeneville/Ehime Maru 9 Feb 2001, 9 dead (NTSB).
+- Sound ~1,500 m/s in sea, 340 in air. Channel axis ~1,000 m; convergence zones every 50-60 km (DOSITS). Blue whale located at 200 km, 189 dB source level (PubMed 17672667).
+- Raft mounting: British, 1960s. Anechoic tiles: rubber with voids. Cavitation = main propeller noise. Vanguard / Le Triomphant collided 3-4 Feb 2009, neither detected the other, no injuries.
+- Navigation: WSN-7 needs a GPS fix about every 8 hours (militaryaerospace). San Francisco 8 Jan 2005: ~160 m deep, flank speed, 675 km SE of Guam, seamount not on the chart in use but on others; 1 dead, 90+ hurt (Wikipedia, Navy).
+- Photonics masts, cable through the hull, control room on the wide second deck. Xbox: $38,000 panel replaced by <$30 controller (Virginian-Pilot/CBS 2017).
+- VLF reaches 15-30 m down, one way only.
+- Air: O2 0.84 kg a person a day (NASA) x 135 = 113 kg, = ~130 l of water split (calc). CO2 ~1 kg each. Average CO2 3,500 ppm in missile boats (NRC), ~8x outside. Amine scrubber. Candle ~66 ft3 = 1.9 m3 O2 = ~3 person-days (calc).
+- Fresh water 10,000-40,000 US gal a day (weak source): "tens of thousands of litres".
+- Life: 8-hour watches, 24-hour day; hot racking, 3 to 2 beds; fresh food gone in 1-2 weeks; cans on the floor with boards; steak and lobster halfway (AP, NPR, Takeout). Trash cans with weights through a vertical tube. Sanitary tank blown with air; Virginia class reported to have vacuum toilets.
+- Radiation: fleet average well under natural background (NT-19-2, NT-25-2).
+- Nautilus: North Pole 3 Aug 1958. Triton 24 Feb-25 Apr 1960: 26,723 nmi = 49,500 km, 60 days 21 h. HMS Vengeance 2026: 217 days (Navy Lookout, reported, not official).
+- Mk 48: 5.8 m, 53 cm, 1,680 kg, ~295 kg explosive, Otto fuel, wire (Navy). Bubble under the keel (VT thesis, DTIC). Belgrano 1982 (Conqueror), Iranian frigate Dena 4 Mar 2026 (USS Charlotte): the only two ships sunk by nuclear submarines.
+- Trident II: 13.4 m, 59 t, 7,400+ km (Navy, CSIS), gas generator makes steam, motor lights after leaving the water, star sighting, ~90 m CEP. Ohio class: 170 m, 18,750 long tons, 155 crew, 20 missiles, two crews, ~77 days.
+- Thresher: 10 Apr 1963, 129 dead, 350 km E of Cape Cod. "Have positive up-angle, attempting to blow" ~9:13, collapse 9:18 (NAVSEA, Naval Submarine League). Wreck 8,400 ft = 2,560 m. Brazed joint = probable cause, not proven. Ice in the blow piping. SUBSAFE: no certified boat lost. Scorpion 1968, 99 dead, not certified.
+- Kursk: 12 Aug 2000, 118 dead, 108 m, 134 s between explosions, peroxide practice torpedo, 23 alive in the ninth compartment, hours; cartridge fire; divers opened the hatch ~21 Aug; raised 8 Oct 2001 with 26 cables, bow cut off (Mammoet, AFP). 154 m long.
+- Escape: suit to 180 m, 2-3.7 m/s. NATO rescue system: 610 m, 15 a trip, Norway/France/UK, kept at Faslane.
+- Build: Electric Boat and Newport News, modules by barge, ~5 billion dollars with the longer hull (CRS 2026), 1.1-1.2 boats a year.
+- End: reactor compartments to Hanford, 144 by Oct 2024.
+Pages could not be opened from here (network rules), only search summaries: rounded wording where sources differ.
+- Ice: Nautilus met ice 18 m down in the Bering Strait and turned back, second try worked (EBSCO, CT archive). Upward sonar measures the ice (NSIDC, Physics Today).
+- Hunting: SOSUS from the early 1950s, Greenland-Iceland-UK gap (DOSITS, Wikipedia). P-8 carries up to 129 sonobuoys (Boeing). Magnetic sensors not on the P-8, on other planes. Gotland photographed USS Ronald Reagan in exercise Dec 2005 (Navy, Wikipedia); leased by the US for training.
