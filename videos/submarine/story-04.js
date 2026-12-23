@@ -21,7 +21,7 @@ story(4, 'MAKING IT MOVE', [
   [19, 'ZB', [-46, 0, 0], 54, 'UP AND DOWN', { s: { fin: [-22, 22] }, o: { lit: 'fins' }, rampD: 2.4 }],
   [20, 'ZB', [36, 0, 0], 60, 'SMALL ONES NEAR THE FRONT', { s: { fin: 0, bp: [1, 0] }, o: { lit: 'planes' }, rampD: 4 }],
   [21, 'ZC', [0, 0, 12], 90, 'PILOT AND CO-PILOT', { s: { roll: 0, pit: 0, dep: 150 } }],
-  [22, 'ZC', [0, 0, 26], 90, 'THEY FLY ON NUMBERS', { s: { dep: [150, 170], pit: -3 } }],
+  [22, 'ZC', [0, 6, 22], 128, 'THEY FLY ON NUMBERS', { s: { dep: [150, 170], pit: -3 } }],
   [23, 'ZC', [0, 0, 16], 150, 'A HARD TURN', { s: { roll: [0, 20], pit: 0 }, o: { loose: 1 }, rampD: 2.6 }],
   [24, 'ZB', [20, 0, -8], 170, 'CLOSE TO THE BOTTOM', { s: { spd: 1.5, pit: -6 }, o: { floor: 1 } }],
   [25, 'ZB', [0, 0, -4], 180, 'THE BACK PLANES ARE STUCK', { s: { pit: [-6, -30], fin: 26, dep: [60, 180] }, st: 'LESS THAN A MINUTE' }],
