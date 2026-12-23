@@ -6,7 +6,8 @@ os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 from qwen_tts import Qwen3TTSModel
 from faster_whisper import WhisperModel
 torch.set_num_threads(4); SAY = re.compile(r"\{([^|}]*)\|([^}]*)\}"); D = '../videos/submarine/audio/'; NUM = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand and a".split())
-want = [l.strip().split('|', 1) for l in open(sys.argv[1]) if '|' in l]; J = []
+want = [l.strip().split('|', 1) for l in open(sys.argv[1]) if '|' in l]; J = []; OK = float(os.environ.get('OK', 0.05)) # good enough: not taken again
+slow = lambda s: re.sub(r'^(And then|And|But|So|Then|Because) (?=\w)', r'\1, ', s) # even rounds: a comma after the first word, when a line keeps coming out too fast
 for n, say in want:
     S = [s.strip() for l in open(glob.glob(f'../scripts/submarine/say/{n}-*.md')[0]) if l.strip() and l[0] != '#' for s in re.split(r"(?<=[.!?])\s+", l) if s.strip()]; raw = [s for s in S if SAY.sub(r"\2", s) == say]
     if not raw: print('NOT IN THE SCRIPT', n, say); continue
@@ -23,9 +24,9 @@ def judge(a, sr, say):
 for j in J: a, sr = sf.read(j['f'], dtype='float32'); j['best'] = (*judge(a, sr, j['say']), None); print('old', j['n'], round(j['best'][0], 2), j['best'][1], '|', j['say'], flush=True)
 m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.bfloat16); p = m.create_voice_clone_prompt(ref_audio="voices/anatomy-male-a.wav", ref_text=open("voices/anatomy-male-a.txt").read().strip(), x_vector_only_mode=False)
 for r in range(int(sys.argv[2])):
-    todo = sorted([j for j in J if j['best'][0] > 0.05], key=lambda j: len(j['say'])); print(f'== round {r + 1}: {len(todo)} sentences left', flush=True)
+    todo = sorted([j for j in J if j['best'][0] > OK], key=lambda j: len(j['say'])); print(f'== round {r + 1}: {len(todo)} sentences left', flush=True)
     for k in range(0, len(todo), 10):
-        B = todo[k:k + 10]; ws, sr = m.generate_voice_clone(text=[j['say'] for j in B], language=["English"] * len(B), voice_clone_prompt=p, max_new_tokens=int(12.5 * (3 + 0.75 * max(len(j['say'].split()) for j in B))))
+        B = todo[k:k + 10]; ws, sr = m.generate_voice_clone(text=[slow(j['say']) if r % 2 and 'w/s' in j['best'][1] and float(re.search(r'([\d.]+)w/s', j['best'][1])[1]) > 4.8 else j['say'] for j in B], language=["English"] * len(B), voice_clone_prompt=p, max_new_tokens=int(12.5 * (3 + 0.75 * max(len(j['say'].split()) for j in B))))
         for j, a in zip(B, ws):
             a = np.asarray(a, dtype=np.float32); bad, note = judge(a, sr, j['say'])
             if bad < j['best'][0]: j['best'] = (bad, note, a); sf.write(j['f'], a, sr); print('new', j['n'], round(bad, 2), note, '|', j['say'], flush=True)
