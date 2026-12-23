@@ -4,7 +4,7 @@
 // spoken words (EVENTS), camera zooms that run at an even rate over any range, readouts that count.
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), { chromium } = require('playwright');
 const here = __dirname, A = process.env.AUDIO_DIR || path.join(here, 'audio');
-const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js'], ['nuclear', 'nuclear.js'], ['nuclear', 'plant.js'], ['nuclear', 'fuel.js'], ['nuclear', 'build.js'], ['nuclear', 'events.js'], ['nuclear', 'waste.js'], ['nuclear', 'extra.js']].map(p => path.join(here, '..', ...p)).concat(['land.js', 'fx.js', 'people.js', 'food.js', 'sea.js', 'scenes1.js', 'scenes2.js', 'scenes3.js', 'scenes4.js', 'scenes5.js', 'fx2.js', 'storykit.js'].map(p => path.join(here, p)));
+const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js'], ['nuclear', 'nuclear.js'], ['nuclear', 'plant.js'], ['nuclear', 'fuel.js'], ['nuclear', 'build.js'], ['nuclear', 'events.js'], ['nuclear', 'waste.js'], ['nuclear', 'extra.js']].map(p => path.join(here, '..', ...p)).concat(['land.js', 'fx.js', 'people.js', 'food.js', 'sea.js', 'scenes1.js', 'scenes2.js', 'scenes3.js', 'scenes4.js', 'scenes5.js', 'scenes6.js', 'fx2.js', 'storykit.js'].map(p => path.join(here, p)));
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 // long videos end on the end card (no loop)
@@ -61,6 +61,7 @@ const client = () => {
   const wordAt = (line, w) => { w = w.toLowerCase(); const x = Wd.find(q => q.line === line && q.w.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(w)); if (!x) throw new Error('no word ' + w + ' in line ' + line); return x.start; };
   const beatStart = b => b.word ? wordAt(b.line, b.word) - 0.2 : b.line === 0 ? 0 : L[b.line].start - 0.15;
   const beatEnd = k => k + 1 < B.length ? beatStart(B[k + 1]) : DUR;
+  window.BEATLIST = () => ({ dur: DUR, ev: window.EV, beats: B.map((b, k) => ({ view: b.view, a: beatStart(b), b: beatEnd(k), o: b.o || {}, s: b.s || {} })) });
   const beatAt = t => { let k = 0; for (let i = 0; i < B.length; i++) if (t >= beatStart(B[i])) k = i; return k; };
   let chNow = 0; B.forEach(b => { if (b.ch !== undefined) chNow = b.ch; b.chapter = chNow; });
   // the press state, integrated once so every render is identical: each key follows its beat's target smoothly
@@ -170,6 +171,8 @@ const client = () => {
     let ui = '';
     if (FULL) { // the name of the chapter for its first seconds, then only the channel name, small
       const ch = b.chapter, title = ch === 0 ? window.CH[0] : `${String(ch).padStart(2, '0')}  ${window.CH[ch]}`, a = sm((t - 0.25) / 0.5) * (1 - sm((t - 4.6) / 0.7));
+      // soft shade in the corners with text, so it reads on top of any drawing
+      ui += `<ellipse cx="120" cy="1060" rx="900" ry="230" fill="url(#shadG)"/><ellipse cx="120" cy="40" rx="800" ry="${(150 + 80 * a).toFixed(1)}" fill="url(#shadG)"/>`;
       ui += T(44, 62, 26, 'HOW SH*T WORKS', { ls: 0.16, op: 0.8, stroke: true }); if (a > 0.01) ui += T(44, 124, 60, title, { w: 800, fill: '#f5ecc2', ls: 0.03, op: a, stroke: true });
       const st = (q, a) => T(44, 1080 - 92, 64, val(q.stamp, t), { w: 800, fill: '#f3a257', ls: 0.04, op: a, stroke: true });
       if (b.stamp) ui += st(b, Math.min(1, since / 0.25)); else if (pb.stamp && k > 0 && since < 0.25 && pb.chapter === b.chapter) ui += st(pb, 1 - since / 0.25);
@@ -225,6 +228,7 @@ const client = () => {
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(page, { waitUntil: 'networkidle' });
+  if (process.env.VIVID === '1') await pg.evaluate(() => { window.VIVID = 1; const V = () => { for (const [id, a] of [['flameG', [['0', '#fff6dc', 0.95], ['0.3', '#ffb04a', 0.8], ['0.58', '#ff7f1f', 0.34], ['1', '#e8590c', 0]]], ['arcG', [['0', '#ffffff', 0.95], ['0.26', '#ffb04a', 0.7], ['0.55', '#ff7f1f', 0.28], ['1', '#e8590c', 0]]]]) { const g = document.getElementById(id); if (g) g.innerHTML = a.map(([o, c, p]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${p}"/>`).join(''); } }; V(); });
   for (const p of LIBS) await pg.addScriptTag({ path: p }); pg.on('pageerror', e => { console.log('PAGE ERROR', e.message); });
   await pg.evaluate(([L, Wd, Y]) => { window.TIMING = L; window.WORDS = Wd; window.LAYOUT = Y; window.TAILS = Y.TAIL; }, [timing, words, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W, TAIL, FULL, CAPS, FS }]);
   await pg.addScriptTag({ path: path.join(here, STORY) });
@@ -232,6 +236,7 @@ const client = () => {
   // the Short: a lossless copy of frame 0 on top of the page, for the loop at the end
   if (VERT) { await pg.evaluate(() => window.frame(0)); const first = await pg.screenshot({ type: 'png' });
     await pg.evaluate(async src => { const im = document.createElement('img'); im.id = 'loop'; im.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;opacity:0'; im.src = src; document.body.appendChild(im); await im.decode(); }, 'data:image/png;base64,' + first.toString('base64')); }
+  if (process.argv.includes('--beats')) { console.log(JSON.stringify(await pg.evaluate(() => window.BEATLIST()))); await b.close(); return; } // the shots and event times, for sound.py
   const stills = arg('--stills');
   if (stills) { const sd = path.resolve(here, arg('--stilldir') || 'stills'); fs.mkdirSync(sd, { recursive: true });
     for (const t of stills.split(',').map(Number)) { await pg.evaluate(t => window.frame(t), t); const f = path.join(sd, `t${t.toFixed(2)}.png`); await pg.screenshot({ path: f }); console.log(f); }

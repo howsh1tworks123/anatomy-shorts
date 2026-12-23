@@ -29,7 +29,13 @@ const CAM = { A: camera(-28, 22), B: camera(-76, 14) };
 const LV = norm([-0.45, -0.55, 0.8]);
 const f = n => (Math.round(n * 100) / 100).toString();
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
-const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, '0')).join(''); };
+const mixRaw = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, '0')).join(''); };
+// root.VIVID (set before this file loads): tints of the ground colour go through a clean colour on the way instead of through grey.
+// Blue to cream passes sky blue, blue to orange passes a deep orange. Only the submarine sets it; every other video draws exactly as before.
+const VIA = { [PAL.line]: [[0, PAL.ground], [0.22, '#2a66b8'], [0.5, '#5c9ede'], [0.78, '#c3dff0'], [1, PAL.line]], [PAL.dim]: [[0, PAL.ground], [0.3, '#2468bd'], [0.65, '#4fa3e2'], [1, PAL.dim]], [PAL.lit]: [[0, PAL.ground], [0.12, '#49407c'], [0.32, '#a5532f'], [0.6, '#e07a2c'], [1, '#ff9438']] };
+VIA[mixRaw(PAL.lit, PAL.ground, 0.15)] = VIA[PAL.lit]; // the hot pipes of the power plant
+const VIVID = !!(typeof window !== 'undefined' && window.VIVID);
+const mix = (a, b, t) => { const V = VIVID && a === PAL.ground && VIA[b]; if (!V) return mixRaw(a, b, t); t = Math.max(0, Math.min(1, t)); for (let i = 1; i < V.length; i++) if (t <= V[i][0]) return mixRaw(V[i - 1][1], V[i][1], (t - V[i - 1][0]) / (V[i][0] - V[i - 1][0])); return V[V.length - 1][1]; };
 const TONE = { deep: [PAL.dim, 0.03], lo: [PAL.dim, 0.07], mid: [PAL.line, 0.10], hi: [PAL.line, 0.15], lit: [PAL.lit, 0.30] };
 const SC = { deep: [PAL.dim, 0.45], lo: [PAL.dim, 0.75], mid: [PAL.line, 0.75], hi: [PAL.line, 1], lit: [PAL.lit, 1] };
 const fillFor = (tone, light) => { const [c, w] = TONE[tone]; return mix(PAL.ground, c, w * (0.3 + 0.7 * light)); };
