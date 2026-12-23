@@ -29,7 +29,7 @@ story(9, 'AIR AND WATER', [
   [25, 'ZRM', [10, 0, 66], 260, 'THE REACTOR GETS THE BEST OF IT', { s: { pow: 0.9, fl: 1, rod: 0.9, mag: 1, boil: 0.8, st: 0.6 } }],
   ['25|crew', 'ZSW', [40, 0, 0], 120, 'THEN THE KITCHEN, THEN THE CREW'],
   [26, 'ZSH', [0, 0, 13], 60, 'GET WET', { s: { w: 1, soap: 0 } }],
-  ['26|turn', 'ZSH', [0, 0, 13], 56, 'TURN IT OFF', { s: { w: 0 }, rate: 6 }],
+  ['26|off', 'ZSH', [0, 0, 13], 56, 'TURN IT OFF', { s: { w: 0 }, rate: 6 }],
   ['26|Soap', 'ZSH', [0, 0, 11], 44, 'SOAP', { s: { soap: 1 }, rate: 6 }],
   ['26|Then', 'ZSH', [0, 0, 13], 56, 'RINSE', { s: { w: 1, soap: 0 } }],
 ]);
