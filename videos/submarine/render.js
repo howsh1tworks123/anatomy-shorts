@@ -4,7 +4,7 @@
 // spoken words (EVENTS), camera zooms that run at an even rate over any range, readouts that count.
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), { chromium } = require('playwright');
 const here = __dirname, A = process.env.AUDIO_DIR || path.join(here, 'audio');
-const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js'], ['nuclear', 'nuclear.js'], ['nuclear', 'plant.js'], ['nuclear', 'fuel.js'], ['nuclear', 'build.js'], ['nuclear', 'events.js'], ['nuclear', 'waste.js'], ['nuclear', 'extra.js']].map(p => path.join(here, '..', ...p)).concat(['land.js', 'sea.js', 'scenes1.js', 'scenes2.js', 'scenes3.js', 'scenes4.js', 'scenes5.js', 'storykit.js'].map(p => path.join(here, p)));
+const LIBS = [['plane-brakes', 'plane.js'], ['hydraulic-press', 'press.js'], ['everyday-hydraulics', 'everyday.js'], ['car-engine', 'engine.js'], ['car-brakes', 'brakes.js'], ['brake-pads', 'pads.js'], ['car-wont-start', 'start.js'], ['nuclear', 'nuclear.js'], ['nuclear', 'plant.js'], ['nuclear', 'fuel.js'], ['nuclear', 'build.js'], ['nuclear', 'events.js'], ['nuclear', 'waste.js'], ['nuclear', 'extra.js']].map(p => path.join(here, '..', ...p)).concat(['land.js', 'fx.js', 'people.js', 'sea.js', 'scenes1.js', 'scenes2.js', 'scenes3.js', 'scenes4.js', 'scenes5.js', 'storykit.js'].map(p => path.join(here, p)));
 const timing = JSON.parse(fs.readFileSync(path.join(A, 'timing.json'))), words = JSON.parse(fs.readFileSync(path.join(A, 'words.json')));
 const args = process.argv.slice(2), arg = k => { const i = args.indexOf(k); return i < 0 ? null : args[i + 1]; };
 // long videos end on the end card (no loop)
@@ -17,6 +17,9 @@ const BALLS = { bP: ['#ffd9ae', '#f3a257', '#b8682a'], bN: ['#ffffff', '#f5ecc2'
 const STORY = process.env.STORY || 'story-atom.js';
 // the views this story uses: every view registered in the drawing files whose name stands in quotes in the story
 const VIEWS = ['N', 'O', 'A', 'D', 'B', 'H', 'C', 'E', 'R', 'M', 'W', 'T', 'K', 'X', 'V'].concat(LIBS.slice(7).flatMap(p => [...fs.readFileSync(p, 'utf8').matchAll(/\b(?:reg|boatView)\('(\w+)'/g)].map(m => m[1]))).filter(v => fs.readFileSync(path.join(here, STORY), 'utf8').includes(`'${v}'`));
+// light bloom: what is bright inside the picture frame spreads a soft light around itself (the captions below stay crisp)
+const GLOW = `format=gbrp,split[a][b];[b]crop=${FW}:${FH}:${FX}:${FY},scale=${FW / 4}:${FH / 4}:flags=area,lutrgb=r='clip((val-95)*1.35,0,255)':g='clip((val-105)*1.25,0,255)':b='clip((val-135)*1.1,0,255)',split[c][d];[c]gblur=sigma=3[c1];[d]gblur=sigma=14[d1];[c1][d1]blend=all_mode=addition:all_opacity=0.75,scale=${FW}:${FH}:flags=bicubic,pad=${W}:${H}:${FX}:${FY}:black[g];[a][g]blend=all_mode=screen:all_opacity=0.42,format=yuv420p`;
+if (process.argv.includes('--glow')) { console.log(GLOW.replace(/,format=yuv420p$/, '')); process.exit(); }
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=block" rel="stylesheet">
@@ -26,6 +29,12 @@ const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 ${VIEWS.concat('Z').map(v => hatch('hatch' + v)).join('')}
 <radialGradient id="flameG"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.95"/><stop offset="0.35" stop-color="#f3a257" stop-opacity="0.8"/><stop offset="1" stop-color="#f3a257" stop-opacity="0"/></radialGradient>
 <radialGradient id="arcG"><stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.3" stop-color="#f3a257" stop-opacity="0.7"/><stop offset="1" stop-color="#f3a257" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx="0.5" cy="0.48" r="0.72"><stop offset="0.55" stop-color="#081a40" stop-opacity="0"/><stop offset="1" stop-color="#081a40" stop-opacity="0.5"/></radialGradient>
+<radialGradient id="coolG"><stop offset="0" stop-color="#cfeaf3" stop-opacity="0.75"/><stop offset="0.45" stop-color="#a7d4e4" stop-opacity="0.28"/><stop offset="1" stop-color="#a7d4e4" stop-opacity="0"/></radialGradient>
+<linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="0.12"><stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.6" stop-color="#122650" stop-opacity="0.04"/><stop offset="1" stop-color="#122650" stop-opacity="0.42"/></linearGradient>
+<radialGradient id="shadG"><stop offset="0" stop-color="#081a40" stop-opacity="0.55"/><stop offset="1" stop-color="#081a40" stop-opacity="0"/></radialGradient>
+<linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff2f7" stop-opacity="0"/><stop offset="0.12" stop-color="#dff2f7" stop-opacity="0.42"/><stop offset="0.5" stop-color="#bfe0ea" stop-opacity="0.13"/><stop offset="1" stop-color="#a7d4e4" stop-opacity="0"/></linearGradient>
+<linearGradient id="lampG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.55"/><stop offset="1" stop-color="#f5ecc2" stop-opacity="0.04"/></linearGradient>
 <radialGradient id="puff"><stop offset="0" stop-opacity="0.9" stop-color="#fff"/><stop offset="1" stop-opacity="0" stop-color="#fff"/></radialGradient>
 ${Object.entries(BALLS).map(([k, c]) => `<radialGradient id="${k}" cx="0.36" cy="0.3" r="0.75"><stop offset="0" stop-color="${c[0]}"/><stop offset="0.42" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')}
 <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a7d4e4" stroke-opacity="0.08" stroke-width="1"/></pattern>
@@ -33,7 +42,7 @@ ${Object.entries(BALLS).map(([k, c]) => `<radialGradient id="${k}" cx="0.36" cy=
 </defs><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#grid)"/><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#grid5)"/>
 <g clip-path="url(#area)">
 ${VIEWS.concat('Z').map(v => `<svg id="w${v}" x="${FX}" y="${FY}" width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice"><g id="g${v}"></g></svg>`).join('\n')}
-</g></svg>
+</g><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#vig)"/></svg>
 <svg id="ui" width="${W}" height="${H}"></svg></body></html>`;
 const client = () => {
   const FKL = window.Nuc, { FX, FY, FW, FH, FPS, LOOP0, LOOPD, VIEWS, VERT, W } = window.LAYOUT, CX = W / 2;
@@ -212,7 +221,7 @@ const client = () => {
     await b.close(); return; }
   const out = arg('--out') || path.join(here, 'atom.mp4');
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-ss', String(+arg('--from') || 0), '-i', path.join(A, 'narration.wav'),
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-filter_complex', `[0:v]${GLOW}[v]`, '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   // --from / --to (seconds): one stretch of the video, picture only in time with the sound
   const n = Math.min(Math.round(DUR * FPS), arg('--to') ? Math.round(+arg('--to') * FPS) : 1e9), i0 = Math.round((+arg('--from') || 0) * FPS), t0 = Date.now();
   for (let i = i0; i < n; i++) { await pg.evaluate(t => window.frame(t), i / FPS);
