@@ -15,7 +15,7 @@ Because it was fired from a boat that was moving, and that may not have known it
 Then it corrects itself. It can reach targets more than {7,000|seven thousand} kilometres away, and hit within about {100|one hundred} metres.
 One missile can carry several bombs, and each one can be aimed at a different place.
 Why put them in the sea at all?
-Because you can't find them. If someone attacks a country first, they can hit the airfields, and the bases on land.
+Because out there, nobody can find them. If someone attacks a country first, they can hit the airfields, and the bases on land.
 But they can't hit something they can't find. So they know there will always be an answer.
 And the idea is that nobody dares to start.
 You can like that idea or hate it. But it's why there's always somebody down there, right now, just waiting.

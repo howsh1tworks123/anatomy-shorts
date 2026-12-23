@@ -67,282 +67,282 @@
   "i": 10,
   "text": "But this is what the Navy thinks is most likely.",
   "start": 31.03,
-  "end": 33.43
+  "end": 33.33
  },
  {
   "i": 11,
   "text": "Somewhere in the engine room, a pipe with sea water in it gave way at a joint.",
-  "start": 33.58,
-  "end": 37.73
+  "start": 33.48,
+  "end": 37.63
  },
  {
   "i": 12,
   "text": "At that depth, the water doesn't leak.",
-  "start": 37.88,
-  "end": 39.79
+  "start": 37.78,
+  "end": 39.69
  },
  {
   "i": 13,
   "text": "It comes in like a cutting torch, and fills the room with mist.",
-  "start": 39.94,
-  "end": 43.06
+  "start": 39.84,
+  "end": 42.96
  },
  {
   "i": 14,
   "text": "It hit the electrical panels, and the reactor shut itself down.",
-  "start": 43.21,
-  "end": 46.37
+  "start": 43.11,
+  "end": 46.27
  },
  {
   "i": 15,
   "text": "No reactor, no speed.",
-  "start": 46.52,
-  "end": 48.3
+  "start": 46.42,
+  "end": 48.2
  },
  {
   "i": 16,
   "text": "And without speed, the planes can't lift you.",
-  "start": 48.45,
-  "end": 50.43
+  "start": 48.35,
+  "end": 50.33
  },
  {
   "i": 17,
   "text": "There was one thing left.",
-  "start": 50.58,
-  "end": 51.82
+  "start": 50.48,
+  "end": 51.72
  },
  {
   "i": 18,
   "text": "Blow the tanks.",
-  "start": 51.97,
-  "end": 53.17
+  "start": 51.87,
+  "end": 53.07
  },
  {
   "i": 19,
   "text": "But when air rushes out of a bottle, it gets extremely cold.",
-  "start": 53.32,
-  "end": 56.27
+  "start": 53.22,
+  "end": 56.17
  },
  {
   "i": 20,
   "text": "There was a little moisture in it, and it froze.",
-  "start": 56.42,
-  "end": 58.67
+  "start": 56.32,
+  "end": 58.51
  },
  {
   "i": 21,
   "text": "The ice blocked the pipes.",
-  "start": 58.82,
-  "end": 60.32
+  "start": 58.66,
+  "end": 60.16
  },
  {
   "i": 22,
   "text": "The air stopped.",
-  "start": 60.47,
-  "end": 61.34
+  "start": 60.31,
+  "end": 61.18
  },
  {
   "i": 23,
   "text": "And the boat sank, slowly at first, backwards.",
-  "start": 61.49,
-  "end": 64.2
+  "start": 61.33,
+  "end": 64.04
  },
  {
   "i": 24,
   "text": "It lies in pieces, more than two and a half kilometres down.",
-  "start": 64.35,
-  "end": 67.56
+  "start": 64.19,
+  "end": 67.4
  },
  {
   "i": 25,
   "text": "After that, everything changed.",
-  "start": 67.71,
-  "end": 69.45
+  "start": 67.55,
+  "end": 69.29
  },
  {
   "i": 26,
   "text": "Every joint, every valve, every piece of steel that keeps the sea out has to be checked, and signed for.",
-  "start": 69.6,
-  "end": 75.0
+  "start": 69.44,
+  "end": 74.84
  },
  {
   "i": 27,
   "text": "The blow system was rebuilt.",
-  "start": 75.15,
-  "end": 76.7
+  "start": 74.99,
+  "end": 76.54
  },
  {
   "i": 28,
   "text": "And the reactor can get going again faster.",
-  "start": 76.85,
-  "end": 79.09
+  "start": 76.69,
+  "end": 78.93
  },
  {
   "i": 29,
   "text": "The program is called SUBSAFE.",
   "raw": "The program is called {SUBSAFE|Sub Safe}.",
   "say": "The program is called Sub Safe.",
-  "start": 79.24,
-  "end": 81.4
+  "start": 79.08,
+  "end": 81.24
  },
  {
   "i": 30,
   "text": "Since then, the Americans haven't lost a single submarine that was approved under it.",
-  "start": 81.55,
-  "end": 85.57
+  "start": 81.39,
+  "end": 85.41
  },
  {
   "i": 31,
   "text": "One without that approval, the Scorpion, sank in 1968, with 99 people on board.",
   "raw": "One without that approval, the Scorpion, sank in {1968|nineteen sixty-eight}, with {99|ninety-nine} people on board.",
   "say": "One without that approval, the Scorpion, sank in nineteen sixty-eight, with ninety-nine people on board.",
-  "start": 85.72,
-  "end": 91.7
+  "start": 85.56,
+  "end": 91.54
  },
  {
   "i": 32,
   "text": "The Russians had their own.",
-  "start": 91.85,
-  "end": 93.17
+  "start": 91.69,
+  "end": 93.01
  },
  {
   "i": 33,
   "text": "In August 2000, the Kursk was on an exercise, north of Norway and Russia.",
   "raw": "In August {2000|two thousand}, the {Kursk|Koorsk} was on an exercise, north of Norway and Russia.",
   "say": "In August two thousand, the Koorsk was on an exercise, north of Norway and Russia.",
-  "start": 93.32,
-  "end": 97.64
+  "start": 93.16,
+  "end": 97.48
  },
  {
   "i": 34,
   "text": "It was enormous, 154 metres long.",
   "raw": "It was enormous, {154|one hundred and fifty-four} metres long.",
   "say": "It was enormous, one hundred and fifty-four metres long.",
-  "start": 97.79,
-  "end": 100.93
+  "start": 97.63,
+  "end": 100.77
  },
  {
   "i": 35,
   "text": "And one of its practice torpedoes was leaking.",
-  "start": 101.08,
-  "end": 103.56
+  "start": 100.92,
+  "end": 103.4
  },
  {
   "i": 36,
   "text": "It ran on a kind of peroxide.",
-  "start": 103.71,
-  "end": 105.65
+  "start": 103.55,
+  "end": 105.49
  },
  {
   "i": 37,
   "text": "It's like the stuff you bleach hair with, but much, much stronger.",
-  "start": 105.8,
-  "end": 108.71
+  "start": 105.64,
+  "end": 108.55
  },
  {
   "i": 38,
   "text": "If that touches the wrong metal, it turns into steam and oxygen, all at once.",
-  "start": 108.86,
-  "end": 112.73
+  "start": 108.7,
+  "end": 112.57
  },
  {
   "i": 39,
   "text": "There was an explosion in the front, and a fire.",
-  "start": 112.88,
-  "end": 115.14
+  "start": 112.72,
+  "end": 114.98
  },
  {
   "i": 40,
   "text": "Two minutes and 14 seconds later, the heat set off the other torpedoes.",
   "raw": "Two minutes and {14|fourteen} seconds later, the heat set off the other torpedoes.",
   "say": "Two minutes and fourteen seconds later, the heat set off the other torpedoes.",
-  "start": 115.29,
-  "end": 119.02
+  "start": 115.13,
+  "end": 118.86
  },
  {
   "i": 41,
   "text": "That was so strong that earthquake stations picked it up, in several countries.",
-  "start": 119.17,
-  "end": 122.67
+  "start": 119.01,
+  "end": 122.51
  },
  {
   "i": 42,
   "text": "The Kursk hit the bottom at 108 metres.",
   "raw": "The {Kursk|Koorsk} hit the bottom at {108|one hundred and eight} metres.",
   "say": "The Koorsk hit the bottom at one hundred and eight metres.",
-  "start": 122.82,
-  "end": 125.72
+  "start": 122.66,
+  "end": 125.56
  },
  {
   "i": 43,
   "text": "If you'd stood it on its end, it would have stuck out of the water.",
-  "start": 125.87,
-  "end": 128.69
+  "start": 125.71,
+  "end": 128.59
  },
  {
   "i": 44,
   "text": "Most of the 118 on board died right away.",
   "raw": "Most of the {118|one hundred and eighteen} on board died right away.",
   "say": "Most of the one hundred and eighteen on board died right away.",
-  "start": 128.84,
-  "end": 131.9
+  "start": 128.74,
+  "end": 131.8
  },
  {
   "i": 45,
   "text": "But in the very back, 23 were still alive.",
   "raw": "But in the very back, {23|twenty-three} were still alive.",
   "say": "But in the very back, twenty-three were still alive.",
-  "start": 132.05,
-  "end": 134.84
+  "start": 131.95,
+  "end": 134.74
  },
  {
   "i": 46,
   "text": "One of the officers wrote a list of their names, in the dark.",
-  "start": 134.99,
-  "end": 138.06
+  "start": 134.89,
+  "end": 137.96
  },
  {
   "i": 47,
   "text": "They had chemical cartridges to make oxygen.",
-  "start": 138.21,
-  "end": 140.68
+  "start": 138.11,
+  "end": 140.58
  },
  {
   "i": 48,
   "text": "It looks like one of them fell into oily water, and that started a fire that used up the air.",
-  "start": 140.83,
-  "end": 145.26
+  "start": 140.73,
+  "end": 145.16
  },
  {
   "i": 49,
   "text": "They probably lived for some hours.",
-  "start": 145.41,
-  "end": 147.06
+  "start": 145.31,
+  "end": 146.96
  },
  {
   "i": 50,
   "text": "Russia waited for days before it accepted help from abroad.",
-  "start": 147.21,
-  "end": 150.28
+  "start": 147.11,
+  "end": 150.18
  },
  {
   "i": 51,
   "text": "Norwegian divers got the hatch open nine days after the explosion.",
-  "start": 150.43,
-  "end": 153.75
+  "start": 150.33,
+  "end": 153.65
  },
  {
   "i": 52,
   "text": "Everyone was dead.",
-  "start": 153.9,
-  "end": 155.07
+  "start": 153.8,
+  "end": 154.97
  },
  {
   "i": 53,
   "text": "A year later, the boat was lifted, with 26 steel cables, so the crew could come home.",
   "raw": "A year later, the boat was lifted, with {26|twenty-six} steel cables, so the crew could come home.",
   "say": "A year later, the boat was lifted, with twenty-six steel cables, so the crew could come home.",
-  "start": 155.22,
-  "end": 160.16
+  "start": 155.12,
+  "end": 160.06
  }
 ]

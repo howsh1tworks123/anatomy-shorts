@@ -45,214 +45,214 @@
   "i": 7,
   "text": "And the shaft goes straight out through the back of the hull, into the sea.",
   "start": 20.65,
-  "end": 23.93
+  "end": 24.01
  },
  {
   "i": 8,
   "text": "That's a hole, with a spinning steel shaft in it, and the whole ocean pushing on it from the other side.",
-  "start": 24.08,
-  "end": 28.96
+  "start": 24.16,
+  "end": 29.04
  },
  {
   "i": 9,
   "text": "So there are seals around it, ring after ring, and clean water is pushed in between, so the sea stays out.",
-  "start": 29.11,
-  "end": 34.82
+  "start": 29.19,
+  "end": 34.9
  },
  {
   "i": 10,
   "text": "Other turbines make electricity.",
-  "start": 34.97,
-  "end": 36.65
+  "start": 35.05,
+  "end": 36.73
  },
  {
   "i": 11,
   "text": "For the lights, the pumps, the computers, and the air you breathe.",
-  "start": 36.8,
-  "end": 39.81
+  "start": 36.88,
+  "end": 39.89
  },
  {
   "i": 12,
   "text": "When the steam is done, it runs over cold pipes full of sea water, turns back into water, and goes around again.",
-  "start": 39.96,
-  "end": 45.54
+  "start": 40.04,
+  "end": 45.62
  },
  {
   "i": 13,
   "text": "At the very end sits the part that pushes.",
-  "start": 45.69,
-  "end": 48.07
+  "start": 45.77,
+  "end": 48.15
  },
  {
   "i": 14,
   "text": "Older submarines have a big propeller, with long curved blades.",
-  "start": 48.22,
-  "end": 51.88
+  "start": 48.3,
+  "end": 51.96
  },
  {
   "i": 15,
   "text": "This one has something else.",
-  "start": 52.03,
-  "end": 53.51
+  "start": 52.11,
+  "end": 53.59
  },
  {
   "i": 16,
   "text": "It's called a pump jet.",
-  "start": 53.66,
-  "end": 54.85
+  "start": 53.74,
+  "end": 55.12
  },
  {
   "i": 17,
   "text": "Think of a fan inside a tube.",
-  "start": 55.0,
-  "end": 56.82
+  "start": 55.27,
+  "end": 57.09
  },
  {
   "i": 18,
   "text": "The first ring of blades spins, and grabs the water.",
-  "start": 56.97,
-  "end": 59.78
+  "start": 57.24,
+  "end": 60.05
  },
  {
   "i": 19,
   "text": "The next ring stands still, and straightens it out.",
-  "start": 59.93,
-  "end": 62.33
+  "start": 60.2,
+  "end": 62.6
  },
  {
   "i": 20,
   "text": "Then it shoots out the back.",
-  "start": 62.48,
-  "end": 64.1
+  "start": 62.75,
+  "end": 64.37
  },
  {
   "i": 21,
   "text": "It works better at high speed.",
-  "start": 64.25,
-  "end": 65.83
+  "start": 64.52,
+  "end": 66.1
  },
  {
   "i": 22,
   "text": "But most of all, it's quieter, and that matters more than anything.",
-  "start": 65.98,
-  "end": 68.93
+  "start": 66.25,
+  "end": 69.2
  },
  {
   "i": 23,
   "text": "Official top speed?",
-  "start": 69.08,
-  "end": 70.22
+  "start": 69.35,
+  "end": 70.49
  },
  {
   "i": 24,
   "text": "More than 25 knots.",
   "raw": "More than {25|twenty-five} knots.",
   "say": "More than twenty-five knots.",
-  "start": 70.37,
-  "end": 72.11
+  "start": 70.64,
+  "end": 72.38
  },
  {
   "i": 25,
   "text": "That's 46 kilometres an hour, for something as heavy as this.",
   "raw": "That's {46|forty-six} kilometres an hour, for something as heavy as this.",
   "say": "That's forty-six kilometres an hour, for something as heavy as this.",
-  "start": 72.26,
-  "end": 75.62
+  "start": 72.53,
+  "end": 75.89
  },
  {
   "i": 26,
   "text": "The real number is a secret, too.",
-  "start": 75.77,
-  "end": 77.57
+  "start": 76.04,
+  "end": 77.84
  },
  {
   "i": 27,
   "text": "Now, steering.",
-  "start": 78.12,
-  "end": 79.14
+  "start": 78.39,
+  "end": 79.41
  },
  {
   "i": 28,
   "text": "At the tail there are four fins.",
-  "start": 79.69,
-  "end": 81.47
+  "start": 79.96,
+  "end": 82.08
  },
  {
   "i": 29,
   "text": "Two of them turn the boat left and right.",
-  "start": 81.62,
-  "end": 83.66
+  "start": 82.23,
+  "end": 84.46
  },
  {
   "i": 30,
   "text": "The other two point it up and down.",
-  "start": 83.81,
-  "end": 85.89
+  "start": 84.61,
+  "end": 86.69
  },
  {
   "i": 31,
   "text": "And there's a pair near the front, for the small corrections.",
-  "start": 86.04,
-  "end": 88.73
+  "start": 86.84,
+  "end": 89.53
  },
  {
   "i": 32,
   "text": "They pull in when they're not needed.",
-  "start": 88.88,
-  "end": 90.57
+  "start": 89.68,
+  "end": 91.37
  },
  {
   "i": 33,
   "text": "It's all done with a joystick.",
-  "start": 90.72,
-  "end": 92.36
+  "start": 91.52,
+  "end": 93.16
  },
  {
   "i": 34,
   "text": "Two people sit side by side, like pilots.",
-  "start": 92.51,
-  "end": 95.07
+  "start": 93.31,
+  "end": 95.87
  },
  {
   "i": 35,
   "text": "They never look out, because there's nothing to look out of.",
-  "start": 95.22,
-  "end": 97.76
+  "start": 96.02,
+  "end": 98.56
  },
  {
   "i": 36,
   "text": "They fly on numbers.",
-  "start": 97.91,
-  "end": 99.14
+  "start": 98.71,
+  "end": 99.94
  },
  {
   "i": 37,
   "text": "In a hard turn, the whole boat leans over, and anything that isn't tied down goes for a walk.",
-  "start": 99.29,
-  "end": 104.0
+  "start": 100.09,
+  "end": 104.8
  },
  {
   "i": 38,
   "text": "And at speed, close to the bottom, there isn't much time to fix a mistake.",
-  "start": 104.15,
-  "end": 107.77
+  "start": 104.95,
+  "end": 108.57
  },
  {
   "i": 39,
   "text": "If the back planes jam downwards at full speed, you've got less than a minute before you're too deep.",
-  "start": 107.92,
-  "end": 112.75
+  "start": 108.72,
+  "end": 113.55
  },
  {
   "i": 40,
   "text": "So there's a rule.",
-  "start": 112.9,
-  "end": 113.91
+  "start": 113.7,
+  "end": 114.71
  },
  {
   "i": 41,
   "text": "The faster you go, the more room you keep below you.",
-  "start": 114.06,
-  "end": 116.81
+  "start": 114.86,
+  "end": 117.61
  }
 ]

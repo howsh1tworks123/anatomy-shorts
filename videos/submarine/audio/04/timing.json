@@ -38,154 +38,154 @@
   "i": 5,
   "text": "And the shaft goes straight out through the back of the hull, into the sea.",
   "start": 20.65,
-  "end": 23.93,
+  "end": 24.01,
   "n": 1
  },
  {
   "i": 6,
   "text": "That's a hole, with a spinning steel shaft in it, and the whole ocean pushing on it from the other side.",
-  "start": 24.08,
-  "end": 28.96,
+  "start": 24.16,
+  "end": 29.04,
   "n": 1
  },
  {
   "i": 7,
   "text": "So there are seals around it, ring after ring, and clean water is pushed in between, so the sea stays out.",
-  "start": 29.11,
-  "end": 34.82,
+  "start": 29.19,
+  "end": 34.9,
   "n": 1
  },
  {
   "i": 8,
   "text": "Other turbines make electricity. For the lights, the pumps, the computers, and the air you breathe.",
-  "start": 34.97,
-  "end": 39.81,
+  "start": 35.05,
+  "end": 39.89,
   "n": 2
  },
  {
   "i": 9,
   "text": "When the steam is done, it runs over cold pipes full of sea water, turns back into water, and goes around again.",
-  "start": 39.96,
-  "end": 45.54,
+  "start": 40.04,
+  "end": 45.62,
   "n": 1
  },
  {
   "i": 10,
   "text": "At the very end sits the part that pushes.",
-  "start": 45.69,
-  "end": 48.07,
+  "start": 45.77,
+  "end": 48.15,
   "n": 1
  },
  {
   "i": 11,
   "text": "Older submarines have a big propeller, with long curved blades.",
-  "start": 48.22,
-  "end": 51.88,
+  "start": 48.3,
+  "end": 51.96,
   "n": 1
  },
  {
   "i": 12,
   "text": "This one has something else. It's called a pump jet.",
-  "start": 52.03,
-  "end": 54.85,
+  "start": 52.11,
+  "end": 55.12,
   "n": 2
  },
  {
   "i": 13,
   "text": "Think of a fan inside a tube. The first ring of blades spins, and grabs the water.",
-  "start": 55.0,
-  "end": 59.78,
+  "start": 55.27,
+  "end": 60.05,
   "n": 2
  },
  {
   "i": 14,
   "text": "The next ring stands still, and straightens it out. Then it shoots out the back.",
-  "start": 59.93,
-  "end": 64.1,
+  "start": 60.2,
+  "end": 64.37,
   "n": 2
  },
  {
   "i": 15,
   "text": "It works better at high speed. But most of all, it's quieter, and that matters more than anything.",
-  "start": 64.25,
-  "end": 68.93,
+  "start": 64.52,
+  "end": 69.2,
   "n": 2
  },
  {
   "i": 16,
   "text": "Official top speed? More than 25 knots. That's 46 kilometres an hour, for something as heavy as this.",
-  "start": 69.08,
-  "end": 75.62,
+  "start": 69.35,
+  "end": 75.89,
   "n": 3
  },
  {
   "i": 17,
   "text": "The real number is a secret, too.",
-  "start": 75.77,
-  "end": 77.57,
+  "start": 76.04,
+  "end": 77.84,
   "n": 1
  },
  {
   "i": 18,
   "text": "Now, steering. At the tail there are four fins. Two of them turn the boat left and right.",
-  "start": 78.12,
-  "end": 83.66,
+  "start": 78.39,
+  "end": 84.46,
   "n": 3
  },
  {
   "i": 19,
   "text": "The other two point it up and down.",
-  "start": 83.81,
-  "end": 85.89,
+  "start": 84.61,
+  "end": 86.69,
   "n": 1
  },
  {
   "i": 20,
   "text": "And there's a pair near the front, for the small corrections. They pull in when they're not needed.",
-  "start": 86.04,
-  "end": 90.57,
+  "start": 86.84,
+  "end": 91.37,
   "n": 2
  },
  {
   "i": 21,
   "text": "It's all done with a joystick. Two people sit side by side, like pilots.",
-  "start": 90.72,
-  "end": 95.07,
+  "start": 91.52,
+  "end": 95.87,
   "n": 2
  },
  {
   "i": 22,
   "text": "They never look out, because there's nothing to look out of. They fly on numbers.",
-  "start": 95.22,
-  "end": 99.14,
+  "start": 96.02,
+  "end": 99.94,
   "n": 2
  },
  {
   "i": 23,
   "text": "In a hard turn, the whole boat leans over, and anything that isn't tied down goes for a walk.",
-  "start": 99.29,
-  "end": 104.0,
+  "start": 100.09,
+  "end": 104.8,
   "n": 1
  },
  {
   "i": 24,
   "text": "And at speed, close to the bottom, there isn't much time to fix a mistake.",
-  "start": 104.15,
-  "end": 107.77,
+  "start": 104.95,
+  "end": 108.57,
   "n": 1
  },
  {
   "i": 25,
   "text": "If the back planes jam downwards at full speed, you've got less than a minute before you're too deep.",
-  "start": 107.92,
-  "end": 112.75,
+  "start": 108.72,
+  "end": 113.55,
   "n": 1
  },
  {
   "i": 26,
   "text": "So there's a rule. The faster you go, the more room you keep below you.",
-  "start": 112.9,
-  "end": 116.81,
+  "start": 113.7,
+  "end": 117.61,
   "n": 2
  }
 ]

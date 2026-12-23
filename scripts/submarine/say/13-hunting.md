@@ -3,7 +3,7 @@ So they're quiet, they're deep, and they don't want to be found. How do you find
 Start with the sea floor.
 In the {1950s|nineteen fifties}, America began laying long rows of microphones on the bottom of the ocean, with cables running back to land.
 For decades, it was one of the biggest secrets they had.
-Look at the map. To get out into the Atlantic, the Russian submarines had to pass between Greenland, Iceland and Britain.
+To get out into the Atlantic, the Russian submarines had to pass between Greenland, Iceland and Britain.
 So that's where they listened. And when one came through, they often knew.
 If two or three of them hear the same sound, the lines cross, and you've got a place to start looking.
 Then you send a plane.

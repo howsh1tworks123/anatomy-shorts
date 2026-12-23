@@ -6,7 +6,7 @@ As the weeks go by, they eat their way down, and the ceiling gets higher.
 The milk, the salad and the fruit are gone after a week or two. After that, it's frozen, dried, or from a can.
 But the food is supposed to be some of the best in the Navy. When there's no sun, no internet, and no day off, dinner matters.
 Halfway through, there's often steak and lobster.
-This is where you sleep. Three beds high, about as wide as your shoulders, with a curtain.
+This is the bunk where you sleep. Three beds high, about as wide as your shoulders, with a curtain.
 Your things go in a flat box under the mattress. And that's all the space you have.
 And you might not even have it to yourself. On many boats there are more sailors than beds.
 So three people share two of them. One gets up, and the next one crawls in. It's still warm.

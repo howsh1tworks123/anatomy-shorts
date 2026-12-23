@@ -21,7 +21,9 @@ def judge(a, sr, say):
     f0, _, _ = librosa.pyin(y, fmin=60, fmax=450, sr=16000, frame_length=1024); g = f0[~np.isnan(f0)]; med = float(np.median(g)) if len(g) else 0; spike = float(np.sum(g > max(1.45 * med, 250))) * 512 / 16000; short = len(say.split()) < 7; lo, hi = (1.8, 4.9) if short else (2.4, 4.4)
     bad = 5 * len(diff) + max(0, 145 - med) / 10 + max(0, med - 196) / 10 + 2.5 * max(0, lo - wps) + 2.5 * max(0, wps - hi) + 3 * max(0, hole - 0.55) + 8 * max(0, spike - 0.06) + (2 if end > 0.45 else 0) + (1 if tail < 0.05 else 0)
     return bad, f"{med:.0f}Hz {wps:.2f}w/s hole {hole:.2f} end {end:.2f} {diff or ''}"
-for j in J: a, sr = sf.read(j['f'], dtype='float32'); j['best'] = (*judge(a, sr, j['say']), None); print('old', j['n'], round(j['best'][0], 2), j['best'][1], '|', j['say'], flush=True)
+for j in J:
+    if not os.path.exists(j['f']): j['best'] = (99, 'no take yet', None); continue
+    a, sr = sf.read(j['f'], dtype='float32'); j['best'] = (*judge(a, sr, j['say']), None); print('old', j['n'], round(j['best'][0], 2), j['best'][1], '|', j['say'], flush=True)
 m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.bfloat16); p = m.create_voice_clone_prompt(ref_audio="voices/anatomy-male-a.wav", ref_text=open("voices/anatomy-male-a.txt").read().strip(), x_vector_only_mode=False)
 for r in range(int(sys.argv[2])):
     todo = sorted([j for j in J if j['best'][0] > OK], key=lambda j: len(j['say'])); print(f'== round {r + 1}: {len(todo)} sentences left', flush=True)

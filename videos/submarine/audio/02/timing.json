@@ -66,175 +66,175 @@
   "i": 9,
   "text": "With a circle.",
   "start": 38.28,
-  "end": 39.04,
+  "end": 39.16,
   "n": 1
  },
  {
   "i": 10,
   "text": "Push on a flat wall, and it bends in the middle. Push on a circle from all sides, and there's nowhere to bend to.",
-  "start": 39.19,
-  "end": 45.1,
+  "start": 39.31,
+  "end": 45.22,
   "n": 2
  },
  {
   "i": 11,
   "text": "Every bit of steel leans on the piece next to it, and the whole ring gets squeezed, evenly.",
-  "start": 45.25,
-  "end": 49.85,
+  "start": 45.37,
+  "end": 49.97,
   "n": 1
  },
  {
   "i": 12,
   "text": "That's why the strong hull is a tube, with a round cap at each end.",
-  "start": 50.0,
-  "end": 53.55,
+  "start": 50.12,
+  "end": 53.67,
   "n": 1
  },
  {
   "i": 13,
   "text": "But the circle has to be nearly perfect. If one side is a little flat, the pressure finds it, and pushes it in.",
-  "start": 53.7,
-  "end": 59.41,
+  "start": 53.82,
+  "end": 59.53,
   "n": 2
  },
  {
   "i": 14,
   "text": "So there are steel ribs inside, every metre or so, holding the shape.",
-  "start": 59.56,
-  "end": 63.21,
+  "start": 59.68,
+  "end": 63.33,
   "n": 1
  },
  {
   "i": 15,
   "text": "They're not there to carry the weight. They're there to keep it round.",
-  "start": 63.36,
-  "end": 66.63,
+  "start": 63.48,
+  "end": 66.75,
   "n": 2
  },
  {
   "i": 16,
   "text": "The steel itself is special. It's stronger than what's used in a bridge, and it bends before it cracks.",
-  "start": 66.78,
-  "end": 72.28,
+  "start": 66.9,
+  "end": 72.4,
   "n": 2
  },
  {
   "i": 17,
   "text": "And it really does get squeezed.",
-  "start": 72.43,
-  "end": 74.12,
+  "start": 72.55,
+  "end": 74.24,
   "n": 1
  },
  {
   "i": 18,
   "text": "There's an old trick on submarines. Tie a string tightly from one wall to the other, up at the surface.",
-  "start": 74.27,
-  "end": 79.61,
+  "start": 74.39,
+  "end": 79.73,
   "n": 2
  },
  {
   "i": 19,
   "text": "Then dive. The string starts to hang.",
-  "start": 80.16,
-  "end": 82.86,
+  "start": 80.28,
+  "end": 82.98,
   "n": 2
  },
  {
   "i": 20,
   "text": "The walls have moved closer together. On a hull this size, it's something like a centimetre.",
-  "start": 83.01,
-  "end": 87.62,
+  "start": 83.13,
+  "end": 87.74,
   "n": 2
  },
  {
   "i": 21,
   "text": "That's why the floors aren't fixed to the hull. They sit on mounts, so the tube can shrink around them.",
-  "start": 87.77,
-  "end": 92.88,
+  "start": 87.89,
+  "end": 92.94,
   "n": 2
  },
  {
   "i": 22,
-  "text": "You can hear it too. The boat creaks and pops on the way down.",
-  "start": 93.03,
-  "end": 96.49,
+  "text": "And inside the boat, you can hear it too. The boat creaks and pops on the way down.",
+  "start": 93.09,
+  "end": 97.53,
   "n": 2
  },
  {
   "i": 23,
   "text": "And here's something strange. A squeezed boat is a smaller boat, so it pushes away less water.",
-  "start": 96.64,
-  "end": 101.75,
+  "start": 97.68,
+  "end": 102.79,
   "n": 2
  },
  {
   "i": 24,
   "text": "The deeper it goes, the more it wants to keep going. So the crew pumps out water as they go down.",
-  "start": 101.9,
-  "end": 106.94,
+  "start": 102.94,
+  "end": 108.04,
   "n": 2
  },
  {
   "i": 25,
   "text": "There are three depths you need to know.",
-  "start": 107.09,
-  "end": 109.09,
+  "start": 108.19,
+  "end": 110.08,
   "n": 1
  },
  {
   "i": 26,
   "text": "Test depth is the deepest they're allowed to go. They go there to prove that everything holds.",
-  "start": 109.24,
-  "end": 114.19,
+  "start": 110.23,
+  "end": 115.22,
   "n": 2
  },
  {
   "i": 27,
   "text": "Below that is a safety margin.",
-  "start": 114.34,
-  "end": 116.15,
+  "start": 115.37,
+  "end": 117.18,
   "n": 1
  },
  {
   "i": 28,
   "text": "And then there's crush depth.",
-  "start": 116.3,
-  "end": 117.89,
+  "start": 117.33,
+  "end": 118.58,
   "n": 1
  },
  {
   "i": 29,
   "text": "Down there, the ring can't stay round any more. One spot gives way, and then everything does, in less than a tenth of a second.",
-  "start": 118.04,
-  "end": 124.58,
+  "start": 118.73,
+  "end": 125.27,
   "n": 2
  },
  {
   "i": 30,
   "text": "It's faster than a person can notice.",
-  "start": 124.73,
-  "end": 126.68,
+  "start": 125.42,
+  "end": 127.37,
   "n": 1
  },
  {
   "i": 31,
   "text": "Nobody plans to get anywhere near it. But it has happened, and we'll come back to that.",
-  "start": 126.83,
-  "end": 131.2,
+  "start": 127.52,
+  "end": 132.02,
   "n": 2
  },
  {
   "i": 32,
   "text": "So every hole in this hull is a risk. Every pipe, every cable, every hatch.",
-  "start": 131.35,
-  "end": 135.98,
+  "start": 132.17,
+  "end": 136.8,
   "n": 2
  },
  {
   "i": 33,
   "text": "And one of the biggest reasons to make a hole is an engine that needs air. So they got rid of it.",
-  "start": 136.13,
-  "end": 140.97,
+  "start": 136.95,
+  "end": 142.18,
   "n": 2
  }
 ]

@@ -1,9 +1,9 @@
 # CH15 GETTING OUT
 So what if you're lying on the bottom, and the hull is still in one piece? There are two ways out.
-You can wait for help. Or you can leave.
+You can wait for help, or you can leave.
 Leaving starts in this small room, the escape trunk. There's one hatch down to the boat, and one up to the sea.
 You put on a suit with a big hood, and climb in, with one or two others. The hatch closes under you.
-Then the water comes in, and the pressure goes up. Fast.
+Then the water comes in, and the pressure goes up fast.
 Your ears hurt. The air gets hot. Air blows into your suit, so you can breathe.
 When the pressure inside is the same as outside, the top hatch opens by itself. And you go up like a balloon.
 Two or three metres a second, in the dark.
@@ -20,7 +20,7 @@ Norway, France and Britain share one, and it's kept in Scotland, ready to be flo
 First, a robot goes down to look, and clears the hatch.
 Then the rescue boat sets down on top of it. There's a ring on its belly that fits around the hatch.
 They pump the water out of the ring. And now the whole sea is pressing it down, with hundreds of tonnes.
-Nothing needs to be bolted. The pressure does it.
+Nothing needs to be bolted. The pressure does all the work.
 Both hatches open, and people climb up, {15|fifteen} at a time.
 And up on the ship, they go straight into a pressure chamber, without ever feeling normal air. There, the pressure comes down slowly, over hours or days.
 It works down to about {600|six hundred} metres.

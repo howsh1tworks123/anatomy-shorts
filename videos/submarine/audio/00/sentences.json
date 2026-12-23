@@ -11,70 +11,70 @@
   "i": 1,
   "text": "Watch the top.",
   "start": 4.18,
-  "end": 5.01
+  "end": 5.2
  },
  {
   "i": 2,
   "text": "The valves open, the air rushes out, and the sea pours in from below.",
-  "start": 5.16,
-  "end": 8.65
+  "start": 5.35,
+  "end": 8.84
  },
  {
   "i": 3,
   "text": "In a few minutes, there's nothing left to see.",
-  "start": 8.8,
-  "end": 10.96
+  "start": 8.99,
+  "end": 11.15
  },
  {
   "i": 4,
   "text": "Down here, every square metre of the hull carries the weight of six loaded trucks.",
-  "start": 11.11,
-  "end": 15.27
+  "start": 11.3,
+  "end": 15.46
  },
  {
   "i": 5,
   "text": "Inside, 135 people are making their own air, and their own water.",
   "raw": "Inside, {135|one hundred and thirty-five} people are making their own air, and their own water.",
   "say": "Inside, one hundred and thirty-five people are making their own air, and their own water.",
-  "start": 15.42,
-  "end": 19.73
+  "start": 15.61,
+  "end": 19.92
  },
  {
   "i": 6,
   "text": "They have no windows.",
-  "start": 19.88,
-  "end": 21.01
+  "start": 20.07,
+  "end": 21.35
  },
  {
   "i": 7,
   "text": "They find their way by listening.",
-  "start": 21.16,
-  "end": 22.71
+  "start": 21.5,
+  "end": 23.05
  },
  {
   "i": 8,
   "text": "There's a nuclear reactor just down the hall, and it won't need new fuel for 33 years.",
   "raw": "There's a nuclear reactor just down the hall, and it won't need new fuel for {33|thirty-three} years.",
   "say": "There's a nuclear reactor just down the hall, and it won't need new fuel for thirty-three years.",
-  "start": 22.86,
-  "end": 27.59
+  "start": 23.2,
+  "end": 27.93
  },
  {
   "i": 9,
   "text": "And if they have to, they can do this.",
-  "start": 27.74,
-  "end": 29.75
+  "start": 28.08,
+  "end": 30.09
  },
  {
   "i": 10,
   "text": "So how do you build something that can hide in the sea for months, and still bring everyone home?",
-  "start": 29.9,
-  "end": 34.47
+  "start": 30.24,
+  "end": 34.81
  },
  {
   "i": 11,
   "text": "This is how a nuclear submarine works.",
-  "start": 34.62,
-  "end": 36.68
+  "start": 34.96,
+  "end": 37.02
  }
 ]

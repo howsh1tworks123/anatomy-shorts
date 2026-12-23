@@ -3,196 +3,196 @@
   "i": 0,
   "text": "Before nuclear power, submarines weren't really submarines. They were boats that could hide for a while.",
   "start": 0.0,
-  "end": 5.0,
+  "end": 5.03,
   "n": 2
  },
  {
   "i": 1,
   "text": "They ran on diesel engines, and an engine needs air.",
-  "start": 5.15,
-  "end": 8.13,
+  "start": 5.18,
+  "end": 8.16,
   "n": 1
  },
  {
   "i": 2,
   "text": "Under water, they had to use batteries. After a day or two at slow speed, the batteries were flat, and they had to come up.",
-  "start": 8.28,
-  "end": 14.53,
+  "start": 8.31,
+  "end": 14.56,
   "n": 2
  },
  {
   "i": 3,
   "text": "Then came this. No air, no smoke, and almost no fuel.",
-  "start": 14.68,
-  "end": 18.66,
+  "start": 14.71,
+  "end": 18.69,
   "n": 2
  },
  {
   "i": 4,
   "text": "In 1958, the first nuclear submarine, the Nautilus, went under the ice to the North Pole.",
-  "start": 18.81,
-  "end": 23.86,
+  "start": 18.84,
+  "end": 23.89,
   "n": 1
  },
  {
   "i": 5,
   "text": "Two years later, the Triton went all the way around the world without surfacing.",
-  "start": 24.01,
-  "end": 27.54,
+  "start": 24.04,
+  "end": 27.57,
   "n": 1
  },
  {
   "i": 6,
   "text": "Almost 50,000 kilometres, in 61 days.",
-  "start": 27.69,
-  "end": 30.59,
+  "start": 27.72,
+  "end": 30.62,
   "n": 1
  },
  {
   "i": 7,
   "text": "So how do you fit a power plant inside a tube that's 10 metres wide?",
-  "start": 30.74,
-  "end": 34.27,
+  "start": 30.77,
+  "end": 34.31,
   "n": 1
  },
  {
   "i": 8,
   "text": "You make the fuel stronger.",
-  "start": 34.42,
-  "end": 35.79,
+  "start": 34.46,
+  "end": 35.83,
   "n": 1
  },
  {
   "i": 9,
   "text": "In a power plant on land, up to 5 out of 100 uranium atoms are the kind that splits.",
-  "start": 35.94,
-  "end": 40.95,
+  "start": 35.98,
+  "end": 40.99,
   "n": 1
  },
  {
   "i": 10,
   "text": "In here, it's at least 93.",
-  "start": 41.1,
-  "end": 43.07,
+  "start": 41.14,
+  "end": 43.11,
   "n": 1
  },
  {
   "i": 11,
   "text": "So the core can be tiny, and still have enough in it for the boat's whole life. 33 years.",
-  "start": 43.22,
-  "end": 49.12,
+  "start": 43.26,
+  "end": 49.16,
   "n": 2
  },
  {
   "i": 12,
   "text": "One kilo of this, split completely, gives as much energy as 1,800 tonnes of diesel.",
-  "start": 49.67,
-  "end": 55.39,
+  "start": 49.71,
+  "end": 55.43,
   "n": 1
  },
  {
   "i": 13,
   "text": "If you've seen our video about nuclear power plants, the rest will look familiar.",
-  "start": 55.54,
-  "end": 59.49,
+  "start": 55.58,
+  "end": 59.53,
   "n": 1
  },
  {
   "i": 14,
   "text": "An atom splits, and sends out neutrons that split the next ones. That makes heat.",
-  "start": 59.64,
-  "end": 63.83,
+  "start": 59.68,
+  "end": 63.82,
   "n": 2
  },
  {
   "i": 15,
   "text": "Water runs past the fuel and picks the heat up. It's under so much pressure that it can't boil.",
-  "start": 63.98,
-  "end": 69.02,
+  "start": 63.97,
+  "end": 69.01,
   "n": 2
  },
  {
   "i": 16,
   "text": "It goes through thousands of thin tubes, in here, and boils other water on the outside.",
-  "start": 69.17,
-  "end": 74.0,
+  "start": 69.16,
+  "end": 73.99,
   "n": 1
  },
  {
   "i": 17,
   "text": "That second water turns into steam, and the steam is clean.",
-  "start": 74.15,
-  "end": 77.28,
+  "start": 74.14,
+  "end": 77.27,
   "n": 1
  },
  {
   "i": 18,
   "text": "The control rods slide in and out from above. Drop them, and it stops.",
-  "start": 77.43,
-  "end": 81.69,
+  "start": 77.42,
+  "end": 81.68,
   "n": 2
  },
  {
   "i": 19,
   "text": "But a power plant stands still. This one tilts, rolls, and dives, and it still has to work.",
-  "start": 81.84,
-  "end": 86.91,
+  "start": 81.83,
+  "end": 86.78,
   "n": 2
  },
  {
   "i": 20,
   "text": "And it has to jump from slow to full speed in a hurry.",
-  "start": 87.06,
-  "end": 90.05,
+  "start": 86.93,
+  "end": 89.92,
   "n": 1
  },
  {
   "i": 21,
   "text": "Now the obvious question. Who wants to live next to that?",
-  "start": 90.2,
-  "end": 93.43,
+  "start": 90.07,
+  "end": 93.3,
   "n": 2
  },
  {
   "i": 22,
   "text": "The reactor sits in its own room, behind heavy walls of lead, steel and plastic. The whole room is closed while it's running.",
-  "start": 93.58,
-  "end": 100.3,
+  "start": 93.45,
+  "end": 100.17,
   "n": 2
  },
  {
   "i": 23,
   "text": "To get from the front to the back, the crew walks through a shielded tunnel.",
-  "start": 100.45,
-  "end": 103.73,
+  "start": 100.32,
+  "end": 103.6,
   "n": 1
  },
  {
   "i": 24,
   "text": "And the sea above them stops the radiation that comes from space.",
-  "start": 103.88,
-  "end": 106.96,
+  "start": 103.75,
+  "end": 106.83,
   "n": 1
  },
  {
   "i": 25,
   "text": "So a sailor on one of these gets less radiation in a year than most people get at home, just from nature.",
-  "start": 107.11,
-  "end": 112.21,
+  "start": 106.98,
+  "end": 112.08,
   "n": 1
  },
  {
   "i": 26,
   "text": "How strong is it? They won't say. Outside experts guess about 210 megawatts of heat.",
-  "start": 112.36,
-  "end": 117.83,
+  "start": 112.23,
+  "end": 117.71,
   "n": 3
  },
  {
   "i": 27,
   "text": "That's one twentieth of the big reactor in Finland we showed you. In a space you could park a few cars in.",
-  "start": 117.98,
-  "end": 123.19,
+  "start": 117.86,
+  "end": 123.15,
   "n": 2
  }
 ]

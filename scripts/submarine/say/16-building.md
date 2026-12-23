@@ -1,5 +1,5 @@
 # CH16 BUILDING ONE
-You've seen what's at stake. So how do you build it?
+You've seen what's at stake. So how do you build a boat like this?
 It starts with flat steel. Plates, several centimetres thick, get rolled until they bend into a curve.
 Weld the curves together, and you've got a ring. Weld in the ribs, and it stays round.
 Then ring onto ring, until you have a whole section of the boat, open at both ends, like a can.

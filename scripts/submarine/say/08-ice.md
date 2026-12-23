@@ -10,7 +10,7 @@ The second time, it made it to the pole.
 To get through, the boat has a sonar that looks up. It sends a ping to the ice, and times the echo.
 Another one looks forward, and one looks down. So they feel their way through, like someone walking in the dark with their arms out.
 The compass gives up, too. Right at the pole, every direction is south.
-And if you want to come up?
+So what do you do when you want to come back up?
 First you need to find thin ice. The sonar draws the roof as you go, and somewhere there's a flat, thin spot.
 The boat stops right below it. It has to stop completely, and that's hard with something that weighs almost {8,000|eight thousand} tonnes.
 Then a little air goes into the tanks, and it rises, slowly, straight up.

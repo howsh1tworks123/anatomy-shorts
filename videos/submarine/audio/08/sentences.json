@@ -83,110 +83,110 @@
   "i": 13,
   "text": "To get through, the boat has a sonar that looks up.",
   "start": 37.3,
-  "end": 39.76
+  "end": 39.88
  },
  {
   "i": 14,
   "text": "It sends a ping to the ice, and times the echo.",
-  "start": 39.91,
-  "end": 42.69
+  "start": 40.03,
+  "end": 42.81
  },
  {
   "i": 15,
   "text": "Another one looks forward, and one looks down.",
-  "start": 42.84,
-  "end": 45.14
+  "start": 42.96,
+  "end": 45.26
  },
  {
   "i": 16,
   "text": "So they feel their way through, like someone walking in the dark with their arms out.",
-  "start": 45.29,
-  "end": 48.81
+  "start": 45.41,
+  "end": 49.35
  },
  {
   "i": 17,
   "text": "The compass gives up, too.",
-  "start": 48.96,
-  "end": 50.42
+  "start": 49.5,
+  "end": 50.96
  },
  {
   "i": 18,
   "text": "Right at the pole, every direction is south.",
-  "start": 50.57,
-  "end": 52.82
+  "start": 51.11,
+  "end": 53.36
  },
  {
   "i": 19,
-  "text": "And if you want to come up?",
-  "start": 52.97,
-  "end": 54.0
+  "text": "So what do you do when you want to come back up?",
+  "start": 53.51,
+  "end": 55.74
  },
  {
   "i": 20,
   "text": "First you need to find thin ice.",
-  "start": 54.15,
-  "end": 56.18
+  "start": 55.89,
+  "end": 57.92
  },
  {
   "i": 21,
   "text": "The sonar draws the roof as you go, and somewhere there's a flat, thin spot.",
-  "start": 56.33,
-  "end": 60.23
+  "start": 58.07,
+  "end": 61.97
  },
  {
   "i": 22,
   "text": "The boat stops right below it.",
-  "start": 60.38,
-  "end": 61.95
+  "start": 62.12,
+  "end": 63.69
  },
  {
   "i": 23,
   "text": "It has to stop completely, and that's hard with something that weighs almost 8,000 tonnes.",
   "raw": "It has to stop completely, and that's hard with something that weighs almost {8,000|eight thousand} tonnes.",
   "say": "It has to stop completely, and that's hard with something that weighs almost eight thousand tonnes.",
-  "start": 62.1,
-  "end": 66.71
+  "start": 63.84,
+  "end": 68.45
  },
  {
   "i": 24,
   "text": "Then a little air goes into the tanks, and it rises, slowly, straight up.",
-  "start": 66.86,
-  "end": 70.78
+  "start": 68.6,
+  "end": 72.52
  },
  {
   "i": 25,
   "text": "The tower is made extra strong for this.",
-  "start": 70.93,
-  "end": 73.21
+  "start": 72.67,
+  "end": 74.95
  },
  {
   "i": 26,
   "text": "It touches the ice, and pushes.",
-  "start": 73.36,
-  "end": 75.31
+  "start": 75.1,
+  "end": 77.05
  },
  {
   "i": 27,
   "text": "The ice bends, cracks, and breaks into blocks.",
-  "start": 75.46,
-  "end": 78.08
+  "start": 77.2,
+  "end": 79.82
  },
  {
   "i": 28,
   "text": "And there's a submarine in the middle of the snow.",
-  "start": 78.23,
-  "end": 80.55
+  "start": 79.97,
+  "end": 82.1
  },
  {
   "i": 29,
   "text": "Now you can open the hatch, but you'll want to check for polar bears first.",
-  "start": 80.7,
-  "end": 84.02
+  "start": 82.25,
+  "end": 85.75
  },
  {
   "i": 30,
   "text": "Then they clear the ice off the deck, by hand, because otherwise the blocks can damage something on the way down.",
-  "start": 84.17,
-  "end": 89.19
+  "start": 85.9,
+  "end": 90.92
  }
 ]

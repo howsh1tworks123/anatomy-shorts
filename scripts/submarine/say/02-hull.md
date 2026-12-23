@@ -21,7 +21,7 @@ There's an old trick on submarines. Tie a string tightly from one wall to the ot
 Then dive. The string starts to hang.
 The walls have moved closer together. On a hull this size, it's something like a centimetre.
 That's why the floors aren't fixed to the hull. They sit on mounts, so the tube can shrink around them.
-You can hear it too. The boat creaks and pops on the way down.
+And inside the boat, you can hear it too. The boat creaks and pops on the way down.
 And here's something strange. A squeezed boat is a smaller boat, so it pushes away less water.
 The deeper it goes, the more it wants to keep going. So the crew pumps out water as they go down.
 There are three depths you need to know.

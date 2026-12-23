@@ -9,230 +9,224 @@
   "i": 1,
   "text": "How do you find one anyway?",
   "start": 2.96,
-  "end": 4.33
+  "end": 4.35
  },
  {
   "i": 2,
   "text": "Start with the sea floor.",
-  "start": 4.48,
-  "end": 5.76
+  "start": 4.5,
+  "end": 5.78
  },
  {
   "i": 3,
   "text": "In the 1950s, America began laying long rows of microphones on the bottom of the ocean, with cables running back to land.",
   "raw": "In the {1950s|nineteen fifties}, America began laying long rows of microphones on the bottom of the ocean, with cables running back to land.",
   "say": "In the nineteen fifties, America began laying long rows of microphones on the bottom of the ocean, with cables running back to land.",
-  "start": 5.91,
-  "end": 12.8
+  "start": 5.93,
+  "end": 12.82
  },
  {
   "i": 4,
   "text": "For decades, it was one of the biggest secrets they had.",
-  "start": 12.95,
-  "end": 15.89
+  "start": 12.97,
+  "end": 15.91
  },
  {
   "i": 5,
-  "text": "Look at the map.",
-  "start": 16.04,
-  "end": 16.85
+  "text": "To get out into the Atlantic, the Russian submarines had to pass between Greenland, Iceland and Britain.",
+  "start": 16.06,
+  "end": 21.28
  },
  {
   "i": 6,
-  "text": "To get out into the Atlantic, the Russian submarines had to pass between Greenland, Iceland and Britain.",
-  "start": 17.0,
-  "end": 22.22
+  "text": "So that's where they listened.",
+  "start": 21.43,
+  "end": 22.72
  },
  {
   "i": 7,
-  "text": "So that's where they listened.",
-  "start": 22.37,
-  "end": 23.55
+  "text": "And when one came through, they often knew.",
+  "start": 22.87,
+  "end": 25.02
  },
  {
   "i": 8,
-  "text": "And when one came through, they often knew.",
-  "start": 23.7,
-  "end": 25.85
+  "text": "If two or three of them hear the same sound, the lines cross, and you've got a place to start looking.",
+  "start": 25.17,
+  "end": 30.09
  },
  {
   "i": 9,
-  "text": "If two or three of them hear the same sound, the lines cross, and you've got a place to start looking.",
-  "start": 26.0,
-  "end": 30.92
+  "text": "Then you send a plane.",
+  "start": 30.24,
+  "end": 31.47
  },
  {
   "i": 10,
-  "text": "Then you send a plane.",
-  "start": 31.07,
-  "end": 32.27
+  "text": "It drops small buoys into the water, in a pattern.",
+  "start": 31.62,
+  "end": 34.35
  },
  {
   "i": 11,
-  "text": "It drops small buoys into the water, in a pattern.",
-  "start": 32.42,
-  "end": 35.15
- },
- {
-  "i": 12,
   "text": "It can carry more than 100 of them.",
   "raw": "It can carry more than {100|one hundred} of them.",
   "say": "It can carry more than one hundred of them.",
-  "start": 35.3,
-  "end": 37.37
+  "start": 34.5,
+  "end": 36.57
+ },
+ {
+  "i": 12,
+  "text": "Each one floats on top, and lets a microphone down on a wire.",
+  "start": 36.72,
+  "end": 40.2
  },
  {
   "i": 13,
-  "text": "Each one floats on top, and lets a microphone down on a wire.",
-  "start": 37.52,
-  "end": 41.0
+  "text": "And it sends what it hears back up by radio.",
+  "start": 40.35,
+  "end": 42.85
  },
  {
   "i": 14,
-  "text": "And it sends what it hears back up by radio.",
-  "start": 41.15,
-  "end": 43.65
+  "text": "Some of them can ping, too.",
+  "start": 43.0,
+  "end": 44.67
  },
  {
   "i": 15,
-  "text": "Some of them can ping, too.",
-  "start": 43.8,
-  "end": 45.47
+  "text": "One makes the sound, and the others listen for the echo.",
+  "start": 44.82,
+  "end": 47.5
  },
  {
   "i": 16,
-  "text": "One makes the sound, and the others listen for the echo.",
-  "start": 45.62,
-  "end": 48.3
+  "text": "A helicopter does it in another way.",
+  "start": 47.65,
+  "end": 49.44
  },
  {
   "i": 17,
-  "text": "A helicopter does it in another way.",
-  "start": 48.45,
-  "end": 50.24
+  "text": "It hangs still in the air, and dips a sonar into the sea, like a tea bag.",
+  "start": 49.59,
+  "end": 53.46
  },
  {
   "i": 18,
-  "text": "It hangs still in the air, and dips a sonar into the sea, like a tea bag.",
-  "start": 50.39,
-  "end": 54.26
+  "text": "It listens, pulls it up, flies on, and dips again.",
+  "start": 53.61,
+  "end": 56.37
  },
  {
   "i": 19,
-  "text": "It listens, pulls it up, flies on, and dips again.",
-  "start": 54.41,
-  "end": 57.17
+  "text": "And the submarine never knows where the next one is going to land.",
+  "start": 56.52,
+  "end": 59.41
  },
  {
   "i": 20,
-  "text": "And the submarine never knows where the next one is going to land.",
-  "start": 57.32,
-  "end": 60.32
+  "text": "Then there's the metal.",
+  "start": 59.56,
+  "end": 60.73
  },
  {
   "i": 21,
-  "text": "Then there's the metal.",
-  "start": 60.47,
-  "end": 61.64
+  "text": "Thousands of tonnes of steel bend the Earth's magnetic field, just a tiny bit.",
+  "start": 60.88,
+  "end": 65.13
  },
  {
   "i": 22,
-  "text": "Thousands of tonnes of steel bend the Earth's magnetic field, just a tiny bit.",
-  "start": 61.79,
-  "end": 66.04
+  "text": "Some planes carry a sensor for that, in a long tail.",
+  "start": 65.28,
+  "end": 67.94
  },
  {
   "i": 23,
-  "text": "Some planes carry a sensor for that, in a long tail.",
-  "start": 66.19,
-  "end": 68.85
+  "text": "But they have to be almost right on top of it.",
+  "start": 68.09,
+  "end": 70.63
  },
  {
   "i": 24,
-  "text": "But they have to be almost right on top of it.",
-  "start": 69.0,
-  "end": 71.05
+  "text": "And the best submarine hunter is another submarine.",
+  "start": 70.78,
+  "end": 73.27
  },
  {
   "i": 25,
-  "text": "And the best submarine hunter is another submarine.",
-  "start": 71.2,
-  "end": 73.69
+  "text": "It sits behind, right where the other one is deaf because of its own propeller.",
+  "start": 73.42,
+  "end": 76.98
  },
  {
   "i": 26,
-  "text": "It sits behind, right where the other one is deaf because of its own propeller.",
-  "start": 73.84,
-  "end": 77.4
+  "text": "And it follows, sometimes for weeks.",
+  "start": 77.13,
+  "end": 79.22
  },
  {
   "i": 27,
-  "text": "And it follows, sometimes for weeks.",
-  "start": 77.55,
-  "end": 79.64
+  "text": "So once in a while, the captain in front turns around suddenly, just to check.",
+  "start": 79.37,
+  "end": 83.13
  },
  {
   "i": 28,
-  "text": "So once in a while, the captain in front turns around suddenly, just to check.",
-  "start": 79.79,
-  "end": 83.55
+  "text": "And it isn't always the big ones that win.",
+  "start": 83.28,
+  "end": 85.41
  },
  {
   "i": 29,
-  "text": "And it isn't always the big ones that win.",
-  "start": 83.7,
-  "end": 85.8
- },
- {
-  "i": 30,
   "text": "In 2005, the Americans held an exercise against a small Swedish submarine, the Gotland.",
   "raw": "In {2005|two thousand five}, the Americans held an exercise against a small Swedish submarine, the Gotland.",
   "say": "In two thousand five, the Americans held an exercise against a small Swedish submarine, the Gotland.",
-  "start": 85.95,
-  "end": 90.77
+  "start": 85.56,
+  "end": 90.38
+ },
+ {
+  "i": 30,
+  "text": "It cost a fraction of what they had themselves.",
+  "start": 90.53,
+  "end": 92.94
  },
  {
   "i": 31,
-  "text": "It cost a fraction of what they had themselves.",
-  "start": 90.92,
-  "end": 93.33
+  "text": "It has an engine that runs on oxygen from a tank, and it's extremely quiet.",
+  "start": 93.09,
+  "end": 97.26
  },
  {
   "i": 32,
-  "text": "It has an engine that runs on oxygen from a tank, and it's extremely quiet.",
-  "start": 93.48,
-  "end": 97.65
+  "text": "It got past all the guards, and took pictures of the aircraft carrier.",
+  "start": 97.41,
+  "end": 100.85
  },
  {
   "i": 33,
-  "text": "It got past all the guards, and took pictures of the aircraft carrier.",
-  "start": 97.8,
-  "end": 101.24
+  "text": "In a real war, that could have been the end of it.",
+  "start": 101.0,
+  "end": 103.4
  },
  {
   "i": 34,
-  "text": "In a real war, that could have been the end of it.",
-  "start": 101.39,
-  "end": 103.55
+  "text": "They were so impressed that they borrowed the submarine to practise on.",
+  "start": 103.55,
+  "end": 106.99
  },
  {
   "i": 35,
-  "text": "They were so impressed that they borrowed the submarine to practise on.",
-  "start": 103.7,
-  "end": 107.14
+  "text": "So the hunters get better ears, and the submarines get quieter.",
+  "start": 107.14,
+  "end": 110.46
  },
  {
   "i": 36,
-  "text": "So the hunters get better ears, and the submarines get quieter.",
-  "start": 107.29,
-  "end": 110.61
- },
- {
-  "i": 37,
   "text": "It's been like that for 70 years.",
   "raw": "It's been like that for {70|seventy} years.",
   "say": "It's been like that for seventy years.",
-  "start": 110.76,
-  "end": 112.78
+  "start": 110.61,
+  "end": 112.63
  }
 ]

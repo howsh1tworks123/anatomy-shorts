@@ -59,77 +59,77 @@
   "i": 8,
   "text": "To get through, the boat has a sonar that looks up. It sends a ping to the ice, and times the echo.",
   "start": 37.3,
-  "end": 42.69,
+  "end": 42.81,
   "n": 2
  },
  {
   "i": 9,
   "text": "Another one looks forward, and one looks down. So they feel their way through, like someone walking in the dark with their arms out.",
-  "start": 42.84,
-  "end": 48.81,
+  "start": 42.96,
+  "end": 49.35,
   "n": 2
  },
  {
   "i": 10,
   "text": "The compass gives up, too. Right at the pole, every direction is south.",
-  "start": 48.96,
-  "end": 52.82,
+  "start": 49.5,
+  "end": 53.36,
   "n": 2
  },
  {
   "i": 11,
-  "text": "And if you want to come up?",
-  "start": 52.97,
-  "end": 54.0,
+  "text": "So what do you do when you want to come back up?",
+  "start": 53.51,
+  "end": 55.74,
   "n": 1
  },
  {
   "i": 12,
   "text": "First you need to find thin ice. The sonar draws the roof as you go, and somewhere there's a flat, thin spot.",
-  "start": 54.15,
-  "end": 60.23,
+  "start": 55.89,
+  "end": 61.97,
   "n": 2
  },
  {
   "i": 13,
   "text": "The boat stops right below it. It has to stop completely, and that's hard with something that weighs almost 8,000 tonnes.",
-  "start": 60.38,
-  "end": 66.71,
+  "start": 62.12,
+  "end": 68.45,
   "n": 2
  },
  {
   "i": 14,
   "text": "Then a little air goes into the tanks, and it rises, slowly, straight up.",
-  "start": 66.86,
-  "end": 70.78,
+  "start": 68.6,
+  "end": 72.52,
   "n": 1
  },
  {
   "i": 15,
   "text": "The tower is made extra strong for this. It touches the ice, and pushes.",
-  "start": 70.93,
-  "end": 75.31,
+  "start": 72.67,
+  "end": 77.05,
   "n": 2
  },
  {
   "i": 16,
   "text": "The ice bends, cracks, and breaks into blocks. And there's a submarine in the middle of the snow.",
-  "start": 75.46,
-  "end": 80.55,
+  "start": 77.2,
+  "end": 82.1,
   "n": 2
  },
  {
   "i": 17,
   "text": "Now you can open the hatch, but you'll want to check for polar bears first.",
-  "start": 80.7,
-  "end": 84.02,
+  "start": 82.25,
+  "end": 85.75,
   "n": 1
  },
  {
   "i": 18,
   "text": "Then they clear the ice off the deck, by hand, because otherwise the blocks can damage something on the way down.",
-  "start": 84.17,
-  "end": 89.19,
+  "start": 85.9,
+  "end": 90.92,
   "n": 1
  }
 ]

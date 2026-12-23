@@ -23,304 +23,304 @@
   "i": 3,
   "text": "It's what you breathe out that gets you.",
   "start": 9.77,
-  "end": 11.69
+  "end": 11.55
  },
  {
   "i": 4,
   "text": "Every person needs a bit less than a kilo of oxygen a day.",
-  "start": 11.84,
-  "end": 14.95
+  "start": 11.7,
+  "end": 14.81
  },
  {
   "i": 5,
   "text": "For the whole crew, that's over 100 kilos, every day.",
   "raw": "For the whole crew, that's over {100|one hundred} kilos, every day.",
   "say": "For the whole crew, that's over one hundred kilos, every day.",
-  "start": 15.1,
-  "end": 18.19
+  "start": 14.96,
+  "end": 18.05
  },
  {
   "i": 6,
   "text": "Nobody could bring that much.",
-  "start": 18.34,
-  "end": 19.86
+  "start": 18.2,
+  "end": 19.72
  },
  {
   "i": 7,
   "text": "So they make it, from the sea.",
-  "start": 20.01,
-  "end": 21.58
+  "start": 19.87,
+  "end": 21.76
  },
  {
   "i": 8,
   "text": "Water is two parts hydrogen and one part oxygen.",
-  "start": 21.73,
-  "end": 24.54
+  "start": 21.91,
+  "end": 24.72
  },
  {
   "i": 9,
   "text": "Run electricity through it, and it comes apart.",
-  "start": 24.69,
-  "end": 27.2
+  "start": 24.87,
+  "end": 27.38
  },
  {
   "i": 10,
   "text": "Oxygen on this side.",
-  "start": 27.35,
-  "end": 28.7
+  "start": 27.53,
+  "end": 28.88
  },
  {
   "i": 11,
   "text": "Hydrogen on that side.",
-  "start": 28.85,
-  "end": 30.38
+  "start": 29.03,
+  "end": 30.56
  },
  {
   "i": 12,
   "text": "About 130 litres of water a day is enough for everyone on board.",
   "raw": "About {130|one hundred and thirty} litres of water a day is enough for everyone on board.",
   "say": "About one hundred and thirty litres of water a day is enough for everyone on board.",
-  "start": 30.53,
-  "end": 34.54
+  "start": 30.71,
+  "end": 34.72
  },
  {
   "i": 13,
   "text": "That's less than one full bathtub.",
-  "start": 34.69,
-  "end": 36.37
+  "start": 34.87,
+  "end": 36.55
  },
  {
   "i": 14,
   "text": "The oxygen goes out into the rooms.",
-  "start": 36.52,
-  "end": 38.47
+  "start": 36.7,
+  "end": 38.65
  },
  {
   "i": 15,
   "text": "The hydrogen can explode, so it's pumped out into the sea.",
-  "start": 38.62,
-  "end": 41.24
+  "start": 38.8,
+  "end": 41.42
  },
  {
   "i": 16,
   "text": "This only works because there's a reactor.",
-  "start": 41.39,
-  "end": 43.49
+  "start": 41.57,
+  "end": 43.67
  },
  {
   "i": 17,
   "text": "It takes a lot of power, and here that's almost free.",
-  "start": 43.64,
-  "end": 46.3
+  "start": 43.82,
+  "end": 46.48
  },
  {
   "i": 18,
   "text": "Next, the bad part.",
-  "start": 46.45,
-  "end": 47.78
+  "start": 46.63,
+  "end": 47.96
  },
  {
   "i": 19,
   "text": "You breathe out carbon dioxide, about a kilo a day.",
-  "start": 47.93,
-  "end": 50.62
+  "start": 48.11,
+  "end": 50.8
  },
  {
   "i": 20,
   "text": "First you get a headache.",
-  "start": 50.77,
-  "end": 52.17
+  "start": 50.95,
+  "end": 52.35
  },
  {
   "i": 21,
   "text": "Then you get slow.",
-  "start": 52.32,
-  "end": 53.39
+  "start": 52.5,
+  "end": 53.57
  },
  {
   "i": 22,
   "text": "A few per cent of it in the air can kill you.",
-  "start": 53.54,
-  "end": 55.8
+  "start": 53.72,
+  "end": 56.16
  },
  {
   "i": 23,
   "text": "So the air is pulled through this, called a scrubber.",
-  "start": 55.95,
-  "end": 58.65
+  "start": 56.31,
+  "end": 59.01
  },
  {
   "i": 24,
   "text": "Inside, a liquid runs down over a kind of mesh.",
-  "start": 58.8,
-  "end": 61.6
+  "start": 59.16,
+  "end": 61.96
  },
  {
   "i": 25,
   "text": "The carbon dioxide sticks to it, and the clean air goes on.",
-  "start": 61.75,
-  "end": 65.0
+  "start": 62.11,
+  "end": 65.36
  },
  {
   "i": 26,
   "text": "Then they heat the liquid up, and it lets go.",
-  "start": 65.15,
-  "end": 67.38
+  "start": 65.51,
+  "end": 67.74
  },
  {
   "i": 27,
   "text": "The carbon dioxide goes overboard, and the liquid goes around again.",
-  "start": 67.53,
-  "end": 71.65
+  "start": 67.89,
+  "end": 72.01
  },
  {
   "i": 28,
   "text": "The liquid smells a bit like fish and ammonia.",
-  "start": 71.8,
-  "end": 74.03
+  "start": 72.16,
+  "end": 74.39
  },
  {
   "i": 29,
   "text": "It gets into your clothes, and it follows you home.",
-  "start": 74.18,
-  "end": 76.65
+  "start": 74.54,
+  "end": 77.01
  },
  {
   "i": 30,
-  "text": "They don't get all of it.",
-  "start": 76.8,
-  "end": 77.97
+  "text": "Some of the gas always stays in the air.",
+  "start": 77.16,
+  "end": 79.28
  },
  {
   "i": 31,
   "text": "On missile submarines, there's been about eight times more carbon dioxide than outside.",
-  "start": 78.12,
-  "end": 82.77
+  "start": 79.43,
+  "end": 84.08
  },
  {
   "i": 32,
   "text": "There are burners too.",
-  "start": 82.92,
-  "end": 84.07
+  "start": 84.23,
+  "end": 85.38
  },
  {
   "i": 33,
   "text": "They get rid of the last bits of hydrogen, and of the gases from cooking and machines.",
-  "start": 84.22,
-  "end": 88.41
+  "start": 85.53,
+  "end": 89.72
  },
  {
   "i": 34,
   "text": "And there are sensors everywhere, sniffing the air, all day and all night.",
-  "start": 88.56,
-  "end": 92.91
+  "start": 89.87,
+  "end": 94.22
  },
  {
   "i": 35,
   "text": "That's why the rules are so strict.",
-  "start": 93.06,
-  "end": 94.73
+  "start": 94.37,
+  "end": 96.04
  },
  {
   "i": 36,
   "text": "You can't bring just any spray can, paint, or glue.",
-  "start": 94.88,
-  "end": 97.75
+  "start": 96.19,
+  "end": 99.06
  },
  {
   "i": 37,
   "text": "There's nowhere for the smell to go.",
-  "start": 97.9,
-  "end": 99.79
+  "start": 99.21,
+  "end": 100.94
  },
  {
   "i": 38,
   "text": "What if the power fails?",
-  "start": 99.94,
-  "end": 101.54
+  "start": 101.09,
+  "end": 102.69
  },
  {
   "i": 39,
   "text": "Then they light a candle.",
-  "start": 101.69,
-  "end": 103.01
+  "start": 102.84,
+  "end": 104.16
  },
  {
   "i": 40,
   "text": "It's a block of chemicals in a steel can, and when it burns, it gives off oxygen instead of using it up.",
-  "start": 103.16,
-  "end": 108.16
+  "start": 104.31,
+  "end": 109.31
  },
  {
   "i": 41,
   "text": "One of them keeps three people going for a day.",
-  "start": 108.31,
-  "end": 110.73
+  "start": 109.46,
+  "end": 111.88
  },
  {
   "i": 42,
   "text": "And if there's smoke, everyone grabs a mask, and plugs it into air pipes in the ceiling.",
-  "start": 110.88,
-  "end": 115.09
+  "start": 112.03,
+  "end": 116.24
  },
  {
   "i": 43,
   "text": "You take a breath, pull the plug, walk to the next one, and plug in again.",
-  "start": 115.24,
-  "end": 118.76
+  "start": 116.39,
+  "end": 119.91
  },
  {
   "i": 44,
   "text": "Then there's fresh water.",
-  "start": 118.91,
-  "end": 120.2
+  "start": 120.06,
+  "end": 121.35
  },
  {
   "i": 45,
   "text": "They make that too, tens of thousands of litres a day.",
-  "start": 120.35,
-  "end": 123.32
+  "start": 121.5,
+  "end": 124.47
  },
  {
   "i": 46,
   "text": "Sea water is pushed hard against a sheet with holes so small that water gets through, and salt doesn't.",
-  "start": 123.47,
-  "end": 128.6
+  "start": 124.62,
+  "end": 129.75
  },
  {
   "i": 47,
   "text": "The reactor gets the best of it.",
-  "start": 128.75,
-  "end": 130.27
+  "start": 129.9,
+  "end": 131.59
  },
  {
   "i": 48,
   "text": "Then the kitchen.",
-  "start": 130.42,
-  "end": 131.27
+  "start": 131.74,
+  "end": 132.59
  },
  {
   "i": 49,
   "text": "Then the crew.",
-  "start": 131.42,
-  "end": 132.24
+  "start": 132.74,
+  "end": 133.56
  },
  {
   "i": 50,
   "text": "So you turn on the shower, get wet, and turn it off.",
-  "start": 132.39,
-  "end": 135.12
+  "start": 133.71,
+  "end": 136.44
  },
  {
   "i": 51,
-  "text": "Soap.",
-  "start": 135.67,
-  "end": 136.17
+  "text": "Next comes the soap.",
+  "start": 136.59,
+  "end": 137.79
  },
  {
   "i": 52,
   "text": "Then on again to rinse.",
-  "start": 136.72,
-  "end": 138.16
+  "start": 137.94,
+  "end": 139.38
  }
 ]

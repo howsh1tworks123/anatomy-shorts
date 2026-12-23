@@ -8,7 +8,7 @@ If the machine is bolted to the hull, the hull shakes too, and then it works lik
 So they don't bolt it to the hull. They put it all on one big platform, called a raft.
 And the raft stands on rubber. The machines shake, the rubber swallows it, and the hull stays still.
 Even the pipes have soft pieces in them, so the shaking can't sneak out that way.
-Then there are the pumps by the reactor. They're some of the loudest things on board.
+Then there are the pumps by the reactor. Those are some of the loudest things on board.
 But hot water rises, and cold water sinks. Build it right, and the water goes around by itself.
 At slow speed, it's believed they can turn the big pumps off.
 Next, the propeller.
@@ -25,6 +25,6 @@ No showers. No loud music. Nobody drops a spanner. Nobody lets a door slam.
 A modern submarine moving slowly can be quieter than the sea around it.
 It gets so good that it becomes a problem.
 In {2009|two thousand nine}, a British and a French submarine were out in the Atlantic, both of them hiding, both of them carrying nuclear missiles.
-And they hit each other.
+And out there in the dark, they ran into each other.
 Neither one had heard the other coming.
 Nobody was hurt, and both of them got home. The French first thought they had hit a container.

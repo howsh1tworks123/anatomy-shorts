@@ -7,14 +7,14 @@ Measure that difference, and you know which way it came from.
 There are more of them along the sides. And then there's the best one.
 Out the back, it pulls a long, thin cable, with microphones all the way along it. It's longer than the boat itself.
 It hangs far behind, away from the boat's own noise, and it hears the very deep sounds. Those are the ones that travel furthest.
-And this is what it looks like.
+On a screen, all of that sound looks like this.
 Every line is a sound, and time runs downwards. Left to right is the direction.
 That straight one is a ship, far away. That one, sliding across, is a ship passing by.
 That's rain. That's a group of dolphins.
 Now pick one ship, and listen closer. Thump, thump, thump. That's the propeller.
 Count the thumps, and count the blades, and you know how fast it turns.
 Pumps hum on their own notes. Generators too. So every type of ship has a kind of fingerprint.
-But there's a catch. You know which direction it's in. You don't know how far away.
+But there's one problem with it. You know which direction it's in. You don't know how far away.
 A loud ship far off sounds just like a quiet one close by.
 So the submarine turns, and listens again from somewhere else.
 Now the lines cross. Do it a few times, and you've got its position, its course and its speed. And you haven't made a sound.

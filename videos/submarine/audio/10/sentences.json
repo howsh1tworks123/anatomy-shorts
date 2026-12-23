@@ -11,330 +11,330 @@
   "i": 1,
   "text": "What's the first thing that runs out?",
   "start": 3.51,
-  "end": 5.16
+  "end": 5.21
  },
  {
   "i": 2,
   "text": "Food.",
-  "start": 5.71,
-  "end": 6.27
+  "start": 5.76,
+  "end": 6.32
  },
  {
   "i": 3,
   "text": "They load enough for about three months.",
-  "start": 6.82,
-  "end": 8.77
+  "start": 6.87,
+  "end": 8.82
  },
  {
   "i": 4,
   "text": "And there's nowhere near enough space for it.",
-  "start": 8.92,
-  "end": 10.94
+  "start": 8.97,
+  "end": 10.99
  },
  {
   "i": 5,
   "text": "So the cans go on the floor.",
-  "start": 11.09,
-  "end": 12.5
+  "start": 11.14,
+  "end": 12.81
  },
  {
   "i": 6,
   "text": "They cover it with boards, and walk on their dinner.",
-  "start": 12.65,
-  "end": 15.06
+  "start": 12.96,
+  "end": 15.52
  },
  {
   "i": 7,
   "text": "As the weeks go by, they eat their way down, and the ceiling gets higher.",
-  "start": 15.21,
-  "end": 18.88
+  "start": 15.67,
+  "end": 19.34
  },
  {
   "i": 8,
   "text": "The milk, the salad and the fruit are gone after a week or two.",
-  "start": 19.03,
-  "end": 22.37
+  "start": 19.49,
+  "end": 22.83
  },
  {
   "i": 9,
   "text": "After that, it's frozen, dried, or from a can.",
-  "start": 22.52,
-  "end": 25.32
+  "start": 22.98,
+  "end": 25.78
  },
  {
   "i": 10,
   "text": "But the food is supposed to be some of the best in the Navy.",
-  "start": 25.47,
-  "end": 28.23
+  "start": 25.93,
+  "end": 28.64
  },
  {
   "i": 11,
   "text": "When there's no sun, no internet, and no day off, dinner matters.",
-  "start": 28.38,
-  "end": 32.06
+  "start": 28.79,
+  "end": 32.47
  },
  {
   "i": 12,
   "text": "Halfway through, there's often steak and lobster.",
-  "start": 32.21,
-  "end": 35.03
+  "start": 32.62,
+  "end": 35.44
  },
  {
   "i": 13,
-  "text": "This is where you sleep.",
-  "start": 35.18,
-  "end": 36.43
+  "text": "This is the bunk where you sleep.",
+  "start": 35.59,
+  "end": 37.23
  },
  {
   "i": 14,
   "text": "Three beds high, about as wide as your shoulders, with a curtain.",
-  "start": 36.58,
-  "end": 39.56
+  "start": 37.38,
+  "end": 40.36
  },
  {
   "i": 15,
   "text": "Your things go in a flat box under the mattress.",
-  "start": 39.71,
-  "end": 42.3
+  "start": 40.51,
+  "end": 43.1
  },
  {
   "i": 16,
   "text": "And that's all the space you have.",
-  "start": 42.45,
-  "end": 44.17
+  "start": 43.25,
+  "end": 44.84
  },
  {
   "i": 17,
   "text": "And you might not even have it to yourself.",
-  "start": 44.32,
-  "end": 46.4
+  "start": 44.99,
+  "end": 46.82
  },
  {
   "i": 18,
   "text": "On many boats there are more sailors than beds.",
-  "start": 46.55,
-  "end": 48.92
+  "start": 46.97,
+  "end": 49.34
  },
  {
   "i": 19,
   "text": "So three people share two of them.",
-  "start": 49.07,
-  "end": 51.0
+  "start": 49.49,
+  "end": 51.42
  },
  {
   "i": 20,
   "text": "One gets up, and the next one crawls in.",
-  "start": 51.15,
-  "end": 53.39
+  "start": 51.57,
+  "end": 53.81
  },
  {
   "i": 21,
   "text": "It's still warm.",
-  "start": 53.54,
-  "end": 54.5
+  "start": 53.96,
+  "end": 55.04
  },
  {
   "i": 22,
   "text": "There's no day and no night.",
-  "start": 54.65,
-  "end": 56.18
+  "start": 55.19,
+  "end": 56.72
  },
  {
   "i": 23,
   "text": "So the clock decides.",
-  "start": 56.33,
-  "end": 57.67
+  "start": 56.87,
+  "end": 58.21
  },
  {
   "i": 24,
   "text": "They used to live on 18 hour days.",
   "raw": "They used to live on {18|eighteen} hour days.",
   "say": "They used to live on eighteen hour days.",
-  "start": 57.82,
-  "end": 59.83
+  "start": 58.36,
+  "end": 60.37
  },
  {
   "i": 25,
   "text": "Six hours of work, six hours of training and fixing things, six hours of sleep.",
-  "start": 59.98,
-  "end": 64.44
+  "start": 60.52,
+  "end": 64.98
  },
  {
   "i": 26,
   "text": "Now, most of them are back to 24.",
   "raw": "Now, most of them are back to {24|twenty-four}.",
   "say": "Now, most of them are back to twenty-four.",
-  "start": 64.59,
-  "end": 66.92
+  "start": 65.13,
+  "end": 67.46
  },
  {
   "i": 27,
   "text": "Eight hours on watch, and sleep at the same time every day.",
-  "start": 67.07,
-  "end": 70.23
+  "start": 67.61,
+  "end": 70.77
  },
  {
   "i": 28,
   "text": "And when you're off watch, you still have work to do.",
-  "start": 70.38,
-  "end": 73.14
+  "start": 70.92,
+  "end": 73.68
  },
  {
   "i": 29,
   "text": "Cleaning, repairs, and drills.",
-  "start": 73.29,
-  "end": 75.35
+  "start": 73.83,
+  "end": 75.89
  },
  {
   "i": 30,
   "text": "Fire, flood, again and again.",
-  "start": 75.5,
-  "end": 77.41
+  "start": 76.04,
+  "end": 78.26
  },
  {
   "i": 31,
   "text": "New people have to learn every system on board.",
-  "start": 77.56,
-  "end": 80.24
+  "start": 78.41,
+  "end": 81.09
  },
  {
   "i": 32,
   "text": "Where every valve is, even in the dark.",
-  "start": 80.39,
-  "end": 82.77
+  "start": 81.24,
+  "end": 83.62
  },
  {
   "i": 33,
   "text": "Only then do they get their badge.",
-  "start": 82.92,
-  "end": 84.76
+  "start": 83.77,
+  "end": 85.61
  },
  {
   "i": 34,
   "text": "Because if something goes wrong, there's no fire brigade.",
-  "start": 84.91,
-  "end": 87.66
+  "start": 85.76,
+  "end": 88.51
  },
  {
   "i": 35,
   "text": "It's you.",
-  "start": 88.21,
-  "end": 88.8
+  "start": 89.06,
+  "end": 89.76
  },
  {
   "i": 36,
   "text": "Now, this channel has a name to live up to.",
-  "start": 89.35,
-  "end": 91.88
+  "start": 90.31,
+  "end": 92.84
  },
  {
   "i": 37,
   "text": "So let's talk about the toilet.",
-  "start": 92.03,
-  "end": 93.46
+  "start": 92.99,
+  "end": 94.42
  },
  {
   "i": 38,
   "text": "On older boats, it's a steel bowl with a big valve at the bottom.",
-  "start": 93.61,
-  "end": 97.09
+  "start": 94.57,
+  "end": 98.05
  },
  {
   "i": 39,
   "text": "You pull a handle, and it all drops into a tank.",
-  "start": 97.24,
-  "end": 99.85
+  "start": 98.2,
+  "end": 100.81
  },
  {
   "i": 40,
   "text": "When the tank is full, they close it, let in air under pressure, and blow it all out into the sea.",
-  "start": 100.0,
-  "end": 104.96
+  "start": 100.96,
+  "end": 105.92
  },
  {
   "i": 41,
   "text": "There's a sign up while they do it.",
-  "start": 105.11,
-  "end": 106.81
+  "start": 106.07,
+  "end": 107.77
  },
  {
   "i": 42,
   "text": "And there's always somebody who doesn't read the sign.",
-  "start": 106.96,
-  "end": 109.58
+  "start": 107.92,
+  "end": 110.54
  },
  {
   "i": 43,
   "text": "Open that valve now, and everything in the tank comes back up.",
-  "start": 109.73,
-  "end": 112.84
+  "start": 110.69,
+  "end": 113.8
  },
  {
   "i": 44,
   "text": "At you.",
-  "start": 113.39,
-  "end": 114.07
+  "start": 114.35,
+  "end": 115.03
  },
  {
   "i": 45,
   "text": "On the newest ones, they're said to use suction instead, like on a plane.",
-  "start": 114.62,
-  "end": 117.87
+  "start": 115.58,
+  "end": 118.83
  },
  {
   "i": 46,
   "text": "And the rubbish gets squeezed into steel cans, with weights in them, so they sink.",
-  "start": 118.02,
-  "end": 122.18
+  "start": 118.98,
+  "end": 123.14
  },
  {
   "i": 47,
   "text": "Then they drop out through a tube in the bottom of the boat, one after another, all the way down to the sea floor.",
-  "start": 122.33,
-  "end": 127.61
+  "start": 123.29,
+  "end": 128.57
  },
  {
   "i": 48,
   "text": "What about home?",
-  "start": 127.76,
-  "end": 128.58
+  "start": 128.72,
+  "end": 129.54
  },
  {
   "i": 49,
   "text": "You can get short messages, when the boat is able to listen.",
-  "start": 128.73,
-  "end": 131.56
+  "start": 129.69,
+  "end": 132.4
  },
  {
   "i": 50,
   "text": "But you often can't answer.",
-  "start": 131.71,
-  "end": 133.22
+  "start": 132.55,
+  "end": 134.06
  },
  {
   "i": 51,
   "text": "Bad news from home might wait until the trip is over.",
-  "start": 133.37,
-  "end": 136.12
+  "start": 134.21,
+  "end": 136.96
  },
  {
   "i": 52,
   "text": "Some of them choose that before they leave.",
-  "start": 136.27,
-  "end": 138.22
+  "start": 137.11,
+  "end": 139.06
  },
  {
   "i": 53,
   "text": "Most trips last a few months.",
-  "start": 138.37,
-  "end": 140.09
+  "start": 139.21,
+  "end": 140.93
  },
  {
   "i": 54,
   "text": "In 2026, a British one came home after a reported 217 days.",
   "raw": "In {2026|twenty twenty-six}, a British one came home after a reported {217|two hundred and seventeen} days.",
   "say": "In twenty twenty-six, a British one came home after a reported two hundred and seventeen days.",
-  "start": 140.24,
-  "end": 145.11
+  "start": 141.08,
+  "end": 145.95
  }
 ]

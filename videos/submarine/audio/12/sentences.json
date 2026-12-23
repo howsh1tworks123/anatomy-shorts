@@ -9,238 +9,238 @@
   "i": 1,
   "text": "It doesn't hunt anyone.",
   "start": 1.8,
-  "end": 3.03
+  "end": 3.16
  },
  {
   "i": 2,
   "text": "Its only job is to disappear.",
-  "start": 3.18,
-  "end": 5.16
+  "start": 3.31,
+  "end": 5.29
  },
  {
   "i": 3,
   "text": "This is the Ohio class.",
-  "start": 5.31,
-  "end": 6.74
+  "start": 5.44,
+  "end": 6.87
  },
  {
   "i": 4,
   "text": "It's 170 metres long, and weighs more than twice as much as the one we've been looking at.",
   "raw": "It's {170|one hundred and seventy} metres long, and weighs more than twice as much as the one we've been looking at.",
   "say": "It's one hundred and seventy metres long, and weighs more than twice as much as the one we've been looking at.",
-  "start": 6.89,
-  "end": 11.76
+  "start": 7.02,
+  "end": 12.09
  },
  {
   "i": 5,
   "text": "Behind the tower stand two long rows of tubes.",
-  "start": 11.91,
-  "end": 14.55
+  "start": 12.24,
+  "end": 14.88
  },
  {
   "i": 6,
   "text": "In 20 of them, there's a nuclear missile.",
   "raw": "In {20|twenty} of them, there's a nuclear missile.",
   "say": "In twenty of them, there's a nuclear missile.",
-  "start": 14.7,
-  "end": 16.99
+  "start": 15.03,
+  "end": 17.32
  },
  {
   "i": 7,
   "text": "Each one is over 13 metres tall, and weighs 59 tonnes.",
   "raw": "Each one is over {13|thirteen} metres tall, and weighs {59|fifty-nine} tonnes.",
   "say": "Each one is over thirteen metres tall, and weighs fifty-nine tonnes.",
-  "start": 17.14,
-  "end": 20.62
+  "start": 17.47,
+  "end": 20.95
  },
  {
   "i": 8,
   "text": "So how do you fire a rocket from under water?",
-  "start": 20.77,
-  "end": 23.12
+  "start": 21.1,
+  "end": 23.45
  },
  {
   "i": 9,
   "text": "You can't light it inside the tube.",
-  "start": 23.27,
-  "end": 25.03
+  "start": 23.6,
+  "end": 25.36
  },
  {
   "i": 10,
   "text": "The fire would destroy the boat.",
-  "start": 25.18,
-  "end": 26.77
+  "start": 25.51,
+  "end": 27.1
  },
  {
   "i": 11,
   "text": "So there's a small rocket motor in the bottom, and it isn't there to push.",
-  "start": 26.92,
-  "end": 30.22
+  "start": 27.25,
+  "end": 30.55
  },
  {
   "i": 12,
   "text": "It boils water.",
-  "start": 30.37,
-  "end": 31.35
+  "start": 30.7,
+  "end": 31.68
  },
  {
   "i": 13,
   "text": "In a moment, there's steam under the missile, and it has nowhere to go but up.",
-  "start": 31.5,
-  "end": 35.25
+  "start": 31.83,
+  "end": 35.72
  },
  {
   "i": 14,
   "text": "The missile is thrown out, wrapped in a cloud of gas, and it breaks through the surface.",
-  "start": 35.4,
-  "end": 39.89
+  "start": 35.87,
+  "end": 40.36
  },
  {
   "i": 15,
   "text": "And only there, in the air, does its own engine light.",
-  "start": 40.04,
-  "end": 42.81
+  "start": 40.51,
+  "end": 43.28
  },
  {
   "i": 16,
   "text": "Behind it, sea water pours into the empty tube.",
-  "start": 42.96,
-  "end": 45.58
+  "start": 43.43,
+  "end": 46.05
  },
  {
   "i": 17,
   "text": "That's important, because otherwise the boat would get 59 tonnes lighter, and pop up.",
   "raw": "That's important, because otherwise the boat would get {59|fifty-nine} tonnes lighter, and pop up.",
   "say": "That's important, because otherwise the boat would get fifty-nine tonnes lighter, and pop up.",
-  "start": 45.73,
-  "end": 50.41
+  "start": 46.2,
+  "end": 50.88
  },
  {
   "i": 18,
   "text": "In a few minutes, it's out in space.",
-  "start": 50.56,
-  "end": 52.75
+  "start": 51.03,
+  "end": 53.22
  },
  {
   "i": 19,
   "text": "There it looks for a star, and checks where it is.",
-  "start": 52.9,
-  "end": 55.63
+  "start": 53.37,
+  "end": 56.1
  },
  {
   "i": 20,
   "text": "Because it was fired from a boat that was moving, and that may not have known its own position exactly.",
-  "start": 55.78,
-  "end": 60.8
+  "start": 56.25,
+  "end": 61.27
  },
  {
   "i": 21,
   "text": "Then it corrects itself.",
-  "start": 60.95,
-  "end": 62.39
+  "start": 61.42,
+  "end": 62.86
  },
  {
   "i": 22,
   "text": "It can reach targets more than 7,000 kilometres away, and hit within about 100 metres.",
   "raw": "It can reach targets more than {7,000|seven thousand} kilometres away, and hit within about {100|one hundred} metres.",
   "say": "It can reach targets more than seven thousand kilometres away, and hit within about one hundred metres.",
-  "start": 62.54,
-  "end": 67.33
+  "start": 63.01,
+  "end": 67.8
  },
  {
   "i": 23,
   "text": "One missile can carry several bombs, and each one can be aimed at a different place.",
-  "start": 67.48,
-  "end": 71.85
+  "start": 67.95,
+  "end": 72.32
  },
  {
   "i": 24,
   "text": "Why put them in the sea at all?",
-  "start": 72.0,
-  "end": 73.68
+  "start": 72.47,
+  "end": 74.26
  },
  {
   "i": 25,
-  "text": "Because you can't find them.",
-  "start": 73.83,
-  "end": 75.06
+  "text": "Because out there, nobody can find them.",
+  "start": 74.41,
+  "end": 76.15
  },
  {
   "i": 26,
   "text": "If someone attacks a country first, they can hit the airfields, and the bases on land.",
-  "start": 75.21,
-  "end": 79.16
+  "start": 76.3,
+  "end": 80.25
  },
  {
   "i": 27,
   "text": "But they can't hit something they can't find.",
-  "start": 79.31,
-  "end": 81.31
+  "start": 80.4,
+  "end": 82.4
  },
  {
   "i": 28,
   "text": "So they know there will always be an answer.",
-  "start": 81.46,
-  "end": 83.91
+  "start": 82.55,
+  "end": 84.79
  },
  {
   "i": 29,
   "text": "And the idea is that nobody dares to start.",
-  "start": 84.06,
-  "end": 86.62
+  "start": 84.94,
+  "end": 87.5
  },
  {
   "i": 30,
   "text": "You can like that idea or hate it.",
-  "start": 86.77,
-  "end": 88.71
+  "start": 87.65,
+  "end": 89.82
  },
  {
   "i": 31,
   "text": "But it's why there's always somebody down there, right now, just waiting.",
-  "start": 88.86,
-  "end": 92.21
+  "start": 89.97,
+  "end": 93.32
  },
  {
   "i": 32,
   "text": "Each boat has two crews, blue and gold.",
-  "start": 92.36,
-  "end": 94.99
+  "start": 93.47,
+  "end": 96.1
  },
  {
   "i": 33,
   "text": "One is out for about two and a half months, then they swap.",
-  "start": 95.14,
-  "end": 97.91
+  "start": 96.25,
+  "end": 99.1
  },
  {
   "i": 34,
   "text": "That way the boat rests less than the people do.",
-  "start": 98.06,
-  "end": 100.56
+  "start": 99.25,
+  "end": 101.75
  },
  {
   "i": 35,
   "text": "And no one can fire alone.",
-  "start": 100.71,
-  "end": 102.3
+  "start": 101.9,
+  "end": 103.36
  },
  {
   "i": 36,
   "text": "The order has to come from the president, with codes that match.",
-  "start": 102.45,
-  "end": 105.33
+  "start": 103.51,
+  "end": 106.39
  },
  {
   "i": 37,
   "text": "Then several people have to agree, and use their keys.",
-  "start": 105.48,
-  "end": 108.25
+  "start": 106.54,
+  "end": 109.31
  },
  {
   "i": 38,
   "text": "In all these years, they've only been fired as tests.",
-  "start": 108.4,
-  "end": 111.4
+  "start": 109.46,
+  "end": 112.46
  }
 ]

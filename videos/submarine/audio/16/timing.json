@@ -1,177 +1,177 @@
 [
  {
   "i": 0,
-  "text": "You've seen what's at stake. So how do you build it?",
+  "text": "You've seen what's at stake. So how do you build a boat like this?",
   "start": 0.0,
-  "end": 2.8,
+  "end": 3.51,
   "n": 2
  },
  {
   "i": 1,
   "text": "It starts with flat steel. Plates, several centimetres thick, get rolled until they bend into a curve.",
-  "start": 2.95,
-  "end": 8.62,
+  "start": 3.66,
+  "end": 9.33,
   "n": 2
  },
  {
   "i": 2,
   "text": "Weld the curves together, and you've got a ring. Weld in the ribs, and it stays round.",
-  "start": 8.77,
-  "end": 13.61,
+  "start": 9.48,
+  "end": 14.32,
   "n": 2
  },
  {
   "i": 3,
   "text": "Then ring onto ring, until you have a whole section of the boat, open at both ends, like a can.",
-  "start": 13.76,
-  "end": 19.0,
+  "start": 14.47,
+  "end": 19.71,
   "n": 1
  },
  {
   "i": 4,
   "text": "Every weld is checked with X-rays or with sound. If there's a bubble inside it, smaller than a pea, they cut it out, and do it again.",
-  "start": 19.15,
-  "end": 26.34,
+  "start": 19.86,
+  "end": 27.05,
   "n": 2
  },
  {
   "i": 5,
   "text": "Meanwhile, in another hall, somebody is building the insides.",
-  "start": 26.49,
-  "end": 29.69,
+  "start": 27.2,
+  "end": 30.4,
   "n": 1
  },
  {
   "i": 6,
   "text": "Floors, bunks, pipes, cables, and pumps, all put together on a frame, out in the open, where there's space to work.",
-  "start": 29.84,
-  "end": 35.66,
+  "start": 30.55,
+  "end": 36.37,
   "n": 1
  },
  {
   "i": 7,
   "text": "Then they push the whole thing into the can, like a drawer.",
-  "start": 35.81,
-  "end": 38.54,
+  "start": 36.52,
+  "end": 39.25,
   "n": 1
  },
  {
   "i": 8,
   "text": "There's a hand's width of space around it, and it weighs hundreds of tonnes.",
-  "start": 38.69,
-  "end": 42.01,
+  "start": 39.4,
+  "end": 42.72,
   "n": 1
  },
  {
   "i": 9,
   "text": "Two shipyards share the job, 600 kilometres apart. They make different pieces, and send them to each other by barge.",
-  "start": 42.16,
-  "end": 48.95,
+  "start": 42.87,
+  "end": 49.66,
   "n": 2
  },
  {
   "i": 10,
   "text": "The whole front, with the sonar, comes from one. The engine room and the control room come from the other.",
-  "start": 49.1,
-  "end": 54.48,
+  "start": 49.81,
+  "end": 55.19,
   "n": 2
  },
  {
   "i": 11,
   "text": "Then the sections are lined up, end to end, and welded into one long tube.",
-  "start": 54.63,
-  "end": 58.47,
+  "start": 55.34,
+  "end": 59.18,
   "n": 1
  },
  {
   "i": 12,
   "text": "Now it's closed. From here on, everything has to go in through a hatch.",
-  "start": 58.62,
-  "end": 62.47,
+  "start": 59.33,
+  "end": 63.18,
   "n": 2
  },
  {
   "i": 13,
   "text": "On the outside, they mount the ballast tanks, the tower, and the tail, and they glue on the rubber tiles, one by one.",
-  "start": 62.62,
-  "end": 68.72,
+  "start": 63.33,
+  "end": 69.43,
   "n": 1
  },
  {
   "i": 14,
   "text": "Then they roll it into the dock, let the water in, and find out if it floats.",
-  "start": 68.87,
-  "end": 72.77,
+  "start": 69.58,
+  "end": 73.48,
   "n": 1
  },
  {
   "i": 15,
   "text": "They start the reactor, for the first time. And they test everything, for months.",
-  "start": 72.92,
-  "end": 77.1,
+  "start": 73.63,
+  "end": 77.95,
   "n": 2
  },
  {
   "i": 16,
   "text": "And then comes the day they take it down to test depth. The people who built it are on board too.",
-  "start": 77.25,
-  "end": 82.48,
+  "start": 78.1,
+  "end": 83.33,
   "n": 2
  },
  {
   "i": 17,
   "text": "All of that costs around 5 billion dollars for the newest ones.",
-  "start": 82.63,
-  "end": 85.97,
+  "start": 83.48,
+  "end": 86.82,
   "n": 1
  },
  {
   "i": 18,
   "text": "America wants two of them a year. Right now, they manage a little more than one.",
-  "start": 86.12,
-  "end": 90.5,
+  "start": 86.97,
+  "end": 91.35,
   "n": 2
  },
  {
   "i": 19,
   "text": "It takes years to teach someone to weld a hull like this. There just aren't enough people who can.",
-  "start": 90.65,
-  "end": 95.56,
+  "start": 91.5,
+  "end": 96.36,
   "n": 2
  },
  {
   "i": 20,
   "text": "Then the boat works for about 33 years, until the fuel is used up.",
-  "start": 95.71,
-  "end": 99.1,
+  "start": 96.51,
+  "end": 99.9,
   "n": 1
  },
  {
   "i": 21,
   "text": "And what happens to it then?",
-  "start": 99.25,
-  "end": 100.71,
+  "start": 100.05,
+  "end": 101.51,
   "n": 1
  },
  {
   "i": 22,
   "text": "The fuel is lifted out. The boat is cut up, and the steel is used again.",
-  "start": 100.86,
-  "end": 104.79,
+  "start": 101.66,
+  "end": 105.59,
   "n": 2
  },
  {
   "i": 23,
   "text": "But the reactor room is cut out in one piece, sealed at both ends, and sent up a river, to a desert.",
-  "start": 104.94,
-  "end": 110.12,
+  "start": 105.74,
+  "end": 110.92,
   "n": 1
  },
  {
   "i": 24,
   "text": "There they stand, in a long open trench, next to each other. More than 140 of them.",
-  "start": 110.27,
-  "end": 115.33,
+  "start": 111.07,
+  "end": 116.19,
   "n": 2
  }
 ]
