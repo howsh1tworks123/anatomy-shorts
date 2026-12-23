@@ -1,0 +1,184 @@
+[
+ {
+  "i": 0,
+  "text": "So what if you're lying on the bottom, and the hull is still in one piece? There are two ways out.",
+  "start": 0.0,
+  "end": 5.34,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "You can wait for help. Or you can leave.",
+  "start": 5.49,
+  "end": 7.9,
+  "n": 2
+ },
+ {
+  "i": 2,
+  "text": "Leaving starts in this small room, the escape trunk. There's one hatch down to the boat, and one up to the sea.",
+  "start": 8.05,
+  "end": 14.21,
+  "n": 2
+ },
+ {
+  "i": 3,
+  "text": "You put on a suit with a big hood, and climb in, with one or two others. The hatch closes under you.",
+  "start": 14.36,
+  "end": 19.73,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "Then the water comes in, and the pressure goes up. Fast.",
+  "start": 19.88,
+  "end": 23.57,
+  "n": 2
+ },
+ {
+  "i": 5,
+  "text": "Your ears hurt. The air gets hot. Air blows into your suit, so you can breathe.",
+  "start": 24.12,
+  "end": 28.89,
+  "n": 3
+ },
+ {
+  "i": 6,
+  "text": "When the pressure inside is the same as outside, the top hatch opens by itself. And you go up like a balloon.",
+  "start": 29.04,
+  "end": 35.05,
+  "n": 2
+ },
+ {
+  "i": 7,
+  "text": "Two or three metres a second, in the dark.",
+  "start": 35.2,
+  "end": 37.66,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "text": "Now the most important thing: don't hold your breath.",
+  "start": 37.81,
+  "end": 40.13,
+  "n": 1
+ },
+ {
+  "i": 9,
+  "text": "At 180 metres, the air in your lungs is squeezed to 19 times the normal pressure.",
+  "start": 40.28,
+  "end": 45.05,
+  "n": 1
+ },
+ {
+  "i": 10,
+  "text": "On the way up, it wants to grow to 19 times the size. If it can't get out, your lungs will burst.",
+  "start": 45.2,
+  "end": 50.72,
+  "n": 2
+ },
+ {
+  "i": 11,
+  "text": "So you breathe normally inside the hood, and the extra air streams out at the bottom.",
+  "start": 50.87,
+  "end": 54.89,
+  "n": 1
+ },
+ {
+  "i": 12,
+  "text": "It takes about a minute. On top, the suit turns into a small raft, and keeps you warm.",
+  "start": 55.04,
+  "end": 59.66,
+  "n": 2
+ },
+ {
+  "i": 13,
+  "text": "180 metres is the limit for that. And it isn't safe, even then. It's a last chance.",
+  "start": 59.81,
+  "end": 65.57,
+  "n": 3
+ },
+ {
+  "i": 14,
+  "text": "Stay under pressure for too long, and gas builds up in your blood. Come up too quickly, and it starts to bubble, like when you open a bottle of soda.",
+  "start": 65.72,
+  "end": 73.24,
+  "n": 2
+ },
+ {
+  "i": 15,
+  "text": "So if there's time, it's better to wait.",
+  "start": 73.39,
+  "end": 75.66,
+  "n": 1
+ },
+ {
+  "i": 16,
+  "text": "Then this comes. A small rescue submarine, sent down from a ship.",
+  "start": 75.81,
+  "end": 80.04,
+  "n": 2
+ },
+ {
+  "i": 17,
+  "text": "Norway, France and Britain share one, and it's kept in Scotland, ready to be flown anywhere.",
+  "start": 80.19,
+  "end": 84.98,
+  "n": 1
+ },
+ {
+  "i": 18,
+  "text": "First, a robot goes down to look, and clears the hatch.",
+  "start": 85.13,
+  "end": 88.04,
+  "n": 1
+ },
+ {
+  "i": 19,
+  "text": "Then the rescue boat sets down on top of it. There's a ring on its belly that fits around the hatch.",
+  "start": 88.19,
+  "end": 93.53,
+  "n": 2
+ },
+ {
+  "i": 20,
+  "text": "They pump the water out of the ring. And now the whole sea is pressing it down, with hundreds of tonnes.",
+  "start": 93.68,
+  "end": 98.72,
+  "n": 2
+ },
+ {
+  "i": 21,
+  "text": "Nothing needs to be bolted. The pressure does it.",
+  "start": 98.87,
+  "end": 101.43,
+  "n": 2
+ },
+ {
+  "i": 22,
+  "text": "Both hatches open, and people climb up, 15 at a time.",
+  "start": 101.58,
+  "end": 104.8,
+  "n": 1
+ },
+ {
+  "i": 23,
+  "text": "And up on the ship, they go straight into a pressure chamber, without ever feeling normal air. There, the pressure comes down slowly, over hours or days.",
+  "start": 104.95,
+  "end": 112.79,
+  "n": 2
+ },
+ {
+  "i": 24,
+  "text": "It works down to about 600 metres.",
+  "start": 112.94,
+  "end": 115.02,
+  "n": 1
+ },
+ {
+  "i": 25,
+  "text": "And that's most of the places where rescue makes sense. Because any deeper than that, there usually isn't a hull left to rescue.",
+  "start": 115.17,
+  "end": 121.47,
+  "n": 2
+ }
+]

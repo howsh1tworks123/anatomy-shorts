@@ -7,7 +7,7 @@ story(15, 'GETTING OUT', [
   [4, 'ZES', [0, 0, 13], 80, 'WATER IN, PRESSURE UP', { s: { w: [0, 0.8] }, o: { n: 2 } }],
   [5, 'ZES', [0, 0, 15], 64, 'YOUR EARS HURT, THE AIR GETS HOT', { s: { w: [0.8, 1], heat: 1 }, o: { n: 2 } }],
   [6, 'ZES', [0, 0, 40], 170, 'UP LIKE A BALLOON', { s: { heat: 0, lid: [0, 1], go: 0 }, o: { n: 2 }, rampD: 1.6 }],
-  ['6|you', 'ZES', [0, 0, 44], 200, 'UP LIKE A BALLOON', { s: { lid: 1, go: [0, 1] }, o: { n: 2 }, rampD: 1.8 }],
+  ['6|you', 'ZES', [0, 0, 44], 200, 'UP LIKE A BALLOON', { s: { lid: 1, go: [0, 0.62] }, o: { n: 2 }, rampD: 1.8 }],
   [7, 'ZAC', [29, 0, 4], 138, '2 TO 3 METRES A SECOND', { s: { k: [0, 0.12], hold: 0 } }],
   [8, 'ZAC', [2, 0, 9], 104, 'DON\u2019T HOLD YOUR BREATH', { s: { k: [0.12, 0.2] }, o: { lung: 1, num: 0 } }],
   [9, 'ZAC', [29, 0, 4], 138, 'SQUEEZED 19 TIMES', { s: { k: 0 }, o: { lung: 1 } }],

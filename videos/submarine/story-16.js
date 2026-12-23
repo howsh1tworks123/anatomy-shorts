@@ -21,7 +21,7 @@ story(16, 'BUILDING ONE', [
   [19, 'ZHB', [-2, 0, 0], 40, 'YEARS TO LEARN', { s: { rings: 1 }, o: { mode: 'ring', weld: 1 } }],
   [20, 'ZB', [0, 0, 0], 160, 'ABOUT 33 YEARS', { s: { dep: 60, spd: 0.6 } }],
   [21, 'ZDK', [0, 0, 0], 180, 'AND THEN?', { s: { w: [1, 0], out: 0 } }],
-  [22, 'ZHB', [0, 0, 2], 150, 'CUT UP AGAIN', { s: { join: [1, 0], sail: 0, skin: 0 }, o: { mode: 'join' } }],
+  [22, 'ZHB', [0, 0, 2], 150, 'CUT UP AGAIN', { s: { join: [1, 0], sail: 0, skin: 0 }, o: { mode: 'join', old: 1 } }],
   [23, 'ZBA', [0, 0, 6], 130, 'SEALED, AND SENT UP A RIVER', { o: { old: 1 } }],
   [24, 'ZHA', [0, 0, -4], 250, 'HANFORD, WASHINGTON', { s: { k: [0.4, 1] }, st: 'MORE THAN 140' }],
 ]);
