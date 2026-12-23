@@ -24,7 +24,7 @@ def loop(x, n, xf=1.0):  # a long, seamless stretch: copies laid over each other
     return out[:n]
 def verb(x, sec=2.6, wet=0.35, seed=1, lp=5000):
     r = np.random.default_rng(seed); n = int(sec * SR); ir = r.normal(size=(n, 2)) * np.exp(-6.5 * np.arange(n) / n)[:, None]; ir = filt(ir, lp, 160); ir /= np.sqrt((ir ** 2).sum(0)); return x * (1 - wet) + np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in (0, 1)], 1) * wet
-def thump(n=int(0.42 * SR), seed=0): t = np.arange(n) / SR; r = np.random.default_rng(seed); b = np.sin(2 * np.pi * (46 * t + 9 * (1 - np.exp(-t * 22)))) * np.exp(-t * 13); w = sosfilt(butter(3, [90, 420], 'band', fs=SR, output='sos'), r.normal(size=n)) * np.exp(-t * 17) * 2.2; x = (b + w) * np.minimum(1, t * 220); return np.stack([x, x], 1)
+def thump(n=int(0.42 * SR), seed=0): t = np.arange(n) / SR; r = np.random.default_rng(seed); b = np.sin(2 * np.pi * (46 * t + 9 * (1 - np.exp(-t * 22)))) * np.exp(-t * 13); w = sosfilt(butter(3, [90, 420], 'band', fs=SR, output='sos'), r.normal(size=n)) * np.exp(-t * 17) * 2.2; q = sosfilt(butter(2, [420, 1500], 'band', fs=SR, output='sos'), r.normal(size=n)) * np.exp(-t * 11) * np.minimum(1, t * 30) * 0.8; x = (b + w + q) * np.minimum(1, t * 220); return np.stack([x, x], 1)  # low knock, rumble, and a swish that a phone speaker can play
 def music(n):
     """slow chords, a soft bass and small plucked notes, 76 beats a minute. Dm9, Bbmaj9, Fmaj9, C6/9: calm and a bit curious"""
     T = n / SR; bar = 4 * 60 / 76; out = np.zeros((n + 8 * SR, 2)); r = np.random.default_rng(7); hz = lambda m: 440 * 2 ** ((m - 69) / 12)

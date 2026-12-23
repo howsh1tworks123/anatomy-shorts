@@ -24,6 +24,7 @@
    ["1|tubes", "boil", -33, {"dur": 5.6, "fi": 0.6, "fo": 0.8}],
    ["2|turns", "hiss2", -34, {"dur": 2.6, "fi": 0.5, "fo": 0.8, "hp": 900}],
    ["3|slide~0.1", "servo", -33, {"dur": 1.5, "fi": 0.08, "fo": 0.2, "lp": 3000}],
+   ["3|them+0.12", "clunk", -25, {"dur": 1.4, "hp": 180, "wash": 0.3}],
    ["3|them", "slam", -26, {"from": 0.6, "dur": 1.8, "fo": 0.8, "lp": 3000}],
    ["3|them", "corehum", -29, {"from": 6, "dur": 1.8, "down": 0.85, "fo": 0.9}]
   ],
@@ -33,8 +34,8 @@
    ["2", "rain", -28, {"dur": 1.7, "fi": 0.12, "fo": 0.35}],
    ["2|group", "dolph", -28, {"from": 0.5, "dur": 1.7, "fi": 0.05, "fo": 0.4, "hp": 900, "wash": 0.25}],
    ["ev:thumpT", "thump", -25, {"pan": -0.25}],
-   ["ev:pingT", "ping", -23, {"dur": 2.4, "fo": 0.5, "wash": 0.25}],
-   ["ev:pingT", "ping", -31, {"shift": 2.0, "dur": 2.2, "fo": 0.6, "lp": 2600, "wash": 0.5}]
+   ["ev:pingT", "ping", -25, {"dur": 2.4, "fo": 0.5, "wash": 0.25}],
+   ["ev:pingT", "ping", -32, {"shift": 2.0, "dur": 2.2, "fo": 0.6, "lp": 2600, "wash": 0.5}]
   ]
  }
 }
