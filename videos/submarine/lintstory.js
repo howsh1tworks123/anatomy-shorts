@@ -1,0 +1,4 @@
+// node lintstory.js 04 ... : lists eased keys that are first set after the first shot of their view (the later value would show from the start)
+const fs = require('fs');
+for (const n of process.argv.slice(2)) { global.window = { Nuc: new Proxy({}, { get: () => ({ P: q => q }) }), TIMING: [] }; global.story = undefined; (0, eval)(fs.readFileSync(__dirname + '/storykit.js', 'utf8').replace(/\(window\);\s*$/, '(window);')); global.story = window.story; (0, eval)(fs.readFileSync(`${__dirname}/story-${n}.js`, 'utf8'));
+  const seen = {}, set = {}; for (const b of window.BEATS) { const v = b.view; if (!seen[v]) { seen[v] = b; set[v] = new Set(Object.keys(b.s || {})); continue; } for (const k of Object.keys(b.s || {})) if (!set[v].has(k)) { set[v].add(k); const x = b.s[k]; console.log(n, v, k, 'first set at line', b.line, '=', JSON.stringify(x), '; view first shown at line', seen[v].line); } } }
