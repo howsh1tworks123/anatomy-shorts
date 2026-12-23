@@ -21,7 +21,7 @@ story(9, 'AIR AND WATER', [
   [17, 'ZC', [0, 0, 18], 110, 'SENSORS EVERYWHERE', { s: { dep: 120 }, o: { scr: 'sonar' } }],
   [18, 'ZGA', [0, 0, 13], 130, 'NOWHERE FOR THE SMELL TO GO', { s: { food: 0.9 } }],
   [19, 'ZU', [0, 0, 0], 100, 'NO POWER? A CANDLE', { s: { co: 0.3 }, o: { n: 8, candle: 1 } }],
-  [20, 'ZU', [0, 0, -2], 60, 'IT GIVES OFF OXYGEN', { o: { n: 8, candle: 1 }, st: '3 PEOPLE FOR A DAY' }],
+  [20, 'ZU', [0, 0, -3.4], 64, 'IT GIVES OFF OXYGEN', { o: { n: 8, candle: 1 }, st: '3 PEOPLE FOR A DAY' }],
   [21, 'ZU', [0, 0, 4], 120, 'SMOKE: GRAB A MASK', { s: { smoke: [0, 1], co: 0 }, o: { n: 8, mask: 1, fire: 1 } }],
   [22, 'ZU', [-20, 0, 2], 74, 'BREATHE, UNPLUG, WALK, PLUG IN', { s: { smoke: 0.8 }, o: { n: 8, mask: 1 } }],
   [23, 'ZSW', [0, 0, 2], 250, 'FRESH WATER', { st: 'TENS OF THOUSANDS OF LITRES A DAY' }],
