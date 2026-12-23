@@ -14,4 +14,4 @@ story(0, 'HOW DOES A NUCLEAR SUBMARINE WORK?', [
   [8, 'ZBF', [0, 0, 2], 196, '', { s: { dep: 70, jump: 0, pit: 0, blow: 0, spd: 0.4 }, o: {} }],
   ['8|bring', 'ZBU', [2, 0, 13], 120, '', { o: { zz: 1 } }],
   [9, 'ZBF', [0, 0, 1], 186, '', { s: { dep: 90, cut: [0, 1], pow: 1 }, rampD: 1.6 }],
-], { intro: 9, fade: [0.001, 0], title: [['HOW DOES A', 70, 54, '#f5ecc2'], ['NUCLEAR SUBMARINE', 152, 74, '#f3a257'], ['WORK?', 236, 84, '#f5ecc2']] });
+], { intro: 9, fade: [0.001, 0], title: [['HOW DOES A', 70, 54, '#f5ecc2'], ['NUCLEAR SUBMARINE', 152, 68, '#f3a257'], ['WORK?', 236, 84, '#f5ecc2']] });

@@ -1,9 +1,10 @@
 story(11, 'TORPEDOES', [
   [0, 'ZB', [0, 0, 0], 160, 'MADE FOR WAR', { s: { cut: 0, dep: 60, spd: 0.5 }, o: { lit: 'torp' } }],
   [1, 'ZTT', [-10, 0, 0], 210, 'A TORPEDO TUBE', { s: { in: 0, inn: 0, w: 0, out: 0, fire: 0 }, st: 'ONE OF FOUR' }],
-  [2, 'ZTT', [30, 0, 0], 180, 'SOMETHING OUT, NOTHING IN'],
-  [3, 'ZTT', [28, 0, 2], 150, 'ONLY ONE DOOR AT A TIME', { l: [[[-8, 0, 6], 'INNER DOOR', -200, -150], [[66, 0, 6], 'OUTER DOOR', 120, -170]] }],
-  [4, 'ZTT', [-14, 0, 2], 190, 'IN GOES THE TORPEDO', { s: { inn: 1, in: [0, 1] }, st: 'ALMOST 6 METRES' }],
+  [2, 'ZTT', [30, 0, 0], 180, 'SOMETHING OUT, NOTHING IN', { o: { sea: 1 } }],
+  [3, 'ZTT', [28, 0, 2], 150, 'ONLY ONE DOOR AT A TIME', { s: { inn: [0, 1] }, rampD: 1.2, l: [[[-8, 0, 6], 'INNER DOOR', -200, -150], [[66, 0, 6], 'OUTER DOOR', 120, -170]] }],
+  ['3|Only', 'ZTT', [28, 0, 2], 150, 'ONLY ONE DOOR AT A TIME', { s: { inn: 0, out: [0, 1], w: [0, 1] }, rampD: 2.2, l: [[[-8, 0, 6], 'INNER DOOR', -200, -150], [[66, 0, 6], 'OUTER DOOR', 120, -170]] }],
+  [4, 'ZTT', [-14, 0, 2], 190, 'IN GOES THE TORPEDO', { s: { inn: 1, in: [0, 1], out: 0, w: 0 }, st: 'ALMOST 6 METRES' }],
   [5, 'ZTT', [24, 0, 0], 140, 'CLOSE THE DOOR, LET WATER IN', { s: { inn: 0, w: [0, 1] }, o: { fill: 1 } }],
   [6, 'ZTT', [50, 0, 0], 130, 'EQUAL ON BOTH SIDES', { s: { w: 1, out: [0, 1] }, o: { eq: 1 } }],
   [7, 'ZTT', [60, 0, 0], 200, 'A HARD PUSH OF WATER', { s: { fire: [0, 1] }, rampD: 2 }],
