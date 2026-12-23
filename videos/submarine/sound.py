@@ -62,7 +62,7 @@ def music(n, mood='curious', key=0, seed=7):
 AMB = json.load(open(H + '/cues.json'))
 def part(story, adir, key):
     tm, wd = json.load(open(f'{adir}/timing.json')), json.load(open(f'{adir}/words.json')); B = json.loads(sp.run(['node', 'render.js', '--beats'], cwd=H, env=dict(os.environ, STORY=story, AUDIO_DIR=os.path.abspath(adir), VIVID='1', FULL='1', TAIL={'00': '0.4', '17': '6'}.get(key, os.environ.get('TAIL', '0.85'))), capture_output=True, text=True).stdout.strip().split('\n')[-1])
-    v, sr = sf.read(f'{adir}/narration.wav') if not os.environ.get('CHECK') else (np.zeros(9), SR); v = v if v.ndim == 1 else v.mean(1); v = resample_poly(v, SR, sr) if sr != SR else v; n = round(round(B['dur'] * 30) / 30 * SR); voice = np.zeros(n); m = min(n, len(v)); voice[:m] = v[:m]; bed, fx = np.zeros((n, 2)), np.zeros((n, 2))
+    v, sr = sf.read(f'{adir}/narration.wav') if not os.environ.get('CHECK') else (np.zeros(9), SR); v = v if v.ndim == 1 else v.mean(1); v = resample_poly(v, SR, sr) if sr != SR else v; n = round(int(B['dur'] * 30 + 0.5) / 30 * SR); voice = np.zeros(n); m = min(n, len(v)); voice[:m] = v[:m]; bed, fx = np.zeros((n, 2)), np.zeros((n, 2))
     def at(s):
         if isinstance(s, (int, float)): return float(s)
         if s == 'end': return n / SR
