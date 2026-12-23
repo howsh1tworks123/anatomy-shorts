@@ -28,7 +28,7 @@ story(2, 'THE HULL', [
   [25, 'ZD', [0, -30, -292], 660, 'THREE DEPTHS', { s: { d: 200, pit: -4 }, o: { marks: [[-240, 'TEST DEPTH'], [-340, 'SAFETY MARGIN'], [-430, 'CRUSH DEPTH', 1]] } }],
   [26, 'ZD', [10, -30, -250], 500, 'TEST DEPTH', { s: { d: 240 }, o: { marks: [[-240, 'TEST DEPTH', 1], [-340, 'SAFETY MARGIN'], [-430, 'CRUSH DEPTH']] } }],
   [27, 'ZD', [-10, -30, -324], 600, 'SAFETY MARGIN', { s: { d: 330 }, o: { marks: [[-240, 'TEST DEPTH'], [-340, 'SAFETY MARGIN', 1], [-430, 'CRUSH DEPTH']] } }],
-  [28, 'ZD', [-10, -30, -396], 600, 'CRUSH DEPTH (NOT TO SCALE)', { s: { d: 420 }, o: { marks: [[-240, 'TEST DEPTH'], [-340, 'SAFETY MARGIN'], [-430, 'CRUSH DEPTH', 1]] } }],
+  [28, 'ZD', [-10, -30, -396], 600, 'NOT TO SCALE', { s: { d: 420 }, o: { marks: [[-240, 'TEST DEPTH'], [-340, 'SAFETY MARGIN'], [-430, 'CRUSH DEPTH', 1]] } }],
   [29, 'ZH', [0, 0, 0], 250, 'ONE SPOT GIVES WAY', { s: { p: 1, oval: [0, 1], rib: 1, crush: 0 }, rampD: 2.4 }],
   ['29|everything', 'ZH', [0, 0, 0], 250, 'AND THEN EVERYTHING DOES', { s: { crush: [0, 1], oval: 1 }, rampD: 0.25, st: 'LESS THAN 0.1 SECONDS' }],
   [30, 'ZH', [0, 0, 0], 300, 'FASTER THAN YOU CAN NOTICE', { s: { crush: 1 } }],
