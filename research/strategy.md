@@ -14,5 +14,5 @@ Evidence is in competitors.md plus a search of 40 topics (this year's most viewe
 5. **Be the one people trust.** Sources in every description, "this number isn't public" when it isn't, corrections pinned.
 6. **Let viewers pick the cover** with YouTube's own test: no words against two words.
 
-Order after the submarine: petrol, electricity to your socket, what happens when you flush, WiFi.
+Order after the submarine: **electricity to your socket (chosen by Kristian, 23 Dec 2026)**, then petrol, what happens when you flush, WiFi.
 Judge after six long videos: click-through under about 4% = covers and titles; early drop-off = the intro; both fine = topics.
