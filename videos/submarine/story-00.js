@@ -1,0 +1,17 @@
+story(0, 'HOW DOES A NUCLEAR SUBMARINE WORK?', [
+  [0, 'ZBF', [0, 0, 8], 196, '', { s: { dep: 0, vent: 0.7, inflow: 0, spd: 0.3, pit: 0 } }],
+  [1, 'ZBF', [30, 0, 8], 92, '', { s: { vent: 1, inflow: 1, dep: [0, 3] }, camT: 2 }],
+  ['1|pours', 'ZT', [0, 0, 6], 300, '', { s: { vent: 1, lvl: [0, 0.8], blow: 0 }, rampD: 3 }],
+  [2, 'ZBF', [0, 0, 10], 196, '', { s: { dep: [5, 34], vent: 0.4, inflow: 0.4, pit: -5 }, rampD: 3.4 }],
+  [3, 'ZH', [0, 0, 0], 340, '', { s: { p: [0.2, 1] } }],
+  ['3|six', 'ZQ', [0, 0, 78], 440, '', { s: { tr: [0, 6] }, rampD: 2 }],
+  [4, 'ZL', [0, 0, 32], 350, ''],
+  ['4|water', 'ZSH', [0, 0, 14], 90, '', { o: { w: 1 } }],
+  [5, 'ZF', [0, 0, 34], 330, ''],
+  ['5|listening', 'ZBF', [-20, 0, 0], 260, '', { s: { dep: 60, tow: 1, vent: 0, inflow: 0, pit: 0, ping: 0 } }],
+  [6, 'RV', [0, 0, 50], 270, '', { s: { rod: [0.2, 1], pow: [0.1, 1] }, rampD: 1.4 }],
+  [7, 'ZBF', [0, 0, 18], 220, '', { s: { dep: 0, jump: [0, 16], pit: 24, blow: 1, tow: 0, spd: 1 }, rampD: 1.1 }],
+  [8, 'ZBF', [0, 0, 2], 196, '', { s: { dep: 70, jump: 0, pit: 0, blow: 0, spd: 0.4 }, o: {} }],
+  ['8|bring', 'ZBU', [2, 0, 13], 120, '', { o: { zz: 1 } }],
+  [9, 'ZBF', [0, 0, 1], 186, '', { s: { dep: 90, cut: [0, 1], pow: 1 }, rampD: 1.6 }],
+], { intro: 9, fade: [0.001, 0], title: [['HOW DOES A', 70, 54, '#f5ecc2'], ['NUCLEAR SUBMARINE', 152, 74, '#f3a257'], ['WORK?', 236, 84, '#f5ecc2']] });

@@ -16,7 +16,7 @@ const BALLS = { bP: ['#ffd9ae', '#f3a257', '#b8682a'], bN: ['#ffffff', '#f5ecc2'
 // STORY=story-build.js renders another story (its own TITLE lines, NOEND to skip the end card) over AUDIO_DIR
 const STORY = process.env.STORY || 'story-atom.js';
 // the views this story uses: every view registered in the drawing files whose name stands in quotes in the story
-const VIEWS = ['N', 'O', 'A', 'D', 'B', 'H', 'C', 'E', 'R', 'M', 'W', 'T', 'K', 'X', 'V'].concat(LIBS.slice(7).flatMap(p => [...fs.readFileSync(p, 'utf8').matchAll(/\breg\('(\w+)'/g)].map(m => m[1]))).filter(v => fs.readFileSync(path.join(here, STORY), 'utf8').includes(`'${v}'`));
+const VIEWS = ['N', 'O', 'A', 'D', 'B', 'H', 'C', 'E', 'R', 'M', 'W', 'T', 'K', 'X', 'V'].concat(LIBS.slice(7).flatMap(p => [...fs.readFileSync(p, 'utf8').matchAll(/\b(?:reg|boatView)\('(\w+)'/g)].map(m => m[1]))).filter(v => fs.readFileSync(path.join(here, STORY), 'utf8').includes(`'${v}'`));
 const hatch = id => `<pattern id="${id}" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#f5ecc2" stroke-opacity="0.26" stroke-width="0.3" vector-effect="non-scaling-stroke"/></pattern>`;
 const page = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=block" rel="stylesheet">
@@ -88,7 +88,7 @@ const client = () => {
   Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === (w.line <= window.INTRO_END ? 3 : VERT ? 4 : 6) || end) { chunks.push(cur); cur = []; } });
   // the state of one beat at time t
   const optsOf = (k, t) => {
-    const b = B[k], o = Object.assign({}, b.o || {}); o.lit = Object.assign({}, (b.o || {}).lit || {});
+    const b = B[k], o = Object.assign({}, b.o || {}); if (typeof o.lit !== 'string') o.lit = Object.assign({}, o.lit || {});
     const n = Math.min(N - 2, Math.max(1, Math.round(t * FPS)));
     for (const key in SM) o[key] = ST8[key][n];
     for (const q in VS) { const [v, key] = q.split(':'); if (v === b.view) o[key] = VS[q][n]; }

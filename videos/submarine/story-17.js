@@ -1,0 +1,18 @@
+story(17, 'ONE LAST LOOK', [
+  [0, 'ZB', [0, 0, 6], 170, 'ALL OF IT', { s: { dep: 0, cut: 1, spd: 0.4, vent: 0, inflow: 0, pow: 1 } }],
+  [1, 'ZB', [0, 0, 4], 160, 'AIR OUT, WATER IN', { s: { cut: 0, vent: 1, inflow: 1, dep: [0, 20] } }],
+  [2, 'ZH', [0, 0, 0], 230, 'A ROUND HULL', { s: { p: [0.3, 1], rib: 1 } }],
+  [3, 'RV', [0, 0, 50], 240, 'A SMALL ROOM, 33 YEARS', { s: { pow: 1, rod: 0.9, fl: 1 } }],
+  [4, 'ZP', [-1, 0, 0], 24, 'A FAN IN A TUBE', { s: { open: 1, spd: 0.8 } }],
+  [5, 'ZB', [-90, 0, 0], 250, 'A CABLE FULL OF EARS', { s: { tow: 1, vent: 0, inflow: 0, dep: 80 } }],
+  [6, 'ZN', [0, 0, 14], 130, 'EVERY TURN SINCE THE HARBOUR', { s: { turn: 1, push: 1 } }],
+  [7, 'ZL', [0, 0, 32], 170, 'AIR FROM WATER'],
+  ['7|sea', 'ZSW', [0, 0, 2], 200, 'WATER FROM THE SEA'],
+  [8, 'ZGA', [-10, 0, 8], 100, 'WALKING ON THEIR DINNER', { s: { food: 1 } }],
+  ['8|sleeping', 'ZBU', [2, 0, 13], 90, 'SLEEPING IN SHIFTS', { o: { zz: 1 } }],
+  [9, 'ZDS', [0, 0, 2], 130, 'A DAY', { s: { dep: 24, bat: [0.6, 0.05] } }],
+  ['9|This', 'ZB', [0, 0, 0], 160, 'UNTIL THE FOOD RUNS OUT', { s: { tow: 0, cut: 0 } }],
+  [10, 'ZO', [0, 0, 0], 330, 'SOMEWHERE OUT THERE', { o: { lon: -30, lat: 20, dots: [[-35, 48, 'm'], [-52, 30, 'm'], [-25, 10, 'm'], [-70, 25, 'm'], [0, 68, 'm'], [-15, -10, 'm']] } }],
+  [11, 'ZB', [0, 0, 10], 180, 'HOW A NUCLEAR SUBMARINE WORKS', { s: { dep: [20, 0], pit: 6, blow: 0.5, spd: 0.8 } }],
+  [12, 'ZB', [0, 0, 4], 170, 'WOULD YOU LAST THREE MONTHS?', { cta: 1, s: { blow: 0, vent: 1, inflow: 1, pit: 0, dep: [0, 40], spd: 0.4 } }],
+], { end: 1, fade: [0.45, 0] });
