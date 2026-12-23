@@ -15,7 +15,7 @@ function shell(X, prof, side, w, { col = G(0.3), inner = null, n = 26, tint, k =
   for (let i = 0; i + 1 < P.length; i++) { const [x0, r0] = P[i], [x1, r1] = P[i + 1], xm = (x0 + x1) / 2, inw = w && xm > w[0] && xm < w[1], sl = (r0 - r1) / (x1 - x0 || 1);
     for (let j = 0; j < n; j++) { const a = TAU * j / n, b = TAU * (j + 1) / n, m = (a + b) / 2, nn = norm([sl, Math.cos(m), Math.sin(m)]), vis = dot(nn, C.d) > 0, near = Math.cos(m) < 0;
       if (side === 'front' ? !vis || (inw && near) : !(inw && !near && dot(nn, C.d) < 0)) continue;
-      const q = (x, r, u) => [x, r * Math.cos(u), r * Math.sin(u)]; let c = side === 'front' ? mix(DARK, col, 0.25 + 0.75 * lam(nn)) : inner || G(0.1 + 0.16 * lam(scl(nn, -1))); if (two && side === 'front') c = Math.sin(m) > 0.24 ? mix('#0a1c44', '#2f5fa6', 0.12 + 0.88 * lam(nn)) : mix('#5d2430', '#e8693a', 0.2 + 0.8 * lam(nn)); if (tint) c = mix(c, tint, k);
+      const q = (x, r, u) => [x, r * Math.cos(u), r * Math.sin(u)]; let c = side === 'front' ? mix(DARK, col, 0.25 + 0.75 * lam(nn)) : inner || G(0.1 + 0.16 * lam(scl(nn, -1))); if (two && side === 'front') c = Math.sin(m) > 0.24 ? mix(two === 'grey' ? '#2c3c58' : '#0a1c44', two === 'grey' ? '#a9bcc8' : '#2f5fa6', 0.12 + 0.88 * lam(nn)) : mix('#5d2430', '#e8693a', 0.2 + 0.8 * lam(nn)); if (tint) c = mix(c, tint, k);
       s += X.strip([q(x0, r0, a), q(x1, r1, a), q(x1, r1, b), q(x0, r0, b)], c); } }
   return s; }
 // outline of the body on screen: the two silhouette lines
