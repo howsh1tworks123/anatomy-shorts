@@ -14,7 +14,7 @@ story(3, 'THE REACTOR', [
   [11, 'RV', [0, 0, 40], 170, 'A TINY CORE', { s: { pow: 0.8, rod: 0.9 }, st: '33 YEARS' }],
   [12, 'BR', [0, 0, 43], 290, 'THE SAME ENERGY', { s: { k: [0, 1] }, o: { v: [[0.6, 'THIS FUEL', '1 KG'], [100, 'DIESEL', '1,800 TONNES']], gap: 60 }, rampD: 3 }],
   [13, 'PL', [105, 0, 40], 390, 'THE BIG ONE ON LAND', { s: { pow: 1, l1: 1, l2: 1, l3: 1, run: 1 } }],
-  [14, 'R', [0, 0, 0], 210, 'THE CHAIN REACTION'],
+  [14, 'R', [0, 0, 0], 190, 'THE CHAIN REACTION'],
   ['14|heat', 'RV', [0, 0, 44], 190, 'THAT MAKES HEAT', { s: { pow: 1 } }],
   [15, 'RV', [0, 0, 50], 240, 'WATER CARRIES THE HEAT', { s: { fl: 1 } }],
   [16, 'SG', [0, 0, 64], 280, 'THE STEAM GENERATOR', { s: { boil: 0.7 } }],
@@ -31,4 +31,4 @@ story(3, 'THE REACTOR', [
   [26, 'RV', [0, 0, 50], 240, 'A GUESS BY OUTSIDE EXPERTS', { s: { rod: 0.9, mag: 1, pow: 1 }, st: 'ABOUT 210 MEGAWATTS' }],
   [27, 'PL', [105, 0, 40], 390, 'OLKILUOTO 3, FINLAND', { st: '4,300 MEGAWATTS' }],
   ['27|space', 'ZB', [-10, 0, 0], 90, 'IN A SPACE FOR A FEW CARS', { s: { cut: 1, ray: 0 }, o: { lit: 'shield' } }],
-]);
+], { ev: a => ({ gens: [{ from: 0, gen: [0, 0.5, 0.95, 1.4, 1.85, 2.3].map(x => a(14, 0.4) + x) }] }) });

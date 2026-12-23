@@ -25,5 +25,5 @@ story(4, 'MAKING IT MOVE', [
   [23, 'ZC', [0, 0, 16], 150, 'A HARD TURN', { s: { roll: [0, 20], pit: 0 }, o: { loose: 1 }, rampD: 2.6 }],
   [24, 'ZB', [20, 0, -8], 170, 'CLOSE TO THE BOTTOM', { s: { spd: 1.5, pit: -6 }, o: { floor: 1 } }],
   [25, 'ZB', [0, 0, -4], 180, 'THE BACK PLANES ARE STUCK', { s: { pit: [-6, -30], fin: 26, dep: [60, 180] }, st: 'LESS THAN A MINUTE' }],
-  [26, 'ZD', [0, -30, -230], 440, 'MORE SPEED, MORE ROOM BELOW', { s: { d: 160, pit: 0 }, o: { marks: [[-240, 'TEST DEPTH', 1]] } }],
+  [26, 'ZD', [20, -30, -190], 500, 'MORE SPEED, MORE ROOM BELOW', { s: { d: 160, pit: 0 }, o: { marks: [[-240, 'TEST DEPTH', 1]] } }],
 ]);
