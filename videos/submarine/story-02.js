@@ -4,7 +4,7 @@ story(2, 'THE HULL', [
   [2, 'ZQ', [0, 0, 50], 270, '10 METRES DOWN', { s: { n: [1, 10] }, st: '10 TONNES PER M\u00B2', popup: 2 }],
   [3, 'ZQ', [0, 0, 478], 2260, '100 METRES DOWN', { s: { n: [10, 100] }, rampD: 1.5, camT: 1.5, st: '100 TONNES PER M\u00B2' }],
   [4, 'ZD', [10, -30, -190], 520, 'THE OFFICIAL NUMBER', { s: { d: [130, 240], pit: -8 }, o: { marks: [[-240, 'MORE THAN 240 M', 1]] } }],
-  [5, 'ZQ', [0, 0, 90], 420, '240 METRES DOWN', { s: { tr: [0, 6] }, st: '240 TONNES PER M\u00B2' }],
+  [5, 'ZQ', [0, 0, 90], 420, '240 METRES DOWN', { s: { tr: [0.01, 1] }, lin: 1, rampD: 6.4, rate: 9, st: '240 TONNES PER M\u00B2' }],
   [6, 'ZH', [0, 0, 0], 260, 'FROM EVERY SIDE', { s: { p: [0.3, 1], sq: 0, crush: 0, oval: 0, str: 0, rib: 0 } }],
   [7, 'ZES', [0, 0, 30], 130, 'A HATCH AT 240 METRES', { s: { w: 0, lid: 0, go: 0, low: 0, pr: 1 }, o: { n: 1 }, st: '100 TONNES' }],
   [8, 'ZH', [0, 0, 0], 220, 'HOW DO YOU HOLD THAT BACK?', { s: { p: 0.7 } }],
