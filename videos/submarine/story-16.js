@@ -15,7 +15,7 @@ story(16, 'BUILDING ONE', [
   [13, 'ZHB', [0, 0, 3], 140, 'TOWER, TAIL AND RUBBER TILES', { s: { sail: [0, 1], skin: [0, 1] }, o: { mode: 'join' } }],
   [14, 'ZDK', [0, 0, 0], 180, 'DOES IT FLOAT?', { s: { w: [0, 1], out: 0 } }],
   [15, 'ZRM', [0, 0, 66], 250, 'THE REACTOR STARTS', { s: { pow: [0, 1], rod: [0, 0.9], mag: 1, fl: 1, boil: [0, 0.6], st: [0, 0.6] } }],
-  [16, 'ZD', [8, -30, -180], 500, 'DOWN TO TEST DEPTH', { s: { d: [40, 240], pit: -10 }, o: { marks: [[-240, 'TEST DEPTH', 1]] } }],
+  [16, 'ZD', [8, -30, -180], 500, 'TO TEST DEPTH', { s: { d: [40, 240], pit: -10 }, o: { marks: [[-240, 'TEST DEPTH', 1]] } }],
   [17, 'ZDK', [0, 0, 0], 190, 'THE PRICE', { s: { w: 1, out: [0, 1] }, st: 'AROUND 5 BILLION DOLLARS' }],
   [18, 'BR', [0, 0, 43], 260, 'BOATS A YEAR', { s: { k: [0, 1] }, o: { v: [[100, 'WANTED', '2'], [60, 'BUILT', 'A LITTLE OVER 1']], gap: 60 }, rampD: 2.4 }],
   [19, 'ZHB', [-2, 0, 0], 40, 'YEARS TO LEARN', { s: { rings: 1 }, o: { mode: 'ring', weld: 1 } }],
