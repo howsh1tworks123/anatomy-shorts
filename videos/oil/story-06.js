@@ -6,7 +6,7 @@ story(6, "GASOLINE THAT DOESN'T KNOCK", [
   ['3|last', 'OEK', [0, 0, 2], 38, 'THE LAST CORNER GOES OFF BY ITSELF', { s: { ph: [2.07, 2.2] }, o: { knock: 1 }, rampD: 2.4 }],
   [4, 'OEN', [5, 0, 3], 66, 'THIS IS KNOCKING', { o: { knock: 1, ham: 1 }, s: { v: 0.6 } }],
   [5, 'OPU', [0, 0, 12], 62, 'THE OCTANE NUMBER', { o: { n: 1 }, s: { flow: 1 } }],
-  [6, 'OPU', [0, 0, 12], 100, 'NOT MORE ENERGY, JUST CALMER', { o: { n: 1, fl: 1 }, s: { flow: 1 } }],
+  [6, 'OPU', [0, 0, 7], 104, 'NOT MORE ENERGY, JUST CALMER', { o: { n: 1, fl: 1 }, s: { flow: 1 } }],
   [7, 'OOC', [0, 0, 6], 110, 'STRAIGHT CHAINS FALL APART', { s: { sq: [0, 0.6] } }],
   [8, 'OOC', [1, 0, 5], 112, 'BRANCHES AND RINGS HOLD ON', { s: { sq: [0.6, 1] } }],
   [9, 'OPL', [0, 0, 8], 96, 'A CATALYST WITH PLATINUM', { st: '500 °C' }],
