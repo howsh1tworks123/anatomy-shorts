@@ -18,8 +18,8 @@ story(14, 'WHEN IT GOES WRONG', [
   [12, 'OTX', [56, -4, 18], 210, 'MOVED MUCH FURTHER AWAY', { s: { tr: [0, 1] }, rampD: 2.6 }],
   [13, 'OFX', [8, 0, 52], 190, 'A FLARE', { s: { f: 0.25, vv: 0, st: 0, sm: 0, night: 0 } }],
   [14, 'OFX', [8, 0, 58], 180, 'THE EMERGENCY EXIT', { s: { f: [0.25, 0.7] } }],
-  [15, 'OFX', [-14, 0, 46], 234, 'TOO MUCH PRESSURE, AND THE VALVE OPENS', { s: { vv: 1, press: [0.2, 1], f: [0.2, 0.9] }, rampD: 3 }],
+  [15, 'OFX', [-14, 0, 50], 272, 'TOO MUCH PRESSURE, AND THE VALVE OPENS', { s: { vv: 1, press: [0.2, 1], f: [0.2, 0.9] }, rampD: 3 }],
   [16, 'OFX', [13, 0, 70], 70, 'ALWAYS LIT', { s: { f: 0.12, vv: 0, st: 0, press: 0 }, o: { pilot: 1 } }],
   ['16|steam', 'OFX', [13, 0, 76], 100, 'STEAM KEEPS IT CLEAN', { s: { st: [0, 1], f: 0.5 }, rampD: 1 }],
-  [17, 'OFN', [4, 0, 46], 232, 'THE EXIT WORKED', { o: { car: 0.4 }, s: { night: 1, f: [0.15, 1], st: 1 }, rampD: 3 }],
+  [17, 'OFN', [4, 0, 46], 276, 'THE EXIT WORKED', { o: { car: 0.4 }, s: { night: 1, f: [0.15, 1], st: 1 }, rampD: 3 }],
 ]);
