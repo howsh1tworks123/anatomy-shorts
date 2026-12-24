@@ -4,7 +4,7 @@ story(13, 'BUILDING A TIRE', [
   [1, 'OSF', [0, 0, 14], 290, 'CARBON BLACK', { s: { k: 1, fill: [0, 0.4] } }],
   [2, 'OSF', [-4, 0, 14], 270, 'BURN OIL, CATCH THE SMOKE', { s: { fill: [0.4, 1] } }],
   [3, 'OSG', [34, 0, 0], 206, '2,000 GRAINS ACROSS ONE HAIR', { s: { k: [0, 1] } }],
-  [4, 'OTZ', [0, 0, 94], 380, 'A RUBBER FACTORY IN LONDON', { o: { man: 1 }, s: { k: 1, wear: [0, 0.35] }, st: '1904' }],
+  [4, 'OTZ', [0, 0, 90], 460, 'A RUBBER FACTORY IN LONDON', { o: { man: 1 }, s: { k: 1, wear: [0, 0.35] }, st: '1904' }],
   [5, 'OTW', [0, 0, 36], 250, 'AROUND TEN TIMES LONGER', { s: { k: 1, wear: [0.35, 1] } }],
   [6, 'ORC', [0, 0, 0], 74, 'SOOT HOLDS ON TO THE CHAINS', { s: { soot: [0, 1], pull: 0.2, br: 1, sun: 0 }, rampD: 1.8 }],
   ['6|protects', 'ORC', [0, 0, 0], 80, 'AND IT STOPS THE SUN', { s: { sun: [0, 1] }, rampD: 1 }],
