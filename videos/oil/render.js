@@ -104,13 +104,14 @@ const client = () => {
   const chunks = []; let cur = [];
   Wd.forEach((w, i) => { cur.push(w); const end = /[.!?]$/.test(w.w) || (/[,:]$/.test(w.w) && cur.length >= 3) || i === Wd.length - 1 || Wd[i + 1].line !== w.line; if (cur.length === (w.line <= window.INTRO_END ? 3 : VERT ? 4 : 6) || end) { chunks.push(cur); cur = []; } });
   // the state of one beat at time t
+  const USED = {}; for (const key in SM) USED[key] = B.some(b => b[key] !== undefined);
   const optsOf = (k, t) => {
     const b = B[k], o = Object.assign({}, b.o || {}); if (typeof o.lit !== 'string') o.lit = Object.assign({}, o.lit || {});
     const n = Math.min(N - 2, Math.max(1, Math.round(t * FPS)));
-    for (const key in SM) o[key] = ST8[key][n];
+    for (const key in SM) if (USED[key]) o[key] = ST8[key][n]; // only the old whole-video keys a story really sets
     for (const q in VS) { const [v, key] = q.split(':'); if (v === b.view) o[key] = VS[q][n]; }
     o.$ = {}; for (const q in VI) { const [v, key] = q.split(':'); if (v === b.view) o.$[key] = VI[q][n]; } // the setting added up over time: what t * setting would be at an even speed
-    o.spin = TH[n]; o.th = TH[n];
+    if (USED.spinV) { o.spin = TH[n]; o.th = TH[n]; }
     if (b.lit) o.lit = Object.assign({}, b.lit);
     
     return o;

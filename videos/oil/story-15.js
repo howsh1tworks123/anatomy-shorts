@@ -1,0 +1,18 @@
+story(15, 'WHAT COMES OUT IN THE END', [
+  [0, 'OCAR', [-6, 0, 5], 66, 'BACK TO THE TANK', { o: { part: 'tank' }, s: { xr: 0.7, v: 0.6 } }],
+  [1, 'OEH', [0, 0, 0], 46, 'BURNED', { s: { ph: [1.9, 2.8] } }],
+  ['1|break', 'OCO', [0, 0, 0], 52, 'WATER AND CARBON DIOXIDE', { s: { k: [0, 1] } }],
+  [2, 'OGC', [-12, 0, 5], 112, '50 LITRES', { s: { k: 0 }, o: { cans: 1 }, st: '37 KG OF GASOLINE' }],
+  [3, 'OGC', [0, 0, 20], 164, 'THE SAME TANK, BURNED', { s: { k: [0, 1] }, o: { cans: 1 }, rampD: 2, st: '115 KG OF CO2' }],
+  [4, 'OCO2', [0, 0, 0], 46, 'TWO OXYGEN ATOMS ON ITS BACK', { o: { one: 1 }, s: { w: [0, 1] }, rampD: 2 }],
+  [5, 'OGH', [0, 0, 0], 220, 'BURIED FOR 150 MILLION YEARS', { s: { k: 0, heat: 0 } }],
+  ['5|up', 'OGH', [0, 0, 6], 210, 'UP IN THE AIR', { s: { k: [0, 1], heat: [0, 1] }, rampD: 2 }],
+  [6, 'OUS', [6, 0, 12], 100, 'ONE BARREL IN SIX', { s: { k: [0, 1], burn: [0, 1], less: 0 }, rampD: 2 }],
+  [7, 'OCK', [6, 0, 30], 214, 'OLD COOKING OIL', { s: { k: 1 } }],
+  [8, 'OPY', [0, 0, 36], 200, 'PLASTIC, BACK TO OIL', { s: { k: [0, 1] } }],
+  [9, 'ODP', [0, 0, 8], 115, 'DIRTY, AND HARD TO SORT', { s: { v: 1 } }],
+  [10, 'OEC', [0, 0, 6], 84, 'THE ROAD', { o: { lit: 'road' }, s: { v: 0.8 } }],
+  ['10|dashboard', 'OEC', [6, 0, 7], 60, 'THE DASHBOARD', { o: { lit: 'dash' }, camT: 0.9 }],
+  ['10|four', 'OEC', [0, 0, 5], 78, 'THE TIRES', { o: { lit: 'tires' }, camT: 0.9 }],
+  [11, 'OUS2', [6, 0, 12], 100, 'FEWER BARRELS TO BURN', { s: { k: 1, burn: 1, less: [0, 1] } }],
+]);

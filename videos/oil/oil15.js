@@ -1,0 +1,4 @@
+// Second shots: the same drawing under another name, so that a chapter can cut between two states of it with a crossfade.
+// reg('OHU') reg('OGB') reg('OMB') reg('OTP2') reg('ORD') reg('OXA') reg('OEB') reg('OFN') reg('OAB') reg('OBO2') reg('OPG') reg('OAS') reg('OAW') reg('OV1') reg('OV2') reg('OV3') reg('OCP2') reg('ORE') reg('ORF2') reg('OBOW') reg('OTBC') reg('OUS2') reg('OCO2') reg('OCNA') reg('OTZ')
+(function (root) { const { views, cams } = root.NucShop;
+  for (const [n, of] of Object.entries({ OHU: 'OHS', OGB: 'OGA', OMB: 'OMA', OTP2: 'OTK', ORD: 'ORC', OXA: 'OTX', OEB: 'OET', OFN: 'OFX', OAB: 'OAR', OBO2: 'OBO', OPG: 'OPH', OAS: 'OAR', OAW: 'OAR', OV1: 'OVR', OV2: 'OVR', OV3: 'OVR', OCP2: 'OCAR', ORE: 'ORC', ORF2: 'ORC', OBOW: 'OBO', OTBC: 'OTB', OUS2: 'OUS', OCO2: 'OCO', OCNA: 'OCN', OTZ: 'OTW' })) { views[n] = views[of]; cams[n] = cams[of]; } })(window);

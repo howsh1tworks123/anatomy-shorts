@@ -6,7 +6,7 @@ const { shop, taper, FR, FRL, D2, on, RUN, blob, disc, flame, plume, drips, bub,
 // ==== OCAR the car on its road (1 unit = 10 cm). o.asm 0 packed in the barrel .. 1 a car; o.xr see-through; o.v speed; o.part lights one thing; o.bar shows the barrel ====
 const CC = camera(33, 17), XC = shop(CC, 0.05);
 reg('OCAR', CC, (t, o = {}) => { const X = XC, { K } = X, a = d0(o.asm, 1), xr = d0(o.xr, 0), run = 90 * RUN(o, 'v', t, 0.3), P = o.part || '', B = [0, 0, 3]; let s = '';
-  if (a > 0.995) { s += road(X, -90, 90, -15, 15, run, { lit: P === 'road' ? 1 : 0 }); for (let i = 0; i < 9; i++) { const x = mod(h1(i * 3) * 240 - run * 0.8, 240) - 120, y = 20 + 16 * h1(i * 5); s += K.line([[x, y, 0], [x, y, 3]], sc(PAL.dim, 2, 0.6)) + X.ball([x, y, 5 + 1.5 * h1(i)], 3 + 1.4 * h1(i * 7), 'bB', 0.9); }
+  if (a > 0.995) { s += road(X, -90, 90, -15, 15, run, { lit: P === 'road' ? 1 : 0 }); for (const [x, y, i] of range(0, 9, 9).slice(0, 9).map(i => [mod(i * 27 + 14 * h1(i * 3) - run * 0.8, 243) - 121, 24 + 18 * h1(i * 5), i]).sort((a, b) => b[1] - a[1])) s += FX.oval(X, [x, y, 0], 5, 2, 0.6, 'shadG') + X.stroke([[x, y, 0], [x, y, 5]], 1, '#8a6a4a') + [[-1.8, 5.6, 2.6], [1.9, 6, 2.8], [0, 8.4, 3.1]].map(([dx, z, r]) => X.ball([x + dx, y, z], r, 'bL')).join('');
     if (d0(o.v, 0.3) > 0.15) for (let i = 0; i < 16; i++) { const x = mod(h1(i * 9) * 200 - run * 1.6, 200) - 100, z = 3 + 14 * h1(i * 11); s += X.seg([x, 12, z], [x + 9, 12, z], '#dff2f7', 2, 0.28); }
     return s + car(X, [0, 0, 0.05 * Math.sin(t * 9)], t, { xr, ang: -run / 3.25, lit: P ? { [P]: 1, any: 1 } : {}, night: o.night || 0, fuel: d0(o.fuel, 0.7) }); }
   // the parts burst out of the barrel, hang around it, then come together
