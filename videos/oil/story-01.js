@@ -4,7 +4,7 @@ story(1, "WHAT'S IN THE BARREL", [
   [2, 'OCH', [0, 0, 0], 30, 'BLACK IS CARBON, WHITE IS HYDROGEN', { s: { n: 2 } }],
   [3, 'OCH', [0, 0, 0], 62, 'A CHAIN OF CARBON', { s: { n: [2, 9] } }],
   [4, 'OCH', [0, 0, 0], 100, 'SHORT OR LONG', { s: { n: [9, 24] }, camT: 1.6 }],
-  [5, 'OCH', [0, 0, -4], 60, 'NATURAL GAS', { s: { n: 1, pk: [0, 1] }, o: { pic: 'gas' }, st: '1 CARBON', rate: 5 }],
+  [5, 'OCH', [0, 0, -4], 60, 'NATURAL GAS', { s: { n: [24, 1], pk: [0, 1] }, o: { pic: 'gas' }, st: '1 CARBON', rampD: 1.1, rate: 8 }],
   [6, 'OCH', [0, 0, -4], 60, 'CAMPING GAS', { s: { n: [1, 4], pk: [0, 1] }, o: { pic: 'stove' }, st: '3 OR 4 CARBONS', rampD: 1 }],
   [7, 'OCH', [0, 0, -4], 70, 'GASOLINE', { s: { n: [4, 8], pk: [0, 1] }, o: { pic: 'petrol' }, st: 'ABOUT 8', rampD: 1 }],
   [8, 'OCH', [0, 0, -4], 80, 'DIESEL', { s: { n: [8, 16], pk: [0, 1] }, o: { pic: 'diesel' }, st: 'ABOUT 16', rampD: 1 }],

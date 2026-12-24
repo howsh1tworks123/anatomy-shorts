@@ -52,7 +52,7 @@ ${Object.entries(BALLS).map(([k, c]) => `<radialGradient id="${k}" cx="0.36" cy=
 <pattern id="grid5" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#a7d4e4" stroke-opacity="0.16" stroke-width="1"/></pattern>
 </defs><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#grid)"/><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#grid5)"/>
 <g clip-path="url(#area)"><g id="stage"></g>
-${VIEWS.concat('Z').map(v => `<svg id="w${v}" x="${FX}" y="${FY}" width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice"><g id="g${v}"></g></svg>`).join('\n')}
+<g id="views">${VIEWS.concat('Z').map(v => `<svg id="w${v}"${v === 'Z' ? ' style="mix-blend-mode:plus-lighter"' : ''} x="${FX}" y="${FY}" width="${FW}" height="${FH}" preserveAspectRatio="xMidYMid slice"><g id="g${v}"></g></svg>`).join('\n')}</g>
 </g><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#vig)"/></svg>
 <svg id="ui" width="${W}" height="${H}"></svg></body></html>`;
 const client = () => {
@@ -157,13 +157,13 @@ const client = () => {
     const switching = k > 0 && pb.view !== b.view, x = switching ? sm(since / 0.4) : 1;
     const u = ease(since / (b.camT || 1.2));
     const pushed = (q, z) => [q[0] + q[2] * (1 - z) / 2, q[1] + q[3] * (1 - z) / 2, q[2] * z, q[3] * z];
-    const vbNow = camBox(b.view, b.cam), vbPrev = k > 0 ? pushed(camBox(pb.view, pb.cam), 0.95) : vbNow;
+    const vbNow = camBox(b.view, b.cam);
     // the width changes by an even factor per second, and the centre follows the width, so a dive from a stadium to a pea works
     const zoom = (a, b, u) => { const w = a[2] * Math.pow(b[2] / a[2], u), h = w * FH / FW, k = Math.abs(b[2] / a[2] - 1) < 0.02 ? u : (w - a[2]) / (b[2] - a[2]), x = lerp(a[0] + a[2] / 2, b[0] + b[2] / 2, k), y = lerp(a[1] + a[3] / 2, b[1] + b[3] / 2, k); return [x - w / 2, y - h / 2, w, h]; };
     runOf(t);
-    let vb = switching || k === 0 ? vbNow : zoom(vbPrev, vbNow, u);
-    // a slow push-in on every held shot, so nothing sits dead still
-    vb = pushed(vb, 1 - 0.05 * sm(since / Math.max(0.5, beatEnd(k) - beatStart(b))));
+    // where the camera stands s seconds into beat i: it moves on from where the beat before really left it, also when that move was cut short; and a slow push-in on every held shot, so nothing sits dead still
+    const box = (i, s) => { const q = B[i], to = camBox(q.view, q.cam), len = beatEnd(i) - beatStart(q); return pushed(i === 0 || B[i - 1].view !== q.view ? to : zoom(box(i - 1, beatEnd(i - 1) - beatStart(B[i - 1])), to, ease(s / (q.camT || 1.2))), 1 - 0.05 * sm(s / Math.max(0.5, len))); };
+    const vb = box(k, since), vbPrev = k > 0 ? box(k - 1, beatStart(b) - beatStart(pb)) : vbNow;
     const o = optsOf(k, t);
     render(b.view, t, o, vb);
     document.getElementById('w' + b.view).setAttribute('opacity', x.toFixed(3));
@@ -173,8 +173,8 @@ const client = () => {
     { const gz = document.getElementById('gZ'), wz = document.getElementById('wZ'), po = k > 0 && !switching && since < 0.35 ? optsOf(k - 1, t) : null;
       const keys = po ? [...new Set(Object.keys(pb.o || {}).concat(Object.keys(b.o || {})))] : [], o2 = po ? Object.assign({}, o) : null;
       keys.forEach(key => { o2[key] = po[key]; });
-      if (po && keys.length && JSON.stringify(keys.map(key => o[key])) !== JSON.stringify(keys.map(key => po[key]))) { render(b.view, t, o2, vb, 'Z'); wz.setAttribute('opacity', (1 - sm(since / 0.35)).toFixed(3)); }
-      else { wz.setAttribute('opacity', '0'); gz.innerHTML = ''; } }
+      if (po && keys.length && JSON.stringify(keys.map(key => o[key])) !== JSON.stringify(keys.map(key => po[key]))) { render(b.view, t, o2, vb, 'Z'); const zo = 1 - sm(since / 0.35); wz.setAttribute('opacity', zo.toFixed(3)); document.getElementById('w' + b.view).setAttribute('opacity', (1 - zo).toFixed(3)); } // added up inside #views, so see-through parts are never drawn twice
+      else { wz.setAttribute('opacity', '0'); gz.innerHTML = ''; } document.getElementById('views').style.isolation = gz.innerHTML ? 'isolate' : ''; }
     for (const v of VIEWS) if (v !== b.view && v !== prevV) { document.getElementById('w' + v).setAttribute('opacity', '0'); document.getElementById('g' + v).innerHTML = ''; }
     const scr = (v, lb, box) => { const q = lb.proj ? lb.at : K[v].P(lb.at); return [FX + (q[0] - box[0]) / box[2] * FW, FY + (q[1] - box[1]) / box[3] * FH]; };
     let ui = '';
@@ -235,7 +235,7 @@ const client = () => {
   };
 };
 (async () => {
-  const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
+  const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: +process.env.DSF || 1 });
   await pg.setContent(page, { waitUntil: 'networkidle' });
   if (process.env.VIVID === '1') await pg.evaluate(() => { window.VIVID = 1; const V = () => { for (const [id, a] of [['flameG', [['0', '#fff6dc', 0.95], ['0.3', '#ffb04a', 0.8], ['0.58', '#ff7f1f', 0.34], ['1', '#e8590c', 0]]], ['arcG', [['0', '#ffffff', 0.95], ['0.26', '#ffb04a', 0.7], ['0.55', '#ff7f1f', 0.28], ['1', '#e8590c', 0]]]]) { const g = document.getElementById(id); if (g) g.innerHTML = a.map(([o, c, p]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${p}"/>`).join(''); } }; V(); });
   for (const p of LIBS) await pg.addScriptTag({ path: p }); pg.on('pageerror', e => { console.log('PAGE ERROR', e.message); });
@@ -260,6 +260,8 @@ const client = () => {
         if (last && last.v === r.v) { if (last.p.length !== r.p.length) say(`${r.v} ${last.p.length} -> ${r.p.length} people`, t); else r.p.forEach((q, j) => { const l = last.p[j][0] === q[0] ? last.p[j] : last.p.find(l => l[0] === q[0]) || last.p[j]; if (l[0] !== q[0]) say(`${r.v} person ${l[0]} becomes ${q[0]}`, t); const d = Math.hypot(q[1] - l[1], q[2] - l[2]) / q[3]; if (d > 0.09) say(`${r.v} #${j} jumps or races (${d > 0.5 ? 'over half a body' : 'more than 4 m/s'})`, t); if (l[4] && q[4] && Math.abs(q[4] - l[4]) > 0.7) say(`${r.v} #${j} legs race`, t); }); } }
       last = r; }
     for (const k in bad) console.log(STORY.slice(6, 8), k, `${bad[k][0].toFixed(2)}-${bad[k][1].toFixed(2)} s, ${bad[k][2]} frames`); console.log(STORY.slice(6, 8), 'people measured:', seen); await b.close(); return; }
+  // --scan FILE: every frame small (DSF=0.25), one picture after the other, for a quick look for jumps before the real renders
+  if (arg('--scan')) { const w = fs.createWriteStream(arg('--scan')), n = Math.round(DUR * FPS); for (let i = 0; i < n; i++) { await pg.evaluate(t => window.frame(t), i / FPS); w.write(await pg.screenshot({ type: 'jpeg', quality: 90 })); } await new Promise(r => w.end(r)); await b.close(); return; }
   const out = arg('--out') || path.join(here, 'atom.mp4');
   // --hash FILE: write a checksum of every drawn frame, to compare whole renders; without --out nothing is encoded
   const hf = arg('--hash') ? fs.createWriteStream(path.resolve(here, arg('--hash'))) : null, sha = b => require('crypto').createHash('sha1').update(b).digest('hex');
