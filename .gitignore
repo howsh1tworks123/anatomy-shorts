@@ -21,3 +21,4 @@ videos/submarine/*.mp4
 videos/submarine/parts/
 videos/oil/*.mp4
 videos/oil/parts/
+videos/oil/parts-*.log
