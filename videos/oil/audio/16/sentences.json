@@ -1,0 +1,82 @@
+[
+ {
+  "i": 0,
+  "text": "So let's take one last look at that car.",
+  "start": 0.0,
+  "end": 2.26
+ },
+ {
+  "i": 1,
+  "text": "The fuel in the tank was sorted in a tower, by how high each chain could climb.",
+  "start": 2.41,
+  "end": 6.73
+ },
+ {
+  "i": 2,
+  "text": "It was cut up by a glowing powder, in three seconds, and bent into rings by platinum.",
+  "start": 6.88,
+  "end": 11.44
+ },
+ {
+  "i": 3,
+  "text": "The road is the part that never boiled.",
+  "start": 11.59,
+  "end": 13.74
+ },
+ {
+  "i": 4,
+  "text": "It's stones and glue, and it's still flowing, very, very slowly.",
+  "start": 13.89,
+  "end": 17.22
+ },
+ {
+  "i": 5,
+  "text": "The dashboard is a gas that grabbed hold of itself, thousands of times.",
+  "start": 17.37,
+  "end": 21.02
+ },
+ {
+  "i": 6,
+  "text": "And the tires are half tree and half oil, tied together with sulfur, and painted black with soot.",
+  "start": 21.17,
+  "end": 26.07
+ },
+ {
+  "i": 7,
+  "text": "All of it started as something too small to see, floating around in the sun, 150 million years ago.",
+  "raw": "All of it started as something too small to see, floating around in the sun, {150|one hundred and fifty} million years ago.",
+  "say": "All of it started as something too small to see, floating around in the sun, one hundred and fifty million years ago.",
+  "start": 26.22,
+  "end": 31.66
+ },
+ {
+  "i": 8,
+  "text": "And all of it fits inside a barrel, just like this one.",
+  "start": 31.81,
+  "end": 34.72
+ },
+ {
+  "i": 9,
+  "text": "If you want to see what the gasoline does inside the engine, we've made a video about that too.",
+  "start": 34.87,
+  "end": 39.09
+ },
+ {
+  "i": 10,
+  "text": "Give this one a like, and subscribe, so you don't miss the next one.",
+  "start": 39.24,
+  "end": 42.27
+ },
+ {
+  "i": 11,
+  "text": "And tell us in the comments.",
+  "start": 42.42,
+  "end": 43.99
+ },
+ {
+  "i": 12,
+  "text": "What should we take apart next?",
+  "start": 44.14,
+  "end": 45.69
+ }
+]

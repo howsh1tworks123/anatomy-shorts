@@ -1,0 +1,86 @@
+[
+ {
+  "i": 0,
+  "text": "So let's go back to the fuel in the tank, and see where it ends up.",
+  "start": 0.0,
+  "end": 3.3,
+  "n": 1
+ },
+ {
+  "i": 1,
+  "text": "In the engine, the chains meet oxygen, and they break apart for the last time. All that's left is water, and carbon dioxide.",
+  "start": 3.45,
+  "end": 10.1,
+  "n": 2
+ },
+ {
+  "i": 2,
+  "text": "Fill up with 50 litres, and that's around 37 kilos of gasoline.",
+  "start": 10.25,
+  "end": 14.0,
+  "n": 1
+ },
+ {
+  "i": 3,
+  "text": "And when you've burned it, you've made around 115 kilos of CO2. How can that be?",
+  "start": 14.15,
+  "end": 19.5,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "It's because of the air: every carbon atom leaves with two oxygen atoms on its back, and they weigh more than it does.",
+  "start": 19.65,
+  "end": 25.48,
+  "n": 1
+ },
+ {
+  "i": 5,
+  "text": "That carbon had been buried for 150 million years. Now it's up in the air, and it's warming up the planet.",
+  "start": 25.63,
+  "end": 31.61,
+  "n": 2
+ },
+ {
+  "i": 6,
+  "text": "Not all of the oil gets burned, though. Around one barrel in six goes into plastic and other chemicals.",
+  "start": 31.76,
+  "end": 37.62,
+  "n": 2
+ },
+ {
+  "i": 7,
+  "text": "And refineries are starting to change. The machine that takes sulfur out of diesel can also make diesel from old cooking oil and animal fat.",
+  "start": 37.77,
+  "end": 44.87,
+  "n": 2
+ },
+ {
+  "i": 8,
+  "text": "Some of them are trying to put plastic back in, too. Heat it up without any air, and the long chains fall apart, and turn back into something like oil.",
+  "start": 45.02,
+  "end": 52.71,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "But it's still a small thing. Old plastic is dirty, and it's hard to sort.",
+  "start": 52.86,
+  "end": 56.87,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "And even an electric car needs a road, a dashboard, and four tires.",
+  "start": 57.02,
+  "end": 60.85,
+  "n": 1
+ },
+ {
+  "i": 11,
+  "text": "So we'll probably need fewer barrels for burning. But it'll take a lot longer before we stop needing them at all.",
+  "start": 61.0,
+  "end": 66.72,
+  "n": 2
+ }
+]

@@ -1,0 +1,166 @@
+[
+ {
+  "i": 0,
+  "text": "A refinery is full of things that want to burn.",
+  "start": 0.0,
+  "end": 2.61
+ },
+ {
+  "i": 1,
+  "text": "Most of the time, they're locked up inside steel.",
+  "start": 2.76,
+  "end": 5.22
+ },
+ {
+  "i": 2,
+  "text": "In Texas City, on the 23rd of March 2005, they got out.",
+  "raw": "In Texas City, on the {23rd|twenty-third} of March {2005|two thousand five}, they got out.",
+  "say": "In Texas City, on the twenty-third of March two thousand five, they got out.",
+  "start": 5.37,
+  "end": 8.8
+ },
+ {
+  "i": 3,
+  "text": "They were starting up a tower after some repairs, and filling it with something a lot like gasoline.",
+  "start": 8.95,
+  "end": 13.5
+ },
+ {
+  "i": 4,
+  "text": "There's only supposed to be a little liquid at the bottom.",
+  "start": 13.65,
+  "end": 16.17
+ },
+ {
+  "i": 5,
+  "text": "But they kept on filling it, for three hours, and nothing was let out.",
+  "start": 16.32,
+  "end": 19.64
+ },
+ {
+  "i": 6,
+  "text": "The gauge in the control room was showing the wrong level.",
+  "start": 19.79,
+  "end": 22.5
+ },
+ {
+  "i": 7,
+  "text": "And the alarm that should have gone off stayed quiet.",
+  "start": 22.65,
+  "end": 25.41
+ },
+ {
+  "i": 8,
+  "text": "In the end, there was about 15 times more in there than there should have been, and then it ran over.",
+  "raw": "In the end, there was about {15|fifteen} times more in there than there should have been, and then it ran over.",
+  "say": "In the end, there was about fifteen times more in there than there should have been, and then it ran over.",
+  "start": 25.56,
+  "end": 30.13
+ },
+ {
+  "i": 9,
+  "text": "The safety valves opened, like they should.",
+  "start": 30.28,
+  "end": 32.6
+ },
+ {
+  "i": 10,
+  "text": "But they led to an old chimney that was open to the sky.",
+  "start": 32.75,
+  "end": 35.82
+ },
+ {
+  "i": 11,
+  "text": "So the fuel came shooting out of the top, like a geyser, and rained down on the ground.",
+  "start": 35.97,
+  "end": 40.3
+ },
+ {
+  "i": 12,
+  "text": "It turned into a cloud, and the cloud crept along between the buildings.",
+  "start": 40.45,
+  "end": 44.11
+ },
+ {
+  "i": 13,
+  "text": "Then something lit it, and it was probably just an engine, left running.",
+  "start": 44.26,
+  "end": 48.0
+ },
+ {
+  "i": 14,
+  "text": "15 people died, and 180 were hurt.",
+  "raw": "{15|fifteen} people died, and {180|one hundred and eighty} were hurt.",
+  "say": "fifteen people died, and one hundred and eighty were hurt.",
+  "start": 48.15,
+  "end": 50.82
+ },
+ {
+  "i": 15,
+  "text": "All of the 15 were in or around some office trailers, parked right next to it.",
+  "raw": "All of the {15|fifteen} were in or around some office trailers, parked right next to it.",
+  "say": "All of the fifteen were in or around some office trailers, parked right next to it.",
+  "start": 50.97,
+  "end": 55.4
+ },
+ {
+  "i": 16,
+  "text": "They were there to work on something else.",
+  "start": 55.55,
+  "end": 57.51
+ },
+ {
+  "i": 17,
+  "text": "The people who ran the plant had known about the broken gauge before they started, and nobody had fixed it.",
+  "start": 57.66,
+  "end": 62.65
+ },
+ {
+  "i": 18,
+  "text": "Today, trailers like that have to be kept much further away.",
+  "start": 62.8,
+  "end": 66.11
+ },
+ {
+  "i": 19,
+  "text": "And gas that has to get out should go to one of these: a flare.",
+  "start": 66.26,
+  "end": 69.51
+ },
+ {
+  "i": 20,
+  "text": "It looks like they're burning off money for fun.",
+  "start": 69.66,
+  "end": 72.0
+ },
+ {
+  "i": 21,
+  "text": "But it's really the emergency exit.",
+  "start": 72.15,
+  "end": 74.26
+ },
+ {
+  "i": 22,
+  "text": "If the pressure gets too high somewhere, the valves open, and the gas goes up here, and burns where it can't hurt anyone.",
+  "start": 74.41,
+  "end": 80.52
+ },
+ {
+  "i": 23,
+  "text": "There's always a small flame burning at the top, so it's ready.",
+  "start": 80.67,
+  "end": 83.7
+ },
+ {
+  "i": 24,
+  "text": "And they blow in steam, so it doesn't smoke.",
+  "start": 83.85,
+  "end": 86.33
+ },
+ {
+  "i": 25,
+  "text": "So if you drive past a refinery one night, and the flame is suddenly huge, something in there had to get rid of its pressure, and the exit worked.",
+  "start": 86.48,
+  "end": 93.64
+ }
+]

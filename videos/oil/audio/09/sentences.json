@@ -1,0 +1,186 @@
+[
+ {
+  "i": 0,
+  "text": "When the fuel is ready, it goes into tanks like these.",
+  "start": 0.0,
+  "end": 2.66
+ },
+ {
+  "i": 1,
+  "text": "The biggest ones could hold 20 Olympic pools.",
+  "raw": "The biggest ones could hold {20|twenty} Olympic pools.",
+  "say": "The biggest ones could hold twenty Olympic pools.",
+  "start": 2.81,
+  "end": 5.45
+ },
+ {
+  "i": 2,
+  "text": "And look at the roof: it isn't fixed to the walls.",
+  "start": 5.6,
+  "end": 8.09
+ },
+ {
+  "i": 3,
+  "text": "It floats on the gasoline, and goes up and down with it.",
+  "start": 8.24,
+  "end": 11.17
+ },
+ {
+  "i": 4,
+  "text": "If there was air under the roof, it would fill up with vapour.",
+  "start": 11.32,
+  "end": 14.16
+ },
+ {
+  "i": 5,
+  "text": "And one spark could be enough.",
+  "start": 14.31,
+  "end": 16.15
+ },
+ {
+  "i": 6,
+  "text": "From here, a lot of it goes by ship, and a lot of it goes by pipe.",
+  "start": 16.3,
+  "end": 19.75
+ },
+ {
+  "i": 7,
+  "text": "But they don't build one pipe for each fuel.",
+  "start": 19.9,
+  "end": 22.11
+ },
+ {
+  "i": 8,
+  "text": "They send them through the same one, right behind each other.",
+  "start": 22.26,
+  "end": 24.98
+ },
+ {
+  "i": 9,
+  "text": "First gasoline, then jet fuel, then diesel.",
+  "start": 25.13,
+  "end": 27.87
+ },
+ {
+  "i": 10,
+  "text": "And usually there's nothing in between.",
+  "start": 28.02,
+  "end": 29.85
+ },
+ {
+  "i": 11,
+  "text": "Where they meet, they mix a little.",
+  "start": 30.0,
+  "end": 31.58
+ },
+ {
+  "i": 12,
+  "text": "So at the other end, they cut out that piece, and send it back to be refined again.",
+  "start": 31.73,
+  "end": 35.9
+ },
+ {
+  "i": 13,
+  "text": "One pipe in America goes from Houston to New York.",
+  "start": 36.05,
+  "end": 38.79
+ },
+ {
+  "i": 14,
+  "text": "The fuel in it moves at walking speed, or a slow jog.",
+  "start": 38.94,
+  "end": 41.99
+ },
+ {
+  "i": 15,
+  "text": "So the trip takes two or three weeks.",
+  "start": 42.14,
+  "end": 44.21
+ },
+ {
+  "i": 16,
+  "text": "Then a truck picks it up, and this is something most people don't know.",
+  "start": 44.36,
+  "end": 47.89
+ },
+ {
+  "i": 17,
+  "text": "Different brands of gasoline often come out of the very same tank.",
+  "start": 48.04,
+  "end": 51.31
+ },
+ {
+  "i": 18,
+  "text": "What makes them different is a small shot of additives, and it goes in while they're filling the truck.",
+  "start": 51.46,
+  "end": 55.71
+ },
+ {
+  "i": 19,
+  "text": "At the gas station, the fuel sits in tanks under the ground.",
+  "start": 55.86,
+  "end": 58.86
+ },
+ {
+  "i": 20,
+  "text": "You squeeze the handle, a pump pulls it up, and a meter counts it on the way.",
+  "start": 59.01,
+  "end": 62.77
+ },
+ {
+  "i": 21,
+  "text": "And while you stand there, energy is rushing through that hose at around 20 megawatts.",
+  "raw": "And while you stand there, energy is rushing through that hose at around {20|twenty} megawatts.",
+  "say": "And while you stand there, energy is rushing through that hose at around twenty megawatts.",
+  "start": 62.92,
+  "end": 67.48
+ },
+ {
+  "i": 22,
+  "text": "That's as much as five big wind turbines.",
+  "start": 67.63,
+  "end": 69.88
+ },
+ {
+  "i": 23,
+  "text": "So how does the handle know when your tank is full?",
+  "start": 70.03,
+  "end": 72.44
+ },
+ {
+  "i": 24,
+  "text": "There are no electronics in there.",
+  "start": 72.59,
+  "end": 74.32
+ },
+ {
+  "i": 25,
+  "text": "Look closely at the tip, and you'll see that there's a tiny hole in it.",
+  "start": 74.47,
+  "end": 77.55
+ },
+ {
+  "i": 26,
+  "text": "When the fuel rushes past on the inside, it sucks in air through that hole.",
+  "start": 77.7,
+  "end": 81.44
+ },
+ {
+  "i": 27,
+  "text": "But when the fuel in your tank gets up to the hole, the air is blocked.",
+  "start": 81.59,
+  "end": 85.18
+ },
+ {
+  "i": 28,
+  "text": "Now the suction has nowhere else to go.",
+  "start": 85.33,
+  "end": 87.32
+ },
+ {
+  "i": 29,
+  "text": "So it pulls on a small rubber disc in the handle, and click.",
+  "start": 87.47,
+  "end": 90.51
+ }
+]

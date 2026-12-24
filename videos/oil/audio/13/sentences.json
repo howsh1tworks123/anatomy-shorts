@@ -1,0 +1,194 @@
+[
+ {
+  "i": 0,
+  "text": "But wait: if rubber is white, why are tires black?",
+  "start": 0.0,
+  "end": 2.71
+ },
+ {
+  "i": 1,
+  "text": "It's soot, and when you make it on purpose, it's called carbon black.",
+  "start": 2.86,
+  "end": 6.13
+ },
+ {
+  "i": 2,
+  "text": "They burn heavy oil with too little air, and catch the smoke.",
+  "start": 6.28,
+  "end": 9.23
+ },
+ {
+  "i": 3,
+  "text": "The grains are so small that you could put 2,000 of them side by side across a hair.",
+  "raw": "The grains are so small that you could put {2,000|two thousand} of them side by side across a hair.",
+  "say": "The grains are so small that you could put two thousand of them side by side across a hair.",
+  "start": 9.38,
+  "end": 13.78
+ },
+ {
+  "i": 4,
+  "text": "In 1904, a chemist at a rubber factory in London found out what it does.",
+  "raw": "In {1904|nineteen oh four}, a chemist at a rubber factory in London found out what it does.",
+  "say": "In nineteen oh four, a chemist at a rubber factory in London found out what it does.",
+  "start": 13.93,
+  "end": 18.01
+ },
+ {
+  "i": 5,
+  "text": "It makes the rubber much, much tougher.",
+  "start": 18.16,
+  "end": 20.17
+ },
+ {
+  "i": 6,
+  "text": "Michelin says it made tires last around ten times longer.",
+  "start": 20.32,
+  "end": 23.31
+ },
+ {
+  "i": 7,
+  "text": "The soot holds on to the chains, so the road can't rip them off.",
+  "start": 23.46,
+  "end": 27.03
+ },
+ {
+  "i": 8,
+  "text": "It also protects the rubber from the sun.",
+  "start": 27.18,
+  "end": 29.27
+ },
+ {
+  "i": 9,
+  "text": "So now let's build one.",
+  "start": 29.42,
+  "end": 30.88
+ },
+ {
+  "i": 10,
+  "text": "A modern tire can have 25 different parts, and 12 different kinds of rubber.",
+  "raw": "A modern tire can have {25|twenty-five} different parts, and {12|twelve} different kinds of rubber.",
+  "say": "A modern tire can have twenty-five different parts, and twelve different kinds of rubber.",
+  "start": 31.03,
+  "end": 35.1
+ },
+ {
+  "i": 11,
+  "text": "First comes a thin layer that keeps the air in.",
+  "start": 35.25,
+  "end": 37.7
+ },
+ {
+  "i": 12,
+  "text": "Then a sheet with strong threads in it, going from side to side.",
+  "start": 37.85,
+  "end": 40.97
+ },
+ {
+  "i": 13,
+  "text": "Two rings of steel wire go on, one on each side.",
+  "start": 41.12,
+  "end": 44.14
+ },
+ {
+  "i": 14,
+  "text": "They're what keeps the tire on the wheel.",
+  "start": 44.29,
+  "end": 46.41
+ },
+ {
+  "i": 15,
+  "text": "Then they blow it up, and the tube turns into a ring.",
+  "start": 46.56,
+  "end": 49.15
+ },
+ {
+  "i": 16,
+  "text": "Two belts of steel wire go around the outside, crossing each other.",
+  "start": 49.3,
+  "end": 52.66
+ },
+ {
+  "i": 17,
+  "text": "They keep the tire flat against the road.",
+  "start": 52.81,
+  "end": 54.85
+ },
+ {
+  "i": 18,
+  "text": "And on top goes the thick rubber that you drive on.",
+  "start": 55.0,
+  "end": 57.8
+ },
+ {
+  "i": 19,
+  "text": "They call this a green tire.",
+  "start": 57.95,
+  "end": 59.52
+ },
+ {
+  "i": 20,
+  "text": "It isn't green, it just means that it isn't cooked yet.",
+  "start": 59.67,
+  "end": 62.31
+ },
+ {
+  "i": 21,
+  "text": "It's still soft, and a bit sticky.",
+  "start": 62.46,
+  "end": 64.41
+ },
+ {
+  "i": 22,
+  "text": "So into the press it goes.",
+  "start": 64.56,
+  "end": 66.46
+ },
+ {
+  "i": 23,
+  "text": "A rubber balloon fills up with steam on the inside, and pushes the tire out against a hot steel mould.",
+  "start": 66.61,
+  "end": 72.06
+ },
+ {
+  "i": 24,
+  "text": "That's where the pattern comes from.",
+  "start": 72.21,
+  "end": 73.68
+ },
+ {
+  "i": 25,
+  "text": "And for the next ten or fifteen minutes, the sulfur ties everything together.",
+  "start": 73.83,
+  "end": 77.3
+ },
+ {
+  "i": 26,
+  "text": "When it comes out, you can't pull the layers apart any more.",
+  "start": 77.45,
+  "end": 80.3
+ },
+ {
+  "i": 27,
+  "text": "In a way, all that rubber has become one giant molecule.",
+  "start": 80.45,
+  "end": 83.32
+ },
+ {
+  "i": 28,
+  "text": "And that's why you can't just melt down old tires and make new ones: they don't melt.",
+  "start": 83.47,
+  "end": 87.64
+ },
+ {
+  "i": 29,
+  "text": "Each tire touches the road with a patch about as big as your hand.",
+  "start": 87.79,
+  "end": 91.22
+ },
+ {
+  "i": 30,
+  "text": "Four of those are all that's holding on to the car.",
+  "start": 91.37,
+  "end": 93.84
+ }
+]

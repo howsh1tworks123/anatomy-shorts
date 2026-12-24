@@ -1,0 +1,121 @@
+[
+ {
+  "i": 0,
+  "text": "So what's the real difference between them? Let's put gasoline and diesel next to each other, and try to light them. And please don't try this at home.",
+  "start": 0.0,
+  "end": 7.41,
+  "n": 3
+ },
+ {
+  "i": 1,
+  "text": "With gasoline, the match doesn't even get there before it goes off.",
+  "start": 7.56,
+  "end": 10.6,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "Liquids don't burn. It's the vapour that burns. And gasoline gives off vapour even at 40 below zero.",
+  "start": 10.75,
+  "end": 17.15,
+  "n": 3
+ },
+ {
+  "i": 3,
+  "text": "Diesel hardly gives off any until it gets warmer than 55 degrees. Drop a match in it on a normal day, and the match usually goes out.",
+  "start": 17.3,
+  "end": 24.9,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "But squeeze them instead, and it's the other way around.",
+  "start": 25.05,
+  "end": 27.79,
+  "n": 1
+ },
+ {
+  "i": 5,
+  "text": "Diesel lights itself at around 210 degrees. Gasoline can take 250.",
+  "start": 27.94,
+  "end": 32.96,
+  "n": 2
+ },
+ {
+  "i": 6,
+  "text": "And that's the whole idea of a diesel engine. It has no spark plug.",
+  "start": 33.11,
+  "end": 36.69,
+  "n": 2
+ },
+ {
+  "i": 7,
+  "text": "It squeezes the air until it's over 500 degrees, sprays in the diesel, and off it goes.",
+  "start": 36.84,
+  "end": 42.09,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "text": "That's why you should never put gasoline in a diesel car. It won't light when it should.",
+  "start": 42.24,
+  "end": 46.84,
+  "n": 2
+ },
+ {
+  "i": 9,
+  "text": "And the pump that squeezes the fuel needs diesel to keep it oiled. With gasoline in it, it wears itself to bits.",
+  "start": 46.99,
+  "end": 53.37,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "Diesel also takes you further. There's around 13 percent more energy in every litre, because the long chains are packed closer together.",
+  "start": 53.52,
+  "end": 60.91,
+  "n": 2
+ },
+ {
+  "i": 11,
+  "text": "But it doesn't like the cold, because there's wax in it. Below a certain temperature, the wax turns into crystals, and they clog up the filter.",
+  "start": 61.06,
+  "end": 67.77,
+  "n": 2
+ },
+ {
+  "i": 12,
+  "text": "So for the winter, refineries make a different diesel, with less of that wax in it.",
+  "start": 67.92,
+  "end": 72.23,
+  "n": 1
+ },
+ {
+  "i": 13,
+  "text": "And then there's the plane. At 11 kilometres up, it's more than 50 degrees below zero.",
+  "start": 72.38,
+  "end": 77.29,
+  "n": 2
+ },
+ {
+  "i": 14,
+  "text": "So the jet fuel they use in most of the world isn't allowed to freeze until it's 47 below.",
+  "start": 77.44,
+  "end": 81.92,
+  "n": 1
+ },
+ {
+  "i": 15,
+  "text": "Gasoline would be fine with the cold. But the air is thin up there, and it could start to boil in the tank. It's also much easier to set on fire.",
+  "start": 82.07,
+  "end": 90.02,
+  "n": 3
+ },
+ {
+  "i": 16,
+  "text": "So kerosene sits right in the middle. It's light enough to stay liquid, and heavy enough to stay put.",
+  "start": 90.17,
+  "end": 95.22,
+  "n": 2
+ }
+]
