@@ -3,7 +3,7 @@ Now let's get into the car, and look around. The dashboard, the doors, the seats
 In an average American car, there's almost 200 kilos of plastic.
 And it starts with the lightest things that came out of the oil: naphtha, and gas.
 They get cracked again, but much harder this time. They shoot through thin pipes in a furnace, at around 850 degrees.
-They're only in there for a fraction of a second. If they stayed any longer, they'd turn into soot.
+They're only in there for a fraction of a second, because if they stayed any longer, they'd turn into soot.
 Then they get cooled down. First quickly, to stop it. And then all the way down to around 100 below zero.
 At that temperature, even the gases turn liquid. So they can be sorted in a tower, just like the crude oil was.
 And this is what they're after: ethylene. It's just two carbon atoms, holding on to each other with both hands.

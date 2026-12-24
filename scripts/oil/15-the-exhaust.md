@@ -1,5 +1,5 @@
 # CH15 WHAT COMES OUT IN THE END
-So let's go back to the fuel in the tank. Where does it end up?
+So let's go back to the fuel in the tank, and see where it ends up.
 In the engine, the chains meet oxygen, and they break apart for the last time. All that's left is water, and carbon dioxide.
 Fill up with 50 litres, and that's around 37 kilos of gasoline.
 And when you've burned it, you've made around 115 kilos of CO2. How can that be?

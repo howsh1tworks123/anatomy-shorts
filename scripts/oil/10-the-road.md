@@ -3,7 +3,7 @@ Remember the black stuff that wouldn't boil? Now it's time to use it.
 Bitumen looks like it's solid. Hit it with a hammer, and it breaks like glass. But give it time, and it flows.
 In Australia, they put something very similar in a funnel, and opened the bottom in 1930.
 It's still dripping. By 2014, nine drops had fallen.
-And that's just what you want in a road. It's hard when a truck rolls over it, but it can bend a little without cracking.
+And that's just what you want in a road, because it's hard when a truck rolls over it, but it can bend a little without cracking.
 Most of the road isn't bitumen, though. Around 95 percent of it is stone and sand. The bitumen is the glue.
 At the asphalt plant, the stones tumble around in a drum with a flame in it, until they're hot and dry.
 Then they get mixed with hot bitumen, until every single stone is black. It's around 160 degrees now.

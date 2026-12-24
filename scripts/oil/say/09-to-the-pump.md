@@ -14,6 +14,6 @@ At the gas station, the fuel sits in tanks under the ground.
 You squeeze the handle, a pump pulls it up, and a meter counts it on the way.
 And while you stand there, energy is rushing through that hose at around {20|twenty} megawatts. That's as much as five big wind turbines.
 So how does the handle know when your tank is full? There are no electronics in there.
-Look at the tip, and you'll see a tiny hole in it. When the fuel rushes past on the inside, it sucks in air through that hole.
+Look closely at the tip, and you'll see that there's a tiny hole in it. When the fuel rushes past on the inside, it sucks in air through that hole.
 But when the fuel in your tank gets up to the hole, the air is blocked.
 Now the suction has nowhere else to go. So it pulls on a small rubber disc in the handle, and click.
