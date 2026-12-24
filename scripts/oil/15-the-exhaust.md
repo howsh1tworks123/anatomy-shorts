@@ -3,7 +3,7 @@ So let's go back to the fuel in the tank. Where does it end up?
 In the engine, the chains meet oxygen, and they break apart for the last time. All that's left is water, and carbon dioxide.
 Fill up with 50 litres, and that's around 37 kilos of gasoline.
 And when you've burned it, you've made around 115 kilos of CO2. How can that be?
-It's because of the air. Every carbon atom leaves with two oxygen atoms on its back, and they weigh more than it does.
+It's because of the air: every carbon atom leaves with two oxygen atoms on its back, and they weigh more than it does.
 That carbon had been buried for 150 million years. Now it's up in the air, and it's warming up the planet.
 Not all of the oil gets burned, though. Around one barrel in six goes into plastic and other chemicals.
 And refineries are starting to change. The machine that takes sulfur out of diesel can also make diesel from old cooking oil and animal fat.

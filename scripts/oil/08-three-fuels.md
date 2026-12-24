@@ -10,7 +10,7 @@ It squeezes the air until it's over 500 degrees, sprays in the diesel, and off i
 That's why you should never put gasoline in a diesel car. It won't light when it should.
 And the pump that squeezes the fuel needs diesel to keep it oiled. With gasoline in it, it wears itself to bits.
 Diesel also takes you further. There's around 13 percent more energy in every litre, because the long chains are packed closer together.
-But it doesn't like the cold. There's wax in it. Below a certain temperature, the wax turns into crystals, and they clog up the filter.
+But it doesn't like the cold, because there's wax in it. Below a certain temperature, the wax turns into crystals, and they clog up the filter.
 So for the winter, refineries make a different diesel, with less of that wax in it.
 And then there's the plane. At 11 kilometres up, it's more than 50 degrees below zero.
 So the jet fuel they use in most of the world isn't allowed to freeze until it's 47 below.
