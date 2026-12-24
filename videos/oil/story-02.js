@@ -9,7 +9,7 @@ story(2, 'ARRIVING AT THE REFINERY', [
   [7, 'OCV', [-21, 0, -45], 90, 'WATER SINKS UNDER THE OIL', { s: { wp: [0, 1] } }],
   [8, 'OCV', [-10, 0, -30], 170, 'UP TO THE REFINERY', { s: { pump: [0, 1] }, rampD: 1 }],
   ['8|first', 'ODS', [0, 0, 0], 200, 'THE WASH', { s: { mix: 0, v: 0 } }],
-  [9, 'ODS', [-20, 0, 4], 60, 'TINY DROPS OF SALT WATER'],
+  [9, 'ODS', [-20, 0, 4], 60, 'TINY DROPS OF SALT WATER', { s: { tiny: [0, 1] }, rampD: 1.5 }],
   [10, 'OCR', [0, 0, -4], 110, 'ACID EATS THE PIPE', { s: { k: 0, hot: 0.4, acid: [0, 1] } }],
   [11, 'ODS', [-6, 0, 2], 150, 'IN GOES MORE WATER', { s: { mix: [0, 1] } }],
   [12, 'ODS', [-20, 0, 4], 60, 'THE SALT MOVES OVER'],
