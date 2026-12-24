@@ -106,7 +106,7 @@ const embers = (X, p, t, k, { n = 18, w = 10, h = 24, r = 0.3, v = 0.35, d = 0 }
 const heat = (X, p, w, h, t, k, n = 7) => { if (k < 0.03) return ''; let s = ''; for (let i = 0; i < n; i++) { const x = p[0] + w * ((i + 0.5) / n - 0.5) * 2, u = mod(t * 0.35 + h1(i * 7), 1); s += line(X, range(0, 1, 12).map(q => [x + 0.06 * w * Math.sin(q * 9 + t * 4 + i), p[1], p[2] + h * (0.7 * u + 0.3 * q)]), thin('#ffd9ae', 2.4, k * 0.5 * Math.sin(Math.PI * u))); } return s; };
 // a slow band of light sliding over something shiny, between two edges given as lines of points
 // one pose or face softly into the next: u 0..1, a and b give the two drawings
-const change = (u, a, b) => u <= 0 ? a() : u >= 1 ? b() : u < 0.5 ? a() + `<g opacity="${f(2 * u)}">${b()}</g>` : b() + `<g opacity="${f(2 - 2 * u)}">${a()}</g>`;
+const change = (u, a, b) => u <= 0 ? a() : u >= 1 ? b() : u < 0.5 ? a() + `<g opacity="${f(2 * u)}">${b()}</g>` : `<g opacity="${f(2 - 2 * u)}">${a()}</g>` + b(); // b always on top: it comes in over a, then a goes away under it
 // a fist round a handle, close up: grip at p, the handle runs towards q, the arm leaves down and back. 100 local units are len
 const fist = (X, p, q, len, o = {}) => { const { T, L, P, INK, SKINS } = root.People, C = X.C && X.C.P ? X.C : X, a = C.P(p), b = C.P(q), z = C.P(add(p, [0, 0, 1])), k = Math.hypot(z[0] - a[0], z[1] - a[1]) * len / 100, r = Math.atan2(b[1] - a[1], b[0] - a[0]) * 57.2958, t = T(o.col), sk = T(SKINS[(o.id || 0) % SKINS.length]);
   const F = [[-27, 15.5], [-9.5, 16.8], [8.5, 17.2], [26.5, 16.4]], ln = (w, w2, c) => F.map(([x, w0], i) => L([[x + 3, -17 - (i % 3 ? 2 : 0)], [x, 2], [x - 1.5, 17 + (i % 3 ? 2 : 0)]], w0 + w2, c)).join('');
