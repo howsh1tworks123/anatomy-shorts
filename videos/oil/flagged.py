@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 n = sys.argv[1]; os.chdir(os.path.dirname(os.path.abspath(__file__))); D = f'parts/flag-{n}'; os.makedirs(D, exist_ok=True)
 H = [dict(l.split() for l in open(f'parts/{n}-{i}.sha')) for i in (1, 2, 3)]; F = [int(k) for k in H[0] if len({h.get(k) for h in H}) > 1]; N = len(H[0])
 if len({len(h) for h in H}) > 1 or len(F) > 40: sys.exit(f'{n} TOO DIFFERENT: {len(F)} frames')
-env = dict(os.environ, VIVID='1', FULL='1', CAPS='0', STORY=f'story-{n}.js', AUDIO_DIR=f'audio/{n}', TAIL={'00': '0.4', '17': '6'}.get(n, '0.85'))
+env = dict(os.environ, VIVID='1', FULL='1', CAPS='0', STORY=f'story-{n}.js', AUDIO_DIR=f'audio/{n}', TAIL={'00': '0.4', '16': '6'}.get(n, '0.85'))
 want = sorted({min(N - 1, max(0, f + d)) for f in F for d in (-2, -1, 0, 1, 2)}); G = subprocess.run(['node', 'render.js', '--glow'], env=env, capture_output=True, text=True).stdout.strip()
 def grab(cmd): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error'] + cmd + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, stdin=subprocess.DEVNULL).stdout, np.uint8).reshape(-1, 1080, 1920, 3)
 old = grab(['-i', f'parts/{n}-1.mp4', '-vf', "select='" + '+'.join(f'eq(n\\,{f})' for f in want) + "'", '-fps_mode', 'vfr']); B = {}; pics = {}

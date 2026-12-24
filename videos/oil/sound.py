@@ -1,6 +1,6 @@
 """Sound under the voice: room tones that follow the shots, effects on the words, quiet music. Everything is worked out from the same numbers
-as the picture, so it stays in step. cd voice; uv run python ../videos/submarine/sound.py out.wav STORY=AUDIO_DIR:cues ...
-Each part: story file (story-s01.js), its audio folder, the key of its cue list in cues.json (made by cues.py). "all" stands for the 18 chapters.
+as the picture, so it stays in step. cd voice; uv run python ../videos/oil/sound.py out.wav STORY=AUDIO_DIR:cues ...
+Each part: story file (story-01.js), its audio folder, the key of its cue list in cues.json (made by cues.py). "all" stands for the 17 chapters.
 Parts are made one after the other and written to one long file, so a whole video fits in memory; the music of a part rings on into the next.
 CHECK=1 only looks up every cue and prints when it sounds."""
 import sys, os, json, subprocess as sp, re, zlib
@@ -8,7 +8,7 @@ import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; db = lambda x: 10 ** (x / 20)
 def load(k, _c={}):
-    if k not in _c: raw = sp.run(['ffmpeg', '-v', 'error', '-i', f'{H}/sfx/{k}.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout; _c[k] = np.frombuffer(raw, np.float32).reshape(-1, 2)
+    if k not in _c: raw = sp.run(['ffmpeg', '-v', 'error', '-i', f'{H}/../submarine/sfx/{k}.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout; _c[k] = np.frombuffer(raw, np.float32).reshape(-1, 2)
     return _c[k]
 def filt(x, lp=0, hp=0):
     if lp: x = sosfilt(butter(4, lp, 'low', fs=SR, output='sos'), x, axis=0)
@@ -39,7 +39,7 @@ MOOD = {  # chords as (bass, notes) in midi numbers; pl: how often a small pluck
     'warm': dict(ch=[(43, [59, 62, 66, 69, 74]), (40, [59, 62, 67, 71, 74]), (36, [59, 64, 67, 71, 74]), (38, [57, 62, 64, 69, 71])], bpm=80, pl=(0.6, 0.3), bars=2),
     'cold': dict(ch=[(45, [64, 67, 71, 72, 76]), (41, [64, 67, 69, 71, 76]), (40, [64, 67, 71, 74, 79]), (43, [62, 67, 69, 71, 78])], bpm=66, pl=(0.45, 0.25), bars=2, up=0.8),
     'grave': dict(ch=[(38, [57, 62, 65, 69]), (34, [58, 62, 65, 70]), (31, [58, 62, 67, 70]), (33, [57, 62, 64, 69])], bpm=60, pl=(0.0, 0.0), bars=2)}
-CHAP = dict(zip([f'{i:02d}' for i in range(18)], [('drive', 0), ('curious', 0), ('deep', 0), ('drive', -2), ('curious', 3), ('deep', 2), ('cold', 0), ('curious', -2), ('cold', 2), ('warm', 0), ('warm', -2), ('deep', -1), ('deep', 3), ('drive', 1), ('grave', 0), ('cold', -3), ('curious', 2), ('warm', 0)]))
+CHAP = dict(zip([f'{i:02d}' for i in range(17)], [('drive', 0), ('curious', 0), ('deep', 0), ('drive', -2), ('curious', 3), ('deep', 2), ('cold', 0), ('curious', -2), ('cold', 2), ('warm', 0), ('warm', -2), ('deep', -1), ('deep', 3), ('drive', 1), ('grave', 0), ('cold', -3), ('curious', 2), ('warm', 0)]))
 RING = 4 * SR
 def music(n, mood='curious', key=0, seed=7):
     """slow chords, a soft bass and small plucked notes; every chapter has its own mood and key. Gives n samples and the 4 seconds that ring on after"""
@@ -61,7 +61,7 @@ def music(n, mood='curious', key=0, seed=7):
     x = verb(filt(out, 6500, 35), 3.2, 0.42, 3); return x[:n + RING] * env(n + RING, 1.0, 2.0)
 AMB = json.load(open(H + '/cues.json'))
 def part(story, adir, key):
-    tm, wd = json.load(open(f'{adir}/timing.json')), json.load(open(f'{adir}/words.json')); B = json.loads(sp.run(['node', 'render.js', '--beats'], cwd=H, env=dict(os.environ, STORY=story, AUDIO_DIR=os.path.abspath(adir), VIVID='1', FULL='1', TAIL={'00': '0.4', '17': '6'}.get(key, os.environ.get('TAIL', '0.85'))), capture_output=True, text=True).stdout.strip().split('\n')[-1])
+    tm, wd = json.load(open(f'{adir}/timing.json')), json.load(open(f'{adir}/words.json')); B = json.loads(sp.run(['node', 'render.js', '--beats'], cwd=H, env=dict(os.environ, STORY=story, AUDIO_DIR=os.path.abspath(adir), VIVID='1', FULL='1', TAIL={'00': '0.4', '16': '6'}.get(key, os.environ.get('TAIL', '0.85'))), capture_output=True, text=True).stdout.strip().split('\n')[-1])
     v, sr = sf.read(f'{adir}/narration.wav') if not os.environ.get('CHECK') else (np.zeros(9), SR); v = v if v.ndim == 1 else v.mean(1); v = resample_poly(v, SR, sr) if sr != SR else v; n = round(int(B['dur'] * 30 + 0.5) / 30 * SR); voice = np.zeros(n); m = min(n, len(v)); voice[:m] = v[:m]; bed, fx = np.zeros((n, 2)), np.zeros((n, 2))
     def at(s):
         if isinstance(s, (int, float)): return float(s)
@@ -90,7 +90,7 @@ def part(story, adir, key):
             i = int(t0 * SR); s = max(0, -i); i = max(0, i); m = min(len(x) - s, n - i); fx[i:i + m] += x[s:s + m] if m > 0 else 0
     print(story, 'length', round(n / SR, 3), 'shots', len(B['beats']), 'cues', len(AMB['cues'].get(key, []))); return voice, bed, fx
 if __name__ == '__main__':
-    A = sum([[f'story-{i:02d}.js={H}/audio/{i:02d}:{i:02d}' for i in range(18)] if a == 'all' else [a] for a in sys.argv[2:]], []); out, P = sys.argv[1], [re.match(r'(.*)=(.*):(.*)', a).groups() for a in A]; lv = AMB['levels']; F = {}; ring = np.zeros((RING, 2)); band = lambda x, m: np.sqrt((filt(x, 4000, 300)[m] ** 2).mean())
+    A = sum([[f'story-{i:02d}.js={H}/audio/{i:02d}:{i:02d}' for i in range(17)] if a == 'all' else [a] for a in sys.argv[2:]], []); out, P = sys.argv[1], [re.match(r'(.*)=(.*):(.*)', a).groups() for a in A]; lv = AMB['levels']; F = {}; ring = np.zeros((RING, 2)); band = lambda x, m: np.sqrt((filt(x, 4000, 300)[m] ** 2).mean())
     for story, adir, key in P:
         voice, bed, fx = part(story, adir, key); n = len(voice); load.__defaults__[0].clear()
         if os.environ.get('CHECK'): continue

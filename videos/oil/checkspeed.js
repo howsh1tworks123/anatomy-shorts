@@ -2,7 +2,7 @@
 // setting eases to a new value. Every eased setting of every beat is moved a little, early and late; a real state moves the picture the same both times
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), here = __dirname, src = fs.readFileSync(path.join(here, 'render.js'), 'utf8');
 const LIBS = eval(src.match(/const LIBS = (.*?);\n/)[1]);
-(async () => { const b = await chromium.launch(), found = {}; for (let n = 0; n < 18; n++) { const nn = String(n).padStart(2, '0'), pg = await b.newPage(); pg.on('pageerror', e => console.log('ERR', nn, e.message)); await pg.setContent('<svg id="x"></svg>');
+(async () => { const b = await chromium.launch(), found = {}; for (let n = 0; n < 17; n++) { const nn = String(n).padStart(2, '0'), pg = await b.newPage(); pg.on('pageerror', e => console.log('ERR', nn, e.message)); await pg.setContent('<svg id="x"></svg>');
   for (const p of LIBS) await pg.addScriptTag({ path: p }); await pg.addScriptTag({ path: path.join(here, `story-${nn}.js`) });
   const r = await pg.evaluate(() => { const N = window.Nuc, out = [], st = {}; window.EV = window.EV || {}; window.EV.gen = window.EV.gen || [0]; const nums = s => (s.match(/-?\d+\.?\d*/g) || []).map(Number); const done = {};
     for (const bt of window.BEATS) { const v = bt.view, S = st[v] = st[v] || {}; for (const k in bt.s || {}) { const y = bt.s[k]; S[k] = Array.isArray(y) ? y[1] : y; } const fn = N['view' + v]; if (!fn) continue; const o0 = Object.assign({}, S, bt.o || {});
