@@ -15,7 +15,7 @@ story(9, 'GETTING IT TO THE PUMP', [
   [9, 'OTL', [0, 0, 34], 240, 'TWO BRANDS, ONE TANK', { s: { fill: [0, 0.8] } }],
   [10, 'OTL', [0, 0, 24], 170, 'A SMALL SHOT OF ADDITIVES', { s: { add: [0, 1], fill: [0.8, 1] }, rampD: 2 }],
   [11, 'OGS', [-4, -10, -4], 300, 'TANKS UNDER THE GROUND', { s: { flow: 0, fuel: 0.3 }, o: { lit: 'tank' } }],
-  [12, 'OGS', [-4, -10, 0], 230, 'UP THROUGH THE PUMP', { s: { flow: [0, 1], fuel: [0.3, 0.45] }, rampD: 1.4 }],
+  [12, 'OGS', [-22, -10, -10], 232, 'UP THROUGH THE PUMP', { s: { flow: [0, 1], fuel: [0.3, 0.45] }, rampD: 1.4 }],
   [13, 'OWT', [0, 0, 40], 330, 'THE SAME AS FIVE BIG WIND TURBINES', { s: { k: [0, 1] }, st: '20 MEGAWATTS' }],
   [14, 'ONZ', [0, 0, -4], 110, 'HOW DOES IT KNOW?', { s: { flow: 1, lvl: 0.1, click: 0 } }],
   [15, 'ONZ', [24, 0, -5], 60, 'A TINY HOLE IN THE TIP', { s: { lvl: 0.3 }, o: { lit: 'hole' }, camT: 1.8 }],
