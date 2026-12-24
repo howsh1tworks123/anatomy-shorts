@@ -12,7 +12,7 @@ So the refinery bends them. They send the naphtha over a catalyst with platinum 
 Straight chains go in, and rings come out. It's the same metal they use in fine jewelry.
 Naphtha from the tower has an octane number of around 60. After the platinum, it's up above 95.
 And every time a chain closes into a ring, it lets go of some hydrogen. Keep that in mind. The next machine can't run without it.
-For a long time, there was a cheaper way to stop the knocking. Lead.
+For a long time, there was a cheaper way to stop the knocking: lead.
 In 1921, Thomas Midgley at General Motors found that all it took was a tiny amount.
 It worked, but it also came out of the exhaust, and into the air that everybody was breathing.
 People knew that lead was poison. There were warnings from the start. They sold it anyway, for decades.

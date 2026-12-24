@@ -19,176 +19,170 @@
  },
  {
   "i": 3,
-  "text": "It also ruins the part that cleans the exhaust in your car.",
+  "text": "It also ruins the part that cleans the exhaust in your car, so it has to come out.",
   "start": 8.49,
-  "end": 11.32
+  "end": 12.68
  },
  {
   "i": 4,
-  "text": "So it has to come out.",
-  "start": 11.47,
-  "end": 12.75
+  "text": "The problem is that the sulfur isn't lying around loose.",
+  "start": 12.83,
+  "end": 15.66
  },
  {
   "i": 5,
-  "text": "The problem is that the sulfur isn't lying around loose.",
-  "start": 12.9,
-  "end": 15.73
+  "text": "It's built into the chains.",
+  "start": 15.81,
+  "end": 17.39
  },
  {
   "i": 6,
-  "text": "It's built into the chains.",
-  "start": 15.88,
-  "end": 17.46
+  "text": "To get it out, you need something that it likes better.",
+  "start": 17.54,
+  "end": 19.87
  },
  {
   "i": 7,
-  "text": "To get it out, you need something that it likes better.",
-  "start": 17.61,
-  "end": 19.94
+  "text": "Hydrogen.",
+  "start": 20.42,
+  "end": 21.08
  },
  {
   "i": 8,
-  "text": "Hydrogen.",
-  "start": 20.49,
-  "end": 21.15
+  "text": "Remember the hydrogen from the last machine?",
+  "start": 21.63,
+  "end": 23.81
  },
  {
   "i": 9,
-  "text": "Remember the hydrogen from the last machine?",
-  "start": 21.7,
-  "end": 23.88
+  "text": "This is where it goes.",
+  "start": 23.96,
+  "end": 25.15
  },
  {
   "i": 10,
-  "text": "This is where it goes.",
-  "start": 24.03,
-  "end": 25.24
- },
- {
-  "i": 11,
   "text": "Diesel and hydrogen get pushed through a big steel tank together, at around 350 degrees, and maybe 50 times normal pressure.",
   "raw": "Diesel and hydrogen get pushed through a big steel tank together, at around {350|three hundred and fifty} degrees, and maybe {50|fifty} times normal pressure.",
   "say": "Diesel and hydrogen get pushed through a big steel tank together, at around three hundred and fifty degrees, and maybe fifty times normal pressure.",
-  "start": 25.39,
-  "end": 32.54
+  "start": 25.3,
+  "end": 31.75
+ },
+ {
+  "i": 11,
+  "text": "The tank is full of small pellets, and that's another catalyst.",
+  "start": 31.9,
+  "end": 35.08
  },
  {
   "i": 12,
-  "text": "The tank is full of small pellets, and that's another catalyst.",
-  "start": 32.69,
-  "end": 35.87
+  "text": "The hydrogen grabs the sulfur, pulls it out of the chain, and takes it away.",
+  "start": 35.23,
+  "end": 38.84
  },
  {
   "i": 13,
-  "text": "The hydrogen grabs the sulfur, pulls it out of the chain, and takes it away.",
-  "start": 36.02,
-  "end": 39.63
+  "text": "Now the diesel is clean.",
+  "start": 38.99,
+  "end": 40.65
  },
  {
   "i": 14,
-  "text": "Now the diesel is clean.",
-  "start": 39.78,
-  "end": 41.44
+  "text": "But the gas that comes out with the sulfur is nasty stuff.",
+  "start": 40.8,
+  "end": 43.77
  },
  {
   "i": 15,
-  "text": "But the gas that comes out with the sulfur is nasty stuff.",
-  "start": 41.59,
-  "end": 44.56
+  "text": "A tiny bit of it smells of rotten eggs.",
+  "start": 43.92,
+  "end": 46.27
  },
  {
   "i": 16,
-  "text": "A tiny bit of it smells of rotten eggs.",
-  "start": 44.71,
-  "end": 47.06
+  "text": "A bit more, and you can't smell it any longer.",
+  "start": 46.42,
+  "end": 48.91
  },
  {
   "i": 17,
-  "text": "A bit more, and you can't smell it any longer.",
-  "start": 47.21,
-  "end": 49.7
+  "text": "Your nose just gives up.",
+  "start": 49.06,
+  "end": 50.34
  },
  {
   "i": 18,
-  "text": "Your nose just gives up.",
-  "start": 49.85,
-  "end": 51.13
+  "text": "And a bit more than that, and you can go down after one or two breaths.",
+  "start": 50.49,
+  "end": 53.95
  },
  {
   "i": 19,
-  "text": "And a bit more than that, and you can go down after one or two breaths.",
-  "start": 51.28,
-  "end": 54.36
+  "text": "That's why people working here have a small gas alarm clipped to their chest.",
+  "start": 54.1,
+  "end": 57.7
  },
  {
   "i": 20,
-  "text": "That's why people working here have a small gas alarm clipped to their chest.",
-  "start": 54.51,
-  "end": 58.11
+  "text": "So they turn it into something harmless.",
+  "start": 57.85,
+  "end": 59.67
  },
  {
   "i": 21,
-  "text": "So they turn it into something harmless.",
-  "start": 58.26,
-  "end": 60.13
+  "text": "They burn a third of the gas, and let that react with the rest.",
+  "start": 59.82,
+  "end": 63.14
  },
  {
   "i": 22,
-  "text": "They burn a third of the gas, and let that react with the rest.",
-  "start": 60.28,
-  "end": 63.47
+  "text": "And out comes pure sulfur.",
+  "start": 63.29,
+  "end": 65.18
  },
  {
   "i": 23,
-  "text": "And out comes pure sulfur.",
-  "start": 63.62,
-  "end": 65.51
+  "text": "It's melted, and it runs like syrup.",
+  "start": 65.33,
+  "end": 67.09
  },
  {
   "i": 24,
-  "text": "It's melted, and it runs like syrup.",
-  "start": 65.66,
-  "end": 67.42
+  "text": "When it cools down, it's bright yellow.",
+  "start": 67.24,
+  "end": 69.5
  },
  {
   "i": 25,
-  "text": "When it cools down, it's bright yellow.",
-  "start": 67.57,
-  "end": 69.83
+  "text": "Most of the sulfur we use gets made into acid.",
+  "start": 69.65,
+  "end": 72.17
  },
  {
   "i": 26,
-  "text": "Most of the sulfur we use gets made into acid.",
-  "start": 69.98,
-  "end": 72.5
+  "text": "And most of that goes into making fertilizer.",
+  "start": 72.32,
+  "end": 74.57
  },
  {
   "i": 27,
-  "text": "And most of that goes into making fertilizer.",
-  "start": 72.65,
-  "end": 74.9
+  "text": "So what used to fall as acid rain now helps your bread grow.",
+  "start": 74.72,
+  "end": 78.13
  },
  {
   "i": 28,
-  "text": "So what used to fall as acid rain now helps your bread grow.",
-  "start": 75.05,
-  "end": 78.46
- },
- {
-  "i": 29,
   "text": "In 1996, there could be up to 500 grams of sulfur in every tonne of diesel in Europe.",
   "raw": "In {1996|nineteen ninety-six}, there could be up to {500|five hundred} grams of sulfur in every tonne of diesel in Europe.",
   "say": "In nineteen ninety-six, there could be up to five hundred grams of sulfur in every tonne of diesel in Europe.",
-  "start": 78.61,
-  "end": 83.51
+  "start": 78.28,
+  "end": 83.18
  },
  {
-  "i": 30,
+  "i": 29,
   "text": "Today the limit is 10.",
   "raw": "Today the limit is {10|ten}.",
   "say": "Today the limit is ten.",
-  "start": 83.66,
-  "end": 85.13
+  "start": 83.33,
+  "end": 84.8
  }
 ]

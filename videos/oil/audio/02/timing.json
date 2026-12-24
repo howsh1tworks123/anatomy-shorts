@@ -45,98 +45,98 @@
   "i": 6,
   "text": "Because the rock is full of water. And the water pushes in harder than the oil pushes out.",
   "start": 32.11,
-  "end": 36.92,
+  "end": 37.01,
   "n": 2
  },
  {
   "i": 7,
   "text": "So it's the water that leaks in, a little at a time. It sinks under the oil, and a pump takes it away.",
-  "start": 37.07,
-  "end": 42.24,
+  "start": 37.16,
+  "end": 42.6,
   "n": 2
  },
  {
   "i": 8,
-  "text": "When it's time, another pump sends the oil up to the refinery. And the first thing they do is wash it.",
-  "start": 42.39,
-  "end": 47.67,
-  "n": 2
+  "text": "When it's time, another pump sends the oil up to the refinery, and the first thing they do is wash it.",
+  "start": 42.75,
+  "end": 47.86,
+  "n": 1
  },
  {
   "i": 9,
   "text": "There's still a bit of salt water in crude oil, in drops so small that you can't see them.",
-  "start": 47.82,
-  "end": 52.42,
+  "start": 48.01,
+  "end": 52.61,
   "n": 1
  },
  {
   "i": 10,
   "text": "Heat that up, and some of the salt turns into acid. It would eat the pipes from the inside.",
-  "start": 52.57,
-  "end": 57.13,
+  "start": 52.76,
+  "end": 57.48,
   "n": 2
  },
  {
   "i": 11,
   "text": "So they warm up the oil, and then they do something strange. They mix in more water.",
-  "start": 57.28,
-  "end": 61.48,
+  "start": 57.63,
+  "end": 61.83,
   "n": 2
  },
  {
   "i": 12,
   "text": "It's fresh water, and the salt moves over into it.",
-  "start": 61.63,
-  "end": 64.15,
+  "start": 61.98,
+  "end": 64.5,
   "n": 1
  },
  {
   "i": 13,
   "text": "Now all of that water has to come out again. But the drops are far too small to sink by themselves.",
-  "start": 64.3,
-  "end": 69.81,
+  "start": 64.65,
+  "end": 70.16,
   "n": 2
  },
  {
   "i": 14,
   "text": "So they turn on the power. Up to 20,000 volts, straight through the oil.",
-  "start": 69.96,
-  "end": 74.37,
+  "start": 70.31,
+  "end": 74.72,
   "n": 2
  },
  {
   "i": 15,
   "text": "The voltage pulls on the drops, and they crash into each other. Small drops become big ones, and big ones sink.",
-  "start": 74.52,
-  "end": 80.57,
+  "start": 74.87,
+  "end": 80.92,
   "n": 2
  },
  {
   "i": 16,
   "text": "Salty water goes out at the bottom, and clean oil goes out at the top.",
-  "start": 80.72,
-  "end": 84.08,
+  "start": 81.07,
+  "end": 84.43,
   "n": 1
  },
  {
   "i": 17,
   "text": "On its way to the fire, the oil gets a lot of its heat for free.",
-  "start": 84.23,
-  "end": 87.54,
+  "start": 84.58,
+  "end": 87.97,
   "n": 1
  },
  {
   "i": 18,
   "text": "The hot stuff leaving the refinery runs past the cold oil coming in. They never touch. There's only a thin metal wall between them.",
-  "start": 87.69,
-  "end": 94.42,
+  "start": 88.12,
+  "end": 94.85,
   "n": 3
  },
  {
   "i": 19,
   "text": "And it goes fast. When Mongstad runs flat out, it takes in almost three barrels of oil every second.",
-  "start": 94.57,
-  "end": 100.75,
+  "start": 95.0,
+  "end": 101.18,
   "n": 2
  }
 ]

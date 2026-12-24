@@ -81,154 +81,148 @@
   "i": 12,
   "text": "Because the rock is full of water.",
   "start": 32.11,
-  "end": 33.81
+  "end": 33.9
  },
  {
   "i": 13,
   "text": "And the water pushes in harder than the oil pushes out.",
-  "start": 33.96,
-  "end": 36.92
+  "start": 34.05,
+  "end": 37.01
  },
  {
   "i": 14,
   "text": "So it's the water that leaks in, a little at a time.",
-  "start": 37.07,
-  "end": 39.58
+  "start": 37.16,
+  "end": 39.94
  },
  {
   "i": 15,
   "text": "It sinks under the oil, and a pump takes it away.",
-  "start": 39.73,
-  "end": 42.24
+  "start": 40.09,
+  "end": 42.6
  },
  {
   "i": 16,
-  "text": "When it's time, another pump sends the oil up to the refinery.",
-  "start": 42.39,
-  "end": 45.44
+  "text": "When it's time, another pump sends the oil up to the refinery, and the first thing they do is wash it.",
+  "start": 42.75,
+  "end": 47.86
  },
  {
   "i": 17,
-  "text": "And the first thing they do is wash it.",
-  "start": 45.59,
-  "end": 47.67
+  "text": "There's still a bit of salt water in crude oil, in drops so small that you can't see them.",
+  "start": 48.01,
+  "end": 52.61
  },
  {
   "i": 18,
-  "text": "There's still a bit of salt water in crude oil, in drops so small that you can't see them.",
-  "start": 47.82,
-  "end": 52.42
+  "text": "Heat that up, and some of the salt turns into acid.",
+  "start": 52.76,
+  "end": 55.21
  },
  {
   "i": 19,
-  "text": "Heat that up, and some of the salt turns into acid.",
-  "start": 52.57,
-  "end": 55.02
+  "text": "It would eat the pipes from the inside.",
+  "start": 55.36,
+  "end": 57.48
  },
  {
   "i": 20,
-  "text": "It would eat the pipes from the inside.",
-  "start": 55.17,
-  "end": 57.13
+  "text": "So they warm up the oil, and then they do something strange.",
+  "start": 57.63,
+  "end": 60.35
  },
  {
   "i": 21,
-  "text": "So they warm up the oil, and then they do something strange.",
-  "start": 57.28,
-  "end": 60.0
+  "text": "They mix in more water.",
+  "start": 60.5,
+  "end": 61.83
  },
  {
   "i": 22,
-  "text": "They mix in more water.",
-  "start": 60.15,
-  "end": 61.48
+  "text": "It's fresh water, and the salt moves over into it.",
+  "start": 61.98,
+  "end": 64.5
  },
  {
   "i": 23,
-  "text": "It's fresh water, and the salt moves over into it.",
-  "start": 61.63,
-  "end": 64.15
+  "text": "Now all of that water has to come out again.",
+  "start": 64.65,
+  "end": 67.21
  },
  {
   "i": 24,
-  "text": "Now all of that water has to come out again.",
-  "start": 64.3,
-  "end": 66.86
+  "text": "But the drops are far too small to sink by themselves.",
+  "start": 67.36,
+  "end": 70.16
  },
  {
   "i": 25,
-  "text": "But the drops are far too small to sink by themselves.",
-  "start": 67.01,
-  "end": 69.81
+  "text": "So they turn on the power.",
+  "start": 70.31,
+  "end": 71.85
  },
  {
   "i": 26,
-  "text": "So they turn on the power.",
-  "start": 69.96,
-  "end": 71.5
- },
- {
-  "i": 27,
   "text": "Up to 20,000 volts, straight through the oil.",
   "raw": "Up to {20,000|twenty thousand} volts, straight through the oil.",
   "say": "Up to twenty thousand volts, straight through the oil.",
-  "start": 71.65,
-  "end": 74.37
+  "start": 72.0,
+  "end": 74.72
+ },
+ {
+  "i": 27,
+  "text": "The voltage pulls on the drops, and they crash into each other.",
+  "start": 74.87,
+  "end": 77.87
  },
  {
   "i": 28,
-  "text": "The voltage pulls on the drops, and they crash into each other.",
-  "start": 74.52,
-  "end": 77.52
+  "text": "Small drops become big ones, and big ones sink.",
+  "start": 78.02,
+  "end": 80.92
  },
  {
   "i": 29,
-  "text": "Small drops become big ones, and big ones sink.",
-  "start": 77.67,
-  "end": 80.57
+  "text": "Salty water goes out at the bottom, and clean oil goes out at the top.",
+  "start": 81.07,
+  "end": 84.43
  },
  {
   "i": 30,
-  "text": "Salty water goes out at the bottom, and clean oil goes out at the top.",
-  "start": 80.72,
-  "end": 84.08
+  "text": "On its way to the fire, the oil gets a lot of its heat for free.",
+  "start": 84.58,
+  "end": 87.97
  },
  {
   "i": 31,
-  "text": "On its way to the fire, the oil gets a lot of its heat for free.",
-  "start": 84.23,
-  "end": 87.54
+  "text": "The hot stuff leaving the refinery runs past the cold oil coming in.",
+  "start": 88.12,
+  "end": 91.64
  },
  {
   "i": 32,
-  "text": "The hot stuff leaving the refinery runs past the cold oil coming in.",
-  "start": 87.69,
-  "end": 91.21
+  "text": "They never touch.",
+  "start": 91.79,
+  "end": 92.7
  },
  {
   "i": 33,
-  "text": "They never touch.",
-  "start": 91.36,
-  "end": 92.27
+  "text": "There's only a thin metal wall between them.",
+  "start": 92.85,
+  "end": 94.85
  },
  {
   "i": 34,
-  "text": "There's only a thin metal wall between them.",
-  "start": 92.42,
-  "end": 94.42
+  "text": "And it goes fast.",
+  "start": 95.0,
+  "end": 96.12
  },
  {
   "i": 35,
-  "text": "And it goes fast.",
-  "start": 94.57,
-  "end": 95.69
- },
- {
-  "i": 36,
   "text": "When Mongstad runs flat out, it takes in almost three barrels of oil every second.",
   "raw": "When {Mongstad|Mong-stad} runs flat out, it takes in almost three barrels of oil every second.",
   "say": "When Mong-stad runs flat out, it takes in almost three barrels of oil every second.",
-  "start": 95.84,
-  "end": 100.75
+  "start": 96.27,
+  "end": 101.18
  }
 ]
