@@ -8,7 +8,7 @@ So for the heavy oil, they build a second tower, and suck the air out of it.
 In there, the pressure is so low that it's like being more than {20|twenty} kilometres up in the sky.
 And now the heavy oil boils, without getting so hot that it breaks.
 Look how fat this tower is. At such low pressure, vapour takes up an enormous amount of space.
-Out of the side comes a heavy oil that's clean enough to use. We'll cut that up in a minute.
+Out of the side comes a heavy oil that's clean enough to use, and we'll cut that up in a minute.
 And the part that still won't boil is called bitumen. We'll be building a road with that later.
 But some refineries want to squeeze out the last drop, and {Mongstad|Mong-stad} is one of them. So they cook it.
 They heat it to almost {500|five hundred} degrees, and let it sit in a steel drum as tall as a house.

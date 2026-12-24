@@ -9,260 +9,260 @@
   "i": 1,
   "text": "There are too many long chains, and people want the short ones.",
   "start": 2.58,
-  "end": 5.44
+  "end": 5.57
  },
  {
   "i": 2,
   "text": "So they take the long ones, and break them.",
-  "start": 5.59,
-  "end": 7.64
+  "start": 5.72,
+  "end": 7.77
  },
  {
   "i": 3,
   "text": "Heat can do that by itself.",
-  "start": 7.79,
-  "end": 9.19
+  "start": 7.92,
+  "end": 9.45
  },
  {
   "i": 4,
   "text": "But it's rough, and you don't get much say in where they snap.",
-  "start": 9.34,
-  "end": 12.11
+  "start": 9.6,
+  "end": 12.37
  },
  {
   "i": 5,
   "text": "There's a better way, and the secret is this powder.",
-  "start": 12.26,
-  "end": 14.7
+  "start": 12.52,
+  "end": 14.96
  },
  {
   "i": 6,
   "text": "It's called a catalyst.",
-  "start": 14.85,
-  "end": 16.1
+  "start": 15.11,
+  "end": 16.36
  },
  {
   "i": 7,
   "text": "Each grain is about as wide as a human hair.",
-  "start": 16.25,
-  "end": 18.7
+  "start": 16.51,
+  "end": 18.96
  },
  {
   "i": 8,
   "text": "And if you go closer, it's full of tunnels.",
-  "start": 18.85,
-  "end": 20.95
+  "start": 19.11,
+  "end": 21.21
  },
  {
   "i": 9,
   "text": "They're so narrow that only a few molecules fit side by side.",
-  "start": 21.1,
-  "end": 24.49
+  "start": 21.36,
+  "end": 24.75
  },
  {
   "i": 10,
   "text": "There are so many of them that one gram of powder can have as much surface as a tennis court.",
-  "start": 24.64,
-  "end": 29.09
+  "start": 24.9,
+  "end": 29.14
  },
  {
   "i": 11,
   "text": "A long chain finds its way in, sticks to the wall, and comes out in pieces.",
-  "start": 29.24,
-  "end": 33.43
+  "start": 29.29,
+  "end": 33.48
  },
  {
   "i": 12,
   "text": "And the powder can do one more strange thing.",
-  "start": 33.58,
-  "end": 35.88
+  "start": 33.63,
+  "end": 35.93
  },
  {
   "i": 13,
   "text": "Blow gas up through it, and it starts to act like water.",
-  "start": 36.03,
-  "end": 38.68
+  "start": 36.08,
+  "end": 38.73
  },
  {
   "i": 14,
   "text": "It splashes.",
-  "start": 39.23,
-  "end": 40.2
+  "start": 39.28,
+  "end": 40.25
  },
  {
   "i": 15,
   "text": "It makes waves.",
-  "start": 40.75,
-  "end": 41.86
+  "start": 40.8,
+  "end": 41.84
  },
  {
   "i": 16,
   "text": "You can send it through pipes.",
-  "start": 42.01,
-  "end": 43.34
+  "start": 41.99,
+  "end": 43.59
  },
  {
   "i": 17,
   "text": "So this is how the cat cracker works.",
-  "start": 43.49,
-  "end": 45.96
+  "start": 43.74,
+  "end": 46.21
  },
  {
   "i": 18,
   "text": "Cat is short for catalyst.",
-  "start": 46.11,
-  "end": 47.68
+  "start": 46.36,
+  "end": 47.93
  },
  {
   "i": 19,
   "text": "Glowing powder, at around 700 degrees, meets the oil at the bottom of a tall pipe.",
   "raw": "Glowing powder, at around {700|seven hundred} degrees, meets the oil at the bottom of a tall pipe.",
   "say": "Glowing powder, at around seven hundred degrees, meets the oil at the bottom of a tall pipe.",
-  "start": 47.83,
-  "end": 52.66
+  "start": 48.08,
+  "end": 52.91
  },
  {
   "i": 20,
   "text": "The oil turns into vapour in an instant, and the whole thing shoots upwards.",
-  "start": 52.81,
-  "end": 56.42
+  "start": 53.06,
+  "end": 56.67
  },
  {
   "i": 21,
   "text": "It takes about three seconds to get to the top.",
-  "start": 56.57,
-  "end": 58.95
+  "start": 56.82,
+  "end": 59.02
  },
  {
   "i": 22,
   "text": "And by then, it's done.",
-  "start": 59.1,
-  "end": 60.52
+  "start": 59.17,
+  "end": 60.53
  },
  {
   "i": 23,
   "text": "Long chains went in, and short ones came out.",
-  "start": 60.67,
-  "end": 63.48
+  "start": 60.68,
+  "end": 63.49
  },
  {
   "i": 24,
   "text": "Now they have to get the powder out again.",
-  "start": 63.63,
-  "end": 65.75
+  "start": 63.64,
+  "end": 65.76
  },
  {
   "i": 25,
   "text": "So they spin it.",
-  "start": 65.9,
-  "end": 67.05
+  "start": 65.91,
+  "end": 67.15
  },
  {
   "i": 26,
   "text": "The grains fly out to the wall and slide down, and the vapour leaves through the middle.",
-  "start": 67.2,
-  "end": 71.36
+  "start": 67.3,
+  "end": 71.46
  },
  {
   "i": 27,
   "text": "But the powder is dirty now.",
-  "start": 71.51,
-  "end": 73.14
+  "start": 71.61,
+  "end": 73.24
  },
  {
   "i": 28,
   "text": "Every grain is covered in black carbon, and that blocks the tunnels.",
-  "start": 73.29,
-  "end": 76.82
+  "start": 73.39,
+  "end": 76.92
  },
  {
   "i": 29,
   "text": "So it falls into the next tank, where they blow in air.",
-  "start": 76.97,
-  "end": 79.84
+  "start": 77.07,
+  "end": 79.94
  },
  {
   "i": 30,
   "text": "And the carbon catches fire.",
-  "start": 79.99,
-  "end": 81.55
+  "start": 80.09,
+  "end": 81.65
  },
  {
   "i": 31,
   "text": "That cleans the powder.",
-  "start": 81.7,
-  "end": 82.95
+  "start": 81.8,
+  "end": 83.05
  },
  {
   "i": 32,
   "text": "And it heats it up again, all the way back to 700 degrees.",
   "raw": "And it heats it up again, all the way back to {700|seven hundred} degrees.",
   "say": "And it heats it up again, all the way back to seven hundred degrees.",
-  "start": 83.1,
-  "end": 86.65
+  "start": 83.2,
+  "end": 86.75
  },
  {
   "i": 33,
   "text": "So the dirt from one round is the fire for the next one.",
-  "start": 86.8,
-  "end": 89.53
+  "start": 86.9,
+  "end": 90.01
  },
  {
   "i": 34,
   "text": "And round it goes.",
-  "start": 89.68,
-  "end": 91.01
+  "start": 90.16,
+  "end": 91.49
  },
  {
   "i": 35,
   "text": "In a big cracker, more than a tonne of powder comes past every second.",
-  "start": 91.16,
-  "end": 94.67
+  "start": 91.64,
+  "end": 95.15
  },
  {
   "i": 36,
   "text": "The first one started up in Baton Rouge, Louisiana, in May 1942.",
   "raw": "The first one started up in {Baton|Batten} {Rouge|Roozh}, Louisiana, in May {1942|nineteen forty-two}.",
   "say": "The first one started up in Batten Roozh, Louisiana, in May nineteen forty-two.",
-  "start": 94.82,
-  "end": 99.04
+  "start": 95.3,
+  "end": 99.52
  },
  {
   "i": 37,
   "text": "It was in the middle of the war, and the planes needed fuel.",
-  "start": 99.19,
-  "end": 102.04
+  "start": 99.67,
+  "end": 102.52
  },
  {
   "i": 38,
   "text": "There's a funny thing about cutting chains, too.",
-  "start": 102.19,
-  "end": 104.39
+  "start": 102.67,
+  "end": 104.87
  },
  {
   "i": 39,
   "text": "Short ones take up more room than long ones.",
-  "start": 104.54,
-  "end": 107.02
+  "start": 105.02,
+  "end": 107.5
  },
  {
   "i": 40,
   "text": "So for every 159 litres of crude that go into an American refinery, around 170 litres come out.",
   "raw": "So for every {159|one hundred and fifty-nine} litres of crude that go into an American refinery, around {170|one hundred and seventy} litres come out.",
   "say": "So for every one hundred and fifty-nine litres of crude that go into an American refinery, around one hundred and seventy litres come out.",
-  "start": 107.17,
-  "end": 114.34
+  "start": 107.65,
+  "end": 114.82
  },
  {
   "i": 41,
   "text": "It weighs the same.",
-  "start": 114.49,
-  "end": 115.57
+  "start": 114.97,
+  "end": 116.05
  },
  {
   "i": 42,
   "text": "It's just not packed as tight.",
-  "start": 115.72,
-  "end": 117.2
+  "start": 116.2,
+  "end": 117.68
  }
 ]

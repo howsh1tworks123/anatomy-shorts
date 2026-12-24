@@ -6,7 +6,7 @@ Carbon atoms like to hold on to each other. They link up into chains, with hydro
 And the length of that chain decides almost everything.
 One carbon, and you've got natural gas. It just floats away.
 Three or four, and it's the gas in a camping stove.
-Around eight, and it's gasoline. Or petrol, if you're in Europe. It's thin, and it dries up while you look at it.
+Around eight, and it's gasoline, or petrol if you're in Europe. It's thin, and it dries up while you look at it.
 Around sixteen, and it's diesel. It's oily, and it stays where you spill it.
 Go past forty, and it's so thick that you can build a road out of it.
 Short chains slip past each other. Long ones stick together, like cooked spaghetti.

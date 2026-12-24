@@ -14,7 +14,7 @@ Straight chains go in, and rings come out. It's the same metal they use in fine 
 And every time a chain closes into a ring, it lets go of some hydrogen. Keep that in mind. The next machine can't run without it.
 For a long time, there was a cheaper way to stop the knocking. {Lead.|Led.}
 In {1921|nineteen twenty-one}, Thomas {Midgley|Midj-lee} at General Motors found that all it took was a tiny amount.
-It worked. And it came out of the exhaust, and into the air that everybody was breathing.
+It worked, but it also came out of the exhaust, and into the air that everybody was breathing.
 People knew that {lead|led} was poison. There were warnings from the start. They sold it anyway, for decades.
 Then cars got catalytic converters, to clean the exhaust. {Lead|Led} destroys them, so it had to go.
 The last country to stop selling leaded gasoline for cars was Algeria. That was in {2021|twenty twenty-one}.

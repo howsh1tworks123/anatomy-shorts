@@ -17,7 +17,7 @@ At a bit under 300 degrees, they drain off diesel.
 Higher up, at around 200, it's kerosene. That's the stuff in jet fuel.
 At the top it's down to around 120, and only the lightest chains are left. Gas, and something called naphtha. That's what gasoline is made from.
 And everything that never boiled runs out of the bottom. It's black, it's thick, and there's a lot of it.
-Now, people have been boiling oil like this since at least the 1850s. And back then, there was one thing they wanted from it. Kerosene, for their lamps.
+Now, people have been boiling oil like this since at least the 1850s. And back then, there was one thing they wanted from it: kerosene, for their lamps.
 Gasoline was a leftover. It was too dangerous to put in a lamp, so a lot of it was burned off, or just poured into the river.
 Then came the car.
 In 1911, America bought more gasoline than kerosene for the first time. And everybody wanted the thing they used to throw away.

@@ -7,7 +7,7 @@ Together they can hold more than nine million barrels.
 Caverns like this usually have no steel around them. It's just bare rock, with cracks in it. So why doesn't the oil leak out?
 Because the rock is full of water. And the water pushes in harder than the oil pushes out.
 So it's the water that leaks in, a little at a time. It sinks under the oil, and a pump takes it away.
-When it's time, another pump sends the oil up to the refinery. And the first thing they do is wash it.
+When it's time, another pump sends the oil up to the refinery, and the first thing they do is wash it.
 There's still a bit of salt water in crude oil, in drops so small that you can't see them.
 Heat that up, and some of the salt turns into acid. It would eat the pipes from the inside.
 So they warm up the oil, and then they do something strange. They mix in more water.

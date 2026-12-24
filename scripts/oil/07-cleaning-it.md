@@ -1,7 +1,7 @@
 # CH7 GETTING THE SULFUR OUT
 Some crude oil smells like rotten eggs. That's because there's sulfur in it.
 Burn it, and the sulfur goes up in the air, and comes back down as acid rain.
-It also ruins the part that cleans the exhaust in your car. So it has to come out.
+It also ruins the part that cleans the exhaust in your car, so it has to come out.
 The problem is that the sulfur isn't lying around loose. It's built into the chains.
 To get it out, you need something that it likes better. Hydrogen.
 Remember the hydrogen from the last machine? This is where it goes.
