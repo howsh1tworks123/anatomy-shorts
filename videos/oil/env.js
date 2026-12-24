@@ -107,5 +107,11 @@ const heat = (X, p, w, h, t, k, n = 7) => { if (k < 0.03) return ''; let s = '';
 // a slow band of light sliding over something shiny, between two edges given as lines of points
 // one pose or face softly into the next: u 0..1, a and b give the two drawings
 const change = (u, a, b) => u <= 0 ? a() : u >= 1 ? b() : u < 0.5 ? a() + `<g opacity="${f(2 * u)}">${b()}</g>` : b() + `<g opacity="${f(2 - 2 * u)}">${a()}</g>`;
-Object.assign(O, { change, once, face, line, thin, can, orb, slab, bulb, plant, deep, beams, hall, sky, land, tree, soil, embers, heat, fogged });
+// a fist round a handle, close up: grip at p, the handle runs towards q, the arm leaves down and back. 100 local units are len
+const fist = (X, p, q, len, o = {}) => { const { T, L, P, INK, SKINS } = root.People, C = X.C && X.C.P ? X.C : X, a = C.P(p), b = C.P(q), z = C.P(add(p, [0, 0, 1])), k = Math.hypot(z[0] - a[0], z[1] - a[1]) * len / 100, r = Math.atan2(b[1] - a[1], b[0] - a[0]) * 57.2958, t = T(o.col), sk = T(SKINS[(o.id || 0) % SKINS.length]);
+  const F = [[-27, 15.5], [-9.5, 16.8], [8.5, 17.2], [26.5, 16.4]], ln = (w, w2, c) => F.map(([x, w0], i) => L([[x + 3, -17 - (i % 3 ? 2 : 0)], [x, 2], [x - 1.5, 17 + (i % 3 ? 2 : 0)]], w0 + w2, c)).join('');
+  let s = P('M-52 6L-250 92L-222 172L-26 40Z', t.b, 2.4) + P('M-34 32L-226 158L-222 172L-26 40Z', t.d, 0, INK, ' opacity="0.8"') + P('M-60 2L-76 9L-44 58L-24 42Z', t.l, 2.2) + P('M-58 4C-50-16-40-27-24-29L34-28C42-20 42 14 34 26L-22 43C-34 40-48 24-58 4Z', sk.b, 2.2) + P('M-22 43C-34 40-48 24-54 12C-40 24-22 28 0 27L34 22L34 26Z', sk.d, 0, INK, ' opacity="0.6"');
+  s += ln(0, 4.4, INK) + F.map(([x, w0], i) => L([[x + 3, -17 - (i % 3 ? 2 : 0)], [x, 2], [x - 1.5, 17 + (i % 3 ? 2 : 0)]], w0, sk.b) + L([[x + 6.5, -15], [x + 4, 0]], 2.2, sk.l, 0.8) + P(`M${f(x - 5)}-7Q${f(x + 1)}-10 ${f(x + 8)}-7M${f(x - 7)} 9Q${f(x)} 6 ${f(x + 6)} 9`, 'none', 1.2, sk.dd, ' opacity="0.7"')).join('');
+  return `<g transform="translate(${f(a[0])} ${f(a[1])}) rotate(${f(r)}) scale(${k.toFixed(4)})">${s}</g>`; };
+Object.assign(O, { change, fist, once, face, line, thin, can, orb, slab, bulb, plant, deep, beams, hall, sky, land, tree, soil, embers, heat, fogged });
 })(window);
