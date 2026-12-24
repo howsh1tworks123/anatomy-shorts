@@ -6,7 +6,7 @@ const { shop, taper, FR, FRL, D2, on, RUN, blob, disc, flame, plume, drips, bub,
 // ==== OFC the cat cracker (1 unit = 1 m), cut open. o.v speed of the powder, o.feed oil in, o.air, o.dirt 1 spent powder is black, o.lit 'riser','cyc','reg','slide' ====
 const CFC = camera(-20, 12), XFC = shop(CFC, 0.05);
 const RX = -20, RV = [0, 0, 26], RG = [30, 0, 2];
-const FCP = [[RX, 0, -6], [RX, 0, 44], [-14, 0, 48], [-6, 0, 48]], FCS = [[0, 0, 26], [0, 0, 20], [12, 0, 12], [21, 0, 9]], FCR = [[30, 0, 1], [24, 0, -4], [6, 0, -8], [RX, 0, -7]];
+const FCP = [[RX, 0, -4.6], [RX, 0, 44], [-14, 0, 48], [-6, 0, 48]], FCS = [[0, 0, 26], [0, 0, 20], [12, 0, 12], [21, 0, 9]], FCR = [[30, 0, 1], [24, 0, -4.4], [8, 0, -9], [-8, 0, -10.4], [-16, 0, -10.2], [-19.2, 0, -8], [RX, 0, -4.4]];
 reg('OFC', CFC, (t, o = {}) => { const X = XFC, { K, S } = X, run = RUN(o, 'v', t, 1), fd = d0(o.feed, 1), air = d0(o.air, 1), lt = o.lit || ''; let s = O.plant(X, t, { key: 'OFC', z: -14, seed: 37 }) + FX.oval(X, [30, 0, -14], 20, 6, 0.8, 'shadG') + FX.oval(X, [0, 0, -14], 14, 5, 0.5, 'shadG');
   s += [[22, 3], [38, 3], [30, 8]].map(([x, y]) => X.stroke([[x, y, -14], [x, y, 5]], 1.2, G(0.6))).join('') + [[-7.5, 5], [7.5, 5]].map(([x, y]) => X.stroke([[x, y, -14], [x, y, 30]], 1, G(0.55))).join('');
   // the regenerator: wide, full of glowing powder, black carbon burning off
