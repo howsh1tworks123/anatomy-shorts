@@ -12,7 +12,7 @@ story(7, 'GETTING THE SULFUR OUT', [
   [9, 'OHT', [0, 0, 2], 190, 'CLEAN DIESEL, NASTY GAS'],
   [10, 'OGA', [-60, 0, 90], 380, 'A TINY BIT: ROTTEN EGGS', { s: { step: 1 } }],
   ['10|more', 'OGA', [0, 0, 90], 440, 'A BIT MORE: YOU SMELL NOTHING', { s: { step: [1, 2] }, rampD: 0.8, camT: 1.4 }],
-  [11, 'OGA', [62, 0, 90], 570, 'MORE THAN THAT: ONE OR TWO BREATHS', { s: { step: [2, 3] }, rampD: 1.2, camT: 1.4 }],
+  [11, 'OGA', [84, 0, 90], 650, 'MORE THAN THAT: ONE OR TWO BREATHS', { s: { step: [2, 3] }, rampD: 1.2, camT: 1.4 }],
   [12, 'OGB', [0, 0, 112], 190, 'A GAS ALARM ON THE CHEST', { o: { solo: 1 }, s: { alarm: [0, 1] }, rampD: 2 }],
   [13, 'OCL', [0, 0, 2], 150, 'BURN A THIRD OF IT'],
   [14, 'OSU', [0, 0, 18], 130, 'PURE SULFUR', { s: { cool: 0, fill: [0.2, 0.9] }, rampD: 3 }],
