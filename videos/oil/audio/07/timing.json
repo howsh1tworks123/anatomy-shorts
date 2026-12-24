@@ -1,0 +1,128 @@
+[
+ {
+  "i": 0,
+  "text": "Some crude oil smells like rotten eggs. That's because there's sulfur in it.",
+  "start": 0.0,
+  "end": 4.39,
+  "n": 2
+ },
+ {
+  "i": 1,
+  "text": "Burn it, and the sulfur goes up in the air, and comes back down as acid rain.",
+  "start": 4.54,
+  "end": 8.34,
+  "n": 1
+ },
+ {
+  "i": 2,
+  "text": "It also ruins the part that cleans the exhaust in your car. So it has to come out.",
+  "start": 8.49,
+  "end": 12.75,
+  "n": 2
+ },
+ {
+  "i": 3,
+  "text": "The problem is that the sulfur isn't lying around loose. It's built into the chains.",
+  "start": 12.9,
+  "end": 17.46,
+  "n": 2
+ },
+ {
+  "i": 4,
+  "text": "To get it out, you need something that it likes better. Hydrogen.",
+  "start": 17.61,
+  "end": 21.15,
+  "n": 2
+ },
+ {
+  "i": 5,
+  "text": "Remember the hydrogen from the last machine? This is where it goes.",
+  "start": 21.7,
+  "end": 25.24,
+  "n": 2
+ },
+ {
+  "i": 6,
+  "text": "Diesel and hydrogen get pushed through a big steel tank together, at around 350 degrees, and maybe 50 times normal pressure.",
+  "start": 25.39,
+  "end": 32.54,
+  "n": 1
+ },
+ {
+  "i": 7,
+  "text": "The tank is full of small pellets, and that's another catalyst.",
+  "start": 32.69,
+  "end": 35.87,
+  "n": 1
+ },
+ {
+  "i": 8,
+  "text": "The hydrogen grabs the sulfur, pulls it out of the chain, and takes it away.",
+  "start": 36.02,
+  "end": 39.63,
+  "n": 1
+ },
+ {
+  "i": 9,
+  "text": "Now the diesel is clean. But the gas that comes out with the sulfur is nasty stuff.",
+  "start": 39.78,
+  "end": 44.56,
+  "n": 2
+ },
+ {
+  "i": 10,
+  "text": "A tiny bit of it smells of rotten eggs. A bit more, and you can't smell it any longer. Your nose just gives up.",
+  "start": 44.71,
+  "end": 51.13,
+  "n": 3
+ },
+ {
+  "i": 11,
+  "text": "And a bit more than that, and you can go down after one or two breaths.",
+  "start": 51.28,
+  "end": 54.36,
+  "n": 1
+ },
+ {
+  "i": 12,
+  "text": "That's why people working here have a small gas alarm clipped to their chest.",
+  "start": 54.51,
+  "end": 58.11,
+  "n": 1
+ },
+ {
+  "i": 13,
+  "text": "So they turn it into something harmless. They burn a third of the gas, and let that react with the rest.",
+  "start": 58.26,
+  "end": 63.47,
+  "n": 2
+ },
+ {
+  "i": 14,
+  "text": "And out comes pure sulfur. It's melted, and it runs like syrup. When it cools down, it's bright yellow.",
+  "start": 63.62,
+  "end": 69.83,
+  "n": 3
+ },
+ {
+  "i": 15,
+  "text": "Most of the sulfur we use gets made into acid. And most of that goes into making fertilizer.",
+  "start": 69.98,
+  "end": 74.9,
+  "n": 2
+ },
+ {
+  "i": 16,
+  "text": "So what used to fall as acid rain now helps your bread grow.",
+  "start": 75.05,
+  "end": 78.46,
+  "n": 1
+ },
+ {
+  "i": 17,
+  "text": "In 1996, there could be up to 500 grams of sulfur in every tonne of diesel in Europe. Today the limit is 10.",
+  "start": 78.61,
+  "end": 85.13,
+  "n": 2
+ }
+]

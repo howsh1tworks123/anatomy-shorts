@@ -1,0 +1,264 @@
+[
+ {
+  "i": 0,
+  "text": "So now there's plenty of gasoline.",
+  "start": 0.0,
+  "end": 1.89
+ },
+ {
+  "i": 1,
+  "text": "But put some of it straight in your car, and the engine starts to hammer.",
+  "start": 2.04,
+  "end": 5.35
+ },
+ {
+  "i": 2,
+  "text": "Let's look inside.",
+  "start": 5.5,
+  "end": 6.58
+ },
+ {
+  "i": 3,
+  "text": "The piston squeezes air and fuel together, and then the spark plug lights it.",
+  "start": 6.73,
+  "end": 10.47
+ },
+ {
+  "i": 4,
+  "text": "The flame should spread out from the spark, nice and evenly, and push the piston down.",
+  "start": 10.62,
+  "end": 14.87
+ },
+ {
+  "i": 5,
+  "text": "But when you squeeze a gas, it gets hot.",
+  "start": 15.02,
+  "end": 17.16
+ },
+ {
+  "i": 6,
+  "text": "And if the fuel can't take it, the last corner goes off by itself, all at once.",
+  "start": 17.31,
+  "end": 21.26
+ },
+ {
+  "i": 7,
+  "text": "That's called knocking.",
+  "start": 21.41,
+  "end": 22.43
+ },
+ {
+  "i": 8,
+  "text": "It sounds like somebody hitting the engine with a hammer, and it can break a piston.",
+  "start": 22.58,
+  "end": 26.11
+ },
+ {
+  "i": 9,
+  "text": "The number on the pump tells you how much squeezing the fuel can take.",
+  "start": 26.26,
+  "end": 29.76
+ },
+ {
+  "i": 10,
+  "text": "That's the octane number.",
+  "start": 29.91,
+  "end": 31.31
+ },
+ {
+  "i": 11,
+  "text": "A higher number doesn't mean there's more energy in it.",
+  "start": 31.46,
+  "end": 34.06
+ },
+ {
+  "i": 12,
+  "text": "It's just harder to set off by accident.",
+  "start": 34.21,
+  "end": 36.19
+ },
+ {
+  "i": 13,
+  "text": "Straight chains are the worst.",
+  "start": 36.34,
+  "end": 37.98
+ },
+ {
+  "i": 14,
+  "text": "They fall apart and go off early.",
+  "start": 38.13,
+  "end": 39.95
+ },
+ {
+  "i": 15,
+  "text": "Branches and rings hold together much better.",
+  "start": 40.1,
+  "end": 42.52
+ },
+ {
+  "i": 16,
+  "text": "So the refinery bends them.",
+  "start": 42.67,
+  "end": 44.13
+ },
+ {
+  "i": 17,
+  "text": "They send the naphtha over a catalyst with platinum in it, at around 500 degrees.",
+  "raw": "They send the {naphtha|naf-tha} over a catalyst with platinum in it, at around {500|five hundred} degrees.",
+  "say": "They send the naf-tha over a catalyst with platinum in it, at around five hundred degrees.",
+  "start": 44.28,
+  "end": 48.85
+ },
+ {
+  "i": 18,
+  "text": "Straight chains go in, and rings come out.",
+  "start": 49.0,
+  "end": 51.43
+ },
+ {
+  "i": 19,
+  "text": "It's the same metal they use in fine jewelry.",
+  "start": 51.58,
+  "end": 53.85
+ },
+ {
+  "i": 20,
+  "text": "Naphtha from the tower has an octane number of around 60.",
+  "raw": "{Naphtha|Naf-tha} from the tower has an octane number of around {60|sixty}.",
+  "say": "Naf-tha from the tower has an octane number of around sixty.",
+  "start": 54.0,
+  "end": 57.47
+ },
+ {
+  "i": 21,
+  "text": "After the platinum, it's up above 95.",
+  "raw": "After the platinum, it's up above {95|ninety-five}.",
+  "say": "After the platinum, it's up above ninety-five.",
+  "start": 57.62,
+  "end": 60.17
+ },
+ {
+  "i": 22,
+  "text": "And every time a chain closes into a ring, it lets go of some hydrogen.",
+  "start": 60.32,
+  "end": 64.43
+ },
+ {
+  "i": 23,
+  "text": "Keep that in mind.",
+  "start": 64.58,
+  "end": 65.63
+ },
+ {
+  "i": 24,
+  "text": "The next machine can't run without it.",
+  "start": 65.78,
+  "end": 67.69
+ },
+ {
+  "i": 25,
+  "text": "For a long time, there was a cheaper way to stop the knocking.",
+  "start": 67.84,
+  "end": 70.66
+ },
+ {
+  "i": 26,
+  "text": "Lead.",
+  "raw": "{Lead.|Led.}",
+  "say": "Led.",
+  "start": 71.21,
+  "end": 71.74
+ },
+ {
+  "i": 27,
+  "text": "In 1921, Thomas Midgley at General Motors found that all it took was a tiny amount.",
+  "raw": "In {1921|nineteen twenty-one}, Thomas {Midgley|Midj-lee} at General Motors found that all it took was a tiny amount.",
+  "say": "In nineteen twenty-one, Thomas Midj-lee at General Motors found that all it took was a tiny amount.",
+  "start": 72.29,
+  "end": 77.55
+ },
+ {
+  "i": 28,
+  "text": "It worked.",
+  "start": 78.1,
+  "end": 78.85
+ },
+ {
+  "i": 29,
+  "text": "And it came out of the exhaust, and into the air that everybody was breathing.",
+  "start": 79.4,
+  "end": 82.81
+ },
+ {
+  "i": 30,
+  "text": "People knew that lead was poison.",
+  "raw": "People knew that {lead|led} was poison.",
+  "say": "People knew that led was poison.",
+  "start": 82.96,
+  "end": 84.59
+ },
+ {
+  "i": 31,
+  "text": "There were warnings from the start.",
+  "start": 84.74,
+  "end": 86.38
+ },
+ {
+  "i": 32,
+  "text": "They sold it anyway, for decades.",
+  "start": 86.53,
+  "end": 88.42
+ },
+ {
+  "i": 33,
+  "text": "Then cars got catalytic converters, to clean the exhaust.",
+  "start": 88.57,
+  "end": 92.05
+ },
+ {
+  "i": 34,
+  "text": "Lead destroys them, so it had to go.",
+  "raw": "{Lead|Led} destroys them, so it had to go.",
+  "say": "Led destroys them, so it had to go.",
+  "start": 92.2,
+  "end": 94.24
+ },
+ {
+  "i": 35,
+  "text": "The last country to stop selling leaded gasoline for cars was Algeria.",
+  "start": 94.39,
+  "end": 98.32
+ },
+ {
+  "i": 36,
+  "text": "That was in 2021.",
+  "raw": "That was in {2021|twenty twenty-one}.",
+  "say": "That was in twenty twenty-one.",
+  "start": 98.47,
+  "end": 100.02
+ },
+ {
+  "i": 37,
+  "text": "And gasoline isn't even the same all year round.",
+  "start": 100.17,
+  "end": 102.65
+ },
+ {
+  "i": 38,
+  "text": "In winter they mix in more butane, a light gas, so that a cold engine starts more easily.",
+  "start": 102.8,
+  "end": 107.86
+ },
+ {
+  "i": 39,
+  "text": "In summer they leave most of it out.",
+  "start": 108.01,
+  "end": 109.95
+ },
+ {
+  "i": 40,
+  "text": "It would just boil off in the heat, and turn into smog.",
+  "start": 110.1,
+  "end": 112.9
+ }
+]

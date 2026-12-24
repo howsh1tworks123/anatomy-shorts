@@ -1,6 +1,6 @@
 story(5, 'THE CRACKER', [
-  [0, 'OSO', [0, 0, 0], 130, 'TOO MANY LONG ONES', { s: { k: [0.4, 1], cut: 0 }, rampD: 2 }],
-  [1, 'OSO', [0, 0, -14], 96, 'SO BREAK THEM', { s: { cut: [0, 1] }, rampD: 1.4 }],
+  [0, 'OSO', [-16, 0, 0], 132, 'TOO MANY LONG ONES', { s: { k: [0.4, 1], cut: 0 }, rampD: 2 }],
+  [1, 'OSO', [-10, 0, -14], 104, 'SO BREAK THEM', { s: { cut: [0, 1] }, rampD: 1.4 }],
   [2, 'OCD', [0, 0, 14], 64, 'HEAT ALONE IS ROUGH', { s: { fill: 0.4, chain: 1, hole: 0, cut: 0, jet: 0 } }],
   [3, 'OFB', [0, 0, 14], 90, 'THE CATALYST', { s: { gas: 0 } }],
   [4, 'OGN', [0, 0, 0], 460, 'GRAINS, AND A HAIR', { s: { dirt: 0, hot: 0 } }],

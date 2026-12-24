@@ -6,7 +6,7 @@ story(7, 'GETTING THE SULFUR OUT', [
   [3, 'OHS', [0, 0, 6], 80, 'BUILT INTO THE CHAIN', { o: { mark: 1, wall: 0, u: 0 }, s: { hy: 0 } }],
   [4, 'OHU', [0, 0, 6], 96, 'SULFUR LIKES HYDROGEN BETTER', { s: { u: 0 } }],
   [5, 'OPL', [0, 0, 12], 100, 'HYDROGEN FROM THE PLATINUM'],
-  [6, 'OHT', [0, 0, 6], 200, 'DIESEL AND HYDROGEN IN', { st: '350 °C, 50 TIMES NORMAL PRESSURE' }],
+  [6, 'OHT', [-34, 0, 6], 200, 'DIESEL AND HYDROGEN IN', { st: '350 °C, 50 TIMES NORMAL PRESSURE' }],
   [7, 'OHT', [0, 0, 6], 100, 'FULL OF SMALL PELLETS', { camT: 2 }],
   [8, 'OHU', [0, 0, 5], 90, 'HYDROGEN GRABS THE SULFUR', { s: { u: [0, 1] } }],
   [9, 'OHT', [0, 0, 2], 190, 'CLEAN DIESEL, NASTY GAS'],
@@ -20,6 +20,6 @@ story(7, 'GETTING THE SULFUR OUT', [
   [15, 'OWH', [0, 10, 20], 230, 'SULFUR BECOMES FERTILIZER', { s: { grow: [0.05, 0.55], bread: 0 } }],
   [16, 'OWH', [0, 0, 20], 200, 'AND FERTILIZER BECOMES BREAD', { s: { grow: [0.55, 1] }, rampD: 1.6 }],
   ['16|helps', 'OWH', [0, -60, 20], 160, 'AND FERTILIZER BECOMES BREAD', { s: { bread: [0, 1] }, rampD: 1 }],
-  [17, 'OGR', [0, 0, 5], 66, 'SULFUR IN A TONNE OF DIESEL', { s: { k: 0 }, st: '1996: 500 GRAMS' }],
-  ['17|Today', 'OGR', [0, -10, 6], 34, 'SULFUR IN A TONNE OF DIESEL', { s: { k: [0, 1] }, rampD: 1, st: 'TODAY: 10 GRAMS' }],
+  [17, 'OGR', [-4, 0, 1.5], 70, 'SULFUR IN A TONNE OF DIESEL', { s: { k: 0 }, st: '1996: 500 GRAMS' }],
+  ['17|Today', 'OGR', [3, -10, 7], 30, 'SULFUR IN A TONNE OF DIESEL', { s: { k: [0, 1] }, rampD: 1, st: 'TODAY: 10 GRAMS' }],
 ]);

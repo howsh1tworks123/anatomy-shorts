@@ -1,0 +1,212 @@
+[
+ {
+  "i": 0,
+  "text": "But a tower can only sort.",
+  "start": 0.0,
+  "end": 1.52
+ },
+ {
+  "i": 1,
+  "text": "It can't give you more gasoline than there was in the oil to begin with.",
+  "start": 1.67,
+  "end": 5.02
+ },
+ {
+  "i": 2,
+  "text": "And down at the bottom, there's still that black soup.",
+  "start": 5.17,
+  "end": 7.82
+ },
+ {
+  "i": 3,
+  "text": "With many oils, it's more than a third of the barrel.",
+  "start": 7.97,
+  "end": 10.65
+ },
+ {
+  "i": 4,
+  "text": "You'd like to sort that too.",
+  "start": 10.8,
+  "end": 12.23
+ },
+ {
+  "i": 5,
+  "text": "The trouble is, it breaks before it boils.",
+  "start": 12.38,
+  "end": 14.98
+ },
+ {
+  "i": 6,
+  "text": "So they cheat, with something mountain climbers know about.",
+  "start": 15.13,
+  "end": 17.84
+ },
+ {
+  "i": 7,
+  "text": "On top of Mount Everest, water boils at around 70 degrees.",
+  "raw": "On top of Mount Everest, water boils at around {70|seventy} degrees.",
+  "say": "On top of Mount Everest, water boils at around seventy degrees.",
+  "start": 17.99,
+  "end": 21.58
+ },
+ {
+  "i": 8,
+  "text": "There's less air up there, pressing down on it.",
+  "start": 21.73,
+  "end": 24.12
+ },
+ {
+  "i": 9,
+  "text": "So for the heavy oil, they build a second tower, and suck the air out of it.",
+  "start": 24.27,
+  "end": 28.08
+ },
+ {
+  "i": 10,
+  "text": "In there, the pressure is so low that it's like being more than 20 kilometres up in the sky.",
+  "raw": "In there, the pressure is so low that it's like being more than {20|twenty} kilometres up in the sky.",
+  "say": "In there, the pressure is so low that it's like being more than twenty kilometres up in the sky.",
+  "start": 28.23,
+  "end": 33.18
+ },
+ {
+  "i": 11,
+  "text": "And now the heavy oil boils, without getting so hot that it breaks.",
+  "start": 33.33,
+  "end": 37.01
+ },
+ {
+  "i": 12,
+  "text": "Look how fat this tower is.",
+  "start": 37.16,
+  "end": 39.02
+ },
+ {
+  "i": 13,
+  "text": "At such low pressure, vapour takes up an enormous amount of space.",
+  "start": 39.17,
+  "end": 42.79
+ },
+ {
+  "i": 14,
+  "text": "Out of the side comes a heavy oil that's clean enough to use.",
+  "start": 42.94,
+  "end": 46.04
+ },
+ {
+  "i": 15,
+  "text": "We'll cut that up in a minute.",
+  "start": 46.19,
+  "end": 47.67
+ },
+ {
+  "i": 16,
+  "text": "And the part that still won't boil is called bitumen.",
+  "start": 47.82,
+  "end": 50.3
+ },
+ {
+  "i": 17,
+  "text": "We'll be building a road with that later.",
+  "start": 50.45,
+  "end": 52.24
+ },
+ {
+  "i": 18,
+  "text": "But some refineries want to squeeze out the last drop, and Mongstad is one of them.",
+  "raw": "But some refineries want to squeeze out the last drop, and {Mongstad|Mong-stad} is one of them.",
+  "say": "But some refineries want to squeeze out the last drop, and Mong-stad is one of them.",
+  "start": 52.39,
+  "end": 56.24
+ },
+ {
+  "i": 19,
+  "text": "So they cook it.",
+  "start": 56.39,
+  "end": 57.27
+ },
+ {
+  "i": 20,
+  "text": "They heat it to almost 500 degrees, and let it sit in a steel drum as tall as a house.",
+  "raw": "They heat it to almost {500|five hundred} degrees, and let it sit in a steel drum as tall as a house.",
+  "say": "They heat it to almost five hundred degrees, and let it sit in a steel drum as tall as a house.",
+  "start": 57.42,
+  "end": 62.48
+ },
+ {
+  "i": 21,
+  "text": "In there, the chains snap.",
+  "start": 62.63,
+  "end": 64.2
+ },
+ {
+  "i": 22,
+  "text": "The light pieces float off at the top.",
+  "start": 64.35,
+  "end": 66.28
+ },
+ {
+  "i": 23,
+  "text": "And what stays behind is nearly pure carbon.",
+  "start": 66.43,
+  "end": 69.07
+ },
+ {
+  "i": 24,
+  "text": "It's called coke, and it's as hard as rock.",
+  "start": 69.22,
+  "end": 71.48
+ },
+ {
+  "i": 25,
+  "text": "After a while, the whole drum is full of it.",
+  "start": 71.63,
+  "end": 74.2
+ },
+ {
+  "i": 26,
+  "text": "So how do you empty a steel drum full of rock?",
+  "start": 74.35,
+  "end": 77.12
+ },
+ {
+  "i": 27,
+  "text": "With water.",
+  "start": 77.67,
+  "end": 78.39
+ },
+ {
+  "i": 28,
+  "text": "First they drill a hole down through the middle.",
+  "start": 78.94,
+  "end": 81.22
+ },
+ {
+  "i": 29,
+  "text": "Then a water jet cuts the coke loose from the inside, at around 200 times normal pressure.",
+  "raw": "Then a water jet cuts the coke loose from the inside, at around {200|two hundred} times normal pressure.",
+  "say": "Then a water jet cuts the coke loose from the inside, at around two hundred times normal pressure.",
+  "start": 81.37,
+  "end": 86.55
+ },
+ {
+  "i": 30,
+  "text": "Big black lumps come crashing out of the bottom, and the drum is ready to go again.",
+  "start": 86.7,
+  "end": 90.85
+ },
+ {
+  "i": 31,
+  "text": "Even that gets used.",
+  "start": 91.0,
+  "end": 92.3
+ },
+ {
+  "i": 32,
+  "text": "Coke from Mongstad goes into the big black blocks they need to make aluminium.",
+  "raw": "Coke from {Mongstad|Mong-stad} goes into the big black blocks they need to make aluminium.",
+  "say": "Coke from Mong-stad goes into the big black blocks they need to make aluminium.",
+  "start": 92.45,
+  "end": 96.53
+ }
+]
