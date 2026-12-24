@@ -16,4 +16,4 @@ story(0, 'HOW CRUDE OIL BECOMES FUEL, PLASTIC AND TIRES', [
   [7, 'OBR', [0, 20, 10], 130, '', { s: { n: [0, 1] }, o: { drip: 0 } }],
   [8, 'OUS', [31, 0, 13], 62, '', { s: { k: [0, 1] }, o: { solo: 1 }, rampD: 2.4 }],
   [9, 'OCAR', [0, 0, 4], 84, '', { s: { xr: [0, 0.75], v: 1 }, rampD: 1.6 }],
-], { intro: 9, fade: [0.001, 0], title: [['HOW CRUDE OIL BECOMES', 74, 56, '#f5ecc2'], ['FUEL, PLASTIC', 156, 74, '#f3a257'], ['AND TIRES', 244, 80, '#f5ecc2']] });
+], { intro: 9, fade: [0, 0], title: [['HOW CRUDE OIL BECOMES', 74, 56, '#f5ecc2'], ['FUEL, PLASTIC', 156, 74, '#f3a257'], ['AND TIRES', 244, 80, '#f5ecc2']] });

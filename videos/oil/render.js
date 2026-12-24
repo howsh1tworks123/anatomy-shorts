@@ -228,7 +228,7 @@ const client = () => {
     if (t > LEND + 0.3 && !window.NOEND && !VERT) { const a = Math.min(1, (t - LEND - 0.3) / 0.8);
       ui += `<g opacity="${a.toFixed(3)}"><rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#1c4286" fill-opacity="0.82"/>` + T(960, 520, 130, 'HOW SH*T WORKS', { w: 800, fill: '#f5ecc2', anchor: 'middle', ls: 0.04 }) + T(960, 590, 40, 'MACHINES, EXPLAINED', { anchor: 'middle', ls: 0.14 }) + cta(960 - 280, 650, 1, 1) + `</g>`; }
     // chapters open and close through the ground colour, so the joins are soft (FADE: [seconds in, seconds out])
-    if (window.FADE) { const a = Math.max(1 - sm(t / window.FADE[0]), window.FADE[1] ? sm((t - (DUR - window.FADE[1])) / (window.FADE[1] - 1 / FPS)) : 0); if (a > 0.004) ui += `<rect width="${W}" height="1080" fill="#1c4286" fill-opacity="${a.toFixed(3)}"/>`; }
+    if (window.FADE) { const a = Math.max(window.FADE[0] ? 1 - sm(t / window.FADE[0]) : 0, window.FADE[1] ? sm((t - (DUR - window.FADE[1])) / (window.FADE[1] - 1 / FPS)) : 0); if (a > 0.004) ui += `<rect width="${W}" height="1080" fill="#1c4286" fill-opacity="${a.toFixed(3)}"/>`; }
     document.getElementById('ui').innerHTML = ui;
     { const lp = document.getElementById('loop'), e = LEND + LOOP0;
       if (lp) lp.style.opacity = t <= e ? '0' : Math.min(1, (t - e) / (LOOPD - 2 / FPS)).toFixed(3); }
