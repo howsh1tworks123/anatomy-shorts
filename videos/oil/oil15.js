@@ -3,7 +3,7 @@
 (function (root) {
 const N = root.Nuc, U = root.Sub, O = root.Oil, { PAL, mix, range, clamp, f, norm, add, scl, sub, dot, lerp } = root.Plane.lib, { ringAt } = root.Start, { sm, h1, hv, mod, sc, EV } = N.lib, { G, d0 } = U, FX = root.FXL, { views, cams } = root.NucShop, TAU = 2 * Math.PI, { once, D2, RUN, FR, plume, flame, embers, heat, beams, deep, hall, sky, land, tree, soil, can, plant, face, line, thin, bulb, slab } = O, { oval, lamp, sparks, shock, spray } = FX;
 const wrap = (v, { before, after, shake }) => { const old = views[v], C = cams[v]; if (!old || !C) throw new Error('oil15: no view ' + v); const X = O.shop(C, 0.05);
-  views[v] = (t, o = {}) => { const s = (before ? before(X, t, o) : '') + old(t, o) + (after ? after(X, t, o) : ''), a = shake ? shake(t, o) : 0; return a > 0.01 ? `<g transform="translate(${f(a * Math.sin(t * 71))} ${f(a * 0.8 * Math.sin(t * 93 + 1))})">${s}</g>` : s; }; };
+  const fn = (t, o = {}) => { const s = (before ? before(X, t, o) : '') + old(t, o) + (after ? after(X, t, o) : ''), a = shake ? shake(t, o) : 0; return a > 0.01 ? `<g transform="translate(${f(a * Math.sin(t * 71))} ${f(a * 0.8 * Math.sin(t * 93 + 1))})">${s}</g>` : s; }; views[v] = fn; if (N['view' + v]) N['view' + v] = fn; };
 
 // ==== benches and tables: the room behind them ====
 const room = (v, z, fit, k = {}, after) => wrap(v, { before: (X, t) => hall(X, t, Object.assign({ key: v, z, fit }, k)), after });
@@ -18,7 +18,7 @@ room('OAL', -14, [0, 18, 140], { kind: 'shop' });
 room('OEN', -34, [0, 0, 62], { kind: 'shop' });
 room('OPM', -40, [0, -2, 64], { kind: 'shop' });
 room('OHX', -46, [0, 0, 330], { kind: 'shop' });
-wrap('OBO', { before: (X, t, o) => { const T = clamp(o.T || 0, -1, 1), k = Math.min(1, Math.abs(T) * 1.6); let s = k < 0.99 ? hall(X, t, { key: 'OBO', z: 0, fit: [0, 27, 126], kind: 'home', floor: 0, back: 0.72, lamps: 2 }) : ''; if (k > 0.01) s += `<g opacity="${f(k)}">` + face(X, [[-300, 90, -40], [300, 90, -40], [300, 90, 200], [-300, 90, 200]], T > 0 ? '#2f68b8' : '#3f66a8') + sky(X, t, { z: 0, y: 90, x: -48, W: 96, H: 44, u: 1.2, clouds: T > 0 ? 3 : 9, birds: T > 0 ? 4 : 0, hcol: T > 0 ? '#8a9a5a' : '#c5dcea', col: T > 0 ? '#8a9a5a' : '#c5dcea', light: 1.4 }) + '</g>'; return s; } });
+wrap('OBO', { before: (X, t, o) => { const T = clamp(o.T || 0, -1, 1), k = Math.min(1, Math.abs(T) * 1.6); let s = k < 0.99 ? hall(X, t, { key: 'OBO', z: 0, fit: [0, 27, 126], kind: 'home', floor: 0, back: 0.72, lamps: 2 }) : ''; if (k > 0.01) s += `<g opacity="${f(k)}">` + face(X, [[-300, 90, -40], [300, 90, -40], [300, 90, 200], [-300, 90, 200]], T > 0 ? '#2f68b8' : '#3f66a8') + sky(X, t, { z: 0, y: 90, x: -30, W: 150, H: 44, u: 1.2, clouds: T > 0 ? 3 : 9, birds: T > 0 ? 4 : 0, hcol: T > 0 ? '#8a9a5a' : '#c5dcea', col: T > 0 ? '#8a9a5a' : '#c5dcea', light: 1.4 }) + '</g>'; return s; } });
 
 // ==== outdoors ====
 const open = (v, fn, after) => wrap(v, { before: (X, t, o) => land(X, t, Object.assign({ key: v }, typeof fn === 'function' ? fn(t, o) : fn)), after });
@@ -64,4 +64,34 @@ wrap('ORT', { before: (X, t) => once('forest', () => { let s = flat(X, -500, -30
 wrap('OEV', { after: (X, t) => { let s = ''; for (let i = 0; i < 7; i++) { const a = mod(h1(i * 3) * 520 + t * (3 + 2 * h1(i)), 520) - 260, z = 6 + 40 * h1(i * 7); s += oval(X, [a, -30 - 12 * i, z], 74, 17, 0.55, 'puff'); } return s; } });
 open('OTT', { fit: [0, 0, 900], hz: 0.36, trees: 12, tufts: 0, birds: 0, sun: null });
 wrap('OGS', { after: (X, t) => [[-48, 40], [10, 20], [68, 40]].map(([x, y], i) => FX.lamp(X, [x, y, 63], 58, 34, t + i * 4, 0.55, { dust: 5 })).join('') });
+// a street of 1910: people on the pavement, gas lamps
+wrap('OFT', { before: (X, t) => '', after: (X, t) => [4, 78].map(x => line(X, [[x, 72, 0], [x, 72, 34]], thin('#2a3350', 5, 1)) + FX.oval(X, [x, 72, 36], 16, 15, 0.7, 'arcG') + bulb(X, [x, 72, 36], 1.6, '#ffe9b0', 1)).join('') });
+// ==== among the molecules: more of them out of focus behind, light falling in, specks drifting ====
+const micro = (v, c, R, k = {}) => wrap(v, { before: (X, t, o) => deep(X, t, Object.assign({ c, R, r: 0.021 * R, seed: v.charCodeAt(1) + v.charCodeAt(2) }, k)) + beams(X, t, { c, R, n: 5, op: k.beam === undefined ? 0.45 : k.beam, seed: v.charCodeAt(2) }) });
+micro('OCH', [0, 0, -2], 52); micro('OTA', [0, 0, 1], 50, { warm: 0.4 }); micro('OSO', [-12, 0, -4], 70, { warm: 0.4 }); micro('OPX', [0, 0, 0], 50); micro('OPL', [0, 0, 10], 54, { warm: 0.5 }); micro('OHS', [0, 0, 6], 50); micro('OET', [0, 0, 0], 15); micro('OVR', [0, 0, 0], 52); micro('ORC', [0, 0, 0], 44); micro('OSR', [0, 0, 0], 40); micro('OCO', [0, 0, 0], 30, { warm: 0.6 }); micro('OGN', [0, 0, 0], 250, { n: 34 }); micro('OSG', [34, 0, 0], 114); micro('OWX', [0, 0, 0], 72, { warm: 0.5 }); micro('ODG', [0, 0, 0], 62, { mol: 0, n: 14 }); micro('OOC', [0, 0, 6], 62);
+// ==== machines in the plant ====
+yard('OCL', { z: -30, u: 1.7, y0: 26, seed: 121 }); yard('OCY', { z: -36, u: 1.5, y0: 26, seed: 127 }); yard('ODS', { z: -30, u: 1.9, y0: 24, seed: 131 });
+wrap('OFU', { before: (X, t) => plant(X, t, { key: 'OFU', z: -2, u: 2.2, y0: 34, seed: 137 }), after: (X, t, o) => { const k = d0(o.pow, 1); return embers(X, [0, 14, 8], t, k, { n: 42, w: 56, h: 74, r: 0.55, v: 0.4, d: 20 }) + FX.oval(X, [0, -26, -2], 80, 22, 0.4 * k * (0.9 + 0.1 * Math.sin(t * 9)), 'hazeG'); } });
+wrap('OTR', { before: (X, t) => plant(X, t, { key: 'OTR', z: -44, u: 1.6, y0: 44, seed: 139, truck: 0 }) + [-51, 47].map(x => X.cbox(x, x + 4, 0, 26, -60, 66, '#9fb8d2', 1.3)).join('') });
+room('OCC', -17, [0, 0, 94]);
+open('OHF', { z: -36, fit: [0, 0, 176], hz: 0.17, trees: 9, sun: [0.3, 0.55] });
+// inside the furnace: brick walls in the glow, sparks and wavering heat round the pipe
+wrap('OCR', { before: (X, t, o) => { const g = 0.85 + 0.08 * Math.sin(t * 5) + 0.05 * Math.sin(t * 11.3); return once('OCR wall', () => { let s = face(X, [[-140, 40, -90], [140, 40, -90], [140, 40, 90], [-140, 40, 90]], '#53291f'); for (let r = -10; r < 11; r++) { s += line(X, [[-140, 40, r * 8], [140, 40, r * 8]], thin('#ffb27a', 1.1, 0.16)); for (let i = -9; i < 10; i++) s += line(X, [[i * 15 + (r % 2) * 7.5, 40, r * 8], [i * 15 + (r % 2) * 7.5, 40, r * 8 + 8]], thin('#ffb27a', 1.1, 0.16)); } return s; }) + oval(X, [0, 40, -40], 110, 60, 0.75 * g, 'arcG') + oval(X, [-10, 40, -34], 150, 90, 0.5 * g, 'hazeG'); }, after: (X, t, o) => embers(X, [0, 10, -24], t, 1, { n: 46, w: 58, h: 60, r: 0.42, v: 0.5, d: 16 }) + heat(X, [0, -4, 12], 54, 18, t, 0.7, 9) });
+// at the filler neck: the station behind, bigger and lower
+wrap('ONZ', { before: (X, t) => { const a = X.C.P([0, 0, -34]), k = 1.5; return `<g transform="translate(${f(a[0])} ${f(a[1])}) scale(${k})">` + station(X, t, { fit: [0, 23, 74], x: -8, y: 34 }) + '</g>'; } });
+// the globe: a thin shell of air, clouds turning over it, stars
+wrap('ZO', { before: (X, t) => { const q = X.C.P([0, 0, 0]); let s = `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="330" fill="#0f2656" opacity="0.7"/>`; for (let i = 0; i < 90; i++) s += `<circle cx="${f(q[0] + 420 * (h1(i * 3) - 0.5))}" cy="${f(q[1] + 260 * (h1(i * 5) - 0.5))}" r="${f(0.35 + 0.6 * h1(i * 7))}" fill="#fff" opacity="${f(0.25 + 0.6 * Math.abs(Math.sin(t * (0.6 + h1(i)) + i)))}"/>`; return s; }, after: (X, t) => { const q = X.C.P([0, 0, 0]); return range(0, 14, 14).slice(0, 14).map(i => `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(100.6 + i * 1.05)}" ${thin('#a7d4e4', 1.2, 0.55 * Math.pow(1 - i / 14, 1.8))}/>`).join('') + oval(X, [-38, -60, 44], 74, 60, 0.3 + 0.03 * Math.sin(t), 'coolG', -30); } });
+// ==== fire, sparks, steam and light over the drawings ====
+const flick = t => 0.88 + 0.07 * Math.sin(t * 9.1) + 0.05 * Math.sin(t * 17.3);
+wrap('OTX', { after: (X, t, o) => { const b = o.bang || 0, a = o.after || 0; let s = ''; if (b > 0.01 && b < 0.995) s += shock(X, [32, -4, 2], b * 1.25, { R: 88 }) + sparks(X, [32, -4, 8], t, Math.sin(Math.PI * Math.min(1, b * 1.1)), { n: 60, sp: 62, g: 34, life: 1.1, dir: [0, 0, 0.7], w: 4 }); if (a > 0.05) s += embers(X, [30, -2, 6], t, a, { n: 34, w: 30, h: 60, r: 0.42, v: 0.35, d: 20 }) + oval(X, [30, -14, 0.2], 60, 20, 0.45 * a * flick(t), 'hazeG'); return s; }, shake: (t, o) => { const b = o.bang || 0; return b > 0.01 && b < 0.99 ? 2.4 * Math.sin(Math.PI * Math.pow(b, 0.6)) : 0; } });
+wrap('OFX', { after: (X, t, o) => { const k = d0(o.f, 0.12); return embers(X, [18, 10, 64], t, clamp(k * 1.2) * (1 - 0.6 * (o.st || 0)), { n: 26, w: 9, h: 52, r: 0.5, v: 0.5 }); } });
+wrap('OFC', { after: (X, t) => embers(X, [28, -1, 6], t, 0.9, { n: 18, w: 7, h: 20, r: 0.24, v: 0.45 }) });
+wrap('OSC', { after: (X, t, o) => { const k = d0(o.pow, 1); return embers(X, [0, 0, -34], t, k, { n: 40, w: 40, h: 68, r: 0.42, v: 0.5, d: 10 }) + oval(X, [0, -30, -46], 70, 18, 0.45 * k * flick(t), 'hazeG'); } });
+wrap('OUS', { after: (X, t, o) => embers(X, [-6, -1, 16], t, o.burn || 0, { n: 34, w: 26, h: 26, r: 0.26, v: 0.45 }) + oval(X, [-6, -9, 0.1], 46, 9, 0.5 * (o.burn || 0) * flick(t), 'hazeG') });
+wrap('OCL', { after: (X, t, o) => embers(X, [-24, -2, -4], t, 0.7, { n: 14, w: 16, h: 14, r: 0.24, v: 0.6 }) });
+wrap('OTM', { after: (X, t) => [-52, 52].map((x, i) => embers(X, [x, -8, 6], t + i, 0.9, { n: 12, w: 24, h: 34, r: 0.4, v: 0.5 }) + oval(X, [x, -16, 0.2], 44, 12, 0.4 * flick(t + i), 'hazeG')).join('') });
+wrap('OPY', { after: (X, t) => embers(X, [-30, -8, 4], t, 0.8, { n: 12, w: 26, h: 26, r: 0.36, v: 0.5 }) + oval(X, [-30, -14, 0.2], 44, 11, 0.4 * flick(t), 'hazeG') });
+wrap('OAL', { after: (X, t) => embers(X, [0, -4, 2], t, 0.9, { n: 26, w: 40, h: 30, r: 0.32, v: 0.4, d: 16 }) + heat(X, [0, -8, 4], 40, 16, t, 0.6, 8) });
+// the opening barrel: a spot of light with dust in it, and light sliding over the steel
+wrap('OBR', { after: (X, t, o) => (o.n || 0) > 0.001 ? '' : FX.lamp(X, [0, -3, 27], 27, 15, t, 0.75, { dust: 14, fix: 0 }) });
 })(window);
