@@ -7,7 +7,7 @@ const { shop, taper, FR, FRL, D2, on, RUN, blob, disc, flame, plume, drips, bub,
 const CFC = camera(-20, 12), XFC = shop(CFC, 0.05);
 const RX = -20, RV = [0, 0, 26], RG = [30, 0, 2];
 const FCP = [[RX, 0, -6], [RX, 0, 44], [-14, 0, 48], [-6, 0, 48]], FCS = [[0, 0, 26], [0, 0, 20], [12, 0, 12], [21, 0, 9]], FCR = [[30, 0, 1], [24, 0, -4], [6, 0, -8], [RX, 0, -7]];
-reg('OFC', CFC, (t, o = {}) => { const X = XFC, { K, S } = X, run = RUN(o, 'v', t, 1), fd = d0(o.feed, 1), air = d0(o.air, 1), lt = o.lit || ''; let s = K.poly([[-160, -50, -14], [160, -50, -14], [160, 110, -14], [-160, 110, -14]], '#2a5596', 'stroke="none"') + `<g opacity="0.4">` + tower(X, [-58, 60, -14], 5, 54, { plat: 5 }) + tower(X, [74, 70, -14], 4, 46, { plat: 4 }) + drum(X, [110, 70, -14], 14, 11) + '</g>' + FX.oval(X, [30, 0, -14], 20, 6, 0.8, 'shadG') + FX.oval(X, [0, 0, -14], 14, 5, 0.5, 'shadG');
+reg('OFC', CFC, (t, o = {}) => { const X = XFC, { K, S } = X, run = RUN(o, 'v', t, 1), fd = d0(o.feed, 1), air = d0(o.air, 1), lt = o.lit || ''; let s = O.plant(X, t, { key: 'OFC', z: -14, seed: 37 }) + FX.oval(X, [30, 0, -14], 20, 6, 0.8, 'shadG') + FX.oval(X, [0, 0, -14], 14, 5, 0.5, 'shadG');
   s += [[22, 3], [38, 3], [30, 8]].map(([x, y]) => X.stroke([[x, y, -14], [x, y, 5]], 1.2, G(0.6))).join('') + [[-7.5, 5], [7.5, 5]].map(([x, y]) => X.stroke([[x, y, -14], [x, y, 30]], 1, G(0.55))).join('');
   // the regenerator: wide, full of glowing powder, black carbon burning off
   const OG = [[1.4, 0], [8.6, 5], [8.6, 24], [6, 28], [2, 29.4]], IG = [[1.1, 0.4], [8, 5.3], [8, 23.7], [5.6, 27.4], [1.6, 28.8]]; s += X.outer(RG, OG, '#c9b8a8') + X.inside(RG, IG, 'hi', { tint: '#ff7a2c', k: 0.35 }) + (lt === 'reg' ? X.glow(add(RG, [0, -1, 12]), 22, 0.5) : '');
