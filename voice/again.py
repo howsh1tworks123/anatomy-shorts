@@ -5,11 +5,11 @@ import os, sys, re, glob, hashlib, difflib, numpy as np, soundfile as sf, torch,
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 from qwen_tts import Qwen3TTSModel
 from faster_whisper import WhisperModel
-torch.set_num_threads(4); SAY = re.compile(r"\{([^|}]*)\|([^}]*)\}"); D = '../videos/submarine/audio/'; NUM = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand and a".split())
+torch.set_num_threads(4); SAY = re.compile(r"\{([^|}]*)\|([^}]*)\}"); V = os.environ.get('VIDEO', 'submarine'); D = f'../videos/{V}/audio/'; NUM = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand and a".split())
 want = [l.strip().split('|', 1) for l in open(sys.argv[1]) if '|' in l]; J = []; OK = float(os.environ.get('OK', 0.05)) # good enough: not taken again
 slow = lambda s: re.sub(r'^(And then|And|But|So|Then|Because) (?=\w)', r'\1, ', s) # even rounds: a comma after the first word, when a line keeps coming out too fast
 for n, say in want:
-    S = [s.strip() for l in open(glob.glob(f'../scripts/submarine/say/{n}-*.md')[0]) if l.strip() and l[0] != '#' for s in re.split(r"(?<=[.!?])\s+", l) if s.strip()]; raw = [s for s in S if SAY.sub(r"\2", s) == say]
+    S = [s.strip() for l in open(glob.glob(f'../scripts/{V}/say/{n}-*.md')[0]) if l.strip() and l[0] != '#' for s in re.split(r"(?<=[.!?])\s+", l) if s.strip()]; raw = [s for s in S if SAY.sub(r"\2", s) == say]
     if not raw: print('NOT IN THE SCRIPT', n, say); continue
     J.append(dict(n=n, say=say, f=f'{D}{n}/l-{hashlib.sha1(raw[0].encode()).hexdigest()[:12]}.wav'))
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace('-', ' ').replace('metres', 'meters').replace('tonnes', 'tons').replace('metre', 'meter').replace('tonne', 'ton')).split()

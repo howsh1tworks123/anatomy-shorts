@@ -1,0 +1,234 @@
+[
+ {
+  "i": 0,
+  "text": "It comes ashore in a pipe on the seabed.",
+  "start": 0.0,
+  "end": 2.31
+ },
+ {
+  "i": 1,
+  "text": "283 kilometres long, and almost a metre wide.",
+  "raw": "{283|two hundred and eighty-three} kilometres long, and almost a metre wide.",
+  "say": "two hundred and eighty-three kilometres long, and almost a metre wide.",
+  "start": 2.46,
+  "end": 6.11
+ },
+ {
+  "i": 2,
+  "text": "And it ends up here, at Mongstad, on the west coast of Norway.",
+  "raw": "And it ends up here, at {Mongstad|Mong-stad}, on the west coast of Norway.",
+  "say": "And it ends up here, at Mong-stad, on the west coast of Norway.",
+  "start": 6.26,
+  "end": 9.76
+ },
+ {
+  "i": 3,
+  "text": "It's the only refinery the country has left.",
+  "start": 9.91,
+  "end": 12.2
+ },
+ {
+  "i": 4,
+  "text": "First, the oil has to wait.",
+  "start": 12.35,
+  "end": 13.84
+ },
+ {
+  "i": 5,
+  "text": "And it does that under the ground.",
+  "start": 13.99,
+  "end": 15.9
+ },
+ {
+  "i": 6,
+  "text": "There are six huge halls down there, blasted out of the rock.",
+  "start": 16.05,
+  "end": 19.36
+ },
+ {
+  "i": 7,
+  "text": "The bottom is 67 metres below the sea.",
+  "raw": "The bottom is {67|sixty-seven} metres below the sea.",
+  "say": "The bottom is sixty-seven metres below the sea.",
+  "start": 19.51,
+  "end": 21.97
+ },
+ {
+  "i": 8,
+  "text": "Together they can hold more than nine million barrels.",
+  "start": 22.12,
+  "end": 24.92
+ },
+ {
+  "i": 9,
+  "text": "Caverns like this usually have no steel around them.",
+  "start": 25.07,
+  "end": 27.67
+ },
+ {
+  "i": 10,
+  "text": "It's just bare rock, with cracks in it.",
+  "start": 27.82,
+  "end": 29.82
+ },
+ {
+  "i": 11,
+  "text": "So why doesn't the oil leak out?",
+  "start": 29.97,
+  "end": 31.96
+ },
+ {
+  "i": 12,
+  "text": "Because the rock is full of water.",
+  "start": 32.11,
+  "end": 33.81
+ },
+ {
+  "i": 13,
+  "text": "And the water pushes in harder than the oil pushes out.",
+  "start": 33.96,
+  "end": 36.92
+ },
+ {
+  "i": 14,
+  "text": "So it's the water that leaks in, a little at a time.",
+  "start": 37.07,
+  "end": 39.58
+ },
+ {
+  "i": 15,
+  "text": "It sinks under the oil, and a pump takes it away.",
+  "start": 39.73,
+  "end": 42.24
+ },
+ {
+  "i": 16,
+  "text": "When it's time, another pump sends the oil up to the refinery.",
+  "start": 42.39,
+  "end": 45.44
+ },
+ {
+  "i": 17,
+  "text": "And the first thing they do is wash it.",
+  "start": 45.59,
+  "end": 47.67
+ },
+ {
+  "i": 18,
+  "text": "There's still a bit of salt water in crude oil, in drops so small that you can't see them.",
+  "start": 47.82,
+  "end": 52.42
+ },
+ {
+  "i": 19,
+  "text": "Heat that up, and some of the salt turns into acid.",
+  "start": 52.57,
+  "end": 55.02
+ },
+ {
+  "i": 20,
+  "text": "It would eat the pipes from the inside.",
+  "start": 55.17,
+  "end": 57.13
+ },
+ {
+  "i": 21,
+  "text": "So they warm up the oil, and then they do something strange.",
+  "start": 57.28,
+  "end": 60.0
+ },
+ {
+  "i": 22,
+  "text": "They mix in more water.",
+  "start": 60.15,
+  "end": 61.48
+ },
+ {
+  "i": 23,
+  "text": "It's fresh water, and the salt moves over into it.",
+  "start": 61.63,
+  "end": 64.15
+ },
+ {
+  "i": 24,
+  "text": "Now all of that water has to come out again.",
+  "start": 64.3,
+  "end": 66.86
+ },
+ {
+  "i": 25,
+  "text": "But the drops are far too small to sink by themselves.",
+  "start": 67.01,
+  "end": 69.81
+ },
+ {
+  "i": 26,
+  "text": "So they turn on the power.",
+  "start": 69.96,
+  "end": 71.5
+ },
+ {
+  "i": 27,
+  "text": "Up to 20,000 volts, straight through the oil.",
+  "raw": "Up to {20,000|twenty thousand} volts, straight through the oil.",
+  "say": "Up to twenty thousand volts, straight through the oil.",
+  "start": 71.65,
+  "end": 74.37
+ },
+ {
+  "i": 28,
+  "text": "The voltage pulls on the drops, and they crash into each other.",
+  "start": 74.52,
+  "end": 77.52
+ },
+ {
+  "i": 29,
+  "text": "Small drops become big ones, and big ones sink.",
+  "start": 77.67,
+  "end": 80.57
+ },
+ {
+  "i": 30,
+  "text": "Salty water goes out at the bottom, and clean oil goes out at the top.",
+  "start": 80.72,
+  "end": 84.08
+ },
+ {
+  "i": 31,
+  "text": "On its way to the fire, the oil gets a lot of its heat for free.",
+  "start": 84.23,
+  "end": 87.54
+ },
+ {
+  "i": 32,
+  "text": "The hot stuff leaving the refinery runs past the cold oil coming in.",
+  "start": 87.69,
+  "end": 91.21
+ },
+ {
+  "i": 33,
+  "text": "They never touch.",
+  "start": 91.36,
+  "end": 92.27
+ },
+ {
+  "i": 34,
+  "text": "There's only a thin metal wall between them.",
+  "start": 92.42,
+  "end": 94.42
+ },
+ {
+  "i": 35,
+  "text": "And it goes fast.",
+  "start": 94.57,
+  "end": 95.69
+ },
+ {
+  "i": 36,
+  "text": "When Mongstad runs flat out, it takes in almost three barrels of oil every second.",
+  "raw": "When {Mongstad|Mong-stad} runs flat out, it takes in almost three barrels of oil every second.",
+  "say": "When Mong-stad runs flat out, it takes in almost three barrels of oil every second.",
+  "start": 95.84,
+  "end": 100.75
+ }
+]

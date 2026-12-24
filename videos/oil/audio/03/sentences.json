@@ -1,0 +1,282 @@
+[
+ {
+  "i": 0,
+  "text": "Now it gets hot.",
+  "start": 0.0,
+  "end": 1.15
+ },
+ {
+  "i": 1,
+  "text": "The oil runs through pipes in a furnace, with flames all around them.",
+  "start": 1.3,
+  "end": 5.11
+ },
+ {
+  "i": 2,
+  "text": "When it comes out, it's around 350 degrees, and a lot of it has turned into vapour.",
+  "raw": "When it comes out, it's around {350|three hundred and fifty} degrees, and a lot of it has turned into vapour.",
+  "say": "When it comes out, it's around three hundred and fifty degrees, and a lot of it has turned into vapour.",
+  "start": 5.26,
+  "end": 9.76
+ },
+ {
+  "i": 3,
+  "text": "They don't dare to go much hotter.",
+  "start": 9.91,
+  "end": 11.62
+ },
+ {
+  "i": 4,
+  "text": "The long chains would start to break, and leave a hard black crust in the pipes.",
+  "start": 11.77,
+  "end": 15.57
+ },
+ {
+  "i": 5,
+  "text": "Then it goes into this.",
+  "start": 15.72,
+  "end": 16.93
+ },
+ {
+  "i": 6,
+  "text": "The distillation tower.",
+  "start": 17.08,
+  "end": 18.38
+ },
+ {
+  "i": 7,
+  "text": "It's hot at the bottom, and cooler and cooler towards the top.",
+  "start": 18.53,
+  "end": 21.36
+ },
+ {
+  "i": 8,
+  "text": "The biggest one of its kind stands at the Dangote refinery in Nigeria.",
+  "raw": "The biggest one of its kind stands at the {Dangote|Dan-goh-tay} refinery in Nigeria.",
+  "say": "The biggest one of its kind stands at the Dan-goh-tay refinery in Nigeria.",
+  "start": 21.51,
+  "end": 25.55
+ },
+ {
+  "i": 9,
+  "text": "It's 112 metres tall, and they lifted it up in one piece.",
+  "raw": "It's {112|one hundred and twelve} metres tall, and they lifted it up in one piece.",
+  "say": "It's one hundred and twelve metres tall, and they lifted it up in one piece.",
+  "start": 25.7,
+  "end": 29.2
+ },
+ {
+  "i": 10,
+  "text": "What happens inside is something you've seen in your own kitchen.",
+  "start": 29.35,
+  "end": 32.26
+ },
+ {
+  "i": 11,
+  "text": "Steam from a pot hits a cold lid, and turns back into water.",
+  "start": 32.41,
+  "end": 35.75
+ },
+ {
+  "i": 12,
+  "text": "Oil does the same thing.",
+  "start": 35.9,
+  "end": 37.29
+ },
+ {
+  "i": 13,
+  "text": "But every length of chain does it at its own temperature.",
+  "start": 37.44,
+  "end": 40.27
+ },
+ {
+  "i": 14,
+  "text": "So the hot vapour rushes in and starts to climb.",
+  "start": 40.42,
+  "end": 43.2
+ },
+ {
+  "i": 15,
+  "text": "And on the way up, it cools down.",
+  "start": 43.35,
+  "end": 45.21
+ },
+ {
+  "i": 16,
+  "text": "The long chains give up first.",
+  "start": 45.36,
+  "end": 47.14
+ },
+ {
+  "i": 17,
+  "text": "They turn back into liquid while they're still low down.",
+  "start": 47.29,
+  "end": 49.75
+ },
+ {
+  "i": 18,
+  "text": "The short ones keep going.",
+  "start": 49.9,
+  "end": 51.18
+ },
+ {
+  "i": 19,
+  "text": "Inside the tower there are floors, around 40 of them.",
+  "raw": "Inside the tower there are floors, around {40|forty} of them.",
+  "say": "Inside the tower there are floors, around forty of them.",
+  "start": 51.33,
+  "end": 54.11
+ },
+ {
+  "i": 20,
+  "text": "They're called trays, and they're full of holes.",
+  "start": 54.26,
+  "end": 56.51
+ },
+ {
+  "i": 21,
+  "text": "There's liquid lying on every tray, and the vapour comes bubbling up through it.",
+  "start": 56.66,
+  "end": 60.64
+ },
+ {
+  "i": 22,
+  "text": "Every time that happens, they trade.",
+  "start": 60.79,
+  "end": 62.91
+ },
+ {
+  "i": 23,
+  "text": "The heavy molecules stay in the liquid.",
+  "start": 63.06,
+  "end": 65.18
+ },
+ {
+  "i": 24,
+  "text": "The light ones boil out, and move up a floor.",
+  "start": 65.33,
+  "end": 67.73
+ },
+ {
+  "i": 25,
+  "text": "One floor does a pretty bad job of it.",
+  "start": 67.88,
+  "end": 69.92
+ },
+ {
+  "i": 26,
+  "text": "But 40 of them in a row do a very good one.",
+  "raw": "But {40|forty} of them in a row do a very good one.",
+  "say": "But forty of them in a row do a very good one.",
+  "start": 70.07,
+  "end": 72.49
+ },
+ {
+  "i": 27,
+  "text": "At a bit under 300 degrees, they drain off diesel.",
+  "raw": "At a bit under {300|three hundred} degrees, they drain off diesel.",
+  "say": "At a bit under three hundred degrees, they drain off diesel.",
+  "start": 72.64,
+  "end": 75.54
+ },
+ {
+  "i": 28,
+  "text": "Higher up, at around 200, it's kerosene.",
+  "raw": "Higher up, at around {200|two hundred}, it's kerosene.",
+  "say": "Higher up, at around two hundred, it's kerosene.",
+  "start": 75.69,
+  "end": 78.07
+ },
+ {
+  "i": 29,
+  "text": "That's the stuff in jet fuel.",
+  "start": 78.22,
+  "end": 79.71
+ },
+ {
+  "i": 30,
+  "text": "At the top it's down to around 120, and only the lightest chains are left.",
+  "raw": "At the top it's down to around {120|one hundred and twenty}, and only the lightest chains are left.",
+  "say": "At the top it's down to around one hundred and twenty, and only the lightest chains are left.",
+  "start": 79.86,
+  "end": 84.15
+ },
+ {
+  "i": 31,
+  "text": "Gas, and something called naphtha.",
+  "raw": "Gas, and something called {naphtha|naf-tha}.",
+  "say": "Gas, and something called naf-tha.",
+  "start": 84.3,
+  "end": 86.78
+ },
+ {
+  "i": 32,
+  "text": "That's what gasoline is made from.",
+  "start": 86.93,
+  "end": 88.58
+ },
+ {
+  "i": 33,
+  "text": "And everything that never boiled runs out of the bottom.",
+  "start": 88.73,
+  "end": 91.5
+ },
+ {
+  "i": 34,
+  "text": "It's black, it's thick, and there's a lot of it.",
+  "start": 91.65,
+  "end": 93.99
+ },
+ {
+  "i": 35,
+  "text": "Now, people have been boiling oil like this since at least the 1850s.",
+  "raw": "Now, people have been boiling oil like this since at least the {1850s|eighteen fifties}.",
+  "say": "Now, people have been boiling oil like this since at least the eighteen fifties.",
+  "start": 94.14,
+  "end": 97.82
+ },
+ {
+  "i": 36,
+  "text": "And back then, there was one thing they wanted from it.",
+  "start": 97.97,
+  "end": 100.63
+ },
+ {
+  "i": 37,
+  "text": "Kerosene, for their lamps.",
+  "start": 100.78,
+  "end": 102.52
+ },
+ {
+  "i": 38,
+  "text": "Gasoline was a leftover.",
+  "start": 102.67,
+  "end": 104.09
+ },
+ {
+  "i": 39,
+  "text": "It was too dangerous to put in a lamp, so a lot of it was burned off, or just poured into the river.",
+  "start": 104.24,
+  "end": 108.74
+ },
+ {
+  "i": 40,
+  "text": "Then came the car.",
+  "start": 108.89,
+  "end": 110.04
+ },
+ {
+  "i": 41,
+  "text": "In 1911, America bought more gasoline than kerosene for the first time.",
+  "raw": "In {1911|nineteen eleven}, America bought more gasoline than kerosene for the first time.",
+  "say": "In nineteen eleven, America bought more gasoline than kerosene for the first time.",
+  "start": 110.19,
+  "end": 114.6
+ },
+ {
+  "i": 42,
+  "text": "And everybody wanted the thing they used to throw away.",
+  "start": 114.75,
+  "end": 117.31
+ }
+]

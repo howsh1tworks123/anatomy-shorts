@@ -39,7 +39,7 @@ MOOD = {  # chords as (bass, notes) in midi numbers; pl: how often a small pluck
     'warm': dict(ch=[(43, [59, 62, 66, 69, 74]), (40, [59, 62, 67, 71, 74]), (36, [59, 64, 67, 71, 74]), (38, [57, 62, 64, 69, 71])], bpm=80, pl=(0.6, 0.3), bars=2),
     'cold': dict(ch=[(45, [64, 67, 71, 72, 76]), (41, [64, 67, 69, 71, 76]), (40, [64, 67, 71, 74, 79]), (43, [62, 67, 69, 71, 78])], bpm=66, pl=(0.45, 0.25), bars=2, up=0.8),
     'grave': dict(ch=[(38, [57, 62, 65, 69]), (34, [58, 62, 65, 70]), (31, [58, 62, 67, 70]), (33, [57, 62, 64, 69])], bpm=60, pl=(0.0, 0.0), bars=2)}
-CHAP = dict(zip([f'{i:02d}' for i in range(17)], [('drive', 0), ('curious', 0), ('deep', 0), ('drive', -2), ('curious', 3), ('deep', 2), ('cold', 0), ('curious', -2), ('cold', 2), ('warm', 0), ('warm', -2), ('deep', -1), ('deep', 3), ('drive', 1), ('grave', 0), ('cold', -3), ('curious', 2), ('warm', 0)]))
+CHAP = dict(zip([f'{i:02d}' for i in range(17)], [('drive', 0), ('curious', 0), ('deep', 0), ('warm', 2), ('deep', -2), ('drive', -2), ('curious', 3), ('cold', 0), ('drive', 1), ('curious', -2), ('warm', 0), ('curious', 2), ('warm', -2), ('deep', 2), ('grave', 0), ('cold', -3), ('warm', 0)]))
 RING = 4 * SR
 def music(n, mood='curious', key=0, seed=7):
     """slow chords, a soft bass and small plucked notes; every chapter has its own mood and key. Gives n samples and the 4 seconds that ring on after"""
