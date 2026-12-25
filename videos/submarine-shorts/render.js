@@ -174,7 +174,7 @@ const client = () => {
     let ui = '';
     if (FULL) { // small channel name at the top, a big orange number with a small line under it when a shot has one (st, readout)
       ui += `<rect x="0" y="0" width="${W}" height="620" fill="url(#topS)"/><rect x="0" y="1130" width="${W}" height="790" fill="url(#botS)"/>`;
-      ui += T(CX, 214, 30, 'HOW SH*T WORKS', { ls: 0.18, op: 0.85, stroke: true, anchor: 'middle' });
+      ui += T(CX, 218, 38, 'HOW SH*T WORKS', { w: 700, ls: 0.16, fill: '#dff2f7', stroke: true, anchor: 'middle' });
       const st = (q, a) => { const s = val(q.stamp, t), z = Math.min(104, 104 * 21 / Math.max(21, s.length)); return T(CX, 330, z, s, { w: 800, fill: '#f3a257', ls: 0.03, op: a, stroke: true, anchor: 'middle' }) + (q.readout ? T(CX, 386, 40, val(q.readout, t), { ls: 0.08, op: a, stroke: true, anchor: 'middle', fill: '#dff2f7' }) : ''); };
       if (b.stamp) ui += st(b, k > 0 && pb.stamp === b.stamp ? 1 : sm(since / 0.3)); if (pb.stamp && k > 0 && since < 0.3 && pb.stamp !== b.stamp) ui += st(pb, 1 - sm(since / 0.3));
     } else {
