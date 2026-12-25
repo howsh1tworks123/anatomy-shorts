@@ -3,7 +3,7 @@ vshort(2, 'HOW SUBMARINES MAKE OXYGEN', ['HOW DO', 'SUBMARINES', 'MAKE OXYGEN?']
   [1, 'ZU', [0, 0, 0], 56, 'IN ONE STEEL TUBE', { s: { co: [0, 0.2], o2: 0 }, o: { n: 9 }, st: '135 PEOPLE' }],
   ['1|stay', 'ZBF', [0, 0, 0], 72, 'UNDER WATER', { s: { dep: 60, spd: 0.5, cut: 0, pow: 0 }, st: '3 MONTHS' }],
   [2, 'BR', [0, 0, 24], 138, '', { s: { k: [0, 1] }, o: { v: [[2, '1 PERSON', 'UNDER 1 KG'], [100, 'THE CREW', 'OVER 100 KG']], gap: 60 }, rampD: 4 }],
-  [3, 'BR', [0, 0, 24], 138, 'FOR 3 MONTHS', { st: 'OVER 9 TONNES' }],
+  [3, 'ZU', [0, 0, 0], 52, 'OF OXYGEN FOR 3 MONTHS', { st: 'OVER 9 TONNES' }],
   ['3|so', 'ZBF', [0, 0, 0], 72, '', { s: { cut: 1, pow: 1 } }],
   [4, 'ZL', [0, 0, 30], 82, ''],
   [5, 'ZL', [-20, 0, 48], 50, ''],

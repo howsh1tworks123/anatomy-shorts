@@ -1,0 +1,138 @@
+[
+ {
+  "i": 0,
+  "text": "How does a submarine sink on purpose, and come back up?",
+  "start": 0.0,
+  "end": 2.91
+ },
+ {
+  "i": 1,
+  "text": "The people live in a strong steel tube.",
+  "start": 3.06,
+  "end": 5.31
+ },
+ {
+  "i": 2,
+  "text": "Around it, at both ends, are big empty tanks.",
+  "start": 5.46,
+  "end": 8.43
+ },
+ {
+  "i": 3,
+  "text": "On the surface, those tanks are full of air, and the whole boat floats.",
+  "start": 8.58,
+  "end": 12.22
+ },
+ {
+  "i": 4,
+  "text": "Now look at the bottom of the tank.",
+  "start": 12.37,
+  "end": 14.19
+ },
+ {
+  "i": 5,
+  "text": "There are holes in it, and they're always open to the sea.",
+  "start": 14.34,
+  "end": 17.09
+ },
+ {
+  "i": 6,
+  "text": "The water can't come in, because the air is trapped, like in a glass you push upside down into the sink.",
+  "start": 17.24,
+  "end": 22.47
+ },
+ {
+  "i": 7,
+  "text": "But open a valve at the top, and the air can get out.",
+  "start": 22.62,
+  "end": 25.16
+ },
+ {
+  "i": 8,
+  "text": "Up goes the air, and in comes the water.",
+  "start": 25.31,
+  "end": 27.52
+ },
+ {
+  "i": 9,
+  "text": "All in all, the boat takes on around 900 tonnes of it.",
+  "raw": "All in all, the boat takes on around {900|nine hundred} tonnes of it.",
+  "say": "All in all, the boat takes on around nine hundred tonnes of it.",
+  "start": 27.67,
+  "end": 31.06
+ },
+ {
+  "i": 10,
+  "text": "Now it weighs almost exactly the same as the water around it.",
+  "start": 31.21,
+  "end": 34.46
+ },
+ {
+  "i": 11,
+  "text": "It doesn't sink like a stone.",
+  "start": 34.61,
+  "end": 36.32
+ },
+ {
+  "i": 12,
+  "text": "It hangs there, like a fish.",
+  "start": 36.47,
+  "end": 37.99
+ },
+ {
+  "i": 13,
+  "text": "From here on, it flies.",
+  "start": 38.14,
+  "end": 39.8
+ },
+ {
+  "i": 14,
+  "text": "Small wings push the nose down or up, just like on an aircraft.",
+  "start": 39.95,
+  "end": 43.13
+ },
+ {
+  "i": 15,
+  "text": "Coming back up is the same trick, backwards.",
+  "start": 43.28,
+  "end": 45.66
+ },
+ {
+  "i": 16,
+  "text": "On board there are steel bottles full of air, squeezed to 300 times the normal pressure.",
+  "raw": "On board there are steel bottles full of air, squeezed to {300|three hundred} times the normal pressure.",
+  "say": "On board there are steel bottles full of air, squeezed to three hundred times the normal pressure.",
+  "start": 45.81,
+  "end": 50.55
+ },
+ {
+  "i": 17,
+  "text": "Let it into the tanks, and it pushes the water out through the holes.",
+  "start": 50.7,
+  "end": 54.27
+ },
+ {
+  "i": 18,
+  "text": "But there's an emergency version.",
+  "start": 54.42,
+  "end": 55.94
+ },
+ {
+  "i": 19,
+  "text": "Pull two handles, and all of that air goes in at once.",
+  "start": 56.09,
+  "end": 58.94
+ },
+ {
+  "i": 20,
+  "text": "Thousands of tonnes of steel come shooting up like a cork, and the front jumps right out of the sea.",
+  "start": 59.09,
+  "end": 63.81
+ },
+ {
+  "i": 21,
+  "text": "Like and subscribe for more machines, explained.",
+  "start": 63.96,
+  "end": 66.04
+ }
+]
