@@ -206,7 +206,7 @@ const client = () => {
     if (out > 0) ui += callouts(pb, switching ? vbPrev : vb, out);
     if (POP) { const d = t - POP.s, Ln = POP.len; if (d > 0 && d < Ln) { const ein = sm(d / 0.7), eout = sm((d - (Ln - 0.8)) / 0.8), a = ein * (1 - eout);
       const xs = FX + FW - 600, ys = FY + 30 + 24 * (1 - ein) - 12 * eout; ui += `<g opacity="${a.toFixed(3)}">` + cta(xs, ys, 0.9, (d - 1.4) / 0.9) + `</g>`; } }
-    if (b.cta && t < LEND + (VERT ? LOOP0 + LOOPD : 0.3)) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(CX - 378, 440, 1.35, (since - 1.5) / 0.9) + `</g>`; }
+    if (b.cta && t < LEND + (VERT ? LOOP0 + LOOPD : 0.3)) { const a = sm((since - 0.35) / 0.5); ui += `<g opacity="${a.toFixed(3)}">` + cta(CX - 378, b.ctaY || 440, 1.35, (since - 1.5) / 0.9) + `</g>`; }
     // caption
     let ci = -1; for (let i = 0; i < chunks.length; i++) if (t >= chunks[i][0].start - 0.08) ci = i;
     if (ci >= 0 && CAPS) { const chk = chunks[ci], last = chk[chk.length - 1]; const nextStart = ci + 1 < chunks.length ? chunks[ci + 1][0].start - 0.08 : 1e9;

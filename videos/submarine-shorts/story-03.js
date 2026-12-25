@@ -13,10 +13,10 @@ vshort(3, 'WHY SUBMARINES IMPLODE', ['WHY DO', 'SUBMARINES', 'IMPLODE?'], [
   [9, 'ZH', [0, 0, 0], 140, '', { s: { p: [0.2, 1] } }],
   [10, 'ZH', [0, 0, 10], 100, '', { s: { p: 0, str: 1 } }],
   [11, 'ZH', [0, 0, 10], 100, '', { s: { p: [0, 1] }, rampD: 2 }],
-  [12, 'ZD', [18, -30, -330], 430, '', { s: { d: [200, 420], pit: -6 }, rampD: 2, o: { marks: [[-240, 'TEST DEPTH'], [-430, 'CRUSH DEPTH', 1]] } }],
+  [12, 'ZD', [18, -30, -330], 430, '', { s: { d: [200, 420], pit: -6 }, rampD: 2, o: { lab: [0, 210], marks: [[-240, 'TEST DEPTH'], [-430, 'CRUSH DEPTH', 1]] } }],
   [13, 'ZH', [6, 0, 4], 112, '', { s: { p: 1, str: 0, oval: [0, 1], rib: 1, crush: 0 }, rampD: 2.4 }],
   ['13|everything', 'ZH', [0, 0, 0], 130, 'START TO FINISH', { s: { crush: [0, 1], oval: 1 }, rampD: 0.25, st: 'UNDER 0.1 SECONDS' }],
   [14, 'ZH', [0, 0, 0], 150, 'START TO FINISH', { s: { crush: 1 }, st: 'UNDER 0.1 SECONDS' }],
-  [15, 'ZD', [18, -30, -330], 430, '', { s: { d: 240, pit: 4 }, o: { marks: [[-240, 'MORE THAN 240 M'], [-430, 'SECRET', 1]] } }],
-  [16, 'ZH', [0, 0, 18], 138, '', { s: { crush: 0, oval: 0, p: 1 }, cta: 1 }],
+  [15, 'ZD', [18, -30, -330], 430, '', { s: { d: 240, pit: 4 }, o: { lab: [0, 210], marks: [[-240, 'MORE THAN 240 M'], [-430, 'SECRET', 1]] } }],
+  [16, 'ZH', [0, 0, 18], 138, '', { s: { crush: 0, oval: 0, p: 1 }, cta: 1, ctaY: 262 }],
 ]);
